@@ -266,10 +266,10 @@ index 0000000000000000000000000000000000000000..2301409ca703c662231ffe44274a8052
 +}
 diff --git a/Moblin/Impact/ImpactEvents.swift b/Moblin/Impact/ImpactEvents.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..8fd3589cb7ce64137ac34e8ba1baf17869c51dde
+index 0000000000000000000000000000000000000000..f838ddc0262fd233f76cbe3f9a2ba7cf7345142a
 --- /dev/null
 +++ b/Moblin/Impact/ImpactEvents.swift
-@@ -0,0 +1,284 @@
+@@ -0,0 +1,292 @@
 +import Foundation
 +
 +private let maximumStreams = 5
@@ -367,8 +367,16 @@ index 0000000000000000000000000000000000000000..8fd3589cb7ce64137ac34e8ba1baf178
 +        isRunning = false
 +    }
 +
-+    func timeout(isOn: Bool) {
-+        append(what: isOn ? "Time-out" : "Time-out ends")
++    func timeout(isOn: Bool, team: Int) {
++        append(what: isOn ? "Time-out" : "Time-out ends", team: teams.indices.contains(team) ? teams[team] : "")
++    }
++
++    /// Nil when the pick is for a point that viewers have not seen yet.
++    func pickedPlayer(team: Int, index: Int) -> String? {
++        guard !teamsWaiting.contains(team), players.indices.contains(team) else {
++            return nil
++        }
++        return players[team].indices.contains(index) ? players[team][index] : ""
 +    }
 +
 +    func popped(k: Int, team: Int, player: String) {
@@ -614,6 +622,814 @@ index 0000000000000000000000000000000000000000..1290e1d4b0fa74b11b24c35d95fba1fa
 +            return false
 +        }
 +        return ContinuousClock.now - steadySince > .seconds(3)
++    }
++}
+diff --git a/Moblin/Impact/ImpactLink.swift b/Moblin/Impact/ImpactLink.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..f941a070c888803553a1b723178968534530c875
+--- /dev/null
++++ b/Moblin/Impact/ImpactLink.swift
+@@ -0,0 +1,802 @@
++import Foundation
++import Network
++import UIKit
++
++// The friend's link: one page for a phone on the same Wi-Fi. Off until it is switched on.
++// The iPad is always in charge. The phone can only ask for a point, undo, a time-out and play on.
++
++private let ports: [UInt16] = [8787, 8788, 8789, 8790]
++private let codeKey = "impactLinkCode"
++private let untilKey = "impactLinkUntil"
++private let codeLetters = Array("abcdefghjkmnpqrstuvwxyz23456789")
++private let codeLength = 8
++private let keepOnTime: TimeInterval = 12 * 3600
++private let maximumRequestSize = 8192
++private let maximumBodySize = 256
++private let maximumClients = 16
++private let maximumWaitingTaps = 6
++private let maximumWrongCodes = 6
++private let wrongCodesTime = Duration.seconds(120)
++private let clientTime = 8.0
++private let tapTime = Duration.seconds(4)
++
++struct ImpactLinkNetwork: Equatable {
++    let name: String
++    let address: UInt32
++    let mask: UInt32
++
++    func contains(_ other: UInt32) -> Bool {
++        address & mask == other & mask
++    }
++
++    func isPrivate() -> Bool {
++        address >> 24 == 10 || address >> 20 == 0xAC1 || address >> 16 == 0xC0A8
++    }
++
++    func text() -> String {
++        [24, 16, 8, 0].map { String((address >> UInt32($0)) & 0xFF) }.joined(separator: ".")
++    }
++}
++
++/// Wi-Fi and cable only. Cellular and VPN have no broadcast.
++func impactLinkNetworks() -> [ImpactLinkNetwork] {
++    var first: UnsafeMutablePointer<ifaddrs>?
++    guard getifaddrs(&first) == 0 else {
++        return []
++    }
++    defer {
++        freeifaddrs(first)
++    }
++    var networks: [ImpactLinkNetwork] = []
++    var next = first
++    while let current = next {
++        next = current.pointee.ifa_next
++        let flags = Int32(bitPattern: current.pointee.ifa_flags)
++        guard flags & IFF_UP != 0, flags & IFF_BROADCAST != 0,
++              let addressPointer = current.pointee.ifa_addr,
++              Int32(addressPointer.pointee.sa_family) == AF_INET
++        else {
++            continue
++        }
++        let address = readIpv4(addressPointer)
++        let mask = current.pointee.ifa_netmask.map { readIpv4($0) } ?? 0
++        networks.append(ImpactLinkNetwork(name: String(cString: current.pointee.ifa_name),
++                                          address: address,
++                                          mask: mask == 0 ? 0xFFFF_FF00 : mask))
++    }
++    return networks
++}
++
++/// Reads no further than the length in the address itself. A mask can be cut short.
++private func readIpv4(_ pointer: UnsafeMutablePointer<sockaddr>) -> UInt32 {
++    let length = Int(pointer.pointee.sa_len)
++    let bytes = UnsafeRawPointer(pointer)
++    var value: UInt32 = 0
++    for offset in 4 ..< 8 {
++        let byte = offset < length ? bytes.load(fromByteOffset: offset, as: UInt8.self) : 0
++        value = value << 8 | UInt32(byte)
++    }
++    return value
++}
++
++private func readIpv4(_ endpoint: NWEndpoint) -> UInt32? {
++    guard case let .hostPort(host, _) = endpoint else {
++        return nil
++    }
++    let address: IPv4Address? = switch host {
++    case let .ipv4(address):
++        address
++    case let .ipv6(address):
++        address.asIPv4
++    default:
++        nil
++    }
++    guard let address else {
++        return nil
++    }
++    return address.rawValue.reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
++}
++
++private struct ImpactLinkRequest {
++    let method: String
++    let path: String
++    let body: Data
++}
++
++private struct ImpactLinkTap: Decodable {
++    let id: String
++    let a: String
++}
++
++private struct ImpactLinkWrongCodes {
++    var count = 0
++    var latest = ContinuousClock.now
++}
++
++private struct ImpactLinkWaitingTap {
++    var clients: [ImpactLinkClient]
++    let time = ContinuousClock.now
++}
++
++/// One request, one answer, then closed.
++private final class ImpactLinkClient: @unchecked Sendable {
++    let connection: NWConnection
++    let address: UInt32
++    private var buffer = Data()
++    private var isAnswered = false
++
++    init(connection: NWConnection, address: UInt32) {
++        self.connection = connection
++        self.address = address
++    }
++
++    func receive(onRequest: @escaping @Sendable (ImpactLinkRequest) -> Void) {
++        connection.receive(minimumIncompleteLength: 1, maximumLength: 4096) { data, _, isComplete, error in
++            guard let data, error == nil else {
++                self.connection.cancel()
++                return
++            }
++            self.buffer.append(data)
++            guard self.buffer.count <= maximumRequestSize else {
++                self.connection.forceCancel()
++                return
++            }
++            switch self.parse() {
++            case let .done(request):
++                onRequest(request)
++            case .bad:
++                self.connection.cancel()
++            case .more:
++                if isComplete {
++                    self.connection.cancel()
++                } else {
++                    self.receive(onRequest: onRequest)
++                }
++            }
++        }
++    }
++
++    func answer(status: String, contentType: String? = nil, cache: String = "no-store", content: Data = Data()) {
++        guard !isAnswered else {
++            return
++        }
++        isAnswered = true
++        var lines = ["HTTP/1.1 \(status)"]
++        if let contentType {
++            lines.append("Content-Type: \(contentType)")
++            lines.append("Cache-Control: \(cache)")
++            lines.append("X-Content-Type-Options: nosniff")
++            lines.append("X-Frame-Options: DENY")
++            lines.append("Referrer-Policy: no-referrer")
++            lines.append("Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src data:; "
++                + "style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'")
++        }
++        lines.append("Content-Length: \(content.count)")
++        lines.append("Connection: close")
++        lines.append("\r\n")
++        let header = Data(lines.joined(separator: "\r\n").utf8)
++        connection.send(content: header + content, completion: .contentProcessed { _ in
++            self.connection.cancel()
++        })
++    }
++
++    func answer(json: String) {
++        answer(status: "200 OK", contentType: "application/json", content: Data(json.utf8))
++    }
++
++    func answerNotFound() {
++        answer(status: "404 Not Found")
++    }
++
++    private enum ParseResult {
++        case more
++        case bad
++        case done(ImpactLinkRequest)
++    }
++
++    private func parse() -> ParseResult {
++        guard let end = buffer.range(of: Data("\r\n\r\n".utf8)) else {
++            return .more
++        }
++        let lines = String(decoding: buffer[buffer.startIndex ..< end.lowerBound], as: UTF8.self)
++            .components(separatedBy: "\r\n")
++        let start = lines[0].split(separator: " ")
++        guard start.count == 3, start[2].hasPrefix("HTTP/1."), start[1].hasPrefix("/") else {
++            return .bad
++        }
++        var length = 0
++        for line in lines.dropFirst() {
++            let parts = line.split(separator: ":", maxSplits: 1)
++            if parts.count == 2, parts[0].lowercased() == "content-length" {
++                guard let value = Int(parts[1].trimmingCharacters(in: .whitespaces)),
++                      (0 ... maximumBodySize).contains(value)
++                else {
++                    return .bad
++                }
++                length = value
++            }
++        }
++        let body = buffer[end.upperBound...]
++        guard body.count >= length else {
++            return .more
++        }
++        let path = start[1].split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)[0]
++        return .done(ImpactLinkRequest(method: String(start[0]),
++                                       path: String(path),
++                                       body: Data(body.prefix(length))))
++    }
++}
++
++/// Lives on its own quiet queue, so a phone can never slow down the stream.
++private final class ImpactLinkServer: @unchecked Sendable {
++    typealias TapHandler = @Sendable (String, @escaping @Sendable (String?) -> Void) -> Void
++
++    private let queue = DispatchQueue(label: "com.eerimoq.impact-link", qos: .utility)
++    private let onTap: TapHandler
++    private let onStatus: @Sendable (UInt16, Bool, Int) -> Void
++    private var listener: NWListener?
++    private var listenerTime = ContinuousClock.now
++    private var isReady = false
++    private var isOn = false
++    private var portIndex = 0
++    private var isPortTaken = false
++    private var code = ""
++    private var oldCodes: Set<String> = []
++    private var page = Data()
++    private var state = "null"
++    private var stateTime = ContinuousClock.now
++    private var logos: [String: String] = [:]
++    private var networks: [ImpactLinkNetwork] = []
++    private var clients: [Int: ImpactLinkClient] = [:]
++    private var nextClientId = 0
++    private var phones: [UInt32: ContinuousClock.Instant] = [:]
++    private var wrongCodes: [UInt32: ImpactLinkWrongCodes] = [:]
++    private var waitingTaps: [String: ImpactLinkWaitingTap] = [:]
++    private var takenTaps: [String] = []
++
++    init(onTap: @escaping TapHandler, onStatus: @escaping @Sendable (UInt16, Bool, Int) -> Void) {
++        self.onTap = onTap
++        self.onStatus = onStatus
++    }
++
++    func start(code: String) {
++        queue.async {
++            if !self.code.isEmpty, self.code != code {
++                self.oldCodes.insert(self.code)
++                self.phones.removeAll()
++            }
++            self.code = code
++            self.isOn = true
++            if self.page.isEmpty {
++                self.loadPage()
++            }
++            if self.listener == nil {
++                self.setupListener()
++            }
++        }
++    }
++
++    func stop() {
++        queue.async {
++            self.isOn = false
++            self.closeListener()
++            for client in self.clients.values {
++                client.connection.cancel()
++            }
++            self.clients.removeAll()
++            self.phones.removeAll()
++        }
++    }
++
++    func restart() {
++        queue.async {
++            guard self.isOn else {
++                return
++            }
++            self.closeListener()
++            self.setupListener()
++        }
++    }
++
++    func setLogos(_ logos: [String: String]) {
++        queue.async {
++            self.logos = logos
++        }
++    }
++
++    func setState(_ state: String) {
++        queue.async {
++            self.state = state
++            self.stateTime = .now
++        }
++    }
++
++    /// Once a second, from the app. Without it the phone sees that the iPad is not answering.
++    func tick(networks: [ImpactLinkNetwork]) {
++        queue.async {
++            self.stateTime = .now
++            guard self.isOn else {
++                return
++            }
++            if networks != self.networks {
++                self.networks = networks
++            }
++            self.phones = self.phones.filter { $0.value.duration(to: .now) < .seconds(5) }
++            self.wrongCodes = self.wrongCodes.filter { $0.value.latest.duration(to: .now) < wrongCodesTime }
++            self.waitingTaps = self.waitingTaps.filter { $0.value.time.duration(to: .now) < .seconds(12) }
++            if !self.isReady, !networks.isEmpty, self.listenerTime.duration(to: .now) > .seconds(2) {
++                self.closeListener()
++                // Otherwise the port stays, so the friend's address stays the same.
++                if self.isPortTaken {
++                    self.portIndex = (self.portIndex + 1) % ports.count
++                }
++                self.setupListener()
++            }
++            self.sendStatus()
++        }
++    }
++
++    private func loadPage() {
++        guard let url = Bundle.main.url(forResource: "ImpactWeb", withExtension: "bundle"),
++              let data = try? Data(contentsOf: url.appending(component: "friend.html"))
++        else {
++            logger.info("impact: link: friend.html is missing")
++            return
++        }
++        page = data
++    }
++
++    private func setupListener() {
++        listenerTime = .now
++        isReady = false
++        isPortTaken = false
++        guard let port = NWEndpoint.Port(rawValue: ports[portIndex]) else {
++            return
++        }
++        let options = NWProtocolTCP.Options()
++        options.noDelay = true
++        let parameters = NWParameters(tls: nil, tcp: options)
++        parameters.requiredLocalEndpoint = .hostPort(host: .ipv4(.any), port: port)
++        parameters.allowLocalEndpointReuse = true
++        parameters.prohibitedInterfaceTypes = [.cellular]
++        guard let newListener = try? NWListener(using: parameters) else {
++            logger.info("impact: link: Failed to create the listener")
++            return
++        }
++        newListener.stateUpdateHandler = { [weak self, weak newListener] state in
++            guard let self, let newListener, newListener === self.listener else {
++                return
++            }
++            logger.info("impact: link: Listener state \(state)")
++            self.isReady = false
++            switch state {
++            case .ready:
++                self.isReady = true
++            case let .failed(error), let .waiting(error):
++                if case .posix(.EADDRINUSE) = error {
++                    self.isPortTaken = true
++                }
++            default:
++                break
++            }
++            self.sendStatus()
++        }
++        newListener.newConnectionHandler = { [weak self] connection in
++            if let self {
++                self.handleConnection(connection)
++            } else {
++                connection.cancel()
++            }
++        }
++        listener = newListener
++        newListener.start(queue: queue)
++    }
++
++    private func closeListener() {
++        listener?.cancel()
++        listener = nil
++        isReady = false
++    }
++
++    private func sendStatus() {
++        onStatus(ports[portIndex], isReady, phones.count)
++    }
++
++    private func isNear(_ address: UInt32) -> Bool {
++        #if targetEnvironment(simulator)
++        if address >> 24 == 127 {
++            return true
++        }
++        #endif
++        return networks.contains { $0.contains(address) }
++    }
++
++    private func handleConnection(_ connection: NWConnection) {
++        guard isOn, clients.count < maximumClients,
++              let address = readIpv4(connection.endpoint),
++              isNear(address),
++              (wrongCodes[address]?.count ?? 0) < maximumWrongCodes
++        else {
++            connection.cancel()
++            return
++        }
++        let client = ImpactLinkClient(connection: connection, address: address)
++        let id = nextClientId
++        nextClientId += 1
++        clients[id] = client
++        connection.stateUpdateHandler = { [weak self] state in
++            switch state {
++            case .failed, .waiting:
++                connection.cancel()
++            case .cancelled:
++                connection.stateUpdateHandler = nil
++                self?.clients[id] = nil
++            default:
++                break
++            }
++        }
++        connection.start(queue: queue)
++        client.receive { [weak self, weak client] request in
++            guard let self, let client else {
++                return
++            }
++            self.handleRequest(request, client: client)
++        }
++        queue.asyncAfter(deadline: .now() + clientTime) { [weak self] in
++            self?.clients[id]?.connection.forceCancel()
++        }
++    }
++
++    private func handleRequest(_ request: ImpactLinkRequest, client: ImpactLinkClient) {
++        let parts = request.path.split(separator: "/").map { String($0) }
++        guard let first = parts.first, first == code, !code.isEmpty else {
++            if let first = parts.first {
++                countWrongCode(first, client: client)
++            }
++            client.answerNotFound()
++            return
++        }
++        wrongCodes[client.address] = nil
++        switch (request.method, parts.count, parts.count > 1 ? parts[1] : "") {
++        case ("GET", 1, _):
++            guard !page.isEmpty else {
++                client.answerNotFound()
++                return
++            }
++            client.answer(status: "200 OK", contentType: "text/html; charset=utf-8", content: page)
++        case ("GET", 2, "state"):
++            phones[client.address] = .now
++            let age = Int(stateTime.duration(to: .now).components.seconds)
++            client.answer(json: "{\"age\":\(age),\"s\":\(state)}")
++        case ("GET", 3, "logo"):
++            sendLogo(club: parts[2], client: client)
++        case ("POST", 2, "tap"):
++            handleTap(request.body, client: client)
++        default:
++            client.answerNotFound()
++        }
++    }
++
++    /// Browsers ask for icons by themselves, and a phone may still show the page of the code before.
++    private func countWrongCode(_ value: String, client: ImpactLinkClient) {
++        if value.hasPrefix("favicon") || value.hasPrefix("apple-touch-icon") || value.hasPrefix(".")
++            || oldCodes.contains(value)
++        {
++            return
++        }
++        guard wrongCodes.count < 500 || wrongCodes[client.address] != nil else {
++            return
++        }
++        wrongCodes[client.address, default: ImpactLinkWrongCodes()].count += 1
++        wrongCodes[client.address]?.latest = .now
++    }
++
++    private func sendLogo(club: String, client: ImpactLinkClient) {
++        // data:image/webp;base64,...
++        guard let logo = logos[club], logo.hasPrefix("data:image/"),
++              let semicolon = logo.firstIndex(of: ";"), let comma = logo.firstIndex(of: ","),
++              semicolon < comma, let data = Data(base64Encoded: String(logo[logo.index(after: comma)...]))
++        else {
++            client.answerNotFound()
++            return
++        }
++        let contentType = String(logo[logo.index(logo.startIndex, offsetBy: 5) ..< semicolon])
++        client.answer(status: "200 OK", contentType: contentType, cache: "private, max-age=86400", content: data)
++    }
++
++    /// The same id is only ever counted once, however often the phone sends it.
++    private func handleTap(_ body: Data, client: ImpactLinkClient) {
++        guard let tap = try? JSONDecoder().decode(ImpactLinkTap.self, from: body),
++              (6 ... 40).contains(tap.id.count), impactLinkIsAllowed(tap.a)
++        else {
++            client.answer(status: "400 Bad Request")
++            return
++        }
++        let id = tap.id
++        if takenTaps.contains(id) {
++            answerTap(client: client, problem: nil)
++        } else if waitingTaps[id] != nil {
++            waitingTaps[id]?.clients.append(client)
++        } else if waitingTaps.count >= maximumWaitingTaps {
++            answerTap(client: client, problem: "busy")
++        } else {
++            waitingTaps[id] = ImpactLinkWaitingTap(clients: [client])
++            onTap(tap.a) { [weak self] problem in
++                guard let self else {
++                    return
++                }
++                self.queue.async {
++                    self.tapDone(id: id, problem: problem)
++                }
++            }
++        }
++    }
++
++    private func tapDone(id: String, problem: String?) {
++        if problem == nil {
++            takenTaps.append(id)
++            takenTaps.removeFirst(max(takenTaps.count - 300, 0))
++        }
++        for client in waitingTaps.removeValue(forKey: id)?.clients ?? [] {
++            answerTap(client: client, problem: problem)
++        }
++    }
++
++    private func answerTap(client: ImpactLinkClient, problem: String?) {
++        if let problem {
++            client.answer(json: "{\"ok\":false,\"why\":\"\(problem)\"}")
++        } else {
++            client.answer(json: "{\"ok\":true}")
++        }
++    }
++}
++
++/// Everything a phone can ask for. Nothing else gets through.
++func impactLinkIsAllowed(_ action: String) -> Bool {
++    if action == "undo" || action == "playon" {
++        return true
++    }
++    let parts = action.split(separator: ":", omittingEmptySubsequences: false)
++    guard parts.count >= 2, parts[1] == "0" || parts[1] == "1" else {
++        return false
++    }
++    if parts[0] == "timeout" {
++        return parts.count == 2
++    }
++    return parts[0] == "pt" && parts.count == 3 && ["0", "1", "2", "3", "4"].contains(parts[2])
++}
++
++@MainActor
++final class ImpactLink {
++    /// Gives a tap to the buttons page. True when the page took it.
++    var onAction: (@MainActor (String, @escaping @MainActor (Bool) -> Void) -> Void)?
++    private var server: ImpactLinkServer?
++    private var isOn = false
++    private var code = ""
++    private var port = ports[0]
++    private var isReady = false
++    private var phones = 0
++    private var network: ImpactLinkNetwork?
++    private var isTimeout = false
++    private var isLive = false
++    private var isPractice = false
++    private var score: [String: Any] = [:]
++    private var logos: [String: String] = [:]
++    private var latestState = ""
++    private var qrUrl = ""
++    private var qr = ""
++
++    /// After the app was closed in the middle of a match, the same link works again.
++    func start() {
++        let defaults = UserDefaults.standard
++        if let until = defaults.object(forKey: untilKey) as? Date, until > Date() {
++            setOn(true)
++        } else {
++            defaults.removeObject(forKey: codeKey)
++        }
++        NotificationCenter.default.addObserver(forName: UIApplication.willEnterForegroundNotification,
++                                               object: nil,
++                                               queue: .main)
++        { [weak self] _ in
++            MainActor.assumeIsolated {
++                guard let self else {
++                    return
++                }
++                self.server?.restart()
++            }
++        }
++    }
++
++    func setOn(_ value: Bool) {
++        let defaults = UserDefaults.standard
++        isOn = value
++        guard value else {
++            defaults.removeObject(forKey: untilKey)
++            server?.stop()
++            isReady = false
++            phones = 0
++            return
++        }
++        code = defaults.string(forKey: codeKey) ?? ""
++        if code.count != codeLength {
++            makeCode()
++        }
++        defaults.set(Date().addingTimeInterval(keepOnTime), forKey: untilKey)
++        let server = self.server ?? makeServer()
++        self.server = server
++        server.setLogos(logos)
++        sendState(isForced: true)
++        tick(isLive: isLive, isPractice: isPractice, wifiName: nil)
++        server.start(code: code)
++    }
++
++    /// Phones with the old link are out.
++    func newCode() {
++        makeCode()
++        if isOn {
++            server?.start(code: code)
++        }
++    }
++
++    func url() -> URL? {
++        guard isOn, let network else {
++            return nil
++        }
++        return URL(string: "http://\(network.text()):\(port)/\(code)")
++    }
++
++    func status() -> [String: Any] {
++        let url = self.url()?.absoluteString ?? ""
++        if url != qrUrl {
++            qrUrl = url
++            let image = url.isEmpty ? nil : generateQrCode(from: url)?.pngData()
++            qr = image.map { "data:image/png;base64,\($0.base64EncodedString())" } ?? ""
++        }
++        var error = ""
++        if isOn, network == nil {
++            error = "wifi"
++        } else if isOn, !isReady {
++            error = "starting"
++        }
++        return ["on": isOn, "url": url, "phones": phones, "err": error, "qr": qr]
++    }
++
++    /// Once a second.
++    func tick(isLive: Bool, isPractice: Bool, wifiName: String?) {
++        self.isLive = isLive
++        self.isPractice = isPractice
++        guard isOn else {
++            return
++        }
++        let networks = impactLinkNetworks()
++        let privateNetworks = networks.filter { $0.isPrivate() }
++        network = privateNetworks.first { $0.name == wifiName }
++            ?? privateNetworks.first { $0 == network }
++            ?? privateNetworks.first
++            ?? networks.first { $0.name == wifiName }
++        sendState(isForced: false)
++        server?.tick(networks: networks)
++    }
++
++    func timeoutChanged(isOn: Bool) {
++        isTimeout = isOn
++        sendState(isForced: false)
++    }
++
++    func overlayStarted(_ message: [String: Any]) {
++        logos = message["logos"] as? [String: String] ?? logos
++        server?.setLogos(logos)
++    }
++
++    func scoreChanged(_ message: [String: Any]) {
++        guard let game = message["S"] as? [String: Any], let sets = game["pts"] as? [[Int]],
++              let current = game["cur"] as? Int, sets.indices.contains(current), sets[current].count == 2
++        else {
++            return
++        }
++        let isOver = message["over"] as? Bool ?? false
++        let corrections = game["adj"] as? [Int] ?? [0, 0]
++        let won = [0, 1].map { team in
++            let finished = sets.enumerated().filter { index, points in
++                (index < current || (index == current && isOver)) && points.count == 2
++                    && points[team] > points[1 - team]
++            }
++            return finished.count + (corrections.indices.contains(team) ? corrections[team] : 0)
++        }
++        score = [
++            "teams": [makeTeam(message["A"]), makeTeam(message["B"])],
++            "pts": sets[current],
++            "set": current + 1,
++            "won": won,
++            "serve": game["serve"] as? Int ?? -1,
++            "over": isOver,
++            "matchOver": message["matchOver"] as? Bool ?? false,
++            "flip": message["flip"] as? Bool ?? false,
++            "undo": message["undo"] as? Bool ?? false,
++            "dots": message["dots"] as? [Bool] ?? [false, false],
++        ]
++        sendState(isForced: false)
++    }
++
++    private func makeTeam(_ value: Any?) -> [String: String] {
++        let team = value as? [String: Any] ?? [:]
++        return [
++            "name": team["name"] as? String ?? "",
++            "letter": team["letter"] as? String ?? "",
++            "club": team["club"] as? String ?? "",
++        ]
++    }
++
++    private func sendState(isForced: Bool) {
++        guard isOn, let server, !score.isEmpty else {
++            return
++        }
++        var state = score
++        state["timeout"] = isTimeout
++        state["live"] = isLive
++        state["practice"] = isPractice
++        guard JSONSerialization.isValidJSONObject(state),
++              let data = try? JSONSerialization.data(withJSONObject: state, options: .sortedKeys),
++              let json = String(data: data, encoding: .utf8),
++              isForced || json != latestState
++        else {
++            return
++        }
++        latestState = json
++        server.setState(json)
++    }
++
++    private func makeCode() {
++        var generator = SystemRandomNumberGenerator()
++        code = String((0 ..< codeLength).compactMap { _ in codeLetters.randomElement(using: &generator) })
++        UserDefaults.standard.set(code, forKey: codeKey)
++    }
++
++    private func makeServer() -> ImpactLinkServer {
++        ImpactLinkServer(onTap: { [weak self] action, onDone in
++            guard let self else {
++                return
++            }
++            let time = ContinuousClock.now
++            DispatchQueue.main.async {
++                self.tap(action: action, time: time, onDone: onDone)
++            }
++        }, onStatus: { [weak self] port, isReady, phones in
++            guard let self else {
++                return
++            }
++            DispatchQueue.main.async {
++                self.port = port
++                self.isReady = isReady && self.isOn
++                self.phones = self.isOn ? phones : 0
++            }
++        })
++    }
++
++    private func tap(action: String,
++                     time: ContinuousClock.Instant,
++                     onDone: @escaping @Sendable (String?) -> Void)
++    {
++        guard isOn, let onAction, !score.isEmpty else {
++            onDone("off")
++            return
++        }
++        // Never count an old tap after the iPad was busy.
++        guard time.duration(to: .now) < tapTime else {
++            onDone("late")
++            return
++        }
++        if score["over"] as? Bool == true, action != "undo" {
++            onDone("over")
++            return
++        }
++        if action == "undo", score["undo"] as? Bool != true {
++            onDone("nothing")
++            return
++        }
++        onAction(action) { isTaken in
++            logger.info("impact: link: \(action) from the phone, taken \(isTaken)")
++            onDone(isTaken ? nil : "failed")
++        }
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactMainView.swift b/Moblin/Impact/ImpactMainView.swift
@@ -864,10 +1680,10 @@ index 0000000000000000000000000000000000000000..905ec5368d7b20cdfb394d935b06a3a0
 +}
 diff --git a/Moblin/Impact/ImpactReel.swift b/Moblin/Impact/ImpactReel.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973e3f435ce
+index 0000000000000000000000000000000000000000..400bc2766443342da01e7f9ec8704d17a9054f31
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReel.swift
-@@ -0,0 +1,497 @@
+@@ -0,0 +1,524 @@
 +import Foundation
 +import SwiftUI
 +
@@ -895,6 +1711,8 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +    let start: Double
 +    let duration: Double
 +    let bytes: Int
++    /// Not there in clips from older versions of the app.
++    var mark: ImpactReplayMark?
 +}
 +
 +struct ImpactReelLibrary: Codable {
@@ -935,6 +1753,7 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +    fileprivate(set) var effect: ImpactReelEffect?
 +    fileprivate var isStopping = false
 +    fileprivate var playingIds: Set<UUID> = []
++    fileprivate(set) var playingClips: [ImpactReelClip] = []
 +    fileprivate var deleteWhenPlayedIds: Set<UUID> = []
 +
 +    private init() {
@@ -1080,7 +1899,11 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +    }
 +
 +    @discardableResult
-+    func impactReelSave(k: Int, length: Double, time: Double? = nil) -> UUID? {
++    func impactReelSave(k: Int,
++                        length: Double,
++                        time: Double? = nil,
++                        mark: ImpactReplayMark = ImpactReplayMark()) -> UUID?
++    {
 +        guard impactReel.isEnabled, stream.replay.enabled else {
 +            return nil
 +        }
@@ -1089,7 +1912,8 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +            id: id,
 +            cue: ImpactReplayCue(k: k,
 +                                 length: min(max(length, 2), impactReplayMaximumLength),
-+                                 time: time ?? currentPresentationTimeStamp().seconds),
++                                 time: time ?? currentPresentationTimeStamp().seconds,
++                                 mark: mark),
 +            match: impactReel.library.match,
 +            set: impactReel.library.set
 +        ))
@@ -1112,6 +1936,19 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +        impactReel.remove(id: id)
 +        impactReel.store()
 +        impactReelSaveEnded(id: id)
++    }
++
++    func impactReelMarkChanged(id: UUID) {
++        let indices = impactReel.library.clips.indices.filter { index in
++            impactReel.library.clips[index].mark?.id == id
++        }
++        guard !indices.isEmpty else {
++            return
++        }
++        for index in indices {
++            impactReel.library.clips[index].mark = impactReplay.marks[id]
++        }
++        impactReel.store()
 +    }
 +
 +    func impactReelNewSet() {
@@ -1203,7 +2040,8 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +                                  date: Date(),
 +                                  start: window.start,
 +                                  duration: window.stop - window.start,
-+                                  bytes: segments.reduce(initSegment.count) { $0 + $1.data.count })
++                                  bytes: segments.reduce(initSegment.count) { $0 + $1.data.count },
++                                  mark: save.cue.mark)
 +        impactReelSaveFile(url: impactReel.url(id: save.id),
 +                           initSegment: initSegment,
 +                           segments: segments)
@@ -1216,6 +2054,9 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +        if impactReel.writingIds.remove(clip.id) == nil {
 +            impactReel.deleteFile(id: clip.id)
 +        } else if isWritten {
++            var clip = clip
++            // The player may have been picked while the file was written.
++            clip.mark = clip.mark.map { impactReplayLatestMark($0) }
 +            impactReel.library.clips.append(clip)
 +            impactReel.removeOldest()
 +            impactReel.store()
@@ -1291,6 +2132,7 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +        impactReel.effect = effect
 +        impactReel.isStopping = false
 +        impactReel.playingIds = Set(clips.map { $0.id })
++        impactReel.playingClips = clips
 +        let clipsSeconds = clips.reduce(0) { $0 + $1.duration }
 +        impactReel.state = .playing(index: 1, count: count, left: Int(min(seconds, clipsSeconds).rounded(.up)))
 +        stream.replay.enterForegroundCountAtLatestUsage = enterForegroundCount
@@ -1355,6 +2197,7 @@ index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973
 +        impactReel.effect = nil
 +        impactReel.isStopping = false
 +        impactReel.playingIds.removeAll()
++        impactReel.playingClips.removeAll()
 +        for id in impactReel.deleteWhenPlayedIds {
 +            impactReel.deleteFile(id: id)
 +        }
@@ -1826,10 +2669,10 @@ index 0000000000000000000000000000000000000000..1b2b1dfc2640dcde320da9d33cf892d3
 +}
 diff --git a/Moblin/Impact/ImpactReplay.swift b/Moblin/Impact/ImpactReplay.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad95320803b
+index 0000000000000000000000000000000000000000..cc511d0cc9b9924bb2af8aa5da9a10956742e14d
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReplay.swift
-@@ -0,0 +1,464 @@
+@@ -0,0 +1,494 @@
 +import AVFoundation
 +import SwiftUI
 +
@@ -1859,10 +2702,19 @@ index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad9
 +    let end: Double
 +}
 +
++/// Whose point it was. The player can be picked, or changed, after the clip was cut. See impactReplaySetMark().
++struct ImpactReplayMark: Codable {
++    var id = UUID()
++    var team = -1
++    var playerIndex = -1
++    var player = ""
++}
++
 +struct ImpactReplayCue {
 +    let k: Int
 +    let length: Double
 +    let time: Double
++    var mark = ImpactReplayMark()
 +}
 +
 +struct ImpactReplayClip {
@@ -1870,6 +2722,7 @@ index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad9
 +    let file: ReplayBufferFile
 +    let start: Double
 +    let stop: Double
++    let mark: ImpactReplayMark
 +}
 +
 +struct ImpactReplayWindow: Equatable {
@@ -1895,6 +2748,7 @@ index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad9
 +    var token = 0
 +    var cue: ImpactReplayCue?
 +    var latestCue: ImpactReplayCue?
++    var marks: [UUID: ImpactReplayMark] = [:]
 +    var clip: ImpactReplayClip?
 +    var effect: ReplayEffect?
 +    var effectDelegate: ImpactReplayEffectDelegate?
@@ -2017,7 +2871,21 @@ index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad9
 +        }
 +    }
 +
-+    func impactCueReplay(k: Int, length: Double, time: Double? = nil) {
++    /// The player was picked, or changed, for a point that viewers already saw.
++    func impactReplaySetMark(_ mark: ImpactReplayMark) {
++        impactReplay.marks[mark.id] = mark
++        impactReelMarkChanged(id: mark.id)
++    }
++
++    func impactReplayLatestMark(_ mark: ImpactReplayMark) -> ImpactReplayMark {
++        impactReplay.marks[mark.id] ?? mark
++    }
++
++    func impactCueReplay(k: Int,
++                         length: Double,
++                         time: Double? = nil,
++                         mark: ImpactReplayMark = ImpactReplayMark())
++    {
 +        impactReelStop()
 +        impactStopReplay()
 +        guard stream.replay.enabled else {
@@ -2027,7 +2895,8 @@ index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad9
 +        }
 +        let cue = ImpactReplayCue(k: k,
 +                                  length: min(max(length, 2), impactReplayMaximumLength),
-+                                  time: time ?? currentPresentationTimeStamp().seconds)
++                                  time: time ?? currentPresentationTimeStamp().seconds,
++                                  mark: mark)
 +        impactReplay.cue = cue
 +        impactReplay.latestCue = cue
 +        impactReplay.state = .waiting(k)
@@ -2201,7 +3070,11 @@ index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad9
 +            impactReplayMissed()
 +            return
 +        }
-+        let clip = ImpactReplayClip(k: cue.k, file: file, start: window.start, stop: window.stop)
++        let clip = ImpactReplayClip(k: cue.k,
++                                    file: file,
++                                    start: window.start,
++                                    stop: window.stop,
++                                    mark: cue.mark)
 +        let popUpTime = cue.k == 0 ? 0 : impactReplayPopUpTime
 +        let delay = max(cue.time + popUpTime - currentPresentationTimeStamp().seconds, 0)
 +        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
@@ -2587,10 +3460,10 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526d5694382
+index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94045487e1
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,916 @@
+@@ -0,0 +1,1075 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -2600,6 +3473,8 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +private let handlerName = "impact"
 +private let zoomKey = "impactZoom"
 +private let storeKey = "impactStore"
++private let playerPickTime = 10.0
++private let viewersInterval = 30.0
 +
 +enum ImpactSheet: Identifiable {
 +    case setup
@@ -2622,6 +3497,21 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +    var volume = 80.0
 +    var replay = true
 +    var length = 6.0
++}
++
++/// What viewers read on the picture while a replay is on stream.
++struct ImpactReplayTag: Equatable {
++    var k = 0
++    var team = -1
++    var player = ""
++    /// Which replay in a break, from 1. 0 for a single replay.
++    var number = 0
++}
++
++private struct ImpactLatestPop {
++    let k: Int
++    var mark: ImpactReplayMark
++    let time: ContinuousClock.Instant
 +}
 +
 +private struct ImpactShownScore: Hashable {
@@ -2648,6 +3538,7 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +    private let cameraRestartTimer = MainTimer()
 +    private let clips = ImpactClips()
 +    let events = ImpactEvents()
++    let link = ImpactLink()
 +    private var stored: [String: Any] = [:]
 +    private var teams = ["", ""]
 +    private var screen = "court"
@@ -2657,6 +3548,12 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +    private var isReplayPlaying = false
 +    private var isReelPlaying = false
 +    private var isReplayOnStream = false
++    private(set) var replayTag: ImpactReplayTag?
++    private var latestPop: ImpactLatestPop?
++    private(set) var viewers = -1
++    private var viewersNumber = 0
++    private var viewersFailures = 0
++    private var nextViewersTime = ContinuousClock.now
 +    private var reel: ImpactReelState = .idle
 +    private var shownScore: ImpactShownScore?
 +    private var undoneScore: ImpactShownScore?
@@ -2702,6 +3599,7 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +        model.impactReel.$state
 +            .sink { [weak self] state in
 +                self?.reel = state
++                self?.updateReplayTag()
 +                self?.sendStatus()
 +            }
 +            .store(in: &cancellables)
@@ -2712,6 +3610,10 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +            }
 +            .store(in: &cancellables)
 +        makeControl(model: model)
++        link.onAction = { [weak self] action, onDone in
++            self?.friendTapped(action: action, onDone: onDone)
++        }
++        link.start()
 +        timer.startPeriodic(interval: 1) { [weak self] in
 +            self?.tick()
 +        }
@@ -2819,7 +3721,9 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +                "reel": reelStatus(model: model),
 +                "zoom": zoom,
 +                "clips": clips.latestSession().count,
++                "viewers": viewers,
 +                "twitch": twitchState(model: model),
++                "link": link.status(),
 +                "mic": AVAudioSession.sharedInstance().recordPermission != .denied,
 +            ] as [String: Any],
 +        ])
@@ -2913,11 +3817,91 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +
 +    private func updateReplayTag() {
 +        let isOnStream = isReplayPlaying || isReelPlaying
-+        guard isOnStream != isReplayOnStream else {
++        let tag = isOnStream ? makeReplayTag() : nil
++        guard isOnStream != isReplayOnStream || tag != replayTag else {
 +            return
 +        }
 +        isReplayOnStream = isOnStream
-+        sendToOverlay(["t": "replay", "on": isOnStream])
++        replayTag = tag
++        sendReplayTag()
++    }
++
++    private func sendReplayTag() {
++        guard let replayTag else {
++            sendToOverlay(["t": "replay", "on": false])
++            return
++        }
++        sendToOverlay([
++            "t": "replay",
++            "on": true,
++            "k": replayTag.k,
++            "team": replayTag.team,
++            "player": replayTag.player,
++        ])
++    }
++
++    private func makeReplayTag() -> ImpactReplayTag {
++        guard let model else {
++            return ImpactReplayTag()
++        }
++        if isReplayPlaying, let clip = model.impactReplay.clip {
++            let mark = model.impactReplayLatestMark(clip.mark)
++            return ImpactReplayTag(k: clip.k, team: mark.team, player: mark.player)
++        }
++        let clips = model.impactReel.playingClips
++        guard case let .playing(index, _, _) = reel, clips.indices.contains(index - 1) else {
++            return ImpactReplayTag()
++        }
++        let clip = clips[index - 1]
++        let mark = model.impactReplayLatestMark(clip.mark ?? ImpactReplayMark())
++        return ImpactReplayTag(k: clip.k, team: mark.team, player: mark.player, number: index)
++    }
++
++    /// Picked, changed or taken away (index -1) after viewers saw the pop-up. The replays get it too.
++    private func playerPicked(team: Int, index: Int, name: String) {
++        guard var latest = latestPop, latest.mark.team == team, (1 ... 3).contains(latest.k),
++              latest.time.duration(to: .now) < .seconds(playerPickTime),
++              latest.mark.playerIndex != index || latest.mark.player != name
++        else {
++            return
++        }
++        latest.mark.playerIndex = index
++        latest.mark.player = name
++        latestPop = latest
++        model?.impactReplaySetMark(latest.mark)
++        updateReplayTag()
++    }
++
++    private func updateViewers() {
++        guard let model, model.isLive, !ImpactPractice.isOn, isTwitchTitleSettable(model: model) else {
++            viewers = -1
++            viewersNumber += 1
++            viewersFailures = 0
++            nextViewersTime = ContinuousClock.now + .seconds(5)
++            return
++        }
++        guard ContinuousClock.now >= nextViewersTime else {
++            return
++        }
++        nextViewersTime = ContinuousClock.now + .seconds(viewersInterval)
++        let number = viewersNumber
++        // Not createTwitchApi(), as it signs out and shows a message when Twitch says no.
++        TwitchApi(model.stream.twitchAccessToken)
++            .getStream(userId: model.stream.twitchChannelId) { [weak self] response in
++                guard let self, number == viewersNumber else {
++                    return
++                }
++                switch response {
++                case let .success(data):
++                    viewers = data?.viewer_count ?? -1
++                    viewersFailures = 0
++                default:
++                    viewersFailures += 1
++                    if viewersFailures > 2 {
++                        viewers = -1
++                    }
++                }
++            }
 +    }
 +
 +    private func reelStatus(model: Model) -> [String: Any] {
@@ -2973,11 +3957,17 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +    private func tick() {
 +        updateUploadSpeed()
 +        updateAway()
++        updateViewers()
 +        if model?.isLive != true {
 +            // The stream can also end without a tap on End.
 +            ImpactPractice.isOn = false
 +            events.streamEnded()
 +        }
++        link.tick(isLive: model?.isLive == true,
++                  isPractice: ImpactPractice.isOn,
++                  wifiName: model?.statusOther.ipStatuses.first {
++                      $0.interfaceType == .wifi && $0.ipType == .ipv4
++                  }?.name)
 +        sendStatus()
 +    }
 +
@@ -3102,10 +4092,10 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +        guard let model, let cue = model.impactReplayAgainCue() else {
 +            return
 +        }
-+        model.impactCueReplay(k: cue.k, length: length, time: cue.time)
++        model.impactCueReplay(k: cue.k, length: length, time: cue.time, mark: cue.mark)
 +        if let oldId = againReelClipId {
 +            model.impactReelRemove(id: oldId)
-+            let newId = model.impactReelSave(k: cue.k, length: length, time: cue.time)
++            let newId = model.impactReelSave(k: cue.k, length: length, time: cue.time, mark: cue.mark)
 +            for (score, id) in reelClipIds where id == oldId {
 +                reelClipIds[score] = newId
 +            }
@@ -3174,6 +4164,7 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +            return
 +        }
 +        stored = object
++        ImpactSoundInjector.shared.setDuck(on: object["duck"] as? Bool ?? true)
 +    }
 +
 +    private func store(_ object: [String: Any]) {
@@ -3202,27 +4193,30 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +        return mark
 +    }
 +
-+    private func pop(k: Int, team: Int, player: String) {
++    private func pop(k: Int, team: Int, playerIndex: Int, player: String) {
 +        guard let model else {
 +            return
 +        }
 +        let mark = markSettings(k: k)
++        let replayMark = ImpactReplayMark(team: team, playerIndex: playerIndex, player: player)
++        latestPop = ImpactLatestPop(k: k, mark: replayMark, time: .now)
 +        if model.impactHasSound(k: k) {
 +            model.impactPlaySound(k: k, volume: mark.volume)
 +        }
 +        if mark.replay {
-+            model.impactCueReplay(k: k, length: mark.length)
++            model.impactCueReplay(k: k, length: mark.length, mark: replayMark)
 +        }
 +        if (1 ... 4).contains(k) {
 +            undoneScore = nil
 +            isMarkPending = true
 +            latestMarkTime = .now
-+            latestReelClipId = model.impactReelSave(k: k, length: mark.length)
++            latestReelClipId = model.impactReelSave(k: k, length: mark.length, mark: replayMark)
 +            againReelClipId = latestReelClipId
 +            // Also when this mark has no replay of its own, so Again never plays an older point.
 +            model.impactReplay.latestCue = ImpactReplayCue(k: k,
 +                                                           length: mark.length,
-+                                                           time: currentPresentationTimeStamp().seconds)
++                                                           time: currentPresentationTimeStamp().seconds,
++                                                           mark: replayMark)
 +            events.popped(k: k, team: team, player: player)
 +        }
 +        if model.isLive, !ImpactPractice.isOn, let liveSince {
@@ -3243,6 +4237,7 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +            latestMarkTime = nil
 +            isMarkPending = false
 +            markScore = nil
++            latestPop = nil
 +            againReelClipId = nil
 +            model?.impactReplay.latestCue = nil
 +        }
@@ -3317,6 +4312,17 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +        controlWebView?.evaluateJavaScript("window.fromApp && window.fromApp(\(json));")
 +    }
 +
++    /// The buttons page does what the phone asks, exactly like a tap on the iPad.
++    private func friendTapped(action: String, onDone: @escaping @MainActor (Bool) -> Void) {
++        guard let controlWebView, let json = encode(["t": "friend", "a": action]) else {
++            onDone(false)
++            return
++        }
++        controlWebView.evaluateJavaScript("window.fromApp ? (window.fromApp(\(json)), 1) : 0") { result, error in
++            onDone(error == nil && result as? Int == 1)
++        }
++    }
++
 +    private func sendToOverlay(_ message: [String: Any]) {
 +        if let json = encode(message) {
 +            overlay?.webView.evaluateJavaScript("window.overlay && window.overlay.cmd(\(json));")
@@ -3348,7 +4354,13 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +                setScreen(value)
 +            } else {
 +                if command["t"] as? String == "player" {
-+                    events.playerPicked(team: command["team"] as? Int ?? -1, index: command["i"] as? Int ?? -1)
++                    let team = command["team"] as? Int ?? -1
++                    let index = command["i"] as? Int ?? -1
++                    events.playerPicked(team: team, index: index)
++                    // The pop-up may be gone already. Then the overlay says nothing about the pick.
++                    if let name = events.pickedPlayer(team: team, index: index) {
++                        playerPicked(team: team, index: index, name: name)
++                    }
 +                }
 +                sendToOverlay(command)
 +            }
@@ -3382,9 +4394,22 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +                changeCamera(picture)
 +            }
 +        case "timeout":
-+            events.timeout(isOn: message["on"] as? Bool ?? true)
++            events.timeout(isOn: message["on"] as? Bool ?? true, team: message["team"] as? Int ?? -1)
++            link.timeoutChanged(isOn: message["on"] as? Bool ?? true)
++        case "duck":
++            ImpactSoundInjector.shared.setDuck(on: message["on"] as? Bool ?? true)
 +        case "share":
 +            share()
++        case "link":
++            link.setOn(message["on"] as? Bool ?? false)
++            sendStatus()
++        case "linkNew":
++            link.newCode()
++            sendStatus()
++        case "linkShare":
++            if let url = link.url() {
++                present(.share(url: url))
++            }
 +        case "zoom":
 +            setZoom(message["v"] as? Double ?? 1)
 +            sendStatus()
@@ -3434,22 +4459,29 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +    private func handleOverlay(type: String, message: [String: Any], json: String) {
 +        switch type {
 +        case "init":
++            link.overlayStarted(message)
 +            sendToControl(json: json)
 +            if screen != "court" || isAway {
 +                sendToOverlay(["t": "screen", "v": isAway ? "away" : screen])
 +            }
 +            if isReplayOnStream {
-+                sendToOverlay(["t": "replay", "on": true])
++                sendReplayTag()
 +            }
 +        case "state":
 +            teams = [teamName(message["A"]), teamName(message["B"])]
 +            shownScoreChanged(message["shown"])
 +            events.stateChanged(message)
++            link.scoreChanged(message)
 +            sendToControl(json: json)
 +        case "pop":
 +            pop(k: message["k"] as? Int ?? 0,
 +                team: message["team"] as? Int ?? 0,
++                playerIndex: message["p"] as? Int ?? -1,
 +                player: message["player"] as? String ?? "")
++        case "player":
++            playerPicked(team: message["team"] as? Int ?? -1,
++                         index: message["p"] as? Int ?? -1,
++                         name: message["player"] as? String ?? "")
 +        case "unpop":
 +            unpop()
 +        default:
@@ -3509,10 +4541,10 @@ index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66ee7cced5
+index 0000000000000000000000000000000000000000..8f2296084a4da2b4822f8897b83e6f0fbdda5ea2
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,295 @@
+@@ -0,0 +1,316 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import SwiftUI
@@ -3610,7 +4642,7 @@ index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66
 +
 +/// Runs what the test puts in Documents/impact-test.js and answers in Documents/impact-test-out.txt (JSON).
 +/// The first line says who gets the rest:
-+/// //impact <id> <control|overlay|status|sound|picture|camera|events|orient> [arguments]
++/// //impact <id> <control|overlay|status|sound|picture|camera|events|orient|link> [arguments]
 +@MainActor
 +final class ImpactSimulatorTest {
 +    static let shared = ImpactSimulatorTest()
@@ -3688,6 +4720,24 @@ index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66
 +        case "events":
 +            let file = shell?.events.csv()
 +            answer(id: id, isOk: file != nil, value: file.flatMap { String(data: $0.data, encoding: .utf8) } ?? "")
++        case "link":
++            // on, off or new. The address comes a moment later, so ask again with: link url
++            switch arguments.first ?? "" {
++            case "on":
++                shell?.link.setOn(true)
++            case "off":
++                shell?.link.setOn(false)
++            case "new":
++                shell?.link.newCode()
++            default:
++                break
++            }
++            let status = shell?.link.status() ?? [:]
++            answer(id: id, isOk: true, value: [
++                "url": status["url"] as? String ?? "",
++                "err": status["err"] as? String ?? "",
++                "phones": status["phones"] as? Int ?? 0,
++            ] as [String: Any])
 +        case "orient":
 +            turnToLandscape()
 +            answer(id: id, isOk: true, value: "ok")
@@ -3778,6 +4828,9 @@ index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66
 +        values["again"] = model.impactReplayAgainCue()?.k ?? -1
 +        values["title"] = shell.titleState
 +        values["events"] = shell.events.numberOfEvents()
++        values["viewers"] = shell.viewers
++        values["duck"] = Double(ImpactSoundInjector.shared.duckPosition)
++        values["replayTag"] = shell.replayTag.map { "\($0.k) \($0.team) \($0.player)" } ?? ""
 +        values["muted"] = model.audio.muted
 +        values["mic"] = model.mic.current.name
 +        values["testMicBuffers"] = ImpactSimulatorMicrophone.shared.numberOfBuffers
@@ -3797,7 +4850,7 @@ index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66
 +        let keys = [
 +            "live", "connected", "cameraActive", "cameraFramesArriving", "recorderRunning",
 +            "recordingSegments", "replay", "reel", "reelOnStream", "reelSet", "muted", "fps", "failedEncodings",
-+            "practice", "camRes", "again", "title", "events",
++            "practice", "camRes", "again", "title", "events", "viewers", "replayTag",
 +        ]
 +        let line = keys.map { "\($0)=\(values[$0] ?? "?")" }.joined(separator: " ")
 +        guard line != latestLine else {
@@ -3810,10 +4863,10 @@ index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66
 +#endif
 diff --git a/Moblin/Impact/ImpactSoundInjector.swift b/Moblin/Impact/ImpactSoundInjector.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..1d6cee8a86acb32f328da08e252458d295e99ba8
+index 0000000000000000000000000000000000000000..58961eaba678808dec23884549461a335ffb7f5c
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSoundInjector.swift
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,155 @@
 +import AVFoundation
 +
 +let impactSoundSampleRate = 48000.0
@@ -3830,12 +4883,21 @@ index 0000000000000000000000000000000000000000..1d6cee8a86acb32f328da08e252458d2
 +    var fadeOutFramesLeft: Int?
 +}
 +
++private let duckedGain: Float = 0.25
++private let duckDownTime = 0.08
++private let duckUpTime = 0.6
++
++/// Everything but the three functions that post to the queue runs on processorPipelineQueue.
 +final class ImpactSoundInjector: @unchecked Sendable {
 +    static let shared = ImpactSoundInjector()
 +    private var voices: [ImpactSoundVoice] = []
 +    private var mixLeft: [Float] = []
 +    private var mixRight: [Float] = []
 +    private let fadeOutFrames = 384
++    private var isDuckEnabled = true
++    /// How far down the court sound is: 0 is as it came, 1 is quietest.
++    private(set) var duckPosition: Float = 0
++    private var courtGains: [Float] = []
 +
 +    func play(samples: ImpactSoundSamples, gain: Float) {
 +        processorPipelineQueue.async {
@@ -3850,8 +4912,14 @@ index 0000000000000000000000000000000000000000..1d6cee8a86acb32f328da08e252458d2
 +        }
 +    }
 +
++    func setDuck(on: Bool) {
++        processorPipelineQueue.async {
++            self.isDuckEnabled = on
++        }
++    }
++
 +    func inject(sampleBuffer: CMSampleBuffer) {
-+        guard !voices.isEmpty,
++        guard !voices.isEmpty || duckPosition > 0,
 +              let format = sampleBuffer.formatDescription?.audioStreamBasicDescription,
 +              format.mFormatID == kAudioFormatLinearPCM,
 +              format.mFormatFlags & kAudioFormatFlagIsBigEndian == 0,
@@ -3863,13 +4931,15 @@ index 0000000000000000000000000000000000000000..1d6cee8a86acb32f328da08e252458d2
 +        let channels = Int(format.mChannelsPerFrame)
 +        let isInterleaved = format.mFormatFlags & kAudioFormatFlagIsNonInterleaved == 0
 +        let frames = sampleBuffer.numSamples
++        // Before the mix, as it forgets the sounds that end in this buffer.
++        updateCourtGains(frames: frames, sampleRate: format.mSampleRate)
 +        mix(frames: frames, step: impactSoundSampleRate / format.mSampleRate)
 +        _ = sampleBuffer.foreachAudioSample(float32: { samples, count in
 +            let planeFrames = count / channels
 +            for frame in 0 ..< min(frames, planeFrames) {
 +                for channel in 0 ..< min(channels, 2) {
 +                    let index = isInterleaved ? frame * channels + channel : channel * planeFrames + frame
-+                    let value = samples[index] + mixedSample(frame, channel, channels)
++                    let value = courtGains[frame] * samples[index] + mixedSample(frame, channel, channels)
 +                    samples[index] = min(max(value, -1), 1)
 +                }
 +            }
@@ -3878,11 +4948,26 @@ index 0000000000000000000000000000000000000000..1d6cee8a86acb32f328da08e252458d2
 +            for frame in 0 ..< min(frames, planeFrames) {
 +                for channel in 0 ..< min(channels, 2) {
 +                    let index = isInterleaved ? frame * channels + channel : channel * planeFrames + frame
-+                    let value = Float(samples[index]) + 32767 * mixedSample(frame, channel, channels)
++                    let courtValue = courtGains[frame] * Float(samples[index])
++                    let value = courtValue + 32767 * mixedSample(frame, channel, channels)
 +                    samples[index] = Int16(min(max(value, -32768), 32767))
 +                }
 +            }
 +        })
++    }
++
++    private func updateCourtGains(frames: Int, sampleRate: Double) {
++        let isDucking = isDuckEnabled && voices.contains { $0.fadeOutFramesLeft == nil }
++        let step = Float(isDucking ? 1 / (duckDownTime * sampleRate) : -1 / (duckUpTime * sampleRate))
++        courtGains = [Float](repeating: 1, count: frames)
++        guard isDucking || duckPosition > 0 else {
++            return
++        }
++        for frame in 0 ..< frames {
++            duckPosition = min(max(duckPosition + step, 0), 1)
++            let smooth = duckPosition * duckPosition * (3 - 2 * duckPosition)
++            courtGains[frame] = 1 - (1 - duckedGain) * smooth
++        }
 +    }
 +
 +    private func mixedSample(_ frame: Int, _ channel: Int, _ channels: Int) -> Float {
