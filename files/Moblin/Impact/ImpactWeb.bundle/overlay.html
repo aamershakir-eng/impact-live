@@ -1,23 +1,33 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=1920"><title>What viewers see</title><style>
 *{margin:0;padding:0;border:0}html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
-iframe{position:absolute;inset:0;width:1920px;height:1080px;background:transparent;color-scheme:normal}#sc{visibility:hidden}</style></head><body>
+iframe{position:absolute;inset:0;width:1920px;height:1080px;background:transparent;color-scheme:normal}#sc{visibility:hidden}
+/* his own short message, on the court under the logo and on the other screens at the bottom, where nothing else ever stands */
+#nt{position:absolute;left:40px;top:266px;z-index:3;display:flex;align-items:center;min-height:86px;max-width:1240px;padding:0 34px 0 0;border-radius:18px;overflow:hidden;background:#fff;color:#0D1B2A;box-shadow:0 10px 32px rgba(0,0,0,.4);font:800 44px Taj,sans-serif;white-space:nowrap;visibility:hidden}#nt:before{content:'';align-self:stretch;width:14px;background:#E63946;margin-right:26px}#nt span{display:block;line-height:1;transform:translateY(.1em)}
+#nt.sc{left:50%;top:auto;bottom:22px;min-width:1140px;justify-content:center;padding:0 40px 0 0}#nt.sc:before{position:absolute;left:0;top:0;bottom:0;margin:0}#nt.sc span{padding-left:40px}#nt.sc.nx{bottom:36px;min-height:96px}#nt.sc.th{left:62%;bottom:262px;min-width:0}</style></head><body>
 <iframe id=sb src="scoreboard.html" allowtransparency></iframe><iframe id=sc src="screens.html"></iframe>
+<div id=nt><span dir=auto></span></div>
 <script>
 /* Everything viewers see on top of the camera, in one page that is always loaded, so a screen shows at once.
    The scoreboard inside holds the score. The app talks to this page with overlay.cmd({...}) and listens to its messages. */
-const sb=document.getElementById('sb'),sc=document.getElementById('sc');let screen='court',B=null,lastJson='',queue=[];
+const sb=document.getElementById('sb'),sc=document.getElementById('sc');let screen='court',B=null,lastJson='',queue=[],note='';
 const out=m=>{const s=JSON.stringify(m);if(window.webkit?.messageHandlers?.impact)window.webkit.messageHandlers.impact.postMessage(s);else parent!==window&&parent.fromOverlay?.(m)};
 const clip=G=>({S:G.S,A:G.A,B:G.B,flip:G.flip,match:G.match,delay:G.delay,title:G.title,hide:G.hide,undo:G.hist.length>0});
-function state(){if(!B)return;const now=sb.contentWindow.performance.now(),G=B.G,m={t:'state',screen,...clip(G),shown:{pts:B.V.S.pts[B.V.S.cur],cur:B.V.S.cur},over:G.S.over,matchOver:B.matchOver(G.S),switchDue:B.switchDue(G.S),sumOff:B.sumOff,intro:B.introOn,
+function state(){if(!B)return;const now=sb.contentWindow.performance.now(),G=B.G,m={t:'state',screen,...clip(G),shown:{pts:B.V.S.pts[B.V.S.cur],cur:B.V.S.cur},over:G.S.over,matchOver:B.matchOver(G.S),switchDue:B.switchDue(G.S),sumOff:B.sumOff,intro:B.introOn,dots:B.dots||[false,false],note,
   wait:B.wait.filter(e=>e.fx).map(e=>({k:e.fx.k,t:e.fx.t,p:e.fx.p??-1,ms:Math.max(0,Math.round(e.at-now))}))};
   const j=JSON.stringify({...m,wait:m.wait.map(x=>x.p)});if(j===lastJson)return;lastJson=j;out(m)}
+/* the message slides in and out by the clock, like everything else */
+const nt=document.getElementById('nt'),NT={p:0,from:0,at:0,on:false,timer:0};
+function ntGo(){clearTimeout(NT.timer);const w=sb.contentWindow,now=w.performance.now(),t=Math.max(0,Math.min(1,(now-NT.at)/(NT.on?550:300))),e=1-(1-t)**3;NT.p=NT.from+((NT.on?1:0)-NT.from)*e;
+  const c=screen!=='court';nt.className=c?'sc'+(screen==='thanks'?' th':screen==='next'?' nx':''):'';nt.style.visibility=NT.p>0?'visible':'';nt.style.opacity=Math.min(1,NT.p*1.6);nt.style.transform=c?`translate(-50%,${40*(1-NT.p)}px)`:NT.p<1?`translateX(${-70*(1-NT.p)}px)`:'';if(t<1)NT.timer=setTimeout(ntGo,33)}
+function ntShow(text){const s=nt.firstChild,on=!!text;if(on){s.textContent=text;s.style.fontSize='';const k=s.offsetWidth;if(k>1140)s.style.fontSize=Math.max(24,Math.floor(44*1140/k))+'px'}
+  if(on===NT.on)return;NT.on=on;NT.from=NT.p;NT.at=sb.contentWindow.performance.now()+250;B.keepMoving?.(1000);ntGo()}
 const cmds={
   act(m){(m.a===undefined?[]:[].concat(m.a)).forEach(a=>B.act(a))},
-  screen(m){screen=m.v;const on=screen!=='court';if(on)sc.contentWindow.setWhich(screen);sc.style.visibility=on?'visible':'hidden';lastJson='';state()},
-  replay(m){sb.contentDocument.getElementById('tag').className=m.on?'on':'';B.replay(m.on)},
-  player(m){B.setPlayer(+m.team,+m.i)},feature(m){B.feature(m.name,m.on)},timeout(m){B.timeout(!!m.on)},intro(){B.intro()},
+  screen(m){screen=m.v;const on=screen!=='court';if(on)sc.contentWindow.setWhich(screen);sc.style.visibility=on?'visible':'hidden';ntGo();lastJson='';state()},
+  replay(m){sb.contentDocument.getElementById('tag').className=m.on?'on':'';B.replayTag?.(m.on&&m.k>0?{k:+m.k,team:+(m.team??-1),player:m.player||''}:null);B.replay(m.on)},
+  player(m){B.setPlayer(+m.team,+m.i)},feature(m){B.feature(m.name,m.on)},timeout(m){if(m.on&&(m.team===0||m.team===1))B.setDot?.(m.team,true);B.timeout(!!m.on)},dot(m){B.setDot?.(+m.team,!!m.on)},note(m){note=String(m.text||'').trim().slice(0,80);ntShow(note);lastJson='';state()},names(){B.names?.()},intro(){B.intro()},
   delay(m){B.setDelay(m.v)},team(m){B.setTeam(m.i,m.v)},hello(){lastJson='';out({t:'init',matches:B.MATCHES,teams:B.TEAMS,logos:B.LOGOS});state()}};
 window.overlay={cmd(m){B&&sc.contentWindow.setWhich?cmds[m.t]?.(m):queue.push(m)}};
 const ready=()=>{const w=sb.contentWindow;if(!w?.sbTest||!sc.contentWindow?.setWhich){setTimeout(ready,40);return}
-  B=w.sbTest;w.onState=state;w.onPop=(f,name)=>out(f?{t:'pop',k:f.k,team:f.t,p:f.p??-1,player:name||''}:{t:'unpop'});w.onPlayer=(f,name)=>out({t:'player',k:f.k,team:f.t,p:f.p,player:name});cmds.hello();queue.splice(0).forEach(m=>overlay.cmd(m))};ready();
+  B=w.sbTest;/* the letters of the scoreboard, for the message */const f=[...sb.contentDocument.styleSheets].flatMap(x=>[...x.cssRules]).filter(r=>r.type===5&&r.style.getPropertyValue('font-weight')==='800').map(r=>r.cssText).join('');document.head.append(Object.assign(document.createElement('style'),{textContent:f}));w.onState=state;w.onPop=(f,name)=>out(f?{t:'pop',k:f.k,team:f.t,p:f.p??-1,player:name||''}:{t:'unpop'});w.onPlayer=(f,name)=>out({t:'player',k:f.k,team:f.t,p:f.p,player:name});cmds.hello();queue.splice(0).forEach(m=>overlay.cmd(m))};ready();
 </script></body></html>
