@@ -106,10 +106,10 @@ index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d
 +}
 diff --git a/Moblin/Impact/ImpactConfigure.swift b/Moblin/Impact/ImpactConfigure.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..301fd1f37a5ecfc9ebb814a19dab79003893c3ce
+index 0000000000000000000000000000000000000000..0a55815ff41689e65d16eaf6248480bc058221ec
 --- /dev/null
 +++ b/Moblin/Impact/ImpactConfigure.swift
-@@ -0,0 +1,146 @@
+@@ -0,0 +1,153 @@
 +import Foundation
 +
 +let impactTwitchClientId = ""
@@ -118,7 +118,11 @@ index 0000000000000000000000000000000000000000..301fd1f37a5ecfc9ebb814a19dab7900
 +private let impactOverlayWidgetId = UUID(uuidString: "5B1D7C10-0003-4A00-8A00-494D50414354")!
 +private let impactSceneId = UUID(uuidString: "5B1D7C10-0004-4A00-8A00-494D50414354")!
 +private let impactStreamId = UUID(uuidString: "5B1D7C10-0005-4A00-8A00-494D50414354")!
++#if targetEnvironment(simulator)
++private let impactTwitchIngest = impactSimulatorTwitchIngest
++#else
 +private let impactTwitchIngest = "rtmp://live.twitch.tv/app/"
++#endif
 +
 +extension Model {
 +    func impactConfigure() {
@@ -236,6 +240,9 @@ index 0000000000000000000000000000000000000000..301fd1f37a5ecfc9ebb814a19dab7900
 +        stream.portrait = false
 +        stream.backgroundStreaming = true
 +        stream.backgroundStreamingPiP = false
++        #if targetEnvironment(simulator)
++        ImpactSimulatorTest.shared.configure(stream: stream)
++        #endif
 +        return stream
 +    }
 +
@@ -2042,10 +2049,10 @@ index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..bc5694de275679e57c6303dadc647744a0616cfb
+index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0ebd973fb
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,741 @@
+@@ -0,0 +1,744 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -2159,6 +2166,9 @@ index 0000000000000000000000000000000000000000..bc5694de275679e57c6303dadc647744
 +        timer.startPeriodic(interval: 1) { [weak self] in
 +            self?.tick()
 +        }
++        #if targetEnvironment(simulator)
++        ImpactSimulatorTest.shared.start(model: model, shell: self)
++        #endif
 +    }
 +
 +    func soundPicked(k: Int, url: URL) {
@@ -2787,6 +2797,283 @@ index 0000000000000000000000000000000000000000..bc5694de275679e57c6303dadc647744
 +        impactReplay
 +    }
 +}
+diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..c452f0ba6b175eeb591f881019adfd189e13b952
+--- /dev/null
++++ b/Moblin/Impact/ImpactSimulatorTest.swift
+@@ -0,0 +1,271 @@
++#if targetEnvironment(simulator)
++import AVFoundation
++import SwiftUI
++import WebKit
++
++// Only for the automatic test in the iPad simulator (test/ and .github/workflows/test.yml in our repo).
++// The whole file is left out of the iPad build.
++
++let impactSimulatorTwitchIngest = "rtmp://127.0.0.1:1936/app/"
++private let logQueue = DispatchQueue(label: "com.eerimoq.impact-simulator-log")
++private nonisolated(unsafe) var logFile: FileHandle?
++
++func impactSimulatorLog(_ message: String) {
++    let data = Data("\(message)\n".utf8)
++    logQueue.sync {
++        if logFile == nil {
++            let url = URL.documentsDirectory.appending(component: "impact-test-log.txt")
++            if !FileManager.default.fileExists(atPath: url.path) {
++                try? Data().write(to: url)
++            }
++            logFile = try? FileHandle(forWritingTo: url)
++            _ = try? logFile?.seekToEnd()
++        }
++        try? logFile?.write(contentsOf: data)
++        try? FileHandle.standardOutput.write(contentsOf: data)
++    }
++}
++
++/// Stands in for the iPad's microphone: a quiet 300 Hz tone. It must never be heard on Twitch while the court
++/// sound is muted.
++final class ImpactSimulatorMicrophone: @unchecked Sendable {
++    static let shared = ImpactSimulatorMicrophone()
++    private(set) var numberOfBuffers = 0
++    private weak var audioUnit: AudioUnit?
++    private let timer = SimpleTimer(queue: processorPipelineQueue)
++    private let sampleRate: Int64 = 48000
++    private let framesPerBuffer: Int64 = 1024
++    private var nextFrame: Int64 = 0
++    private let format = AVAudioFormat(commonFormat: .pcmFormatInt16,
++                                       sampleRate: 48000,
++                                       channels: 1,
++                                       interleaved: true)
++
++    func start(audioUnit: AudioUnit) {
++        self.audioUnit = audioUnit
++        nextFrame = 0
++        timer.startPeriodic(interval: 0.01) { [weak self] in
++            self?.appendBuffers()
++        }
++    }
++
++    func stop(audioUnit: AudioUnit) {
++        guard self.audioUnit === audioUnit else {
++            return
++        }
++        self.audioUnit = nil
++        timer.stop()
++    }
++
++    private func appendBuffers() {
++        let now = Int64(currentPresentationTimeStamp().seconds * Double(sampleRate))
++        if now - nextFrame > sampleRate {
++            nextFrame = now - framesPerBuffer
++        }
++        while nextFrame + framesPerBuffer <= now {
++            appendBuffer()
++            nextFrame += framesPerBuffer
++        }
++    }
++
++    private func appendBuffer() {
++        guard let audioUnit,
++              let format,
++              let buffer = AVAudioPCMBuffer(pcmFormat: format,
++                                            frameCapacity: AVAudioFrameCount(framesPerBuffer)),
++              let samples = buffer.int16ChannelData?[0]
++        else {
++            return
++        }
++        buffer.frameLength = AVAudioFrameCount(framesPerBuffer)
++        for index in 0 ..< Int(framesPerBuffer) {
++            let frame = (nextFrame + Int64(index)) % sampleRate
++            let seconds = Double(frame) / Double(sampleRate)
++            let value: Double = 1000 * sin(600 * Double.pi * seconds)
++            samples[index] = Int16(value)
++        }
++        let presentationTimeStamp = CMTime(value: nextFrame, timescale: CMTimeScale(sampleRate))
++        guard let sampleBuffer = buffer.makeSampleBuffer(presentationTimeStamp) else {
++            return
++        }
++        numberOfBuffers += 1
++        audioUnit.impactAppendTestMicrophone(sampleBuffer, presentationTimeStamp)
++    }
++}
++
++/// Runs what the test puts in Documents/impact-test.js and answers in Documents/impact-test-out.txt (JSON).
++/// The first line says who gets the rest: //impact <id> <control|overlay|status|sound|orient> [arguments]
++@MainActor
++final class ImpactSimulatorTest {
++    static let shared = ImpactSimulatorTest()
++    private weak var model: Model?
++    private weak var shell: ImpactShell?
++    private let commandTimer = MainTimer()
++    private let logTimer = MainTimer()
++    private var latestLine = ""
++    private let commandUrl = URL.documentsDirectory.appending(component: "impact-test.js")
++    private let resultUrl = URL.documentsDirectory.appending(component: "impact-test-out.txt")
++
++    func configure(stream: SettingsStream) {
++        stream.url = "\(impactSimulatorTwitchIngest)testkey"
++        // The Mac has no constant bitrate encoder and may have no HEVC encoder.
++        stream.rateControl = .abr
++        stream.recording.videoCodec = .h264avc
++        if ProcessInfo.processInfo.environment["IMPACT_TEST_HEIGHT"] == "720" {
++            stream.resolution = .r1280x720
++            stream.bitrate = 3_000_000
++        }
++    }
++
++    func start(model: Model, shell: ImpactShell) {
++        self.model = model
++        self.shell = shell
++        logger.info("impact-test: Started")
++        turnToLandscape()
++        commandTimer.startPeriodic(interval: 0.1) { [weak self] in
++            self?.readCommand()
++        }
++        logTimer.startPeriodic(interval: 1) { [weak self] in
++            self?.logStatus()
++        }
++    }
++
++    private func readCommand() {
++        guard let text = try? String(contentsOf: commandUrl, encoding: .utf8) else {
++            return
++        }
++        try? FileManager.default.removeItem(at: commandUrl)
++        let lines = text.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false)
++        var words = lines[0].split(separator: " ").map { String($0) }
++        var script = text
++        if words.first == "//impact", words.count > 2 {
++            words.removeFirst()
++            script = lines.count > 1 ? String(lines[1]) : ""
++        } else {
++            words = ["0", "control"]
++        }
++        let id = words[0]
++        let arguments = Array(words.dropFirst(2))
++        switch words[1] {
++        case "control":
++            run(id: id, script: script, webView: shell?.controlWebView)
++        case "overlay":
++            run(id: id, script: script, webView: shell?.overlay?.webView)
++        case "status":
++            answer(id: id, isOk: true, value: status())
++        case "sound":
++            importSound(id: id, arguments: arguments)
++        case "orient":
++            turnToLandscape()
++            answer(id: id, isOk: true, value: "ok")
++        default:
++            answer(id: id, isOk: false, value: "Unknown target \(words[1])")
++        }
++    }
++
++    private func run(id: String, script: String, webView: WKWebView?) {
++        guard let webView else {
++            answer(id: id, isOk: false, value: "The page is not there")
++            return
++        }
++        webView.evaluateJavaScript(script) { [weak self] result, error in
++            if let error {
++                let error = error as NSError
++                let message = error.userInfo["WKJavaScriptExceptionMessage"] as? String
++                self?.answer(id: id, isOk: false, value: message ?? error.localizedDescription)
++            } else if let result {
++                self?.answer(id: id, isOk: true, value: "\(result)")
++            } else {
++                self?.answer(id: id, isOk: true, value: "")
++            }
++        }
++    }
++
++    private func importSound(id: String, arguments: [String]) {
++        guard arguments.count == 2, let k = Int(arguments[0]), let shell else {
++            answer(id: id, isOk: false, value: "sound <k> <file in Documents>")
++            return
++        }
++        shell.soundPicked(k: k, url: URL.documentsDirectory.appending(component: arguments[1]))
++        answer(id: id, isOk: model?.impactHasSound(k: k) == true, value: "sound \(k)")
++    }
++
++    private func answer(id: String, isOk: Bool, value: Any) {
++        let object: [String: Any] = ["id": id, "ok": isOk, "value": value]
++        guard JSONSerialization.isValidJSONObject(object),
++              let data = try? JSONSerialization.data(withJSONObject: object)
++        else {
++            try? Data("{\"id\":\"\(id)\",\"ok\":false,\"value\":\"Not JSON\"}".utf8).write(to: resultUrl,
++                                                                                      options: .atomic)
++            return
++        }
++        try? data.write(to: resultUrl, options: .atomic)
++    }
++
++    private func windowScene() -> UIWindowScene? {
++        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
++    }
++
++    private func turnToLandscape() {
++        windowScene()?.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { error in
++            logger.info("impact-test: Failed to turn to landscape: \(error)")
++        }
++    }
++
++    private func status() -> [String: Any] {
++        guard let model, let shell else {
++            return [:]
++        }
++        let replay = model.impactReplay
++        let reel = model.impactReel
++        let now = currentPresentationTimeStamp().seconds
++        let bounds = windowScene()?.windows.first?.bounds ?? .zero
++        let recordingBytes: Int = replay.segments.reduce(0) { $0 + $1.data.count }
++        let recordingAge: String = replay.segments.last.map { formatThreeDecimals(now - $0.end) } ?? "none"
++        let sounds: [Int] = [1, 2, 3, 4].filter { model.impactHasSound(k: $0) }
++        var values: [String: Any] = [:]
++        values["live"] = model.isLive
++        values["connected"] = model.isStreamConnected()
++        values["sentBytes"] = model.isLive ? Int(model.media.streamTotal()) : 0
++        values["cameraActive"] = model.activeBufferedVideoIds.contains(impactCameraStreamId)
++        values["cameraFramesArriving"] = impactCameraFrames.isArriving()
++        values["cameraFramesSteady"] = impactCameraFrames.isSteady()
++        values["recorderRunning"] = model.isRecorderRecording
++        values["recordingInitSegment"] = replay.initSegment != nil
++        values["recordingSegments"] = replay.segments.count
++        values["recordingBytes"] = recordingBytes
++        values["recordingAge"] = recordingAge
++        values["replay"] = "\(replay.state)"
++        values["reel"] = "\(reel.state)"
++        values["reelOnStream"] = reel.isOnStream
++        values["reelSet"] = reel.setCount
++        values["reelAll"] = reel.matchCount
++        values["muted"] = model.audio.muted
++        values["mic"] = model.mic.current.name
++        values["testMicBuffers"] = ImpactSimulatorMicrophone.shared.numberOfBuffers
++        values["sounds"] = sounds
++        values["fps"] = model.currentFps ?? 0
++        values["failedEncodings"] = numberOfFailedEncodings
++        values["resolution"] = model.stream.resolution.rawValue
++        values["overlayPage"] = shell.overlay != nil
++        values["hole"] = "\(shell.hole)"
++        values["window"] = "\(bounds)"
++        values["orientation"] = windowScene()?.interfaceOrientation.rawValue ?? 0
++        return values
++    }
++
++    private func logStatus() {
++        let values = status()
++        let keys = [
++            "live", "connected", "cameraActive", "cameraFramesArriving", "recorderRunning",
++            "recordingSegments", "replay", "reel", "reelOnStream", "reelSet", "muted", "fps", "failedEncodings",
++        ]
++        let line = keys.map { "\($0)=\(values[$0] ?? "?")" }.joined(separator: " ")
++        guard line != latestLine else {
++            return
++        }
++        latestLine = line
++        logger.info("impact-test: \(line) recordingAge=\(values["recordingAge"] ?? "?")")
++    }
++}
++#endif
 diff --git a/Moblin/Impact/ImpactSoundInjector.swift b/Moblin/Impact/ImpactSoundInjector.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..1d6cee8a86acb32f328da08e252458d295e99ba8
@@ -3265,7 +3552,7 @@ index 0000000000000000000000000000000000000000..427eba06cf03a7327cbae76ba936edb6
 +    }
 +}
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-index 81a879eb15da103c3bf886db70976ee23d0de88d..dd535650df48778c6b33444c1eb558d45633a2a2 100644
+index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f00342e1b1b02 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 +++ b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 @@ -154,7 +154,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
@@ -3285,7 +3572,39 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..dd535650df48778c6b33444c1eb558d4
      private var latestBuiltinPresentationTimeStamp: CMTime = .invalid
      private var nextBuiltinPresentationTimeStamp: CMTime = .invalid
      private var isOutputtingSilence = false
-@@ -562,6 +563,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -207,6 +208,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+             self.isOutputtingSilence = false
+             self.isRunning = true
+             self.updateMixerTimer()
++            #if targetEnvironment(simulator)
++            ImpactSimulatorMicrophone.shared.start(audioUnit: self)
++            #endif
+         }
+     }
+ 
+@@ -217,6 +221,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+             self.latestBuiltinSampleBuffer = nil
+             self.isRunning = false
+             self.updateMixerTimer()
++            #if targetEnvironment(simulator)
++            ImpactSimulatorMicrophone.shared.stop(audioUnit: self)
++            #endif
+         }
+     }
+ 
+@@ -323,9 +330,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+                 self.builtinDelay = params.builtinDelay
+             }
+         }
++        #if !targetEnvironment(simulator)
+         if let device = params.device {
+             try attachDevice(device)
+         }
++        #endif
+         measurement.reset()
+     }
+ 
+@@ -562,6 +571,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              numberOfDiscardedSampleBuffers = 0
          }
          latestSampleBufferAppendTime = presentationTimeStamp
@@ -3293,7 +3612,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..dd535650df48778c6b33444c1eb558d4
          if let audioLevel = measurement.input(sampleBuffer: sampleBuffer) {
              let numberOfAudioChannels = Int(
                  sampleBuffer.formatDescription?.numberOfAudioChannels() ?? 0
-@@ -647,6 +649,19 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
+@@ -647,6 +657,19 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
              sampleBuffer = bufferedAudio.getSampleBuffer(presentationTimeStamp.seconds) ?? sampleBuffer
          }
          guard selectedBufferedAudioId == nil else {
@@ -3313,7 +3632,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..dd535650df48778c6b33444c1eb558d4
              return
          }
          appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
-@@ -668,6 +683,7 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
+@@ -668,6 +691,7 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
          guard selectedBufferedAudioId == cameraId, let processor else {
              return
          }
@@ -3321,6 +3640,27 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..dd535650df48778c6b33444c1eb558d4
          appendNewSampleBuffer(processor, sampleBuffer, sampleBuffer.presentationTimeStamp)
      }
  }
+@@ -697,3 +721,20 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
+     }
+     return presentationTimeStamp
+ }
++
++#if targetEnvironment(simulator)
++extension AudioUnit {
++    // Same path as captureOutput above, from where the time is known.
++    func impactAppendTestMicrophone(_ sampleBuffer: CMSampleBuffer, _ presentationTimeStamp: CMTime) {
++        guard let processor, mixer == nil else {
++            return
++        }
++        updateBuiltinAudio(sampleBuffer, presentationTimeStamp)
++        guard selectedBufferedAudioId == nil else {
++            appendSilenceIfBufferedAudioIsMissing(processor, sampleBuffer, presentationTimeStamp)
++            return
++        }
++        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++    }
++}
++#endif
 diff --git a/Moblin/Media/HaishinKit/Media/Recorder.swift b/Moblin/Media/HaishinKit/Media/Recorder.swift
 index 6a73aa03672790308f0e1ecef14fdcb18d19c2cb..67e2907726ae3d49ede28b52e9ebcd3c3c034625 100644
 --- a/Moblin/Media/HaishinKit/Media/Recorder.swift
@@ -3445,6 +3785,20 @@ index 8b39b836407601e7e189fec83c7b31a61f190a44..090c93740fa8d615a9d1ba82f451be3b
  private let scopes = [
      "user:read:chat",
      "user:read:follows",
+diff --git a/Moblin/Various/Logger.swift b/Moblin/Various/Logger.swift
+index 4488eb595602cd90adc0dfb2db0a6ef18936ab74..ea264e34442abfe057c86da1b7ad072b712024cf 100644
+--- a/Moblin/Various/Logger.swift
++++ b/Moblin/Various/Logger.swift
+@@ -29,6 +29,9 @@ class EasyLogger {
+         #if DEBUG
+         print(message)
+         #endif
++        #if targetEnvironment(simulator)
++        impactSimulatorLog(message)
++        #endif
+         handler?(message)
+     }
+ }
 diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
 index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..3d37d3fdb4737c8c8502c3e6ecb81c705447c6b0 100644
 --- a/Moblin/Various/Model/Model.swift
