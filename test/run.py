@@ -20,9 +20,9 @@ HERE = Path(__file__).resolve().parent
 BUNDLE = "sa.impactsport.live"
 CAMERA_URL = "rtmp://127.0.0.1:1935/live/gopro"
 TWITCH_URL = "rtmp://127.0.0.1:1936/app/testkey"
-HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or "480"
+HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or "app"
 START = time.time()
-DEADLINE = START + 13 * 60  # the whole script, simulator start included
+DEADLINE = START + 28 * 60  # the whole script, simulator start included
 PICTURES, LOGS, WORK = OUT / "pictures", OUT / "logs", OUT.parent / "work"
 for folder in (PICTURES, LOGS, WORK):
     folder.mkdir(parents=True, exist_ok=True)
@@ -204,6 +204,17 @@ class App:
         run("xcrun", "simctl", "bootstatus", self.device, "-b", timeout=360)
         say("The iPad simulator is on")
         run("xcrun", "simctl", "ui", self.device, "appearance", "light", timeout=30)
+        self.wait_for_calm("after the start of the simulator", 480)
+
+    def wait_for_calm(self, when, longest):
+        """A new simulator is very busy with itself for some minutes. A match on top of that proves nothing."""
+        started, calm = time.time(), 0
+        while time.time() - started < longest and calm < 3:
+            lines = run("top", "-l", "2", "-n", "0", "-s", "4", timeout=40)
+            idle = [float(n) for n in re.findall(r"([\d.]+)% idle", lines)]
+            calm = calm + 1 if idle and idle[-1] > 45 else 0
+            time.sleep(1)
+        say(f"The Mac is {'calm' if calm >= 3 else 'STILL BUSY'} {when}, after {time.time() - started:.0f} s")
 
     def open_the_page(self):
         """The buttons page keeps its names to itself. In the test copy only, the test may look at them."""
@@ -592,8 +603,31 @@ def s_end():
     app.log_all()
 
 
+def s_picture():
+    """20 Change the picture to the other size, go live again for a few seconds, change it back"""
+    old = app.status().get("resolution")
+    new = "1080" if "720" in str(old) else "720"
+    say(f"Now {old}, changing to {new}: {app.ask('picture ' + new)}")
+    app.wait("the picture has the other size", lambda s: s["resolution"].endswith("x" + new), 8)
+    app.wait("the camera and the recorder still work", lambda s: s["cameraFramesArriving"] and s["recorderRunning"]
+             and s["recordingSegments"] >= 4, 30)
+    app.wait("still muted", lambda s: s["muted"], 3)
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("live again", lambda s: s["live"] and s["connected"], 20)
+    app.tap("scr:court")
+    time.sleep(3)
+    app.picture("21-other-size-court")
+    mark("pt:1:3", "22-BOOM-other-size", 6)
+    say(f"Changing while live must do nothing: {app.ask('picture ' + ('720' if new == '1080' else '1080'))}")
+    app.wait("the size did not change while live", lambda s: s["resolution"].endswith("x" + new), 3)
+    app.ask("control", """(()=>{const b=document.querySelector('.end');
+        b&&b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 'ok'})()""")
+    app.wait("the stream is ended", lambda s: not s["live"], 8)
+
+
 def s_reopen():
-    """20 Close the app and open it again: score and sound still there"""
+    """21 Close the app and open it again: score and sound still there"""
     before = app.page()
     time.sleep(2)
     run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
@@ -606,7 +640,7 @@ def s_reopen():
     if not all(same.values()):
         failures.append(f"after opening again: {same}")
     time.sleep(4)
-    app.picture("21-opened-again")
+    app.picture("23-opened-again")
     app.log_all()
 
 
@@ -641,7 +675,7 @@ def main():
         return
     twitch.start()
     steps = [s_open, s_camera, s_sound, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_reel, s_reel_stop,
-             s_undo, s_camera_lost, s_boom_again, s_mute, s_end, s_reopen]
+             s_undo, s_camera_lost, s_boom_again, s_mute, s_end, s_picture, s_reopen]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:
@@ -667,7 +701,7 @@ finally:
     if app.device:
         with open(LOGS / "system-log.txt", "w") as file:
             try:
-                subprocess.run(["xcrun", "simctl", "spawn", app.device, "log", "show", "--last", "15m", "--style", "compact",
+                subprocess.run(["xcrun", "simctl", "spawn", app.device, "log", "show", "--last", "30m", "--style", "compact",
                                 "--predicate", 'process == "Moblin" AND (messageType == error OR messageType == fault)'],
                                stdout=file, stderr=subprocess.STDOUT, timeout=100)
             except Exception as error:
