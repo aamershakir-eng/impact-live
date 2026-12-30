@@ -23,7 +23,7 @@ CAMERA_URL = "rtmp://127.0.0.1:1935/live/gopro"
 TWITCH_URL = "rtmp://127.0.0.1:1936/app/testkey"
 HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or "app"
 START = time.time()
-DEADLINE = START + 28 * 60  # the whole script, simulator start included
+DEADLINE = START + 32 * 60  # the whole script, simulator start included
 PICTURES, LOGS, WORK = OUT / "pictures", OUT / "logs", OUT.parent / "work"
 for folder in (PICTURES, LOGS, WORK):
     folder.mkdir(parents=True, exist_ok=True)
@@ -243,7 +243,7 @@ class App:
         end = "})()</script></body>"
         if "impactTest" not in text:
             assert text.count(end) == 1, "the end of control.html is not as expected"
-            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send"))
+            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw"))
             page.write_text(text.replace(end, f"/*impactTest*/Object.defineProperties(window,{{{names}}});" + end))
 
     def install(self):
@@ -425,11 +425,13 @@ def step(function):
         say(f"PROBLEM in this step: {error}\n{traceback.format_exc()}", "problem")
 
 
-def mark(button, name, length):
+def mark(button, name, length, player=None):
     """Taps ACE, BLOCK, BOOM or WOW and follows its pop-up and replay."""
     if not app.tap(button):
         return
     app.picture(f"{name}-1-just-tapped")
+    if player is not None:
+        app.tap(f"who:{button.split(':')[1]}:{player}")
     app.wait(f"{name} pop-up starts (replay waits)", lambda s: "waiting" in s["replay"] or "playing" in s["replay"], 9)
     time.sleep(0.8)
     app.picture(f"{name}-2-pop-up")
@@ -511,6 +513,15 @@ def s_court():
         if wanted not in str(value):
             failures.append(f"{name}: the live screen shows {value}, not {wanted}")
         app.picture(name)
+    app.tap("open:marks")
+    time.sleep(0.6)
+    app.picture("06b-sounds-while-live")
+    app.tap("delay:1")
+    app.tap("delay:-1")
+    app.tap("close")
+    say(f"GoPro picture: {app.ask('camera 1080')}")
+    app.wait("the GoPro is set to 1080", lambda s: s["camRes"] == "1080", 4)
+    app.ask("camera 720")
     app.log_all()
 
 
@@ -532,12 +543,12 @@ def s_boom():
 
 def s_ace():
     """10 ACE"""
-    mark("pt:1:1", "10-ACE", 6)
+    mark("pt:1:1", "10-ACE", 6, 0)
 
 
 def s_block():
     """11 BLOCK"""
-    mark("pt:0:2", "11-BLOCK", 5)
+    mark("pt:0:2", "11-BLOCK", 5, 1)
 
 
 def s_wow():
@@ -545,28 +556,110 @@ def s_wow():
     mark("pt:1:4", "12-WOW", 12)
 
 
+def s_again():
+    """12b The slider, and the same point again from further back"""
+    clips = app.status().get("reelSet", 0)
+    app.ask("control", """(()=>{const b=document.querySelector('[data-back]');b.value=16;
+        b.dispatchEvent(new Event('input',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}));return 'ok'})()""")
+    app.tap("again")
+    app.wait("the longer replay is on stream", lambda s: "playing" in s["replay"], 12)
+    time.sleep(1.5)
+    app.picture("12b-again")
+    started = time.time()
+    app.wait("the longer replay is over", lambda s: s["replay"] == "idle", 24)
+    say(f"It played {time.time() - started:.0f} s more")
+    if time.time() - started < 9:
+        failures.append("the longer replay was not longer")
+    app.wait("still as many saved replays", lambda s: s["reelSet"] == clips, 8)
+    app.ask("control", "D.back=8;store();draw();'ok'")
+
+
 def s_reel():
-    """13 All replays, time-out of 30 s, to the end"""
+    """13 Time-out: all replays again and again, until STOP"""
     app.wait("the four replays are saved", lambda s: s["reelSet"] >= 4, 8)
-    app.tap("reel:to")
+    app.tap("brk")
     app.wait("reel on stream", lambda s: s["reelOnStream"], 14)
     app.picture("13-reel-1")
-    time.sleep(10)
+    seen, started = [], time.time()
+    while time.time() - started < 56:
+        value = str(app.status().get("reel"))
+        if not seen or seen[-1] != value:
+            seen.append(value)
+        if value == "idle":
+            failures.append("the time-out replays stopped by themselves")
+            break
+        time.sleep(0.5)
+    say(f"Replays in the time-out: {seen}")
     app.picture("13-reel-2")
     app.log_all()
-    app.wait("reel over", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 30)
-    time.sleep(1.5)
-    app.picture("13-reel-3-after")
 
 
 def s_reel_stop():
-    """14 All replays again, STOP in the middle"""
-    app.tap("reel:to")
-    app.wait("reel on stream", lambda s: s["reelOnStream"], 14)
-    time.sleep(4)
+    """14 STOP, then play on"""
     app.tap("rstop")
     app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
+    time.sleep(1)
     app.picture("14-reel-stopped")
+
+
+def finish_set(team):
+    for _ in range(60):
+        ok, over = app.ask("control", "O.over?'over':'open'")
+        if over == "over":
+            return
+        app.ask("control", f"act.pt({team});'ok'")
+        time.sleep(0.25)
+    failures.append("the set does not end")
+
+
+def s_set_end():
+    """18a The set ends: replays start by themselves and go on until STOP. Then the match ends"""
+    finish_set(0)
+    app.wait_page("viewers see the end of the set", lambda p: p["wait"] == 0 if "wait" in p else True, 12)
+    time.sleep(6)
+    app.picture("18a-set-end")
+    app.wait("the replays start by themselves", lambda s: s["reelOnStream"], 40)
+    time.sleep(3)
+    app.picture("18b-replays-by-themselves")
+    app.tap("rstop")
+    app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
+    time.sleep(12)
+    if app.status().get("reel") != "idle":
+        failures.append("the replays started again after STOP")
+    app.tap("next")
+    time.sleep(6)
+    mark("pt:0:1", "18c-ACE-set-2", 6, 0)
+    finish_set(0)
+    time.sleep(8)
+    app.picture("18d-match-end")
+    app.wait("the best plays start by themselves", lambda s: s["reelOnStream"], 40)
+    time.sleep(3)
+    app.picture("18e-best-plays")
+    app.tap("rstop")
+    app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
+    time.sleep(3)
+    app.picture("18f-after-best-plays")
+    app.log_all()
+
+
+def s_practice():
+    """19b Practice: a private stream that nobody sees"""
+    ok, text = app.ask("events")
+    (OUT / "events.csv").write_text(str(text))
+    lines = str(text).splitlines()
+    say(f"Saved tap times: {len(lines)} lines, first {lines[:3]}, last {lines[-2:]}")
+    if len(lines) < 20 or "ACE" not in str(text):
+        failures.append("the tap times are not all there")
+    app.tap("practice")
+    twitch.connected = time.time() + 0.3
+    app.wait("practice is live", lambda s: s["live"] and s["connected"], 25)
+    app.wait("the app says practice", lambda s: str(s["practice"]).lower() in ("1", "true"), 4)
+    time.sleep(3)
+    app.picture("20b-practice")
+    app.ask("control", """(()=>{const b=document.querySelector('.end');
+        b&&b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 'ok'})()""")
+    app.wait("practice is ended", lambda s: not s["live"], 8)
+    time.sleep(2)
 
 
 def s_undo():
@@ -681,6 +774,8 @@ def s_picture():
     app.tap("golive")
     twitch.connected = time.time() + 0.3
     app.wait("live again", lambda s: s["live"] and s["connected"], 45)
+    if str(app.status().get("practice")).lower() in ("1", "true"):
+        failures.append("a real stream says practice")
     app.tap("scr:court")
     time.sleep(3)
     app.picture("21-other-size-court")
@@ -708,6 +803,9 @@ def s_reopen():
     """21 Close the app and open it again: score and sound still there"""
     before = app.page()
     keep_clips()
+    app.tap("share")
+    time.sleep(3)
+    app.picture("22b-share")
     time.sleep(2)
     run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
     say("App closed")
@@ -753,8 +851,8 @@ def main():
     if app.documents is None:
         return
     twitch.start()
-    steps = [s_open, s_camera, s_sound, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_reel, s_reel_stop,
-             s_undo, s_camera_lost, s_boom_again, s_mute, s_schedule, s_end, s_picture, s_reopen]
+    steps = [s_open, s_camera, s_sound, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop,
+             s_undo, s_camera_lost, s_boom_again, s_mute, s_set_end, s_schedule, s_end, s_practice, s_picture, s_reopen]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:
