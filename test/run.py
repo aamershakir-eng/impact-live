@@ -14,6 +14,8 @@ import sys
 import threading
 import time
 import traceback
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 APP, OUT, FFMPEG, MACHINE = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
@@ -326,6 +328,7 @@ class App:
         ok, value = self.ask("control", """JSON.stringify({gopro:N.gopro,net:N.net,mbps:+(N.mbps||0).toFixed(2),muted:N.muted,
             replay:N.replay,reel:N.reel,clips:N.clips,live:N.live,twitch:N.twitch,mic:N.mic,sounds:[1,2,3,4].map(k=>D.marks[k].sound),
             screen:O&&O.screen,score:O&&O.S.pts,shown:O&&O.shown,wait:O&&O.wait,match:O&&O.match,sheet,
+            intro:!!(O&&O.intro),dots:O&&O.dots||null,note:O&&O.note||'',viewers:N.viewers??null,link:N.link&&{on:N.link.on,url:N.link.url,phones:N.link.phones,err:N.link.err},
             buttons:document.querySelectorAll('[data-a]').length})""")
         try:
             return json.loads(value) if ok else {"error": value}
@@ -340,6 +343,42 @@ class App:
         if not good:
             failures.append(f"tap {button}: {value}")
         return good
+
+    def has(self, button):
+        return self.ask("control", "!!document.querySelector('[data-a=\"%s\"]')" % button)[1] in (1, True, "1", "true")
+
+    def tap_if_there(self, button):
+        """For buttons of newer versions. Says so when the button is not there, and does not count it as a problem."""
+        if self.has(button):
+            return self.tap(button)
+        say(f"No button {button} on this page")
+        return False
+
+    def js(self, script):
+        """A value from the buttons page, as JSON."""
+        ok, value = self.ask("control", f"JSON.stringify({script})")
+        try:
+            return json.loads(value) if ok else None
+        except (TypeError, ValueError):
+            return None
+
+    def viewers_text(self):
+        """All words that viewers can see now, and the words of the replay tag alone."""
+        ok, value = self.ask("overlay", """(()=>{const d=sb.contentDocument,w=sb.contentWindow,out=[],g=d.getElementById('tag');
+            const seen=e=>{for(;e&&e.nodeType===1;e=e.parentElement){const c=w.getComputedStyle(e);
+                if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.2)return false}return true};
+            const walk=d.createTreeWalker(d.body,4);while(walk.nextNode()){const t=walk.currentNode,p=t.parentElement;
+                if(!t.data.trim()||/^(SCRIPT|STYLE)$/.test(p.tagName))continue;const r=p.getBoundingClientRect();
+                if(r.width>0&&r.right>0&&r.left<1920&&r.bottom>0&&r.top<1080&&seen(p))out.push(t.data.trim())}
+            return JSON.stringify({all:out.join(' '),tag:g?g.textContent:''})})()""")
+        try:
+            return json.loads(value) if ok else {"all": "", "tag": "", "error": value}
+        except (TypeError, ValueError):
+            return {"all": "", "tag": "", "error": str(value)}
+
+    def look(self, name):
+        """The finished picture that viewers got at this moment is cut out of the recorded stream later."""
+        say(f"Look {name}   [GoPro clock {camera.clock()}]", "look")
 
     def wait(self, what, test, timeout, needed=True):
         end = time.time() + min(timeout, max(3, DEADLINE - time.time()))
@@ -425,6 +464,11 @@ def step(function):
         say(f"PROBLEM in this step: {error}\n{traceback.format_exc()}", "problem")
 
 
+def problem(text):
+    failures.append(text)
+    say(f"PROBLEM: {text}", "problem")
+
+
 def mark(button, name, length, player=None):
     """Taps ACE, BLOCK, BOOM or WOW and follows its pop-up and replay."""
     if not app.tap(button):
@@ -434,12 +478,27 @@ def mark(button, name, length, player=None):
         app.tap(f"who:{button.split(':')[1]}:{player}")
     app.wait(f"{name} pop-up starts (replay waits)", lambda s: "waiting" in s["replay"] or "playing" in s["replay"], 9)
     time.sleep(0.8)
+    app.look(f"{name}-pop-up")
     app.picture(f"{name}-2-pop-up")
     shown = app.wait(f"{name} replay on stream", lambda s: "playing" in s["replay"] or "missed" in s["replay"], 10)
     if shown and "missed" in app.latest["replay"]:
         failures.append(f"{name}: replay missed")
         say(f"PROBLEM: {name} replay was missed", "problem")
     time.sleep(1.5)
+    app.look(f"{name}-replay")
+    if player is not None:
+        team = int(button.split(":")[1])
+        who = app.js(f"[O.A,O.B][{team}].p{player + 1}") or ""
+        told = app.status().get("replayTag")
+        if told is None:
+            say("No name on the replay in this version")
+        elif who and who not in told:
+            problem(f"{name}: the app does not know the player ({who}), it says '{told}'")
+        elif who and app.js("D.tag"):
+            text = app.viewers_text()
+            say(f"On the replay: {text}")
+            if not any(word in text["tag"] for word in who.split()):
+                problem(f"{name}: the player's name ({who}) is not on the replay tag")
     app.picture(f"{name}-3-replay")
     app.wait(f"{name} replay over", lambda s: s["replay"] == "idle", length + 8)
     app.log_all()
@@ -486,6 +545,28 @@ def s_sound():
     app.tap("close")
 
 
+def s_switches():
+    """5b Every new look has its own switch, and all of them are on"""
+    keys = ["names", "calm", "intro", "ending", "winner", "colors", "gold", "flip", "tag", "snames", "dot", "duck"]
+    values = app.js("({%s})" % ",".join(f"{key}:D.{key}" for key in keys)) or {}
+    say(f"Switches: {values}")
+    missing = [key for key in keys if key not in values]
+    off = [key for key in keys if values.get(key) is False]
+    if missing:
+        say(f"Not in this version: {missing}")
+    if off:
+        problem(f"off at the start: {off}")
+    app.tap("open:look")
+    time.sleep(0.7)
+    app.picture("03b-switches")
+    if app.tap_if_there("opt:calm"):
+        time.sleep(0.3)
+        if app.js("D.calm") == values.get("calm"):
+            problem("the switch for the calm moves does nothing")
+        app.tap("opt:calm")
+    app.tap("close")
+
+
 def s_live():
     """6 Go live, on Soon"""
     app.tap("golive")
@@ -501,7 +582,14 @@ def s_live():
 def s_court():
     """7 Court, and zoom for a moment"""
     app.tap("scr:court")
+    if app.js("D.intro"):
+        app.wait_page("the match intro plays", lambda p: p["intro"], 12)
+        time.sleep(2.5)
+        app.look("intro")
+        app.picture("05a-intro")
+        app.wait_page("the match intro is over", lambda p: not p["intro"], 20)
     time.sleep(4)
+    app.look("court")
     app.picture("05-live-court")
     for button, wanted, name in (("zoom:2", "1.20×", "06-zoom"), ("zoom:-2", "1.00×", "06-zoom-back")):
         for _ in range(2):
@@ -578,7 +666,11 @@ def s_reel():
     """13 Time-out: all replays again and again, until STOP"""
     app.wait("the four replays are saved", lambda s: s["reelSet"] >= 4, 8)
     app.tap("brk")
+    time.sleep(0.4)
+    if app.tap_if_there("tm:0"):
+        page = app.wait_page("the time-out dot of the first team", lambda p: p["dots"] == [True, False], 5)
     app.wait("reel on stream", lambda s: s["reelOnStream"], 14)
+    app.look("time-out")
     app.picture("13-reel-1")
     seen, started = [], time.time()
     while time.time() - started < 56:
@@ -598,48 +690,246 @@ def s_reel_stop():
     """14 STOP, then play on"""
     app.tap("rstop")
     app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
-    time.sleep(1)
+    time.sleep(2.5)
+    app.look("after-time-out")
     app.picture("14-reel-stopped")
+    if app.page().get("dots"):
+        app.wait_page("the dot stays for the rest of the set", lambda p: p["dots"] == [True, False], 3)
+        app.tap("open:fix")
+        time.sleep(0.5)
+        app.picture("14b-fix-score")
+        if app.tap_if_there("dot:0"):
+            app.wait_page("the dot is taken away by hand", lambda p: p["dots"] == [False, False], 4)
+            app.tap("dot:0")
+        app.tap("close")
+
+
+def s_note():
+    """14c His own short message, shown and hidden. Sun mode"""
+    if not app.has("open:note"):
+        say("No message box in this version")
+    else:
+        app.tap("open:note")
+        time.sleep(0.5)
+        app.picture("14c-message-box")
+        words = "Back in 5 minutes"
+        app.ask("control", """(()=>{const b=document.querySelector('[data-txt="msg"]');b.value=%s;
+            b.dispatchEvent(new Event('input',{bubbles:true}));return 'ok'})()""" % json.dumps(words))
+        app.tap("note")
+        app.wait_page("the message is on", lambda p: p["note"] == words, 5)
+        time.sleep(2)
+        app.look("message")
+        text = app.viewers_text()
+        if words not in text["all"]:
+            problem(f"viewers do not see the message: {text}")
+        app.picture("14d-message")
+        time.sleep(2)
+        app.tap("hide")
+        app.wait_page("the message is off", lambda p: p["note"] == "", 5)
+        time.sleep(1.5)
+        if words in app.viewers_text()["all"]:
+            problem("the message does not go away")
+    button = next((b for b in ("sun", "opt:sun") if app.has(b)), None)
+    if button is None:
+        app.tap("open:look")
+        time.sleep(0.4)
+        button = next((b for b in ("sun", "opt:sun") if app.has(b)), None)
+    if button is None:
+        say("No sun mode in this version")
+        app.tap_if_there("close")
+        return
+    app.tap(button)
+    time.sleep(0.4)
+    app.tap_if_there("close")
+    time.sleep(1.5)
+    app.picture("14e-sun-mode")
+    app.ask("control", "act.sun&&act.sun();draw();'ok'")
 
 
 def finish_set(team):
-    for _ in range(60):
-        ok, over = app.ask("control", "O.over?'over':'open'")
-        if over == "over":
+    for _ in range(70):
+        if app.ask("control", "O.over?'over':'open'")[1] == "over":
             return
         app.ask("control", f"act.pt({team});'ok'")
         time.sleep(0.25)
-    failures.append("the set does not end")
+    problem("the set does not end")
+
+
+def reel_must_stop(why):
+    app.wait(f"the replays stop {why}", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 6)
 
 
 def s_set_end():
-    """18a The set ends: replays start by themselves and go on until STOP. Then the match ends"""
+    """18a The set ends: winner, summary, then replays by themselves until STOP"""
     finish_set(0)
-    app.wait_page("viewers see the end of the set", lambda p: p["wait"] == 0 if "wait" in p else True, 12)
+    app.wait_page("viewers see the end of the set", lambda p: p["wait"] == [], 12)
+    time.sleep(1.5)
+    app.look("set-winner")
+    app.picture("18a-set-winner")
     time.sleep(6)
-    app.picture("18a-set-end")
-    app.wait("the replays start by themselves", lambda s: s["reelOnStream"], 40)
+    app.look("set-end")
+    app.wait("the replays start by themselves", lambda s: s["reelOnStream"], 45)
     time.sleep(3)
+    app.look("set-end-replays")
     app.picture("18b-replays-by-themselves")
     app.tap("rstop")
-    app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
+    reel_must_stop("with STOP")
     time.sleep(12)
     if app.status().get("reel") != "idle":
-        failures.append("the replays started again after STOP")
+        problem("the replays started again after STOP")
+
+
+def s_set_2():
+    """18b Set 2: names, then undo of the last point and Start next set both stop the replays"""
     app.tap("next")
-    time.sleep(6)
+    time.sleep(2.5)
+    app.look("set-2-names")
+    app.picture("18c-set-2-names")
+    if any(app.page().get("dots") or []):
+        problem("the time-out dots are not cleared in the new set")
+    time.sleep(5)
     mark("pt:0:1", "18c-ACE-set-2", 6, 0)
+    finish_set(1)
+    app.wait("the replays start by themselves", lambda s: s["reelOnStream"], 45)
+    app.tap("undo")
+    reel_must_stop("when the last point is undone")
+    time.sleep(1)
+    finish_set(1)
+    app.wait("the replays start by themselves again", lambda s: s["reelOnStream"], 45)
+    time.sleep(1)
+
+
+def s_set_3():
+    """18c The deciding set and the end of the match"""
+    app.tap("next")
+    reel_must_stop("when the next set starts")
+    time.sleep(6)
+    app.look("deciding-set")
+    app.picture("18d-deciding-set")
     finish_set(0)
-    time.sleep(8)
-    app.picture("18d-match-end")
-    app.wait("the best plays start by themselves", lambda s: s["reelOnStream"], 40)
+    app.wait_page("the match is over", lambda p: p["wait"] == [], 12)
+    time.sleep(6)
+    app.look("match-end")
+    app.picture("18e-match-end")
+    app.wait("the best plays start by themselves", lambda s: s["reelOnStream"], 45)
     time.sleep(3)
-    app.picture("18e-best-plays")
+    app.picture("18f-best-plays")
     app.tap("rstop")
-    app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
-    time.sleep(3)
-    app.picture("18f-after-best-plays")
+    reel_must_stop("with STOP")
+    time.sleep(2.5)
+    app.look("after-best-plays")
     app.log_all()
+
+
+def http(method, url, body=None, timeout=6):
+    """What a phone would do. Gives the status (0 = nobody answers) and the text."""
+    request = urllib.request.Request(url, method=method, data=None if body is None else json.dumps(body).encode())
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=timeout) as answer:
+            return answer.status, answer.read().decode("utf8", "replace")
+    except urllib.error.HTTPError as error:
+        return error.code, ""
+    except Exception as error:
+        return 0, str(error)
+
+
+def link_address():
+    """The page's own address, but always through this Mac itself."""
+    link = app.js("N.link") or {}
+    match = re.match(r"https?://[^/:]+:?(\d*)(/\S*)", link.get("url") or "")
+    return f"http://127.0.0.1:{match[1] or 80}{match[2].rstrip('/')}" if match else ""
+
+
+def s_link():
+    """18d The friend's link: right code, wrong code, one tap counted once, undo, new code, off"""
+    if not app.has("open:link"):
+        app.tap("open:look")
+        time.sleep(0.4)
+    if not app.has("open:link"):
+        say("No friend's link in this version")
+        app.tap_if_there("close")
+        return
+    app.tap("open:link")
+    time.sleep(0.5)
+    if (app.js("N.link") or {}).get("on"):
+        problem("the friend's link is on without being switched on")
+    app.tap("link")
+    app.wait_page("the link has an address", lambda p: p["link"]["on"] and p["link"]["url"] and not p["link"]["err"], 12)
+    time.sleep(0.6)
+    app.picture("18g-link")
+    base = link_address()
+    if not base:
+        problem("the friend's link has no address")
+        app.tap("close")
+        return
+    root = base.rsplit("/", 1)[0]
+    status, text = http("GET", base)
+    say(f"Right code: {status}, {len(text)} letters")
+    if status != 200 or "<" not in text or len(text) < 500:
+        problem(f"the friend's page does not open: {status}")
+    status, _ = http("GET", root + "/wrongcod")
+    say(f"Wrong code: {status}")
+    if status == 200:
+        problem("a wrong code opens the friend's page")
+    status, _ = http("POST", root + "/wrongcod/tap", {"id": "test-wrong-1", "a": "pt:0:0"})
+    if status == 200:
+        problem("a wrong code can score")
+    status, text = http("GET", base + "/state")
+    say(f"State for the phone: {status} {text[:400]}")
+    if status != 200:
+        problem("the phone gets no score")
+    app.tap("close")
+    app.ask("control", "act.close&&act.close();draw();'ok'")
+    score = lambda p: p["score"][p["shown"]["cur"]]
+    before = score(app.page())
+
+    def tap(number, action):
+        started = time.time()
+        status, text = http("POST", base + "/tap", {"id": f"test-tap-{number}", "a": action})
+        say(f"Phone taps {action} (id {number}): {status} {text[:120]}, {time.time() - started:.2f} s", "tap")
+        return status, text
+
+    tap(1, "pt:0:0")
+    app.wait_page("one point from the phone", lambda p: score(p) == [before[0] + 1, before[1]], 5)
+    app.picture("18h-from-the-phone")
+    tap(1, "pt:0:0")
+    time.sleep(2)
+    if score(app.page()) != [before[0] + 1, before[1]]:
+        problem("the same tap of the phone counts twice")
+    if tap(2, "match:120")[0] == 200:
+        problem("the phone can do more than score")
+    tap(3, "undo")
+    app.wait_page("undo from the phone", lambda p: score(p) == before, 5)
+    tap(4, "pt:1:3")
+    app.wait("BOOM from the phone shows its replay", lambda s: "playing" in s["replay"], 20)
+    app.wait("the replay is over", lambda s: s["replay"] == "idle", 16)
+    tap(5, "timeout:1")
+    app.wait("time-out from the phone plays the replays", lambda s: s["reelOnStream"], 16)
+    say(f"Dots: {app.page().get('dots')}")
+    tap(6, "playon")
+    reel_must_stop("with Play on from the phone")
+    http("GET", base + "/state")
+    time.sleep(1.2)
+    say(f"Link: {app.page().get('link')}")
+    app.tap("open:link") if app.has("open:link") else (app.tap("open:look"), time.sleep(0.4), app.tap("open:link"))
+    time.sleep(0.5)
+    if app.tap_if_there("linknew"):
+        time.sleep(0.3)
+        app.tap("linknew")
+        app.wait_page("a new code", lambda p: p["link"]["url"] and not p["link"]["url"].endswith(base.rsplit("/", 1)[1]), 8)
+        time.sleep(1)
+        if http("GET", base)[0] == 200:
+            problem("the old code still works after a new one")
+        if http("GET", link_address())[0] != 200:
+            problem("the new code does not work")
+    app.tap("link")
+    app.wait_page("the link is off", lambda p: not p["link"]["on"], 6)
+    time.sleep(1)
+    status, _ = http("GET", base, timeout=3)
+    say(f"After switching off: {status}")
+    if status:
+        problem("the friend's page still answers after switching off")
+    app.tap("close")
 
 
 def s_practice():
@@ -743,11 +1033,17 @@ def s_schedule():
     time.sleep(3)
     second = app.ask("overlay", read)
     say(f"Next, three seconds later: {second}")
+    app.look("next")
     if "بعد 44:" not in str(first[1]) or first == second:
         failures.append("the countdown on Next is not right")
     app.ask("overlay", "{const w=sc.contentWindow;w.Date.now=w.realNow;'ok'}")
     app.tap("scr:court")
     time.sleep(2)
+    app.wait_page("no intro any more", lambda p: not p["intro"], 20)
+    viewers = app.page().get("viewers")
+    say(f"Viewer count without a Twitch sign-in: {viewers}")
+    if viewers not in (None, -1):
+        problem(f"the viewer count is {viewers} without a sign-in")
 
 
 def s_end():
@@ -851,8 +1147,8 @@ def main():
     if app.documents is None:
         return
     twitch.start()
-    steps = [s_open, s_camera, s_sound, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop,
-             s_undo, s_camera_lost, s_boom_again, s_mute, s_set_end, s_schedule, s_end, s_practice, s_picture, s_reopen]
+    steps = [s_open, s_camera, s_sound, s_switches, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note,
+             s_undo, s_camera_lost, s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_schedule, s_link, s_end, s_practice, s_picture, s_reopen]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:

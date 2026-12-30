@@ -163,6 +163,40 @@ def times_above(levels, limit):
     return [(a / 10, (b + 1) / 10, float(max(levels[a:b + 1]))) for a, b in result]
 
 
+def quieter(levels):
+    """How much the GoPro sound (a beep every second) goes down while the BOOM tone plays, and when it is back."""
+    boom, court = levels.get(1000, []), levels.get(600, [])
+    lines = []
+    for a, b, _ in times_above(boom, -40):
+        if b - a < 0.8:
+            continue
+        i, j = int(a * 10), int(b * 10)
+        before = [float(max(court[k:k + 10])) for k in range(i - 50, i - 9, 10) if k >= 0]
+        after = [float(max(court[k:k + 10])) for k in range(j + 10, j + 50, 10) if k + 10 <= len(court)]
+        if len(before) < 3 or len(after) < 3 or min(sorted(before)[1:]) < -50:
+            continue  # court sound was off
+        during, normal, later = float(max(court[i + 3:max(j - 1, i + 4)])), sorted(before)[len(before) // 2], sorted(after)[len(after) // 2]
+        good = normal - during >= 5 and abs(later - normal) < 4
+        lines.append(f"court sound around BOOM at {clock(a)}: {normal:.0f} dB before, {during:.0f} dB during, {later:.0f} dB after: "
+                     + ("quieter and back" if good else "PROBLEM, not quieter or not back"))
+    return lines or ["court sound around BOOM: nothing to compare"]
+
+
+def looks(video, name, zero):
+    """What viewers saw at the moments that the test marked."""
+    count = 0
+    for t, kind, text in stream_events(zero):
+        if kind != "look" or t < 0:
+            continue
+        what = re.sub(r"[^\w-]+", "-", text.split("   [")[0].removeprefix("Look ")).strip("-")
+        for part, late in (("a", 0.6), ("b", 1.8)):
+            picture = STREAM / f"look-{what}-{part}.jpg"
+            if not picture.exists():
+                ffmpeg("-v", "error", "-y", "-ss", f"{t + late:.2f}", "-i", video, "-frames:v", "1", "-vf", "scale=1280:-2", "-q:v", "4", picture)
+                count += picture.exists()
+    print("looks:", count)
+
+
 def graph(name, moments, levels, zero):
     seconds = max(len(moments) / BARCODE_RATE, len(levels.get("all", [])) / 10, 1)
     scale = max(4, min(8, 2000 / seconds))
@@ -205,7 +239,7 @@ def look_at(video, number):
     _, text = ffmpeg("-i", video)
     lines += [l.strip() for l in text.splitlines() if "Stream #" in l or "Duration" in l]
     if np is not None:
-        for job in (lambda: contact_sheets(video, name, zero),):
+        for job in (lambda: contact_sheets(video, name, zero), lambda: looks(video, name, zero)):
             try:
                 job()
             except Exception:
@@ -232,6 +266,7 @@ def look_at(video, number):
                                        (600, "GoPro sound (600 Hz, only while court sound is on)", -50)):
                 found = times_above(levels.get(tone, []), limit)
                 lines.append(f"{title}: " + ("; ".join(f"{clock(a)} to {clock(b)} at {db:.0f} dB" for a, b, db in found) or "never"))
+            lines += quieter(levels)
             for start, end, _ in times_above(levels.get(1000, []), -40)[:4]:
                 _, text = ffmpeg("-ss", max(0, start - 1), "-t", end - start + 2, "-i", video, "-vn", "-af", "volumedetect",
                                  "-f", "null", "-")

@@ -102,7 +102,7 @@ cp -R "$app" "$top/simapp/"
 bad=0
 {
   echo "Files in ImpactWeb.bundle inside the built app:"
-  for name in control.html overlay.html scoreboard.html screens.html Replay-short-in.mp4 Replay-short-out.mp4; do
+  for name in control.html overlay.html scoreboard.html screens.html friend.html Replay-short-in.mp4 Replay-short-out.mp4; do
     file=$app/ImpactWeb.bundle/$name
     if [ -s "$file" ]; then printf '%10s  %s\n' "$(wc -c < "$file" | tr -d ' ')" "$name"; else echo "   MISSING  $name"; bad=1; fi
   done
