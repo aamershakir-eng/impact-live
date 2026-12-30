@@ -106,10 +106,10 @@ index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d
 +}
 diff --git a/Moblin/Impact/ImpactConfigure.swift b/Moblin/Impact/ImpactConfigure.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..d1fad954cda6688b71bd0eed9791b0521a1ad23d
+index 0000000000000000000000000000000000000000..f5abed68bf6958a865b51d2a2b097834c7a0941d
 --- /dev/null
 +++ b/Moblin/Impact/ImpactConfigure.swift
-@@ -0,0 +1,152 @@
+@@ -0,0 +1,153 @@
 +import Foundation
 +
 +let impactTwitchClientId = ""
@@ -231,6 +231,7 @@ index 0000000000000000000000000000000000000000..d1fad954cda6688b71bd0eed9791b052
 +        impactApplyPicture(ImpactPicture.load(), stream: stream)
 +        stream.fps = 30
 +        stream.codec = .h264avc
++        stream.colorRange = .limited
 +        stream.rateControl = .cbr
 +        stream.rtmp.adaptiveBitrateEnabled = true
 +        stream.maxKeyFrameInterval = 2
@@ -264,10 +265,10 @@ index 0000000000000000000000000000000000000000..d1fad954cda6688b71bd0eed9791b052
 +}
 diff --git a/Moblin/Impact/ImpactFrameClock.swift b/Moblin/Impact/ImpactFrameClock.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..67303b8db166c0ab30bc6adc04a121c6ba1eaadd
+index 0000000000000000000000000000000000000000..1290e1d4b0fa74b11b24c35d95fba1fa75f60d8b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactFrameClock.swift
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,56 @@
 +import Foundation
 +
 +let impactCameraFrames = ImpactFrameClock()
@@ -288,6 +289,15 @@ index 0000000000000000000000000000000000000000..67303b8db166c0ab30bc6adc04a121c6
 +            steadySince = now
 +        }
 +        latest = now
++    }
++
++    /// The camera hung up. Don't wait for the missing pictures.
++    func cameraLeft() {
++        lock.lock()
++        defer {
++            lock.unlock()
++        }
++        latest = nil
 +    }
 +
 +    func isArriving() -> Bool {
@@ -1455,15 +1465,20 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +}
 diff --git a/Moblin/Impact/ImpactReplay.swift b/Moblin/Impact/ImpactReplay.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..10cde0b3267c7773f0f8ce3fcc1be06edfbabbd5
+index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a98fee0c5b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReplay.swift
-@@ -0,0 +1,440 @@
+@@ -0,0 +1,445 @@
 +import AVFoundation
 +import SwiftUI
 +
 +private let impactReplayTail = 0.6
++#if targetEnvironment(simulator)
++private let impactReplayTimeout = 15.0
++#else
 +private let impactReplayTimeout = 6.0
++#endif
++private let impactReplayPictureTimeout = 10.0
 +private let impactReplayPopUpTime = 2.3
 +private let impactReplayQueue = DispatchQueue(label: "com.eerimoq.impact-replay", qos: .userInitiated)
 +
@@ -1838,7 +1853,7 @@ index 0000000000000000000000000000000000000000..10cde0b3267c7773f0f8ce3fcc1be06e
 +        impactReplay.state = .waiting(clip.k)
 +        stream.replay.enterForegroundCountAtLatestUsage = enterForegroundCount
 +        media.registerEffectBack(effect)
-+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
++        DispatchQueue.main.asyncAfter(deadline: .now() + impactReplayPictureTimeout) {
 +            guard self.impactReplay.token == token, !self.impactReplay.isShown else {
 +                return
 +            }
@@ -2159,10 +2174,10 @@ index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..4f48b4575b71a861aac5a66dac55ff20f905b57b
+index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7dd6f16900
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,774 @@
+@@ -0,0 +1,780 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -2535,12 +2550,18 @@ index 0000000000000000000000000000000000000000..4f48b4575b71a861aac5a66dac55ff20
 +        previousTotalTime = now
 +    }
 +
++    func cameraLeft() {
++        updateAway()
++        sendStatus()
++    }
++
 +    private func updateAway() {
 +        if model?.isLive == true, screen == "court" {
-+            if !isAway, !impactCameraFrames.isArriving() {
++            // Replays need no camera. Viewers keep watching them.
++            if !isAway, !impactCameraFrames.isArriving(), !isReplayOnStream {
 +                isAway = true
 +                sendToOverlay(["t": "screen", "v": "away"])
-+            } else if isAway, impactCameraFrames.isSteady() {
++            } else if isAway, impactCameraFrames.isSteady() || isReplayOnStream {
 +                setScreen("court")
 +            }
 +        } else if isAway {
@@ -2552,10 +2573,10 @@ index 0000000000000000000000000000000000000000..4f48b4575b71a861aac5a66dac55ff20
 +        guard model.isLive else {
 +            return "ok"
 +        }
++        if let liveSince, liveSince.duration(to: .now) < .seconds(8) {
++            return "wait"
++        }
 +        guard model.isStreamConnected() else {
-+            if let liveSince, liveSince.duration(to: .now) < .seconds(8) {
-+                return "weak"
-+            }
 +            return "lost"
 +        }
 +        if let bitsPerSecond = model.bitrate.bitsPerSecond, bitsPerSecond < Int64(model.stream.bitrate / 2) {
@@ -4001,10 +4022,19 @@ index d5c35c2034f67ebfecfef8746ab47acbdbc94f88..3808272dfb3034231333fb314fabe184
              let elapsed = uptimeFormatter.string(from: now.timeIntervalSince(currentRecording.startTime))!
              let size = currentRecording.url()?.fileSize.formatBytes() ?? "-"
 diff --git a/Moblin/Various/Model/ModelRtmpServer.swift b/Moblin/Various/Model/ModelRtmpServer.swift
-index 5e8bc649acf6baa852e69646a7fc17f494f08586..6a230ce177f4506868c8e1bd94fc59af64318cc2 100644
+index 5e8bc649acf6baa852e69646a7fc17f494f08586..f6ff40ed14d8598d2ff86bf371258eb45f34f967 100644
 --- a/Moblin/Various/Model/ModelRtmpServer.swift
 +++ b/Moblin/Various/Model/ModelRtmpServer.swift
-@@ -115,6 +115,7 @@ extension Model: RtmpServerDelegate {
+@@ -52,6 +52,8 @@ extension Model {
+             return
+         }
+         stopRtmpServerStream(stream: stream, showToast: true, reason: reason)
++        impactCameraFrames.cameraLeft()
++        ImpactShell.shared.cameraLeft()
+         switchMicIfNeededAfterNetworkCameraChange()
+     }
+ 
+@@ -115,6 +117,7 @@ extension Model: RtmpServerDelegate {
      }
  
      nonisolated func rtmpServerOnVideoBuffer(cameraId: UUID, _ sampleBuffer: CMSampleBuffer) {
