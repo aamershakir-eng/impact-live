@@ -274,10 +274,10 @@ jobs:
           # A free Apple Account counts every extension as one more app ID. Ours has none; the untouched one does.
           rm -rf "$app/PlugIns" "$app/Extensions" "$app/Watch" "$app/_CodeSignature" "$app/embedded.mobileprovision"
           if [ "$VARIANT" = ours ]; then
-            for f in control.html overlay.html scoreboard.html screens.html Replay-short-in.mp4 Replay-short-out.mp4; do
+            for f in control.html overlay.html scoreboard.html screens.html friend.html Replay-short-in.mp4 Replay-short-out.mp4; do
               [ -s "$app/ImpactWeb.bundle/$f" ] || { echo "::error::$f is not inside the app"; exit 1; }
             done
-            echo "Our six web files are inside the app." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Our seven web files are inside the app." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           exe="$app/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")"
           [[ " $(lipo -archs "$exe") " == *" arm64 "* ]] || { echo "::error::Not an iPad program"; exit 1; }
