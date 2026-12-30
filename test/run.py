@@ -612,6 +612,41 @@ def s_mute():
     time.sleep(1.5)
 
 
+def s_schedule():
+    """18b Thursday's match list, the Next screen and its countdown"""
+    app.tap("open:matches")
+    app.tap("day:2026-12-31")
+    time.sleep(0.6)
+    ok, value = app.ask("control", "JSON.stringify([...document.querySelectorAll('.list button')].map(b=>b.innerText.replace(/\\s+/g,' ').trim()))")
+    say(f"Match list: {value}")
+    app.picture("19b-match-list")
+    time.sleep(2)
+    app.tap("match:118")
+    time.sleep(0.4)
+    app.tap("match:118")
+    app.wait_page("the match is changed, 0-0", lambda p: p["match"] == 118 and p["score"][0] == [0, 0], 6)
+    app.tap("scr:next")
+    read = "sc.contentDocument.getElementById('s').innerText.replace(/\\s+/g,' ')"
+    time.sleep(3)
+    say(f"Next, now: {app.ask('overlay', read)}")
+    app.picture("19c-next")
+    time.sleep(2)
+    app.ask("overlay", "{const w=sc.contentWindow,t=Date.now(),z=Date.parse('2026-12-31T10:45:00+03:00');"
+                       "w.realNow=w.Date.now;w.Date.now=()=>z+(Date.now()-t);'ok'}")
+    time.sleep(3)
+    first = app.ask("overlay", read)
+    say(f"Next, with the clock on Thursday 10:45 AM: {first}")
+    app.picture("19d-next-countdown")
+    time.sleep(3)
+    second = app.ask("overlay", read)
+    say(f"Next, three seconds later: {second}")
+    if "بعد 44:" not in str(first[1]) or first == second:
+        failures.append("the countdown on Next is not right")
+    app.ask("overlay", "{const w=sc.contentWindow;w.Date.now=w.realNow;'ok'}")
+    app.tap("scr:court")
+    time.sleep(2)
+
+
 def s_end():
     """19 End the stream by holding the button"""
     ok, value = app.ask("control", """(()=>{const b=document.querySelector('.end');if(!b)return 'NOT THERE';
@@ -709,7 +744,7 @@ def main():
         return
     twitch.start()
     steps = [s_open, s_camera, s_sound, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_reel, s_reel_stop,
-             s_undo, s_camera_lost, s_boom_again, s_mute, s_end, s_picture, s_reopen]
+             s_undo, s_camera_lost, s_boom_again, s_mute, s_schedule, s_end, s_picture, s_reopen]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:
