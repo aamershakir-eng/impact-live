@@ -105,7 +105,7 @@ const act={
   delay(d){over({t:'delay',v:Math.max(0,Math.min(10,O.delay+d*.5))})},fixp(i,t,d){over({t:'act',a:`fixp:${i}:${t}:${d}`})},fixw(t,d){over({t:'act',a:`fixw:${t}:${d}`})},fixs(d){over({t:'act',a:`fixs:${d}`})},
   setup(){send({t:'setup'})},clips(){send({t:'copyClips'})}};
 const pushTitle=()=>send({t:'title',v:title()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...x]=b.dataset.a.split(':');act[a](...x);draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...x]=b.dataset.a.split(':');act[a](...x);busy=0;draw()});
 /* End needs a long press, so a thumb can't stop the stream by mistake */
 let hold=0;const drop=()=>{clearTimeout(hold);$('.end')?.classList.remove('hold')};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.end');if(b){b.classList.add('hold');hold=setTimeout(()=>{drop();send({t:'end'})},1250)}});['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,drop));
@@ -137,9 +137,9 @@ function homeView(){const g=N.gopro==='on',m=MATCHES.find(x=>x[0]===O.match);
   <div class="rr up"><div class="card box ${g?'':'no'}">${g?I.ok:I.bad}<div class=tx><small>${n('Camera')}</small><b>${n(g?N.goproName+' is connected':N.gopro==='try'?'Connecting':'Not connected')}</b></div><button class=bt data-a=gopro>${n(g?'Restart':'Start camera')}</button></div>
     <div class="card box">${I.ok}<div class=tx><small>${n(m?`Match, ${m[2]}, court ${m[3]}`:'Match')}</small><div class=vs style="justify-content:flex-end">${crest(T(0))}${nm(T(0))}<i>×</i>${crest(T(1))}${nm(T(1))}</div></div><button class=bt data-a=open:matches>${n('Change')}</button></div>
     <div class="card box">${I.ok}<div class=tx><small>${n(N.twitch==='in'?(D.auto?'Stream title, follows the match':'Stream title, your own'):'Title to paste on Twitch')}</small><b style="font-size:17px;white-space:normal;line-height:1.3">${esc(title())}</b></div>${N.twitch==='in'?'':`<button class=bt data-a=copyt>${n(copied?'Copied':'Copy')}</button>`}<button class=bt data-a=open:title>${n('Edit')}</button></div>
-    <div class="card box ${N.muted?'':'no'}">${N.muted?I.ok:I.bad}<div class=tx><small>${n('Court sound')}</small><b>${n(N.muted?'Muted, always at the start':'ON, from the iPad')}</b></div><button class=bt data-a=mute>${n(N.muted?'Turn on':'Mute')}</button></div>
+    ${N.mic===false?`<div class="card box no">${I.bad}<div class=tx><small>${n('Microphone is off for this app')}</small><b style="font-size:17px;white-space:normal">Sounds and replays need it. Turn it on in the iPad's Settings, Apps, Impact Live.</b></div></div>`:''}<div class="card box ${N.muted?'':'no'}">${N.muted?I.ok:I.bad}<div class=tx><small>${n('Court sound')}</small><b>${n(N.muted?'Muted, always at the start':'ON, from the iPad')}</b></div><button class=bt data-a=mute>${n(N.muted?'Turn on':'Mute')}</button></div>
     ${N.clips?`<div class="card box">${I.ok}<div class=tx><small>${n('Last stream')}</small><b>${n(N.clips+' best points saved')}</b></div><button class=bt data-a=clips>${n('Copy list')}</button></div>`:''}
-    <button class=golive data-a=golive ${g?'':'disabled'}><i></i>${n(native&&!N.twitch?'Add your Twitch key':'Go live')}</button></div></div>`}
+    <button class=golive data-a=golive ${g||D.first!=='court'||(native&&!N.twitch)?'':'disabled'}><i></i>${n(native&&!N.twitch?'Add your Twitch key':'Go live')}</button></div></div>`}
 /* ---- sheets ---- */
 const today=()=>{const d=new Date(Date.now()+108e5).toISOString().slice(0,10),a=[...new Set(MATCHES.map(m=>m[1]))];return a.includes(d)?d:a.at(-1)};
 const byId=id=>TEAMS.find(t=>t.id===id);
@@ -160,8 +160,13 @@ const sheets={
   title:()=>`<div class=hd><h1>${n('Stream title')}</h1><button data-a=titleok>${n('Save')}</button></div><div class=box style="padding:20px;display:flex;align-items:center;gap:18px"><div style="flex:1;line-height:1.35"><b style="font-weight:900;font-size:22px">${n('Follow the match')}</b><br><span class=sub>${esc(autoTitle())}</span></div><button class="sw ${D.auto?'on':''}" data-a=auto></button></div>
     <div class=lb style="margin:6px 0 0">${n(D.auto?'Tournament, after the team names':'Your own title')}</div><input class=typed data-txt="${D.auto?'event':'title'}" value="${esc(D.auto?D.event:D.title)}">`};
 /* ---- draw ---- */
-let hA='',hS='';
-function draw(){if(!O)return;const a=N.live?liveView():homeView(),s=sheet?`<div class=sheet>${sheets[sheet]()}</div>`:'';
+/* the page never redraws under a finger, so no tap is ever lost */
+let hA='',hS='',busy=0,again=0,top=0;
+const later=()=>{clearTimeout(again);again=setTimeout(draw,Math.max(0,busy-Date.now())+10)};
+['pointerdown','pointermove'].forEach(k=>document.addEventListener(k,()=>{if(k==='pointerdown'||busy>Date.now())busy=Date.now()+2500},true));
+['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>{busy=Date.now()+150;later()},true));
+setTimeout(()=>{if(!O&&native){$('#app').innerHTML=`<div class=sheet style="align-items:center;justify-content:center;gap:24px"><h1>${n('The scoreboard did not open')}</h1><div class=sub>Close the app fully and open it again. Your score is saved.</div><button class=chip style="height:64px" data-a=setup>${n('Camera and Twitch')}</button></div>`}},8000);
+function draw(){if(!O)return;if(Date.now()<busy)return later();const a=N.live?liveView():homeView(),s=sheet?`<div class=sheet>${sheets[sheet]()}</div>`:'';
   if(a!==hA){hA=a;$('#app').innerHTML=a;hole()}if(s!==hS&&document.activeElement?.className!=='typed'){const l=$('.list')?.scrollTop||0;hS=s;$('#sheet').innerHTML=s;if($('.list'))$('.list').scrollTop=l}}
 let last='';function hole(){const e=$('#hole');if(!e)return;const r=e.getBoundingClientRect(),j=[r.left,r.top,r.width,r.height].map(x=>Math.round(x*2)/2),k=j.join()+sheet;if(k===last)return;last=k;send({t:'hole',x:j[0],y:j[1],w:j[2],h:j[3]});if(!native)mock.place(...j)}
 addEventListener('resize',()=>{last='';hole()});
@@ -169,7 +174,7 @@ addEventListener('resize',()=>{last='';hole()});
 window.fromApp=m=>{const o=typeof m==='string'?JSON.parse(m):m;
   if(o.t==='app')N={...N,...o.n};if(o.t==='saved'&&o.d){D={...D,...o.d,reel:{...D.reel,...(o.d.reel||{})},marks:{...D.marks,...(o.d.marks||{})}}}
   if(o.t==='sound'){D.marks[o.k].sound=o.name;store()}
-  if(o.t==='init'){MATCHES=o.matches;TEAMS=o.teams;LOGOS=o.logos}if(o.t==='state'){if(O){if(o.match!==O.match)send({t:'reelClear'});else if(o.shown.cur>O.shown.cur)send({t:'reelSet'})}O=o}draw()};
+  if(o.t==='init'){MATCHES=o.matches;TEAMS=o.teams;LOGOS=o.logos}if(o.t==='state'){if(O){if(o.match!==O.match)send({t:'reelClear'});else if(o.shown.cur>top&&O.shown.cur<o.shown.cur)send({t:'reelSet'})}if(!O||o.match!==O.match)top=o.shown.cur;top=Math.max(top,o.shown.cur);O=o}draw()};
 /* ---- trying it in an ordinary browser: a still picture for the camera and a pretend iPad side ---- */
 const mock={fr:null,place(x,y,w,h){const m=$('#mock');m.style.cssText=`display:block;left:${x}px;top:${y}px;width:${w}px;height:${h}px`;if(!this.fr){m.innerHTML='<img src="court.jpg"><iframe src="overlay.html"></iframe>';this.fr=$('iframe',m)}this.fr.style.cssText=`width:1920px;height:1080px;transform:scale(${w/1920})`;const z=N.zoom*(this.z||1);$('img',m).style.cssText=`width:${w*z}px;height:${h*z}px;left:${-w*(z-1)/2}px;top:${-h*(z-1)*.7}px`},
   ov(m){this.fr?.contentWindow.overlay?.cmd(m)},app(n){fromApp({t:'app',n})},
