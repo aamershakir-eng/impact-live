@@ -106,13 +106,13 @@ index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d
 +}
 diff --git a/Moblin/Impact/ImpactConfigure.swift b/Moblin/Impact/ImpactConfigure.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f5abed68bf6958a865b51d2a2b097834c7a0941d
+index 0000000000000000000000000000000000000000..2301409ca703c662231ffe44274a80528ced8ba8
 --- /dev/null
 +++ b/Moblin/Impact/ImpactConfigure.swift
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,154 @@
 +import Foundation
 +
-+let impactTwitchClientId = ""
++let impactTwitchClientId = "y6fux9ks4kxon4zlm17voil4acyour"
 +let impactOverlayBrowserId = UUID(uuidString: "5B1D7C10-0001-4A00-8A00-494D50414354")!
 +let impactCameraStreamId = UUID(uuidString: "5B1D7C10-0002-4A00-8A00-494D50414354")!
 +private let impactOverlayWidgetId = UUID(uuidString: "5B1D7C10-0003-4A00-8A00-494D50414354")!
@@ -147,7 +147,8 @@ index 0000000000000000000000000000000000000000..f5abed68bf6958a865b51d2a2b097834
 +    }
 +
 +    func impactSetStreamKey(streamKey: String) {
-+        let streamKey = streamKey.filter { !$0.isWhitespace }.split(separator: "/").last.map { String($0) } ?? ""
++        let streamKey = impactWithoutQuery(streamKey.filter { !$0.isWhitespace })
++            .split(separator: "/").last.map { String($0) } ?? ""
 +        stream.url = impactTwitchIngest + streamKey
 +        storeSettings()
 +    }
@@ -195,7 +196,7 @@ index 0000000000000000000000000000000000000000..f5abed68bf6958a865b51d2a2b097834
 +        device.rtmpUrlType = .server
 +        device.serverRtmpStreamId = rtmpStream.id
 +        device.serverRtmpUrl = nil
-+        impactApplyPicture(ImpactPicture.load(), device: device)
++        impactApplyPicture(ImpactPicture.loadCamera(), device: device)
 +        device.lens = .linear
 +        device.autoRestartStream = true
 +        database.goPro.devices = [device]
@@ -263,6 +264,296 @@ index 0000000000000000000000000000000000000000..f5abed68bf6958a865b51d2a2b097834
 +        return FileManager.default.fileExists(atPath: url.path) ? url : nil
 +    }
 +}
+diff --git a/Moblin/Impact/ImpactEvents.swift b/Moblin/Impact/ImpactEvents.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..8fd3589cb7ce64137ac34e8ba1baf17869c51dde
+--- /dev/null
++++ b/Moblin/Impact/ImpactEvents.swift
+@@ -0,0 +1,284 @@
++import Foundation
++
++private let maximumStreams = 5
++private let playerTime = 8.0
++private let impactEventsQueue = DispatchQueue(label: "com.eerimoq.impact-events", qos: .utility)
++
++struct ImpactEvent: Codable {
++    var seconds: Int
++    var what: String
++    var team: String
++    var player: String
++    var set: Int
++    var score: String
++    var date: Date
++}
++
++struct ImpactEventStream: Codable {
++    var start: Date
++    var events: [ImpactEvent] = []
++}
++
++func impactMarkName(k: Int) -> String {
++    switch k {
++    case 1:
++        "ACE"
++    case 2:
++        "BLOCK"
++    case 3:
++        "BOOM"
++    case 4:
++        "WOW"
++    default:
++        "Point"
++    }
++}
++
++/// Everything that happened in a stream, with the time since Go live, as viewers saw it. For cutting highlights.
++@MainActor
++final class ImpactEvents {
++    private struct Score: Equatable {
++        let match: String
++        let set: Int
++        let points: [Int]
++    }
++
++    private struct Mark {
++        let k: Int
++        let team: Int
++        let stream: Date
++        let index: Int
++        let time: ContinuousClock.Instant
++    }
++
++    private var streams: [ImpactEventStream] = []
++    private let url: URL
++    private var isRunning = false
++    private var start = ContinuousClock.now
++    private var teams = ["", ""]
++    private var players = [["", ""], ["", ""]]
++    private var teamsWaiting: Set<Int> = []
++    private var score: Score?
++    private var isPopWaitingForScore = false
++    private var isSetOver = false
++    private var latestMark: Mark?
++
++    init() {
++        url = createAndGetDirectory(root: .applicationSupportDirectory, name: "Impact")
++            .appending(component: "events.json")
++        if let data = try? Data(contentsOf: url),
++           let streams = try? JSONDecoder().decode([ImpactEventStream].self, from: data)
++        {
++            self.streams = streams
++        }
++    }
++
++    func numberOfEvents() -> Int {
++        streams.last?.events.count ?? 0
++    }
++
++    func streamStarted() {
++        isRunning = true
++        start = .now
++        latestMark = nil
++        streams.append(ImpactEventStream(start: Date()))
++        streams.removeFirst(max(streams.count - maximumStreams, 0))
++        append(what: "Live")
++        appendMatch()
++    }
++
++    func streamEnded() {
++        guard isRunning else {
++            return
++        }
++        append(what: "End")
++        isRunning = false
++    }
++
++    func timeout(isOn: Bool) {
++        append(what: isOn ? "Time-out" : "Time-out ends")
++    }
++
++    func popped(k: Int, team: Int, player: String) {
++        guard teams.indices.contains(team) else {
++            return
++        }
++        isPopWaitingForScore = true
++        latestMark = nil
++        append(what: impactMarkName(k: k), team: teams[team], player: player)
++        if isRunning, let stream = streams.last {
++            latestMark = Mark(k: k,
++                              team: team,
++                              stream: stream.start,
++                              index: stream.events.count - 1,
++                              time: ContinuousClock.now)
++        }
++    }
++
++    /// The player was picked while viewers already saw the pop-up. Before that, the pop-up brings the player itself.
++    func playerPicked(team: Int, index: Int) {
++        guard isRunning, !teamsWaiting.contains(team), let latestMark, latestMark.team == team,
++              (1 ... 3).contains(latestMark.k),
++              latestMark.time.duration(to: .now) < .seconds(playerTime),
++              streams.last?.start == latestMark.stream,
++              streams[streams.count - 1].events.indices.contains(latestMark.index),
++              players.indices.contains(team)
++        else {
++            return
++        }
++        let name = players[team].indices.contains(index) ? players[team][index] : ""
++        streams[streams.count - 1].events[latestMark.index].player = name
++        store()
++    }
++
++    /// The scoreboard's own message. Only what viewers see counts, not what still waits for the camera delay.
++    func stateChanged(_ state: [String: Any]) {
++        let teamValues = [state["A"] as? [String: Any], state["B"] as? [String: Any]]
++        teams = teamValues.map { team in
++            "\(team?["name"] as? String ?? "") \(team?["letter"] as? String ?? "")".trim()
++        }
++        players = teamValues.map { [$0?["p1"] as? String ?? "", $0?["p2"] as? String ?? ""] }
++        let waiting = (state["wait"] as? [[String: Any]] ?? []).filter { (1 ... 3).contains($0["k"] as? Int ?? 0) }
++        teamsWaiting = Set(waiting.compactMap { $0["t"] as? Int })
++        guard let shown = state["shown"] as? [String: Any],
++              let set = shown["cur"] as? Int,
++              let points = shown["pts"] as? [Int], points.count == 2
++        else {
++            return
++        }
++        let newScore = Score(match: "\(state["match"] ?? "")", set: set, points: points)
++        let oldScore = score
++        score = newScore
++        let isOver = isShownSetOver(state, newScore)
++        defer {
++            isSetOver = isOver
++        }
++        guard let oldScore else {
++            return
++        }
++        guard newScore.match == oldScore.match else {
++            isPopWaitingForScore = false
++            appendMatch()
++            return
++        }
++        scoreChanged(from: oldScore, to: newScore)
++        if isOver, !isSetOver {
++            append(what: state["matchOver"] as? Bool == true ? "Match ends" : "Set \(set + 1) ends",
++                   team: points[0] > points[1] ? teams[0] : teams[1])
++        }
++    }
++
++    func csv() -> (name: String, data: Data)? {
++        guard let stream = streams.last else {
++            return nil
++        }
++        let formatter = DateFormatter()
++        formatter.locale = Locale(identifier: "en_US_POSIX")
++        formatter.dateFormat = "HH:mm:ss"
++        var lines = ["Time in stream,What,Team,Player,Set,Score,Clock"]
++        for event in stream.events {
++            let time = String(format: "%d:%02d:%02d",
++                              event.seconds / 3600,
++                              event.seconds / 60 % 60,
++                              event.seconds % 60)
++            let columns = [
++                time,
++                event.what,
++                event.team,
++                event.player,
++                String(event.set),
++                event.score,
++                formatter.string(from: event.date),
++            ]
++            lines.append(columns.map { quote($0) }.joined(separator: ","))
++        }
++        formatter.dateFormat = "yyyy-MM-dd HH-mm"
++        let name = "Impact Live \(formatter.string(from: stream.start)).csv"
++        // Excel only reads Arabic names right when the file starts with this mark.
++        return (name, Data([0xEF, 0xBB, 0xBF]) + Data((lines.joined(separator: "\r\n") + "\r\n").utf8))
++    }
++
++    private func isShownSetOver(_ state: [String: Any], _ shown: Score) -> Bool {
++        guard state["over"] as? Bool == true, let values = state["S"] as? [String: Any],
++              values["cur"] as? Int == shown.set, let sets = values["pts"] as? [[Int]],
++              sets.indices.contains(shown.set)
++        else {
++            return false
++        }
++        return sets[shown.set] == shown.points
++    }
++
++    private func scoreChanged(from old: Score, to new: Score) {
++        guard new != old else {
++            return
++        }
++        let oldTotal = old.points.reduce(0, +)
++        let newTotal = new.points.reduce(0, +)
++        let isPopScore = isPopWaitingForScore
++        isPopWaitingForScore = false
++        if new.set > old.set {
++            append(what: "Set \(new.set + 1) starts")
++        } else if new.set < old.set || newTotal <= oldTotal {
++            append(what: "Undo")
++        } else if isPopScore {
++            // The pop-up came first and has its own line. It gets the score after the point.
++            updateLatestMarkScore()
++        } else {
++            append(what: "Point", team: new.points[0] > old.points[0] ? teams[0] : teams[1])
++        }
++    }
++
++    private func updateLatestMarkScore() {
++        guard isRunning, let latestMark, streams.last?.start == latestMark.stream,
++              streams[streams.count - 1].events.indices.contains(latestMark.index)
++        else {
++            return
++        }
++        streams[streams.count - 1].events[latestMark.index].score = scoreText()
++        store()
++    }
++
++    private func appendMatch() {
++        append(what: "Match", team: "\(teams[0]) x \(teams[1])")
++    }
++
++    private func append(what: String, team: String = "", player: String = "") {
++        guard isRunning, !streams.isEmpty else {
++            return
++        }
++        streams[streams.count - 1].events.append(ImpactEvent(
++            seconds: Int(start.duration(to: .now).components.seconds),
++            what: what,
++            team: team,
++            player: player,
++            set: (score?.set ?? 0) + 1,
++            score: scoreText(),
++            date: Date()
++        ))
++        store()
++    }
++
++    private func scoreText() -> String {
++        guard let score else {
++            return ""
++        }
++        return "\(score.points[0]) - \(score.points[1])"
++    }
++
++    private func quote(_ value: String) -> String {
++        guard value.contains(where: { ",\"\r\n".contains($0) }) else {
++            return value
++        }
++        return "\"\(value.replacingOccurrences(of: "\"", with: "\"\""))\""
++    }
++
++    private func store() {
++        guard let data = try? JSONEncoder().encode(streams) else {
++            return
++        }
++        let url = url
++        impactEventsQueue.async {
++            try? data.write(to: url, options: .atomic)
++        }
++    }
++}
 diff --git a/Moblin/Impact/ImpactFrameClock.swift b/Moblin/Impact/ImpactFrameClock.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..1290e1d4b0fa74b11b24c35d95fba1fa75f60d8b
@@ -327,10 +618,10 @@ index 0000000000000000000000000000000000000000..1290e1d4b0fa74b11b24c35d95fba1fa
 +}
 diff --git a/Moblin/Impact/ImpactMainView.swift b/Moblin/Impact/ImpactMainView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..97a140a23d95712d6f85cd90953bb6a93e050080
+index 0000000000000000000000000000000000000000..1435d477e116c11fbbb36be295d0b3fcfca030eb
 --- /dev/null
 +++ b/Moblin/Impact/ImpactMainView.swift
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,92 @@
 +import SwiftUI
 +import UniformTypeIdentifiers
 +import WebKit
@@ -403,6 +694,8 @@ index 0000000000000000000000000000000000000000..97a140a23d95712d6f85cd90953bb6a9
 +                    }
 +                case .sound:
 +                    DocumentPickerView(model: model, types: [.audio, .mp3, .wav, .mpeg4Audio])
++                case let .share(url):
++                    ShareSheetView(activityItems: [url])
 +                }
 +            }
 +            .alert("Impact Sport Live", isPresented: Binding(get: {
@@ -450,15 +743,17 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +}
 diff --git a/Moblin/Impact/ImpactPicture.swift b/Moblin/Impact/ImpactPicture.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..b9cdc4db125ff961da5f2ca5c493e54cb2476b5e
+index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c946b1f86
 --- /dev/null
 +++ b/Moblin/Impact/ImpactPicture.swift
-@@ -0,0 +1,75 @@
+@@ -0,0 +1,89 @@
 +import Foundation
 +
 +private let pictureKey = "impactPicture"
++private let cameraKey = "impactCamera"
 +
-+/// How big the picture is, from the GoPro and to Twitch. Everything on the picture keeps its size and place.
++/// How big the picture is, to Twitch and from the GoPro. The GoPro follows Twitch until its own size is chosen.
++/// Everything on the picture keeps its size and place.
 +enum ImpactPicture: String, CaseIterable, Identifiable {
 +    case r720 = "720"
 +    case r1080 = "1080"
@@ -474,6 +769,10 @@ index 0000000000000000000000000000000000000000..b9cdc4db125ff961da5f2ca5c493e54c
 +        case .r1080:
 +            "1080p, strong internet"
 +        }
++    }
++
++    func cameraTitle() -> String {
++        self == .r720 ? "720p" : "1080p, sharper zoom"
 +    }
 +
 +    func streamResolution() -> SettingsStreamResolution {
@@ -499,6 +798,14 @@ index 0000000000000000000000000000000000000000..b9cdc4db125ff961da5f2ca5c493e54c
 +    func store() {
 +        UserDefaults.standard.set(rawValue, forKey: pictureKey)
 +    }
++
++    static func loadCamera() -> ImpactPicture {
++        UserDefaults.standard.string(forKey: cameraKey).flatMap { ImpactPicture(rawValue: $0) } ?? load()
++    }
++
++    func storeCamera() {
++        UserDefaults.standard.set(rawValue, forKey: cameraKey)
++    }
 +}
 +
 +extension Model {
@@ -522,19 +829,45 @@ index 0000000000000000000000000000000000000000..b9cdc4db125ff961da5f2ca5c493e54c
 +        impactStopReplay()
 +        impactApplyPicture(picture, stream: stream)
 +        if let device = impactCamera() {
-+            impactApplyPicture(picture, device: device)
++            impactApplyPicture(ImpactPicture.loadCamera(), device: device)
 +        }
 +        storeSettings()
 +        reloadStreamIfEnabled(stream: stream)
 +        logger.info("impact: Picture changed to \(picture.rawValue)p")
 +    }
 +}
+diff --git a/Moblin/Impact/ImpactPractice.swift b/Moblin/Impact/ImpactPractice.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..905ec5368d7b20cdfb394d935b06a3a0a5dbe2d9
+--- /dev/null
++++ b/Moblin/Impact/ImpactPractice.swift
+@@ -0,0 +1,20 @@
++import Foundation
++
++private let practiceQuery = "bandwidthtest=true"
++
++/// A practice stream goes to Twitch, but Twitch shows it to nobody. It is only in memory, never in the settings, so
++/// a practice can't turn into the next real stream and a real stream can't stay a practice.
++@MainActor
++enum ImpactPractice {
++    static var isOn = false
++
++    static func streamUrl(_ url: String) -> String {
++        let url = impactWithoutQuery(url)
++        return isOn ? "\(url)?\(practiceQuery)" : url
++    }
++}
++
++/// A Twitch stream key has no question mark in it.
++func impactWithoutQuery(_ value: String) -> String {
++    value.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false).first.map { String($0) } ?? ""
++}
 diff --git a/Moblin/Impact/ImpactReel.swift b/Moblin/Impact/ImpactReel.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72f7e0b797
+index 0000000000000000000000000000000000000000..da551c5f77f229ea9f72be168d32e973e3f435ce
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReel.swift
-@@ -0,0 +1,489 @@
+@@ -0,0 +1,497 @@
 +import Foundation
 +import SwiftUI
 +
@@ -580,6 +913,7 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +struct ImpactReelRequest {
 +    let seconds: Double
 +    let scope: String
++    let isLooping: Bool
 +    let delay: Double
 +    let time: ContinuousClock.Instant
 +}
@@ -746,7 +1080,7 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +    }
 +
 +    @discardableResult
-+    func impactReelSave(k: Int, length: Double) -> UUID? {
++    func impactReelSave(k: Int, length: Double, time: Double? = nil) -> UUID? {
 +        guard impactReel.isEnabled, stream.replay.enabled else {
 +            return nil
 +        }
@@ -754,8 +1088,8 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +        impactReel.saves.append(ImpactReelSave(
 +            id: id,
 +            cue: ImpactReplayCue(k: k,
-+                                 length: min(max(length, 2), 20),
-+                                 time: currentPresentationTimeStamp().seconds),
++                                 length: min(max(length, 2), impactReplayMaximumLength),
++                                 time: time ?? currentPresentationTimeStamp().seconds),
 +            match: impactReel.library.match,
 +            set: impactReel.library.set
 +        ))
@@ -765,6 +1099,9 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +            }
 +            logger.info("impact-reel: No recording covers the mark")
 +            self.impactReelSaveEnded(id: id)
++        }
++        if time != nil {
++            impactReelHandleSegment()
 +        }
 +        return id
 +    }
@@ -789,7 +1126,7 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +        impactReel.store()
 +    }
 +
-+    func impactReelStart(seconds: Double, scope: String) {
++    func impactReelStart(seconds: Double, scope: String, isLooping: Bool) {
 +        guard impactReel.isEnabled, seconds.isFinite, seconds >= 3 else {
 +            return
 +        }
@@ -799,6 +1136,7 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +        impactStopReplay()
 +        impactReel.request = ImpactReelRequest(seconds: min(seconds, 900),
 +                                               scope: scope,
++                                               isLooping: isLooping,
 +                                               delay: isSomethingPlaying ? 0.7 : 0,
 +                                               time: .now)
 +        guard impactReelIsSaving() else {
@@ -918,10 +1256,10 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +        if request.seconds <= newestFirstSeconds {
 +            clips.reverse()
 +        }
-+        impactReelPlay(clips: clips, seconds: seconds, delay: request.delay)
++        impactReelPlay(clips: clips, seconds: seconds, isLooping: request.isLooping, delay: request.delay)
 +    }
 +
-+    private func impactReelPlay(clips: [ImpactReelClip], seconds: Double, delay: Double) {
++    private func impactReelPlay(clips: [ImpactReelClip], seconds: Double, isLooping: Bool, delay: Double) {
 +        impactReel.token += 1
 +        let token = impactReel.token
 +        let count = clips.count
@@ -939,6 +1277,7 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +                               duration: $0.duration)
 +            },
 +            seconds: seconds,
++            isLooping: isLooping,
 +            delay: delay,
 +            inClipUrl: inClipUrl,
 +            outClipUrl: outClipUrl,
@@ -957,7 +1296,9 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +        stream.replay.enterForegroundCountAtLatestUsage = enterForegroundCount
 +        replayCancel()
 +        media.registerEffectBack(effect)
-+        impactReelAbortIfNotEnded(after: seconds + 3)
++        if !isLooping {
++            impactReelAbortIfNotEnded(after: seconds + 3)
++        }
 +        DispatchQueue.main.asyncAfter(deadline: .now() + delay + firstPictureTimeout) {
 +            guard self.impactReel.token == token, self.impactReel.effect != nil,
 +                  !self.impactReel.isOnStream, !self.impactReel.isStopping
@@ -1026,10 +1367,10 @@ index 0000000000000000000000000000000000000000..a51f15459f1febf9513c0e49e42a0b72
 +}
 diff --git a/Moblin/Impact/ImpactReelEffect.swift b/Moblin/Impact/ImpactReelEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f7c58e51d
+index 0000000000000000000000000000000000000000..1b2b1dfc2640dcde320da9d33cf892d308a225d8
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReelEffect.swift
-@@ -0,0 +1,433 @@
+@@ -0,0 +1,453 @@
 +import AVFoundation
 +import CoreImage
 +import MetalPetal
@@ -1112,6 +1453,7 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +final class ImpactReelEffect: VideoEffect, @unchecked Sendable {
 +    private let items: [ImpactReelItem]
 +    private let seconds: Double
++    private let isLooping: Bool
 +    private let delay: Double
 +    private let size: CMVideoDimensions
 +    private let pixelFormatType: OSType
@@ -1123,6 +1465,7 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +    private var current: ImpactReelPlayer?
 +    private var next: ImpactReelPlayer?
 +    private var nextIndex = 0
++    private var failuresInARow = 0
 +    private var skippedIds: Set<UUID> = []
 +    private var isStopped = false
 +    private var latestImage: EffectImageCiImage?
@@ -1135,6 +1478,7 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +
 +    init(items: [ImpactReelItem],
 +         seconds: Double,
++         isLooping: Bool,
 +         delay: Double,
 +         inClipUrl: URL?,
 +         outClipUrl: URL?,
@@ -1145,6 +1489,7 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +    {
 +        self.items = items
 +        self.seconds = seconds
++        self.isLooping = isLooping
 +        self.delay = delay
 +        self.size = size
 +        self.layout = layout
@@ -1244,6 +1589,7 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +            case .waiting:
 +                return .live
 +            case .failed:
++                failuresInARow += 1
 +                dropPlayer(player)
 +                current = nil
 +            case .ready:
@@ -1251,6 +1597,7 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +                guard isReady, now - startTime >= delay else {
 +                    return .live
 +                }
++                failuresInARow = 0
 +                phase = .intro
 +                phaseStartTime = now
 +                return updateIntro(now)
@@ -1305,10 +1652,12 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +            case .waiting:
 +                return holdOutput()
 +            case .failed:
++                failuresInARow += 1
 +                dropPlayer(player)
 +                next = nil
 +                clipEndedTime = now
 +            case let .ready(image):
++                failuresInARow = 0
 +                dropPlayer(current)
 +                current = player
 +                next = nil
@@ -1360,6 +1709,9 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +    }
 +
 +    private func leaveTime() -> Double {
++        guard !isLooping else {
++            return .greatestFiniteMagnitude
++        }
 +        var outDuration = 0.0
 +        if let outReader, case .ok = outReader.setupState, outReader.duration.isFinite {
 +            outDuration = min(outReader.duration, 2)
@@ -1368,7 +1720,16 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +    }
 +
 +    private func makeNextPlayer(_ now: Double) -> ImpactReelPlayer? {
-+        while nextIndex < items.count {
++        guard failuresInARow < items.count else {
++            return nil
++        }
++        for _ in items {
++            if isLooping, nextIndex >= items.count {
++                nextIndex = 0
++            }
++            guard nextIndex < items.count else {
++                return nil
++            }
 +            let index = nextIndex
 +            nextIndex += 1
 +            if !skippedIds.contains(items[index].id) {
@@ -1465,14 +1826,17 @@ index 0000000000000000000000000000000000000000..7dbb1797d40e5d10126a935f385ef25f
 +}
 diff --git a/Moblin/Impact/ImpactReplay.swift b/Moblin/Impact/ImpactReplay.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a98fee0c5b
+index 0000000000000000000000000000000000000000..1ae1d93dfdcf098a6d99b4038d3a1ad95320803b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReplay.swift
-@@ -0,0 +1,445 @@
+@@ -0,0 +1,464 @@
 +import AVFoundation
 +import SwiftUI
 +
 +private let impactReplayTail = 0.6
++/// Long enough to play the same point again, with a longer replay, most of a minute after it.
++private let impactReplayKeepSeconds = 75.0
++let impactReplayMaximumLength = 30.0
 +#if targetEnvironment(simulator)
 +private let impactReplayTimeout = 15.0
 +#else
@@ -1530,6 +1894,7 @@ index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a9
 +    var zoomCrop = SettingsWidgetLayoutCrop()
 +    var token = 0
 +    var cue: ImpactReplayCue?
++    var latestCue: ImpactReplayCue?
 +    var clip: ImpactReplayClip?
 +    var effect: ReplayEffect?
 +    var effectDelegate: ImpactReplayEffectDelegate?
@@ -1652,7 +2017,7 @@ index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a9
 +        }
 +    }
 +
-+    func impactCueReplay(k: Int, length: Double) {
++    func impactCueReplay(k: Int, length: Double, time: Double? = nil) {
 +        impactReelStop()
 +        impactStopReplay()
 +        guard stream.replay.enabled else {
@@ -1660,9 +2025,11 @@ index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a9
 +            impactReplayMissed()
 +            return
 +        }
-+        impactReplay.cue = ImpactReplayCue(k: k,
-+                                           length: min(max(length, 2), 20),
-+                                           time: currentPresentationTimeStamp().seconds)
++        let cue = ImpactReplayCue(k: k,
++                                  length: min(max(length, 2), impactReplayMaximumLength),
++                                  time: time ?? currentPresentationTimeStamp().seconds)
++        impactReplay.cue = cue
++        impactReplay.latestCue = cue
 +        impactReplay.state = .waiting(k)
 +        let token = impactReplay.token
 +        DispatchQueue.main.asyncAfter(deadline: .now() + impactReplayTail + impactReplayTimeout) {
@@ -1672,6 +2039,19 @@ index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a9
 +            logger.info("impact-replay: No recording covers the cue")
 +            self.impactReplayMissed()
 +        }
++        if time != nil {
++            impactTryBuildReplay()
++        }
++    }
++
++    /// The latest point, as long as its recording is still there.
++    func impactReplayAgainCue() -> ImpactReplayCue? {
++        guard let cue = impactReplay.latestCue, let first = impactReplay.segments.first,
++              first.start <= cue.time + impactReplayTail - 3
++        else {
++            return nil
++        }
++        return cue
 +    }
 +
 +    func impactStopReplay() {
@@ -1692,7 +2072,7 @@ index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a9
 +        }
 +        let end = start + segment.duration
 +        impactReplay.segments.append(ImpactReplaySegment(data: segment.data, start: start, end: end))
-+        impactReplay.segments.removeAll { $0.end < end - 40 }
++        impactReplay.segments.removeAll { $0.end < end - impactReplayKeepSeconds }
 +        impactReelHandleSegment()
 +        impactTryBuildReplay()
 +    }
@@ -1916,10 +2296,10 @@ index 0000000000000000000000000000000000000000..62caddb27bf8746e8da0c535ef0603a9
 +}
 diff --git a/Moblin/Impact/ImpactSetupView.swift b/Moblin/Impact/ImpactSetupView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c66e07783
+index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6dab7b265
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSetupView.swift
-@@ -0,0 +1,252 @@
+@@ -0,0 +1,285 @@
 +import SwiftUI
 +
 +private struct ImpactCameraSection: View {
@@ -2057,6 +2437,13 @@ index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c
 +        shell.sendStatus()
 +    }
 +
++    private func footer() -> String {
++        let key = "On twitch.tv: Creator Dashboard, Settings, Stream, Primary Stream key, Copy. Never show it to anyone."
++        return impactTwitchClientId.isEmpty
++            ? "\(key) The stream title is changed on Twitch itself."
++            : "\(key) Sign in and the app gets the key and changes the stream title by itself."
++    }
++
 +    private func signIn() {
 +        model.twitchLogin(stream: stream, onComplete: {
 +            model.createTwitchApi(stream: stream)
@@ -2103,9 +2490,7 @@ index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c
 +        } header: {
 +            Text("4. Twitch")
 +        } footer: {
-+            Text(
-+                "On twitch.tv: Creator Dashboard, Settings, Stream, Primary Stream key, Copy. Never show it to anyone. The stream title is changed on Twitch itself."
-+            )
++            Text(footer())
 +        }
 +    }
 +}
@@ -2139,6 +2524,33 @@ index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c
 +    }
 +}
 +
++private struct ImpactCameraPictureSection: View {
++    @ObservedObject var shell: ImpactShell
++
++    var body: some View {
++        Section {
++            Picker("GoPro picture", selection: Binding(get: {
++                shell.cameraPicture
++            }, set: { picture in
++                shell.changeCamera(picture)
++            })) {
++                ForEach(ImpactPicture.allCases) { picture in
++                    Text(picture.cameraTitle())
++                        .tag(picture)
++                }
++            }
++            .pickerStyle(.inline)
++            .labelsHidden()
++        } header: {
++            Text("6. GoPro picture")
++        } footer: {
++            Text(
++                "1080p makes the zoom sharper. Go back to 720p if the picture stops and starts. The GoPro starts again after a change, which can take up to a minute and a half. What goes to Twitch stays the same."
++            )
++        }
++    }
++}
++
 +struct ImpactSetupView: View {
 +    let model: Model
 +    let shell: ImpactShell
@@ -2154,6 +2566,7 @@ index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c
 +                ImpactStartSection(shell: shell, device: device, status: model.statusOther)
 +                ImpactTwitchSection(model: model, stream: model.stream, shell: shell)
 +                ImpactPictureSection(model: model, shell: shell)
++                ImpactCameraPictureSection(shell: shell)
 +            }
 +            .navigationTitle("Camera and Twitch")
 +            .navigationBarTitleDisplayMode(.inline)
@@ -2174,10 +2587,10 @@ index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7dd6f16900
+index 0000000000000000000000000000000000000000..648a1429eee1172aeab1758cf067e526d5694382
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,780 @@
+@@ -0,0 +1,916 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -2191,6 +2604,7 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +enum ImpactSheet: Identifiable {
 +    case setup
 +    case sound(k: Int)
++    case share(url: URL)
 +
 +    var id: String {
 +        switch self {
@@ -2198,6 +2612,8 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            "setup"
 +        case let .sound(k):
 +            "sound \(k)"
++        case .share:
++            "share"
 +        }
 +    }
 +}
@@ -2225,11 +2641,13 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +    @Published var notice: String?
 +    @Published private(set) var controlWebView: WKWebView?
 +    @Published private(set) var overlay: BrowserEffect?
++    @Published private(set) var cameraPicture = ImpactPicture.loadCamera()
 +    private weak var model: Model?
 +    private var cancellables: Set<AnyCancellable> = []
 +    private let timer = MainTimer()
 +    private let cameraRestartTimer = MainTimer()
 +    private let clips = ImpactClips()
++    let events = ImpactEvents()
 +    private var stored: [String: Any] = [:]
 +    private var teams = ["", ""]
 +    private var screen = "court"
@@ -2246,6 +2664,9 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +    private var markScore: ImpactShownScore?
 +    private var latestMarkTime: ContinuousClock.Instant?
 +    private var latestReelClipId: UUID?
++    private var againReelClipId: UUID?
++    private var titleNumber = 0
++    private(set) var titleState = ""
 +    private var reelClipIds: [ImpactShownScore: UUID] = [:]
 +    private var zoom = 1.0
 +    private var liveSince: ContinuousClock.Instant?
@@ -2339,7 +2760,24 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            return
 +        }
 +        model.impactChangePicture(picture)
++        cameraPicture = ImpactPicture.loadCamera()
 +        if model.impactCamera()?.isStarted == true {
++            startCamera()
++        }
++        sendStatus()
++    }
++
++    /// Also while live. Viewers see the board while the GoPro starts again.
++    func changeCamera(_ picture: ImpactPicture) {
++        guard let model, let device = model.impactCamera(), picture != cameraPicture else {
++            return
++        }
++        picture.storeCamera()
++        cameraPicture = picture
++        model.impactApplyPicture(picture, device: device)
++        model.storeSettings()
++        logger.info("impact: GoPro picture changed to \(picture.rawValue)p")
++        if device.isStarted {
 +            startCamera()
 +        }
 +        sendStatus()
@@ -2373,6 +2811,11 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +                "goproName": model.impactCamera()?.bluetoothPeripheralName ?? "GoPro",
 +                "muted": model.audio.muted,
 +                "replay": replay,
++                "again": model.impactReplayAgainCue()?.k ?? -1,
++                "title": titleState,
++                "practice": model.isLive && ImpactPractice.isOn,
++                "camRes": cameraPicture.rawValue,
++                "events": events.numberOfEvents(),
 +                "reel": reelStatus(model: model),
 +                "zoom": zoom,
 +                "clips": clips.latestSession().count,
@@ -2530,6 +2973,11 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +    private func tick() {
 +        updateUploadSpeed()
 +        updateAway()
++        if model?.isLive != true {
++            // The stream can also end without a tap on End.
++            ImpactPractice.isOn = false
++            events.streamEnded()
++        }
 +        sendStatus()
 +    }
 +
@@ -2614,10 +3062,58 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +    }
 +
 +    private func setTitle(_ title: String) {
-+        guard let model, !title.isEmpty, isTwitchTitleSettable(model: model) else {
++        guard let model, !ImpactPractice.isOn, !title.isEmpty, isTwitchTitleSettable(model: model) else {
 +            return
 +        }
-+        model.setTwitchStreamTitle(stream: model.stream, title: title)
++        titleNumber += 1
++        titleState = "wait"
++        sendTitle(title, number: titleNumber, triesLeft: 3)
++    }
++
++    private func sendTitle(_ title: String, number: Int, triesLeft: Int) {
++        guard let model, number == titleNumber else {
++            return
++        }
++        guard isTwitchTitleSettable(model: model) else {
++            titleState = ""
++            return
++        }
++        model.createTwitchApi(stream: model.stream)
++            .modifyChannelInformation(broadcasterId: model.stream.twitchChannelId,
++                                      categoryId: nil,
++                                      title: title)
++        { [weak self] isOk in
++            guard let self, number == titleNumber else {
++                return
++            }
++            if isOk || triesLeft <= 1 {
++                titleState = isOk ? "ok" : "bad"
++                sendStatus()
++            } else {
++                DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
++                    self.sendTitle(title, number: number, triesLeft: triesLeft - 1)
++                }
++            }
++        }
++    }
++
++    /// The same point once more, from further back. It still ends at that point.
++    private func replayAgain(length: Double) {
++        guard let model, let cue = model.impactReplayAgainCue() else {
++            return
++        }
++        model.impactCueReplay(k: cue.k, length: length, time: cue.time)
++        if let oldId = againReelClipId {
++            model.impactReelRemove(id: oldId)
++            let newId = model.impactReelSave(k: cue.k, length: length, time: cue.time)
++            for (score, id) in reelClipIds where id == oldId {
++                reelClipIds[score] = newId
++            }
++            if latestReelClipId == oldId {
++                latestReelClipId = newId
++            }
++            againReelClipId = newId
++        }
 +    }
 +
 +    private func setZoom(_ value: Double) {
@@ -2627,7 +3123,7 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +        UserDefaults.standard.set(zoom, forKey: zoomKey)
 +    }
 +
-+    private func goLive(title: String) {
++    private func goLive(title: String, isPractice: Bool) {
 +        guard let model, !model.isLive else {
 +            return
 +        }
@@ -2635,11 +3131,19 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            presentSetup()
 +            return
 +        }
++        ImpactPractice.isOn = isPractice
++        if isPractice {
++            titleNumber += 1
++            titleState = ""
++        }
 +        setTitle(title)
 +        session = Date()
 +        liveSince = .now
 +        isAway = false
 +        model.startStream()
++        if model.isLive, !isPractice {
++            events.streamStarted()
++        }
 +    }
 +
 +    private func endLive() {
@@ -2650,6 +3154,8 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +        model.impactStopReplay()
 +        model.impactStopSound()
 +        _ = model.stopStream()
++        ImpactPractice.isOn = false
++        events.streamEnded()
 +        liveSince = nil
 +        setScreen("court")
 +        model.storeSettings()
@@ -2696,7 +3202,7 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +        return mark
 +    }
 +
-+    private func pop(k: Int, team: Int) {
++    private func pop(k: Int, team: Int, player: String) {
 +        guard let model else {
 +            return
 +        }
@@ -2712,8 +3218,14 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            isMarkPending = true
 +            latestMarkTime = .now
 +            latestReelClipId = model.impactReelSave(k: k, length: mark.length)
++            againReelClipId = latestReelClipId
++            // Also when this mark has no replay of its own, so Again never plays an older point.
++            model.impactReplay.latestCue = ImpactReplayCue(k: k,
++                                                           length: mark.length,
++                                                           time: currentPresentationTimeStamp().seconds)
++            events.popped(k: k, team: team, player: player)
 +        }
-+        if model.isLive, let liveSince {
++        if model.isLive, !ImpactPractice.isOn, let liveSince {
 +            clips.append(clip: ImpactClip(k: k,
 +                                          team: teams.indices.contains(team) ? teams[team] : "",
 +                                          seconds: Int(liveSince.duration(to: .now).components.seconds),
@@ -2731,6 +3243,8 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            latestMarkTime = nil
 +            isMarkPending = false
 +            markScore = nil
++            againReelClipId = nil
++            model?.impactReplay.latestCue = nil
 +        }
 +        latestReelClipId = nil
 +        undoneScore = shownScore
@@ -2745,6 +3259,21 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            self?.soundPicked(k: k, url: url)
 +        }
 +        present(.sound(k: k))
++    }
++
++    private func share() {
++        guard let file = events.csv() else {
++            showNotice("Nothing is saved yet. The times are saved while you are live.")
++            return
++        }
++        let url = FileManager.default.temporaryDirectory.appending(component: file.name)
++        do {
++            try file.data.write(to: url, options: .atomic)
++            present(.share(url: url))
++        } catch {
++            logger.info("impact: Failed to write the times with error \(error)")
++            showNotice("The file with the times could not be made.")
++        }
 +    }
 +
 +    private func presentSetup() {
@@ -2818,6 +3347,9 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            if command["t"] as? String == "screen", let value = command["v"] as? String {
 +                setScreen(value)
 +            } else {
++                if command["t"] as? String == "player" {
++                    events.playerPicked(team: command["team"] as? Int ?? -1, index: command["i"] as? Int ?? -1)
++                }
 +                sendToOverlay(command)
 +            }
 +        case "store":
@@ -2832,7 +3364,8 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +                hole = CGRect(x: x, y: y, width: width, height: height)
 +            }
 +        case "go":
-+            goLive(title: message["title"] as? String ?? "")
++            goLive(title: message["title"] as? String ?? "",
++                   isPractice: message["practice"] as? Bool ?? false)
 +            sendStatus()
 +        case "end":
 +            endLive()
@@ -2844,6 +3377,14 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            setTitle(message["v"] as? String ?? "")
 +        case "gopro":
 +            startCamera()
++        case "camRes":
++            if let picture = (message["v"] as? String).flatMap({ ImpactPicture(rawValue: $0) }) {
++                changeCamera(picture)
++            }
++        case "timeout":
++            events.timeout(isOn: message["on"] as? Bool ?? true)
++        case "share":
++            share()
 +        case "zoom":
 +            setZoom(message["v"] as? Double ?? 1)
 +            sendStatus()
@@ -2852,14 +3393,19 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +            model?.impactCueReplay(k: 0, length: length)
 +            // Right after ACE, BLOCK, BOOM or WOW the same rally is already saved.
 +            if latestMarkTime.map({ $0.duration(to: .now) > .seconds(length) }) ?? true {
-+                model?.impactReelSave(k: 0, length: length)
++                againReelClipId = model?.impactReelSave(k: 0, length: length)
++            } else {
++                againReelClipId = nil
 +            }
++        case "replayAgain":
++            replayAgain(length: message["len"] as? Double ?? 8)
 +        case "replayStop":
 +            model?.impactReelStop()
 +            model?.impactStopReplay()
 +        case "reel":
 +            model?.impactReelStart(seconds: message["sec"] as? Double ?? 0,
-+                                   scope: message["scope"] as? String ?? "set")
++                                   scope: message["scope"] as? String ?? "set",
++                                   isLooping: message["loop"] as? Bool ?? false)
 +        case "reelStop":
 +            model?.impactReelStop()
 +        case "reelSet":
@@ -2898,9 +3444,12 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +        case "state":
 +            teams = [teamName(message["A"]), teamName(message["B"])]
 +            shownScoreChanged(message["shown"])
++            events.stateChanged(message)
 +            sendToControl(json: json)
 +        case "pop":
-+            pop(k: message["k"] as? Int ?? 0, team: message["team"] as? Int ?? 0)
++            pop(k: message["k"] as? Int ?? 0,
++                team: message["team"] as? Int ?? 0,
++                player: message["player"] as? String ?? "")
 +        case "unpop":
 +            unpop()
 +        default:
@@ -2960,10 +3509,10 @@ index 0000000000000000000000000000000000000000..ac71e289b23d2d18b9fcbd93cc6f4f7d
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..e87da8d086b49b560398720fc8f2091f582932b7
+index 0000000000000000000000000000000000000000..725f6191eb01b74c4cb6930e53db1d66ee7cced5
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,280 @@
+@@ -0,0 +1,295 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import SwiftUI
@@ -3060,7 +3609,8 @@ index 0000000000000000000000000000000000000000..e87da8d086b49b560398720fc8f2091f
 +}
 +
 +/// Runs what the test puts in Documents/impact-test.js and answers in Documents/impact-test-out.txt (JSON).
-+/// The first line says who gets the rest: //impact <id> <control|overlay|status|sound|picture|orient> [arguments]
++/// The first line says who gets the rest:
++/// //impact <id> <control|overlay|status|sound|picture|camera|events|orient> [arguments]
 +@MainActor
 +final class ImpactSimulatorTest {
 +    static let shared = ImpactSimulatorTest()
@@ -3130,6 +3680,14 @@ index 0000000000000000000000000000000000000000..e87da8d086b49b560398720fc8f2091f
 +                shell?.changePicture(picture)
 +            }
 +            answer(id: id, isOk: true, value: model?.stream.resolution.rawValue ?? "")
++        case "camera":
++            if let picture = arguments.first.flatMap({ ImpactPicture(rawValue: $0) }) {
++                shell?.changeCamera(picture)
++            }
++            answer(id: id, isOk: true, value: model?.impactCamera()?.resolution.rawValue ?? "")
++        case "events":
++            let file = shell?.events.csv()
++            answer(id: id, isOk: file != nil, value: file.flatMap { String(data: $0.data, encoding: .utf8) } ?? "")
 +        case "orient":
 +            turnToLandscape()
 +            answer(id: id, isOk: true, value: "ok")
@@ -3215,6 +3773,11 @@ index 0000000000000000000000000000000000000000..e87da8d086b49b560398720fc8f2091f
 +        values["reelOnStream"] = reel.isOnStream
 +        values["reelSet"] = reel.setCount
 +        values["reelAll"] = reel.matchCount
++        values["practice"] = model.isLive && ImpactPractice.isOn
++        values["camRes"] = shell.cameraPicture.rawValue
++        values["again"] = model.impactReplayAgainCue()?.k ?? -1
++        values["title"] = shell.titleState
++        values["events"] = shell.events.numberOfEvents()
 +        values["muted"] = model.audio.muted
 +        values["mic"] = model.mic.current.name
 +        values["testMicBuffers"] = ImpactSimulatorMicrophone.shared.numberOfBuffers
@@ -3234,6 +3797,7 @@ index 0000000000000000000000000000000000000000..e87da8d086b49b560398720fc8f2091f
 +        let keys = [
 +            "live", "connected", "cameraActive", "cameraFramesArriving", "recorderRunning",
 +            "recordingSegments", "replay", "reel", "reelOnStream", "reelSet", "muted", "fps", "failedEncodings",
++            "practice", "camRes", "again", "title", "events",
 +        ]
 +        let line = keys.map { "\($0)=\(values[$0] ?? "?")" }.joined(separator: " ")
 +        guard line != latestLine else {
@@ -3664,10 +4228,10 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +}
 diff --git a/Moblin/Impact/ImpactZoomEffect.swift b/Moblin/Impact/ImpactZoomEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..e36ece0c1517bd88a1a082309e51b55e3a8e5831
+index 0000000000000000000000000000000000000000..9b30bbfc5c7cd2e48c8f9fd42b784f46e590874b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactZoomEffect.swift
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,101 @@
 +import CoreImage
 +import Foundation
 +import MetalPetal
@@ -3723,6 +4287,36 @@ index 0000000000000000000000000000000000000000..e36ece0c1517bd88a1a082309e51b55e
 +            .transformed(by: CGAffineTransform(translationX: -x, y: -y))
 +            .transformed(by: CGAffineTransform(scaleX: scale, y: scale))
 +            .cropped(to: extent)
++    }
++
++    /// Straight from the camera's own picture to the canvas, so a zoomed 1080p camera stays sharp on a 720p stream.
++    func execute(source image: CIImage, _ info: VideoEffectInfo, canvasSize: CGSize) -> CIImage {
++        let crop = updateCrop(info)
++        let extent = image.extent
++        let x = extent.minX + crop.x * extent.width
++        let y = extent.minY + (1 - crop.y - crop.height) * extent.height
++        return image
++            .clampedToExtent()
++            .transformed(by: CGAffineTransform(translationX: -x, y: -y))
++            .transformed(by: CGAffineTransform(scaleX: canvasSize.width / (crop.width * extent.width),
++                                               y: canvasSize.height / (crop.height * extent.height)))
++            .cropped(to: CGRect(origin: .zero, size: canvasSize))
++    }
++
++    func executeMetalPetal(source image: MTIImage,
++                           _ info: VideoEffectInfo,
++                           background: MTIImage,
++                           canvasSize: CGSize) -> MTIImage?
++    {
++        let filter = MTIMultilayerCompositingFilter()
++        filter.inputBackgroundImage = background
++        filter.layers = [
++            .init(content: image,
++                  contentRegion: updateCrop(info).region(image.extent),
++                  position: CGPoint(x: canvasSize.width / 2, y: canvasSize.height / 2),
++                  size: canvasSize),
++        ]
++        return filter.outputImage
 +    }
 +
 +    override func executeMetalPetal(_ image: MTIImage, _ info: VideoEffectInfo) -> MTIImage {
@@ -4023,7 +4617,7 @@ index 6a73aa03672790308f0e1ecef14fdcb18d19c2cb..67e2907726ae3d49ede28b52e9ebcd3c
                      }
                  default:
 diff --git a/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift b/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift
-index 8d656b62c67ee4f28a9e2c859d696383470dfa3f..c1fc96e0719b2d2168dede5fd28755f5e46c5479 100644
+index 8d656b62c67ee4f28a9e2c859d696383470dfa3f..9ce28a7a92e7e5bcb61e4275efcc08146242bbaa 100644
 --- a/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift
 +++ b/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift
 @@ -70,7 +70,7 @@ final class VideoEffectsProcessor {
@@ -4035,6 +4629,59 @@ index 8d656b62c67ee4f28a9e2c859d696383470dfa3f..c1fc96e0719b2d2168dede5fd28755f5
          }
      }
  
+@@ -503,6 +503,19 @@ final class VideoEffectsProcessor {
+         image.scaled(x: -1, y: 1).translated(x: image.extent.width, y: 0)
+     }
+ 
++    private func impactShouldZoomSource(_ size: CGSize,
++                                        _ enabledEffects: [VideoEffect],
++                                        _ isSceneSwitchTransition: Bool,
++                                        _ rotation: Double) -> Bool
++    {
++        guard enabledEffects.first === impactZoomEffect, !isSceneSwitchTransition, rotation == 0, !mirror,
++              size != canvasSize, size.width > 0, size.height > 0
++        else {
++            return false
++        }
++        return abs(size.width / size.height - canvasSize.width / canvasSize.height) < 0.01
++    }
++
+     private func applyEffectsCoreImage(_ imageBuffer: CVImageBuffer,
+                                        _ sampleBuffer: CMSampleBuffer,
+                                        _ enabledEffects: [VideoEffect],
+@@ -519,7 +532,11 @@ final class VideoEffectsProcessor {
+         if mirror {
+             image = mirrorCoreImage(image)
+         }
+-        if image.extent.size != canvasSize {
++        var enabledEffects = enabledEffects
++        if impactShouldZoomSource(image.extent.size, enabledEffects, isSceneSwitchTransition, rotation) {
++            image = impactZoomEffect.execute(source: image, info, canvasSize: canvasSize)
++            enabledEffects.removeFirst()
++        } else if image.extent.size != canvasSize {
+             image = scaleImage(image)
+         }
+         let extent = image.extent
+@@ -568,7 +585,18 @@ final class VideoEffectsProcessor {
+         if videoOrientation != .portrait, imageBuffer.isPortrait() {
+             rotation = (rotation + 270).truncatingRemainder(dividingBy: 360)
+         }
+-        if image.size != canvasSize || rotation != 0 || mirror {
++        var enabledEffects = enabledEffects
++        if impactShouldZoomSource(image.size, enabledEffects, isSceneSwitchTransition, rotation),
++           let zoomedImage = impactZoomEffect.executeMetalPetal(
++               source: image,
++               info,
++               background: getBlackImageMetalPetal(size: canvasSize),
++               canvasSize: canvasSize
++           )
++        {
++            image = zoomedImage
++            enabledEffects.removeFirst()
++        } else if image.size != canvasSize || rotation != 0 || mirror {
+             image = scaleImageMetalPetal(image, rotation)
+         }
+         if isSceneSwitchTransition {
 diff --git a/Moblin/MoblinApp.swift b/Moblin/MoblinApp.swift
 index 45b61484ed00c6f67d77696482c10315e3ebac70..ecf9c861a52c9c7d07827c1d09c73198a1686801 100644
 --- a/Moblin/MoblinApp.swift
@@ -4066,18 +4713,136 @@ index 45b61484ed00c6f67d77696482c10315e3ebac70..ecf9c861a52c9c7d07827c1d09c73198
      }
  }
 diff --git a/Moblin/StreamingPlatforms/Twitch/TwitchAuth.swift b/Moblin/StreamingPlatforms/Twitch/TwitchAuth.swift
-index 8b39b836407601e7e189fec83c7b31a61f190a44..090c93740fa8d615a9d1ba82f451be3b1d7feac3 100644
+index 8b39b836407601e7e189fec83c7b31a61f190a44..8f085bf12f513ebc6651d441d3d6da43e1f07f6a 100644
 --- a/Moblin/StreamingPlatforms/Twitch/TwitchAuth.swift
 +++ b/Moblin/StreamingPlatforms/Twitch/TwitchAuth.swift
-@@ -3,7 +3,7 @@ import SwiftUI
+@@ -1,44 +1,14 @@
+-import AuthenticationServices
+ import SwiftUI
  import WebKit
  
  private let authorizeUrl = "https://id.twitch.tv/oauth2/authorize"
 -let twitchMoblinAppClientId = "qv6bnocuwapqigeqjoamfhif0cv2xn"
 +let twitchMoblinAppClientId = impactTwitchClientId
  private let scopes = [
-     "user:read:chat",
-     "user:read:follows",
+-    "user:read:chat",
+-    "user:read:follows",
+-    "user:write:chat",
+-    "moderator:read:followers",
+-    "moderator:read:blocked_terms",
+-    "moderator:read:unban_requests",
+-    "moderator:read:warnings",
+-    "moderator:read:moderators",
+-    "moderator:read:vips",
+-    "moderator:manage:chat_messages",
+-    "moderator:manage:banned_users",
+-    "moderator:manage:chat_settings",
+-    "moderator:manage:announcements",
+-    "moderator:manage:shoutouts",
+-    "channel:moderate",
+-    "channel:read:subscriptions",
+-    "channel:read:redemptions",
+-    "channel:read:stream_key",
+-    "channel:read:hype_train",
+-    "channel:read:ads",
+-    "channel:manage:polls",
+-    "channel:manage:predictions",
+     "channel:manage:broadcast",
+-    "channel:manage:moderators",
+-    "channel:manage:vips",
+-    "channel:manage:raids",
+-    "channel:edit:commercial",
+-    "bits:read",
++    "channel:read:stream_key",
+ ]
+ private let browserRedirectHost = "localhost"
+ private let browserRedirectUri = "https://\(browserRedirectHost)"
+-private let sessionRedirectHost = "mys-lang.org"
+-private let sessionRedirectPath = "/auth"
+-private let sessionRedirectUri = "https://\(sessionRedirectHost)\(sessionRedirectPath)"
+ private let twitchAuthServer = "www.twitch.tv"
+ 
+ private struct TwitchAuthView: UIViewRepresentable {
+@@ -71,47 +41,11 @@ struct TwitchLoginView: View {
+ @MainActor
+ class TwitchAuth: NSObject {
+     private var webBrowser: WKWebView?
+-    private var session: ASWebAuthenticationSession?
+     private var onAccessToken: ((String) -> Void)?
+-    private var showWebBrowser: (() -> Void)?
+ 
+     func login(showWebBrowser: @escaping () -> Void) {
+-        self.showWebBrowser = showWebBrowser
+-        if !startSession() {
+-            showWebBrowser()
+-        }
+-    }
+-
+-    private func startSession() -> Bool {
+-        guard #available(iOS 17.4, *), let url = buildAuthUrl(redirectUri: sessionRedirectUri) else {
+-            return false
+-        }
+-        let session = ASWebAuthenticationSession(
+-            url: url,
+-            callback: .https(host: sessionRedirectHost, path: sessionRedirectPath)
+-        ) { @Sendable url, error in
+-            DispatchQueue.main.async {
+-                self.handleSessionCompleted(url: url, error: error)
+-            }
+-        }
+-        session.presentationContextProvider = self
+-        self.session = session
+-        return session.start()
+-    }
+-
+-    private func handleSessionCompleted(url: URL?, error: Error?) {
+-        session = nil
+-        if let error {
+-            logger.info("twitch: auth: Session failed with \(error)")
+-            if !isCanceledByUser(error: error) {
+-                showWebBrowser?()
+-            }
+-            return
+-        }
+-        guard let url, let accessToken = extractAccessToken(url: url) else {
+-            return
+-        }
+-        onAccessToken?(accessToken)
++        // The other way in needs Moblin's own web address, which only works in Moblin.
++        showWebBrowser()
+     }
+ 
+     func getWebBrowser() -> WKWebView {
+@@ -143,12 +77,6 @@ class TwitchAuth: NSObject {
+     }
+ }
+ 
+-extension TwitchAuth: ASWebAuthenticationPresentationContextProviding {
+-    func presentationAnchor(for _: ASWebAuthenticationSession) -> ASPresentationAnchor {
+-        getWindow() ?? ASPresentationAnchor()
+-    }
+-}
+-
+ extension TwitchAuth: WKNavigationDelegate {
+     func webView(_ webView: WKWebView, didStartProvisionalNavigation _: WKNavigation!) {
+         guard let url = webView.url, url.host() == browserRedirectHost,
+@@ -160,16 +88,6 @@ extension TwitchAuth: WKNavigationDelegate {
+     }
+ }
+ 
+-private func isCanceledByUser(error: Error) -> Bool {
+-    let error = error as NSError
+-    guard error.domain == ASWebAuthenticationSessionErrorDomain,
+-          error.code == ASWebAuthenticationSessionError.canceledLogin.rawValue
+-    else {
+-        return false
+-    }
+-    return error.userInfo[NSLocalizedFailureReasonErrorKey] == nil
+-}
+-
+ private func extractAccessToken(url: URL) -> String? {
+     guard let fragment = url.fragment(),
+           let urlComponents = URLComponents(string: "foo:///?\(fragment)")
 diff --git a/Moblin/Various/Logger.swift b/Moblin/Various/Logger.swift
 index 4488eb595602cd90adc0dfb2db0a6ef18936ab74..ea264e34442abfe057c86da1b7ad072b712024cf 100644
 --- a/Moblin/Various/Logger.swift
@@ -4214,10 +4979,22 @@ index 820f345b1ceb7cc6ac9aca382bc319f10d1ebfb6..e8639150d492f7f8b966d43ee74be65d
                                             rotation: scene.videoSourceRotation,
                                             mirror: scene.mirror)
 diff --git a/Moblin/Various/Model/ModelStream.swift b/Moblin/Various/Model/ModelStream.swift
-index 8e470b5b162eaefbf21f15b3bd4fd3331d9746dd..97bfef1ab1bb4ed3028e90f075cb9612fc99fc63 100644
+index 8e470b5b162eaefbf21f15b3bd4fd3331d9746dd..b9c50bca8df710fa76909ced3dd8034cae78866f 100644
 --- a/Moblin/Various/Model/ModelStream.swift
 +++ b/Moblin/Various/Model/ModelStream.swift
-@@ -1084,12 +1084,14 @@ extension Model: MediaDelegate {
+@@ -221,7 +221,10 @@ extension Model {
+ 
+     private func startNetStreamRtmp() {
+         let rtmp = stream.rtmp
+-        media.rtmpStartStream(url: stream.url,
++        let url = ImpactPractice.streamUrl(stream.url)
++        // Never the URL itself. The stream key is in it.
++        logger.info("impact: Stream URL query: \(url.split(separator: "?").dropFirst().first ?? "none")")
++        media.rtmpStartStream(url: url,
+                               targetBitrate: getBitrate(),
+                               adaptiveBitrate: rtmp.adaptiveBitrateEnabled)
+         updateAdaptiveBitrateRtmpIfEnabled()
+@@ -1084,12 +1087,14 @@ extension Model: MediaDelegate {
      nonisolated func mediaOnRecorderInitSegment(data: Data) {
          DispatchQueue.main.async {
              self.replayBuffer.setInitSegment(data: data)
@@ -4232,6 +5009,30 @@ index 8e470b5b162eaefbf21f15b3bd4fd3331d9746dd..97bfef1ab1bb4ed3028e90f075cb9612
          }
      }
  
+diff --git a/Moblin/Various/Model/ModelTwitch.swift b/Moblin/Various/Model/ModelTwitch.swift
+index 073b78961470dc14eaeebceecca2dc196d0b2f75..6a47a5f3ce9f3cda0e99e1eee812122a3b70d32f 100644
+--- a/Moblin/Various/Model/ModelTwitch.swift
++++ b/Moblin/Various/Model/ModelTwitch.swift
+@@ -7,8 +7,9 @@ extension Model {
+         StreamingPlatformStatus(platform: .twitch, status: twitchPlatformStatus)
+     }
+ 
++    // The app signs in to Twitch only to change the title. It asks for nothing else.
+     func isTwitchEventSubConfigured() -> Bool {
+-        stream.twitchLoggedIn
++        false
+     }
+ 
+     func isTwitchEventsConnected() -> Bool {
+@@ -16,7 +17,7 @@ extension Model {
+     }
+ 
+     func isTwitchViewersConfigured() -> Bool {
+-        stream.twitchChannelId != "" && stream.twitchLoggedIn
++        false
+     }
+ 
+     func isTwitchChatConfigured() -> Bool {
 diff --git a/Moblin/VideoEffects/Replay/ReplayEffect.swift b/Moblin/VideoEffects/Replay/ReplayEffect.swift
 index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a245f6fa3e87a20b13ee42e84aa0a90cb2c397da 100644
 --- a/Moblin/VideoEffects/Replay/ReplayEffect.swift
