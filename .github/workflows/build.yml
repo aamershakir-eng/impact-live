@@ -166,8 +166,33 @@ jobs:
           log="$RUNNER_TEMP/build.log"
           : > "$log"
 
+          # One formula in a package Moblin uses (VRMKit) is too heavy for GitHub's machine to check.
+          # Same maths, written in small steps. And give Swift more time in Moblin's own files.
+          python3 - "$GITHUB_WORKSPACE/spm/checkouts/VRMKit/Sources/VRMKitRuntime/GLTFAssetReader.swift" <<'EOF'
+          import os, re, sys
+          path = sys.argv[1]
+          text = open(path).read()
+          new = """let first: SIMD4<Float> = jointMatrices[Int(joints.x)] * position
+                      let second: SIMD4<Float> = jointMatrices[Int(joints.y)] * position
+                      let third: SIMD4<Float> = jointMatrices[Int(joints.z)] * position
+                      let fourth: SIMD4<Float> = jointMatrices[Int(joints.w)] * position
+                      var rested: SIMD4<Float> = first * weights.x
+                      rested += second * weights.y
+                      rested += third * weights.z
+                      rested += fourth * weights.w
+          """
+          text, count = re.subn(r"let rested = jointMatrices.*?\* weights\.w\n", lambda _: new, text, flags=re.S)
+          print("VRMKit formula split:", count)
+          if count:
+              os.chmod(path, 0o644)
+              open(path, "w").write(text)
+          EOF
+          sed -i '' 's/-disable-dynamic-actor-isolation/& -Xfrontend -solver-expression-time-threshold=600/' Config/Base.xcconfig
+          cat Config/Base.xcconfig
+
           run_build() {
             xcodebuild build \
+              -IDEBuildingContinueBuildingAfterErrors=YES \
               -project Moblin.xcodeproj \
               -scheme Moblin \
               -configuration Release \
