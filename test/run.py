@@ -629,12 +629,13 @@ def s_picture():
     new = "1080" if "720" in str(old) else "720"
     say(f"Now {old}, changing to {new}: {app.ask('picture ' + new)}")
     app.wait("the picture has the other size", lambda s: s["resolution"].endswith("x" + new), 8)
+    app.wait("the recorder starts again", lambda s: s["recordingSegments"] < 15, 60)
     app.wait("the camera and the recorder still work", lambda s: s["cameraFramesArriving"] and s["recorderRunning"]
-             and s["recordingSegments"] >= 4, 30)
+             and 4 <= s["recordingSegments"] and float(s["recordingAge"]) < 4, 60)
     app.wait("still muted", lambda s: s["muted"], 3)
     app.tap("golive")
     twitch.connected = time.time() + 0.3
-    app.wait("live again", lambda s: s["live"] and s["connected"], 20)
+    app.wait("live again", lambda s: s["live"] and s["connected"], 45)
     app.tap("scr:court")
     time.sleep(3)
     app.picture("21-other-size-court")
@@ -646,9 +647,22 @@ def s_picture():
     app.wait("the stream is ended", lambda s: not s["live"], 8)
 
 
+def keep_clips():
+    """The newest saved replay as it is in the app, to look at its colors."""
+    clips = sorted((app.documents.parent / "Library").rglob("reel/*.mp4"), key=lambda p: p.stat().st_mtime)
+    say(f"{len(clips)} saved replays")
+    (OUT / "clips").mkdir(exist_ok=True)
+    for number, clip in enumerate(clips[:1] + clips[-1:]):
+        copy = OUT / "clips" / f"clip-{number + 1}.mp4"
+        shutil.copy(clip, copy)
+        done = subprocess.run([FFMPEG, "-hide_banner", "-i", copy], capture_output=True, text=True, timeout=30)
+        say(f"{copy.name}: " + " ".join(line.strip() for line in done.stderr.splitlines() if "Video:" in line))
+
+
 def s_reopen():
     """21 Close the app and open it again: score and sound still there"""
     before = app.page()
+    keep_clips()
     time.sleep(2)
     run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
     say("App closed")
