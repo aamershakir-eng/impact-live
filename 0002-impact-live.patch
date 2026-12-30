@@ -3664,10 +3664,10 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +}
 diff --git a/Moblin/Impact/ImpactZoomEffect.swift b/Moblin/Impact/ImpactZoomEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..427eba06cf03a7327cbae76ba936edb620f1fb40
+index 0000000000000000000000000000000000000000..e36ece0c1517bd88a1a082309e51b55e3a8e5831
 --- /dev/null
 +++ b/Moblin/Impact/ImpactZoomEffect.swift
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,71 @@
 +import CoreImage
 +import Foundation
 +import MetalPetal
@@ -3683,20 +3683,37 @@ index 0000000000000000000000000000000000000000..427eba06cf03a7327cbae76ba936edb6
 +let impactZoomEffect = ImpactZoomEffect()
 +
 +final class ImpactZoomEffect: VideoSourceEffect, @unchecked Sendable {
-+    private var crop = SettingsWidgetLayoutCrop()
++    private var zoom = 1.0
++    private var targetZoom = 1.0
++    private var latestTime = 0.0
 +
 +    func setZoom(zoom: Double) {
-+        let crop = impactMakeZoomCrop(zoom: zoom)
 +        processorPipelineQueue.async {
-+            self.crop = crop
++            self.targetZoom = zoom
 +        }
 +    }
 +
 +    override func isEnabled() -> Bool {
-+        !crop.isFull()
++        zoom > 1 || targetZoom > 1
 +    }
 +
-+    override func execute(_ image: CIImage, _: VideoEffectInfo) -> CIImage {
++    // Glides to the new zoom in about half a second, so a tap while live never makes the picture jump.
++    private func updateCrop(_ info: VideoEffectInfo) -> SettingsWidgetLayoutCrop {
++        let time = info.presentationTimeStamp.seconds
++        var elapsed = time - latestTime
++        if elapsed < 0 || elapsed > 0.2 {
++            elapsed = 1 / 30
++        }
++        latestTime = time
++        zoom += (targetZoom - zoom) * (1 - exp(-elapsed / 0.12))
++        if abs(targetZoom - zoom) < 0.001 {
++            zoom = targetZoom
++        }
++        return impactMakeZoomCrop(zoom: zoom)
++    }
++
++    override func execute(_ image: CIImage, _ info: VideoEffectInfo) -> CIImage {
++        let crop = updateCrop(info)
 +        let extent = image.extent
 +        let scale = 1 / crop.width
 +        let x = crop.x * extent.width
@@ -3708,7 +3725,8 @@ index 0000000000000000000000000000000000000000..427eba06cf03a7327cbae76ba936edb6
 +            .cropped(to: extent)
 +    }
 +
-+    override func executeMetalPetal(_ image: MTIImage, _: VideoEffectInfo) -> MTIImage {
++    override func executeMetalPetal(_ image: MTIImage, _ info: VideoEffectInfo) -> MTIImage {
++        let crop = updateCrop(info)
 +        let size = image.extent.size
 +        let filter = MTIMultilayerCompositingFilter()
 +        filter.inputBackgroundImage = image
@@ -3722,7 +3740,7 @@ index 0000000000000000000000000000000000000000..427eba06cf03a7327cbae76ba936edb6
 +    }
 +}
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f00342e1b1b02 100644
+index 81a879eb15da103c3bf886db70976ee23d0de88d..bf4860daaf5b5698cc48251308efc06ba7064efc 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 +++ b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 @@ -154,7 +154,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
@@ -3734,15 +3752,20 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f0034
      private var gain: Float = 1.0
      private var delay = 0.0
      weak var processor: Processor?
-@@ -170,6 +170,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -170,6 +170,12 @@ final class AudioUnit: NSObject, @unchecked Sendable {
      private var measurement = AudioMeasurement()
      private let silenceTimer = SimpleTimer(queue: processorPipelineQueue)
      private var latestBuiltinSampleBuffer: CMSampleBuffer?
 +    private var latestSelectedBufferedAudioTime: CMTime = .zero
++    // Silence has the format of the selected audio, so the stream's audio format never changes.
++    private var silenceFormat = AVAudioFormat(commonFormat: .pcmFormatInt16,
++                                              sampleRate: 48000,
++                                              channels: 2,
++                                              interleaved: true)
      private var latestBuiltinPresentationTimeStamp: CMTime = .invalid
      private var nextBuiltinPresentationTimeStamp: CMTime = .invalid
      private var isOutputtingSilence = false
-@@ -207,6 +208,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -207,6 +213,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              self.isOutputtingSilence = false
              self.isRunning = true
              self.updateMixerTimer()
@@ -3752,7 +3775,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f0034
          }
      }
  
-@@ -217,6 +221,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -217,6 +226,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              self.latestBuiltinSampleBuffer = nil
              self.isRunning = false
              self.updateMixerTimer()
@@ -3762,7 +3785,76 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f0034
          }
      }
  
-@@ -323,9 +330,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -264,23 +276,45 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+     }
+ 
+     private func outputBuiltinSilence(until end: CMTime) {
+-        guard selectedBufferedAudioId == nil,
+-              let processor,
++        guard let processor,
+               let formatDescription = latestBuiltinSampleBuffer?.formatDescription
+         else {
+             return
+         }
+-        let builtinFormat = AVAudioFormat(cmAudioFormatDescription: formatDescription)
+-        let sampleRate = builtinFormat.sampleRate
++        let format: AVAudioFormat
++        if selectedBufferedAudioId == nil {
++            format = AVAudioFormat(cmAudioFormatDescription: formatDescription)
++        } else {
++            guard isSelectedBufferedAudioMissing(end), let silenceFormat else {
++                nextBuiltinPresentationTimeStamp = end
++                return
++            }
++            format = silenceFormat
++        }
++        let sampleRate = format.sampleRate
+         let frames = ((end - nextBuiltinPresentationTimeStamp).seconds * sampleRate).rounded()
+         guard frames > 0, frames < 10 * sampleRate else {
+             return
+         }
+         let numberOfFrames = AVAudioFrameCount(frames)
+-        guard let buffer = AVAudioPCMBuffer(pcmFormat: builtinFormat, frameCapacity: numberOfFrames)
+-        else {
++        let presentationTimeStamp = nextBuiltinPresentationTimeStamp
++        nextBuiltinPresentationTimeStamp = presentationTimeStamp + CMTime(
++            value: CMTimeValue(numberOfFrames),
++            timescale: CMTimeScale(sampleRate)
++        )
++        guard let sampleBuffer = makeSilence(format, numberOfFrames, presentationTimeStamp) else {
+             return
+         }
++        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++    }
++
++    private func makeSilence(_ format: AVAudioFormat,
++                             _ numberOfFrames: AVAudioFrameCount,
++                             _ presentationTimeStamp: CMTime) -> CMSampleBuffer?
++    {
++        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: numberOfFrames) else {
++            return nil
++        }
+         buffer.frameLength = numberOfFrames
+         for audioBuffer in UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList) {
+             guard let data = audioBuffer.mData else {
+@@ -288,15 +322,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+             }
+             memset(data, 0, Int(audioBuffer.mDataByteSize))
+         }
+-        let presentationTimeStamp = nextBuiltinPresentationTimeStamp
+-        nextBuiltinPresentationTimeStamp = presentationTimeStamp + CMTime(
+-            value: CMTimeValue(numberOfFrames),
+-            timescale: CMTimeScale(sampleRate)
+-        )
+-        guard let sampleBuffer = buffer.makeSampleBuffer(presentationTimeStamp) else {
+-            return
+-        }
+-        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++        return buffer.makeSampleBuffer(presentationTimeStamp)
+     }
+ 
+     private func updateBuiltinAudio(_ sampleBuffer: CMSampleBuffer, _ presentationTimeStamp: CMTime) {
+@@ -323,9 +349,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
                  self.builtinDelay = params.builtinDelay
              }
          }
@@ -3774,7 +3866,17 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f0034
          measurement.reset()
      }
  
-@@ -562,6 +571,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -523,6 +551,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+ 
+     func removeBufferedAudioInternal(cameraId: UUID) {
+         bufferedAudios.removeValue(forKey: cameraId)?.stopOutput()
++        if cameraId == selectedBufferedAudioId {
++            latestSelectedBufferedAudioTime = .zero
++        }
+         processor?.removeDriftTracker(cameraId: cameraId)
+     }
+ 
+@@ -562,6 +593,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              numberOfDiscardedSampleBuffers = 0
          }
          latestSampleBufferAppendTime = presentationTimeStamp
@@ -3782,35 +3884,56 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..0cf8f8e7411173eaf6b86add667f0034
          if let audioLevel = measurement.input(sampleBuffer: sampleBuffer) {
              let numberOfAudioChannels = Int(
                  sampleBuffer.formatDescription?.numberOfAudioChannels() ?? 0
-@@ -647,6 +657,19 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
+@@ -647,10 +679,35 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
              sampleBuffer = bufferedAudio.getSampleBuffer(presentationTimeStamp.seconds) ?? sampleBuffer
          }
          guard selectedBufferedAudioId == nil else {
 +            appendSilenceIfBufferedAudioIsMissing(processor, sampleBuffer, presentationTimeStamp)
-+            return
-+        }
-+        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
-+    }
+             return
+         }
+         appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
+     }
 +
 +    private func appendSilenceIfBufferedAudioIsMissing(_ processor: Processor,
 +                                                       _ sampleBuffer: CMSampleBuffer,
 +                                                       _ presentationTimeStamp: CMTime)
 +    {
-+        guard (presentationTimeStamp - latestSelectedBufferedAudioTime).seconds > 0.5,
-+              let sampleBuffer = sampleBuffer.muted(true)
++        guard isSelectedBufferedAudioMissing(presentationTimeStamp),
++              let silenceFormat,
++              let sampleRate = sampleBuffer.formatDescription?.audioStreamBasicDescription?.mSampleRate,
++              sampleRate > 0
 +        else {
-             return
-         }
-         appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
-@@ -668,6 +691,7 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
++            return
++        }
++        let frames = (Double(sampleBuffer.numSamples) * silenceFormat.sampleRate / sampleRate).rounded()
++        guard frames > 0,
++              let silence = makeSilence(silenceFormat, AVAudioFrameCount(frames), presentationTimeStamp)
++        else {
++            return
++        }
++        appendNewSampleBuffer(processor, silence, presentationTimeStamp)
++    }
++
++    private func isSelectedBufferedAudioMissing(_ presentationTimeStamp: CMTime) -> Bool {
++        (presentationTimeStamp - latestSelectedBufferedAudioTime).seconds > 0.5
++    }
+ }
+ 
+ func audioFormat(sampleBuffer: CMSampleBuffer) -> AVAudioFormat? {
+@@ -668,6 +725,12 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
          guard selectedBufferedAudioId == cameraId, let processor else {
              return
          }
 +        latestSelectedBufferedAudioTime = sampleBuffer.presentationTimeStamp
++        if let formatDescription = sampleBuffer.formatDescription,
++           formatDescription.audioStreamBasicDescription != silenceFormat?.streamDescription.pointee
++        {
++            silenceFormat = AVAudioFormat(cmAudioFormatDescription: formatDescription)
++        }
          appendNewSampleBuffer(processor, sampleBuffer, sampleBuffer.presentationTimeStamp)
      }
  }
-@@ -697,3 +721,20 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
+@@ -697,3 +760,20 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
      }
      return presentationTimeStamp
  }
@@ -3969,6 +4092,33 @@ index 4488eb595602cd90adc0dfb2db0a6ef18936ab74..ea264e34442abfe057c86da1b7ad072b
          handler?(message)
      }
  }
+diff --git a/Moblin/Various/Media.swift b/Moblin/Various/Media.swift
+index b85206ed4e21d545866419b5b7668df367429278..601bcea10c6be1123eba80524768412150b7f1f4 100644
+--- a/Moblin/Various/Media.swift
++++ b/Moblin/Various/Media.swift
+@@ -989,10 +989,11 @@ final class Media: NSObject, @unchecked Sendable {
+         attachCamera(params: params, onSuccess: onSuccess)
+     }
+ 
+-    func attachBufferedAudio(cameraId: UUID?) {
++    // The court sound always comes from the GoPro. The iPad's microphone only keeps time, and is never heard.
++    func attachBufferedAudio(cameraId _: UUID?) {
+         let params = AudioUnitAttachParams(device: nil,
+                                            builtinDelay: 0,
+-                                           bufferedAudio: cameraId)
++                                           bufferedAudio: impactCameraStreamId)
+         processor?.attachAudio(params: params)
+     }
+ 
+@@ -1024,7 +1025,7 @@ final class Media: NSObject, @unchecked Sendable {
+         let params = AudioUnitAttachParams(
+             device: AVCaptureDevice.default(for: .audio),
+             builtinDelay: builtinDelay,
+-            bufferedAudio: nil
++            bufferedAudio: impactCameraStreamId
+         )
+         processor?.attachAudio(params: params) {
+             self.delegate.mediaError(error: $0)
 diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
 index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..3d37d3fdb4737c8c8502c3e6ecb81c705447c6b0 100644
 --- a/Moblin/Various/Model/Model.swift
