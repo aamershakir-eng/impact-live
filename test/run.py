@@ -5,6 +5,7 @@ Usage: run.py <Moblin.app> <results folder> <ffmpeg> <arm64|x86_64>
 """
 import json
 import os
+import plistlib
 import re
 import shutil
 import signal
@@ -200,11 +201,30 @@ class App:
     def boot(self):
         self.device = self.choose_device()
         (WORK / "device.txt").write_text(self.device)
+        self.switch_off_services()
         run("xcrun", "simctl", "boot", self.device, timeout=240)
         run("xcrun", "simctl", "bootstatus", self.device, "-b", timeout=360)
         say("The iPad simulator is on")
         run("xcrun", "simctl", "ui", self.device, "appearance", "light", timeout=30)
+        self.count_services()
         self.wait_for_calm("after the start of the simulator", 480)
+
+    def switch_off_services(self):
+        """News, health, Siri and so on keep GitHub's small Mac busier than the app itself. The simulator reads this
+        list when it starts."""
+        lines = (HERE / "not_needed_services.txt").read_text().splitlines()
+        names = [line.strip() for line in lines if line.startswith("com.apple.")]
+        store = Path("/private/var/tmp") / f"com.apple.CoreSimulator.SimDevice.{self.device}" / "disabled.plist"
+        store.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        old = plistlib.loads(store.read_bytes()) if store.exists() else {}
+        store.write_bytes(plistlib.dumps({**old, **{name: True for name in names}}))
+        say(f"{len(names)} services of the simulated iPad are switched off")
+
+    def count_services(self):
+        text = run("xcrun", "simctl", "spawn", self.device, "launchctl", "print-disabled", "system", timeout=60)
+        count = len(re.findall(r"=> (?:true|disabled)", text))
+        running = len([line for line in run("ps", "-A", "-o", "comm", timeout=20).splitlines() if "RuntimeRoot" in line])
+        say(f"The simulator says {count} services are off, {running} of its programs are running")
 
     def wait_for_calm(self, when, longest):
         """A new simulator is very busy with itself for some minutes. A match on top of that proves nothing."""
