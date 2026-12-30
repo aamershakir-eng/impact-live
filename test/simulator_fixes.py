@@ -73,6 +73,7 @@ def for_simulator(library: bytes) -> bytes:
                     table = bytes(data[strings:strings + strings_size])
                     # The Mac has two kinds of fopen, the simulator only the plain one.
                     fixed = table.replace(b"_fopen$DARWIN_EXTSN\0", b"_fopen" + b"\0" * 14)
+                    fixed = re.sub(rb"\$INODE64(?=\0)", b"\0" * 8, fixed)
                     assert len(fixed) == len(table)
                     data[strings:strings + strings_size] = fixed
                 command += length
@@ -91,7 +92,9 @@ def add_intel_simulator(framework: Path):
     if simulator is None or catalyst is None:
         print("not a library for iPad and Mac:", framework)
         return
-    if "x86_64" in simulator["SupportedArchitectures"]:
+    # The Intel simulator part of libdatachannel is there, but half of it is missing, so it is made again.
+    broken = "datachannel" in framework.name
+    if "x86_64" in simulator["SupportedArchitectures"] and not broken:
         print("has an Intel simulator part:", framework.name)
         return
     old = framework / simulator["LibraryIdentifier"] / simulator["LibraryPath"]
@@ -99,7 +102,11 @@ def add_intel_simulator(framework: Path):
     with tempfile.TemporaryDirectory() as folder:
         intel, both = Path(folder) / "intel.a", Path(folder) / "both.a"
         intel.write_bytes(for_simulator(intel_part(mac.read_bytes())))
-        subprocess.run(["xcrun", "lipo", "-create", str(old), str(intel), "-output", str(both)], check=True)
+        arm = old
+        if "x86_64" in simulator["SupportedArchitectures"]:
+            arm = Path(folder) / "arm.a"
+            subprocess.run(["xcrun", "lipo", str(old), "-thin", "arm64", "-output", str(arm)], check=True)
+        subprocess.run(["xcrun", "lipo", "-create", str(arm), str(intel), "-output", str(both)], check=True)
         old.chmod(0o644)
         old.write_bytes(both.read_bytes())
     simulator["SupportedArchitectures"] = ["arm64", "x86_64"]

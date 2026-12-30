@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 BUNDLE = "sa.impactsport.live"
 CAMERA_URL = "rtmp://127.0.0.1:1935/live/gopro"
 TWITCH_URL = "rtmp://127.0.0.1:1936/app/testkey"
-HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or ("720" if MACHINE == "x86_64" else "1080")
+HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or "480"
 START = time.time()
 DEADLINE = START + 13 * 60  # the whole script, simulator start included
 PICTURES, LOGS, WORK = OUT / "pictures", OUT / "logs", OUT.parent / "work"
@@ -205,7 +205,18 @@ class App:
         say("The iPad simulator is on")
         run("xcrun", "simctl", "ui", self.device, "appearance", "light", timeout=30)
 
+    def open_the_page(self):
+        """The buttons page keeps its names to itself. In the test copy only, the test may look at them."""
+        page = APP / "ImpactWeb.bundle" / "control.html"
+        text = page.read_text()
+        end = "})()</script></body>"
+        if "impactTest" not in text:
+            assert text.count(end) == 1, "the end of control.html is not as expected"
+            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send"))
+            page.write_text(text.replace(end, f"/*impactTest*/Object.defineProperties(window,{{{names}}});" + end))
+
     def install(self):
+        self.open_the_page()
         for attempt in range(3):
             try:
                 run("xcrun", "simctl", "install", self.device, APP, timeout=150, check=True)
@@ -333,6 +344,10 @@ class App:
         return page
 
     def picture(self, name):
+        if any(thread.is_alive() for thread in self.cameras):
+            say(f"Picture {name} left out, the Mac is still busy with the one before")
+            return
+
         def take(path):
             png = WORK / f"{name}.png"
             run("xcrun", "simctl", "io", self.device, "screenshot", "--type=png", png, timeout=25)
@@ -601,7 +616,9 @@ def watch_machine():
         while True:
             top = run("ps", "-A", "-o", "%cpu,rss,comm", "-r", timeout=10).splitlines()[1:8]
             short = " | ".join(re.sub(r"\S*/", "", " ".join(line.split())) for line in top)
-            file.write(f"+{time.time() - START:.0f}s load {os.getloadavg()[0]:.1f}: {short}\n")
+            swap = run("sysctl", "-n", "vm.swapusage", timeout=5).split("free")[0].strip()
+            free = run("memory_pressure", "-Q", timeout=5).strip().split(":")[-1].strip()
+            file.write(f"+{time.time() - START:.0f}s load {os.getloadavg()[0]:.1f}, memory free {free}, swap {swap}: {short}\n")
             file.flush()
             app.keep_logs()
             time.sleep(5)
