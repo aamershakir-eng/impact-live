@@ -24,7 +24,7 @@ on:
           - arm
           - intel
       height:
-        description: Stream picture height (automatic = 480)
+        description: Stream picture height (automatic = as in the app, 720)
         type: choice
         default: automatic
         options:
@@ -45,7 +45,7 @@ jobs:
   test:
     name: test on ${{ matrix.machine }}
     runs-on: ${{ matrix.machine }}
-    timeout-minutes: 70
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
@@ -229,7 +229,7 @@ jobs:
       - name: Play the match in the simulator
         id: play
         if: steps.inside.outcome == 'success' && steps.tools.outcome == 'success'
-        timeout-minutes: 18
+        timeout-minutes: 34
         run: |
           python3 ours/test/run.py "$GITHUB_WORKSPACE/simapp/Moblin.app" "$RESULTS" "$FFMPEG" "$(uname -m)"; code=$?
           echo "play $code" >> "$RESULTS/exit-codes.txt"
