@@ -24,13 +24,14 @@ on:
           - arm
           - intel
       height:
-        description: Stream picture height (automatic = 1080 on arm, 720 on intel)
+        description: Stream picture height (automatic = 480)
         type: choice
         default: automatic
         options:
           - automatic
           - '1080'
           - '720'
+          - '480'
 
 permissions:
   contents: write
@@ -57,7 +58,7 @@ jobs:
         shell: bash
     env:
       BRANCH: ${{ matrix.machine == 'macos-26-intel' && 'test-results-intel' || 'test-results-arm' }}
-      IMPACT_TEST_HEIGHT: ${{ (inputs.height == '1080' || inputs.height == '720') && inputs.height || '' }}
+      IMPACT_TEST_HEIGHT: ${{ (inputs.height == '1080' || inputs.height == '720' || inputs.height == '480') && inputs.height || '' }}
 
     steps:
       - name: Get our files
@@ -209,6 +210,10 @@ jobs:
           ffmpeg=$(command -v ffmpeg)
           "$ffmpeg" -version | head -1 || exit 1
           echo "FFMPEG=$ffmpeg" >> "$GITHUB_ENV"
+          # A smaller camera picture: this machine has to do in software what the iPad has special parts for.
+          "$ffmpeg" -v error -nostdin -y -i ours/test/gopro.mp4 -vf scale=960:540 -c:v libx264 -preset ultrafast -profile:v main \
+            -x264-params cabac=1 -bf 0 -g 30 -crf 23 -c:a copy "$RUNNER_TEMP/small.mp4" && mv "$RUNNER_TEMP/small.mp4" ours/test/gopro.mp4
+          ls -l ours/test/gopro.mp4
           python3 -m venv "$RUNNER_TEMP/tools/python" && "$RUNNER_TEMP/tools/python/bin/pip" install -q --only-binary :all: numpy pillow \
             || echo "::warning::No numpy or Pillow, the contact sheets will be plain"
           exit 0
