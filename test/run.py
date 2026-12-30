@@ -82,7 +82,7 @@ class Camera:
         log = open(LOGS / "pretend-gopro.txt", "a")
         self.process = subprocess.Popen(
             [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-ss", str(offset), "-i", str(HERE / "gopro.mp4"),
-             "-c", "copy", "-f", "flv", CAMERA_URL], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+             "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", "-f", "flv", CAMERA_URL], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         self.wanted = True
         say(f"Pretend GoPro on, its clock shows {offset // 60}:{offset % 60:02d}", "camera")
 
@@ -501,15 +501,16 @@ def s_court():
     app.tap("scr:court")
     time.sleep(4)
     app.picture("05-live-court")
-    for _ in range(5):
-        app.ask("control", "act.zoom(1);'ok'")
-        time.sleep(0.15)
-    say("Zoom 1.25")
-    time.sleep(2.5)
-    app.picture("06-zoom")
-    app.ask("control", "send({t:'zoom',v:1});'ok'")
-    say("Zoom back to 1")
-    time.sleep(1.5)
+    for button, wanted, name in (("zoom:2", "1.20×", "06-zoom"), ("zoom:-2", "1.00×", "06-zoom-back")):
+        for _ in range(2):
+            app.tap(button)
+            time.sleep(0.6)
+        time.sleep(1.5)
+        ok, value = app.ask("control", "document.querySelector('.zm b').innerText.trim()")
+        say(f"Zoom on the live screen: {value}")
+        if wanted not in str(value):
+            failures.append(f"{name}: the live screen shows {value}, not {wanted}")
+        app.picture(name)
     app.log_all()
 
 
@@ -603,10 +604,19 @@ def s_boom_again():
 
 
 def s_mute():
-    """18 Court sound on for 4 s (a quiet 300 Hz tone is the pretend iPad microphone)"""
+    """18 Court sound on: BOOM over it, then the GoPro drops and comes back (GoPro 600 Hz, iPad microphone 300 Hz)"""
     app.tap("mute")
     time.sleep(4)
     app.picture("19-court-sound-on")
+    mark("pt:0:3", "19-BOOM-court-sound-on", 6)
+    time.sleep(2)
+    camera.stop()
+    time.sleep(8)
+    camera.start()
+    app.wait_page("viewers see the court again", lambda p: p["screen"] == "court" and p["gopro"] == "on", 25)
+    time.sleep(6)
+    mark("pt:0:3", "19-BOOM-after-drop", 6)
+    time.sleep(2)
     app.tap("mute")
     app.wait("muted again", lambda s: s["muted"], 5)
     time.sleep(1.5)

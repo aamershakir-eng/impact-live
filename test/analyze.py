@@ -228,8 +228,8 @@ def look_at(video, number):
         try:
             levels = sound(video)
             for tone, title, limit in ((1000, "BOOM tone (1000 Hz)", -40),
-                                       (300, "iPad microphone (300 Hz, only while court sound is on)", -55),
-                                       (600, "GoPro sound (600 Hz, must never be there)", -50)):
+                                       (300, "iPad microphone (300 Hz, must never be there)", -55),
+                                       (600, "GoPro sound (600 Hz, only while court sound is on)", -50)):
                 found = times_above(levels.get(tone, []), limit)
                 lines.append(f"{title}: " + ("; ".join(f"{clock(a)} to {clock(b)} at {db:.0f} dB" for a, b, db in found) or "never"))
             for start, end, _ in times_above(levels.get(1000, []), -40)[:4]:
