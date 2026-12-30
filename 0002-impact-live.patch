@@ -2049,10 +2049,10 @@ index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0ebd973fb
+index 0000000000000000000000000000000000000000..0390956bbe01a8e0a0f50fa5a06573fb18619f39
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,744 @@
+@@ -0,0 +1,762 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -2117,6 +2117,9 @@ index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0
 +    private var reel: ImpactReelState = .idle
 +    private var shownScore: ImpactShownScore?
 +    private var undoneScore: ImpactShownScore?
++    private var isMarkPending = false
++    private var markScore: ImpactShownScore?
++    private var latestMarkTime: ContinuousClock.Instant?
 +    private var latestReelClipId: UUID?
 +    private var reelClipIds: [ImpactShownScore: UUID] = [:]
 +    private var zoom = 1.0
@@ -2366,6 +2369,10 @@ index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0
 +            return
 +        }
 +        let score = ImpactShownScore(set: set, points: points)
++        if isMarkPending {
++            isMarkPending = false
++            markScore = score
++        }
 +        if let undoneScore {
 +            self.undoneScore = nil
 +            if score.isOnePointBefore(undoneScore) {
@@ -2559,6 +2566,8 @@ index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0
 +        }
 +        if (1 ... 4).contains(k) {
 +            undoneScore = nil
++            isMarkPending = true
++            latestMarkTime = .now
 +            latestReelClipId = model.impactReelSave(k: k, length: mark.length)
 +        }
 +        if model.isLive, let liveSince {
@@ -2571,9 +2580,15 @@ index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0
 +        sendStatus()
 +    }
 +
++    /// A plain point that is undone leaves the replay of an earlier point alone.
 +    private func unpop() {
-+        model?.impactStopSound()
-+        model?.impactStopReplay()
++        if isMarkPending || (markScore != nil && markScore == shownScore) {
++            model?.impactStopSound()
++            model?.impactStopReplay()
++            latestMarkTime = nil
++            isMarkPending = false
++            markScore = nil
++        }
 +        latestReelClipId = nil
 +        undoneScore = shownScore
 +        sendStatus()
@@ -2692,7 +2707,10 @@ index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0
 +        case "replayNow":
 +            let length = message["len"] as? Double ?? 8
 +            model?.impactCueReplay(k: 0, length: length)
-+            model?.impactReelSave(k: 0, length: length)
++            // Right after ACE, BLOCK, BOOM or WOW the same rally is already saved.
++            if latestMarkTime.map({ $0.duration(to: .now) > .seconds(length) }) ?? true {
++                model?.impactReelSave(k: 0, length: length)
++            }
 +        case "replayStop":
 +            model?.impactReelStop()
 +            model?.impactStopReplay()
@@ -2799,10 +2817,10 @@ index 0000000000000000000000000000000000000000..9066e53d04502e6908ed029288980fe0
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..c452f0ba6b175eeb591f881019adfd189e13b952
+index 0000000000000000000000000000000000000000..aec63fcfeb308562aa3b7e97e089038dcdc3d64f
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,271 @@
+@@ -0,0 +1,275 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import SwiftUI
@@ -2919,6 +2937,10 @@ index 0000000000000000000000000000000000000000..c452f0ba6b175eeb591f881019adfd18
 +        if ProcessInfo.processInfo.environment["IMPACT_TEST_HEIGHT"] == "720" {
 +            stream.resolution = .r1280x720
 +            stream.bitrate = 3_000_000
++        }
++        if ProcessInfo.processInfo.environment["IMPACT_TEST_HEIGHT"] == "480" {
++            stream.resolution = .r854x480
++            stream.bitrate = 2_000_000
 +        }
 +    }
 +
