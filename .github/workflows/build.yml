@@ -20,6 +20,14 @@ on:
           - original
           - ours and base
           - ours and original
+      machine:
+        description: Which free GitHub machine (both = whichever is free first)
+        type: choice
+        default: both
+        options:
+          - both
+          - arm
+          - intel
 
 permissions:
   contents: read
@@ -32,8 +40,8 @@ env:
 
 jobs:
   build:
-    name: ${{ matrix.variant }}
-    runs-on: macos-26
+    name: ${{ matrix.variant }} on ${{ matrix.machine }}
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -42,8 +50,9 @@ jobs:
         # base     = Moblin + only patch 0001 (our name and icon, Moblin's own screens)
         # original = Moblin untouched, only to prove that the build machine works
         variant: ${{ fromJSON(inputs.what == 'ours and base' && '["ours","base"]' || inputs.what == 'ours and original' && '["ours","original"]' || format('["{0}"]', inputs.what)) }}
+        machine: ${{ fromJSON(inputs.machine == 'arm' && '["macos-26"]' || inputs.machine == 'intel' && '["macos-26-intel"]' || '["macos-26","macos-26-intel"]') }}
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.variant }}
+      group: ${{ github.workflow }}-${{ matrix.variant }}-${{ matrix.machine }}
       cancel-in-progress: true
     defaults:
       run:
@@ -272,7 +281,7 @@ jobs:
           done < <(otool -L "$exe" | awk '/@rpath\//{print $1}')
           [ $bad = 0 ] && echo "Every library the app needs is inside it."
           case "$VARIANT" in ours) name=Impact-Live;; base) name=Impact-Live-base;; *) name=Moblin-original;; esac
-          file="$name-build$GITHUB_RUN_NUMBER.ipa"
+          file="$name-build$GITHUB_RUN_NUMBER${{ matrix.machine == 'macos-26-intel' && '-i' || '' }}.ipa"
           rm -rf "$RUNNER_TEMP/ipa"; mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
           (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/$file" Payload)
@@ -300,7 +309,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: build-log-${{ matrix.variant }}
+          name: build-log-${{ matrix.variant }}-${{ matrix.machine }}
           path: |
             ${{ runner.temp }}/build.log
             ${{ runner.temp }}/packages.log
