@@ -106,10 +106,10 @@ index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d
 +}
 diff --git a/Moblin/Impact/ImpactConfigure.swift b/Moblin/Impact/ImpactConfigure.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..0a55815ff41689e65d16eaf6248480bc058221ec
+index 0000000000000000000000000000000000000000..d1fad954cda6688b71bd0eed9791b0521a1ad23d
 --- /dev/null
 +++ b/Moblin/Impact/ImpactConfigure.swift
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,152 @@
 +import Foundation
 +
 +let impactTwitchClientId = ""
@@ -195,7 +195,7 @@ index 0000000000000000000000000000000000000000..0a55815ff41689e65d16eaf6248480bc
 +        device.rtmpUrlType = .server
 +        device.serverRtmpStreamId = rtmpStream.id
 +        device.serverRtmpUrl = nil
-+        device.resolution = .r1080p
++        impactApplyPicture(ImpactPicture.load(), device: device)
 +        device.lens = .linear
 +        device.autoRestartStream = true
 +        database.goPro.devices = [device]
@@ -228,10 +228,9 @@ index 0000000000000000000000000000000000000000..0a55815ff41689e65d16eaf6248480bc
 +        if !stream.url.hasPrefix(impactTwitchIngest) {
 +            stream.url = impactTwitchIngest
 +        }
-+        stream.resolution = .r1920x1080
++        impactApplyPicture(ImpactPicture.load(), stream: stream)
 +        stream.fps = 30
 +        stream.codec = .h264avc
-+        stream.bitrate = 6_000_000
 +        stream.rateControl = .cbr
 +        stream.rtmp.adaptiveBitrateEnabled = true
 +        stream.maxKeyFrameInterval = 2
@@ -437,6 +436,87 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +
 +    func impactSetMute(_ on: Bool) {
 +        setMuteOn(value: on)
++    }
++}
+diff --git a/Moblin/Impact/ImpactPicture.swift b/Moblin/Impact/ImpactPicture.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..b9cdc4db125ff961da5f2ca5c493e54cb2476b5e
+--- /dev/null
++++ b/Moblin/Impact/ImpactPicture.swift
+@@ -0,0 +1,75 @@
++import Foundation
++
++private let pictureKey = "impactPicture"
++
++/// How big the picture is, from the GoPro and to Twitch. Everything on the picture keeps its size and place.
++enum ImpactPicture: String, CaseIterable, Identifiable {
++    case r720 = "720"
++    case r1080 = "1080"
++
++    var id: String {
++        rawValue
++    }
++
++    func title() -> String {
++        switch self {
++        case .r720:
++            "720p, weak internet"
++        case .r1080:
++            "1080p, strong internet"
++        }
++    }
++
++    func streamResolution() -> SettingsStreamResolution {
++        self == .r720 ? .r1280x720 : .r1920x1080
++    }
++
++    func streamBitrate() -> UInt32 {
++        self == .r720 ? 3_000_000 : 6_000_000
++    }
++
++    func cameraResolution() -> SettingsGoProLaunchLiveStreamResolution {
++        self == .r720 ? .r720p : .r1080p
++    }
++
++    func cameraBitrate() -> UInt32 {
++        self == .r720 ? 4_000_000 : 6_000_000
++    }
++
++    static func load() -> ImpactPicture {
++        UserDefaults.standard.string(forKey: pictureKey).flatMap { ImpactPicture(rawValue: $0) } ?? .r720
++    }
++
++    func store() {
++        UserDefaults.standard.set(rawValue, forKey: pictureKey)
++    }
++}
++
++extension Model {
++    func impactApplyPicture(_ picture: ImpactPicture, stream: SettingsStream) {
++        stream.resolution = picture.streamResolution()
++        stream.bitrate = picture.streamBitrate()
++    }
++
++    func impactApplyPicture(_ picture: ImpactPicture, device: SettingsGoProDevice) {
++        device.resolution = picture.cameraResolution()
++        device.bitrate = picture.cameraBitrate()
++    }
++
++    /// Never while live. The camera must be started again by the caller.
++    func impactChangePicture(_ picture: ImpactPicture) {
++        guard !isLive, picture != ImpactPicture.load() else {
++            return
++        }
++        picture.store()
++        impactReelStop()
++        impactStopReplay()
++        impactApplyPicture(picture, stream: stream)
++        if let device = impactCamera() {
++            impactApplyPicture(picture, device: device)
++        }
++        storeSettings()
++        reloadStreamIfEnabled(stream: stream)
++        logger.info("impact: Picture changed to \(picture.rawValue)p")
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactReel.swift b/Moblin/Impact/ImpactReel.swift
@@ -1821,10 +1901,10 @@ index 0000000000000000000000000000000000000000..10cde0b3267c7773f0f8ce3fcc1be06e
 +}
 diff --git a/Moblin/Impact/ImpactSetupView.swift b/Moblin/Impact/ImpactSetupView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd54db7c62
+index 0000000000000000000000000000000000000000..3594dc43fc0a2b4d753bcb3be54bf13c66e07783
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSetupView.swift
-@@ -0,0 +1,222 @@
+@@ -0,0 +1,252 @@
 +import SwiftUI
 +
 +private struct ImpactCameraSection: View {
@@ -2015,6 +2095,35 @@ index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd
 +    }
 +}
 +
++private struct ImpactPictureSection: View {
++    @ObservedObject var model: Model
++    let shell: ImpactShell
++    @State private var picture = ImpactPicture.load()
++
++    var body: some View {
++        Section {
++            Picker("Picture", selection: $picture) {
++                ForEach(ImpactPicture.allCases) { picture in
++                    Text(picture.title())
++                        .tag(picture)
++                }
++            }
++            .pickerStyle(.inline)
++            .labelsHidden()
++            .disabled(model.isLive)
++            .onChange(of: picture) { picture in
++                shell.changePicture(picture)
++            }
++        } header: {
++            Text("5. Picture")
++        } footer: {
++            Text(
++                "Can't be changed while you are live. The GoPro starts again after a change, which can take up to a minute and a half."
++            )
++        }
++    }
++}
++
 +struct ImpactSetupView: View {
 +    let model: Model
 +    let shell: ImpactShell
@@ -2029,6 +2138,7 @@ index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd
 +                ImpactWifiSection(device: device)
 +                ImpactStartSection(shell: shell, device: device, status: model.statusOther)
 +                ImpactTwitchSection(model: model, stream: model.stream, shell: shell)
++                ImpactPictureSection(model: model, shell: shell)
 +            }
 +            .navigationTitle("Camera and Twitch")
 +            .navigationBarTitleDisplayMode(.inline)
@@ -2049,10 +2159,10 @@ index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..0390956bbe01a8e0a0f50fa5a06573fb18619f39
+index 0000000000000000000000000000000000000000..4f48b4575b71a861aac5a66dac55ff20f905b57b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,762 @@
+@@ -0,0 +1,774 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -2209,6 +2319,17 @@ index 0000000000000000000000000000000000000000..0390956bbe01a8e0a0f50fa5a06573fb
 +        sendStatus()
 +    }
 +
++    func changePicture(_ picture: ImpactPicture) {
++        guard let model, !model.isLive, picture != ImpactPicture.load() else {
++            return
++        }
++        model.impactChangePicture(picture)
++        if model.impactCamera()?.isStarted == true {
++            startCamera()
++        }
++        sendStatus()
++    }
++
 +    func stopCamera() {
 +        guard let model, let device = model.impactCamera() else {
 +            return
@@ -2231,6 +2352,7 @@ index 0000000000000000000000000000000000000000..0390956bbe01a8e0a0f50fa5a06573fb
 +                "live": model.isLive,
 +                "uptime": uptime,
 +                "mbps": mbps,
++                "goal": Double(model.stream.bitrate) / 1_000_000,
 +                "net": networkState(model: model),
 +                "gopro": cameraState(model: model),
 +                "goproName": model.impactCamera()?.bluetoothPeripheralName ?? "GoPro",
@@ -2817,10 +2939,10 @@ index 0000000000000000000000000000000000000000..0390956bbe01a8e0a0f50fa5a06573fb
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..aec63fcfeb308562aa3b7e97e089038dcdc3d64f
+index 0000000000000000000000000000000000000000..e87da8d086b49b560398720fc8f2091f582932b7
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,275 @@
+@@ -0,0 +1,280 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import SwiftUI
@@ -2917,7 +3039,7 @@ index 0000000000000000000000000000000000000000..aec63fcfeb308562aa3b7e97e089038d
 +}
 +
 +/// Runs what the test puts in Documents/impact-test.js and answers in Documents/impact-test-out.txt (JSON).
-+/// The first line says who gets the rest: //impact <id> <control|overlay|status|sound|orient> [arguments]
++/// The first line says who gets the rest: //impact <id> <control|overlay|status|sound|picture|orient> [arguments]
 +@MainActor
 +final class ImpactSimulatorTest {
 +    static let shared = ImpactSimulatorTest()
@@ -2982,6 +3104,11 @@ index 0000000000000000000000000000000000000000..aec63fcfeb308562aa3b7e97e089038d
 +            answer(id: id, isOk: true, value: status())
 +        case "sound":
 +            importSound(id: id, arguments: arguments)
++        case "picture":
++            if let picture = arguments.first.flatMap({ ImpactPicture(rawValue: $0) }) {
++                shell?.changePicture(picture)
++            }
++            answer(id: id, isOk: true, value: model?.stream.resolution.rawValue ?? "")
 +        case "orient":
 +            turnToLandscape()
 +            answer(id: id, isOk: true, value: "ok")
