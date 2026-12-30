@@ -612,6 +612,7 @@ def s_reopen():
 
 def watch_machine():
     """How busy the Mac is, every 5 s."""
+    told = 0
     with open(LOGS / "how-busy-the-mac-is.txt", "a") as file:
         while True:
             top = run("ps", "-A", "-o", "%cpu,rss,comm", "-r", timeout=10).splitlines()[1:8]
@@ -620,6 +621,9 @@ def watch_machine():
             free = run("memory_pressure", "-Q", timeout=5).strip().split(":")[-1].strip()
             file.write(f"+{time.time() - START:.0f}s load {os.getloadavg()[0]:.1f}, memory free {free}, swap {swap}: {short}\n")
             file.flush()
+            if time.time() - told > 20:
+                told = time.time()
+                say(f"   Mac: load {os.getloadavg()[0]:.0f}, memory free {free}, swap {swap}: {short[:230]}")
             app.keep_logs()
             time.sleep(5)
 
