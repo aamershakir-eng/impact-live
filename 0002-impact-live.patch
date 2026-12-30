@@ -1,3 +1,14 @@
+diff --git a/Config/Moblin.xcconfig b/Config/Moblin.xcconfig
+index 1d99b84072da584ab812c3b6c884389bc524eab4..8ee9aaa70d519a5efcbfb980db2104b58a1db412 100644
+--- a/Config/Moblin.xcconfig
++++ b/Config/Moblin.xcconfig
+@@ -7,5 +7,5 @@ PRODUCT_BUNDLE_IDENTIFIER = $(BASE_PRODUCT_BUNDLE_IDENTIFIER)
+ CODE_SIGN_ENTITLEMENTS = Moblin/Moblin.$(CAPABILITIES).entitlements
+ CODE_SIGN_ENTITLEMENTS[sdk=macosx*] = Moblin/Moblin.mac.$(CAPABILITIES).entitlements
+ ENABLE_HARDENED_RUNTIME[sdk=macosx*] = YES
+-ENABLE_MULTIPLE_SCENES = YES
++ENABLE_MULTIPLE_SCENES = NO
+ ENABLE_MULTIPLE_SCENES[sdk=macosx*] = NO
 diff --git a/Moblin/Impact/ImpactClips.swift b/Moblin/Impact/ImpactClips.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d9054f37d
@@ -2031,10 +2042,11 @@ index 0000000000000000000000000000000000000000..0ec2ab25189a168c4eb996e12a0afcbd
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..5b620bb81332f74f8fee8c14bc2ace64c9ca2979
+index 0000000000000000000000000000000000000000..bc5694de275679e57c6303dadc647744a0616cfb
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,737 @@
+@@ -0,0 +1,741 @@
++import AVFAudio
 +import Combine
 +import Foundation
 +import SwiftUI
@@ -2215,6 +2227,7 @@ index 0000000000000000000000000000000000000000..5b620bb81332f74f8fee8c14bc2ace64
 +                "zoom": zoom,
 +                "clips": clips.latestSession().count,
 +                "twitch": twitchState(model: model),
++                "mic": AVAudioSession.sharedInstance().recordPermission != .denied,
 +            ] as [String: Any],
 +        ])
 +    }
@@ -2345,8 +2358,11 @@ index 0000000000000000000000000000000000000000..5b620bb81332f74f8fee8c14bc2ace64
 +        let score = ImpactShownScore(set: set, points: points)
 +        if let undoneScore {
 +            self.undoneScore = nil
-+            if score.isOnePointBefore(undoneScore), let id = reelClipIds.removeValue(forKey: undoneScore) {
-+                model?.impactReelRemove(id: id)
++            if score.isOnePointBefore(undoneScore) {
++                clips.removeLatestIfUndone()
++                if let id = reelClipIds.removeValue(forKey: undoneScore) {
++                    model?.impactReelRemove(id: id)
++                }
 +            }
 +        } else if let id = latestReelClipId {
 +            latestReelClipId = nil
@@ -2550,7 +2566,6 @@ index 0000000000000000000000000000000000000000..5b620bb81332f74f8fee8c14bc2ace64
 +        model?.impactStopReplay()
 +        latestReelClipId = nil
 +        undoneScore = shownScore
-+        clips.removeLatestIfUndone()
 +        sendStatus()
 +    }
 +
@@ -3430,6 +3445,19 @@ index 8b39b836407601e7e189fec83c7b31a61f190a44..090c93740fa8d615a9d1ba82f451be3b
  private let scopes = [
      "user:read:chat",
      "user:read:follows",
+diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
+index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..3d37d3fdb4737c8c8502c3e6ecb81c705447c6b0 100644
+--- a/Moblin/Various/Model/Model.swift
++++ b/Moblin/Various/Model/Model.swift
+@@ -2456,7 +2456,7 @@ final class Model: NSObject, ObservableObject {
+     }
+ 
+     func updateScreenAutoOff() {
+-        UIApplication.shared.isIdleTimerDisabled = (showingRemoteControl || isLive || isChatPhone())
++        UIApplication.shared.isIdleTimerDisabled = true
+     }
+ 
+     func reloadConnections() {
 diff --git a/Moblin/Various/Model/ModelAudio.swift b/Moblin/Various/Model/ModelAudio.swift
 index 8c1999866b198b8800d3b1f1609094bed40ffc27..dc5c509125b078726afa94e3daa3157a5b330ee4 100644
 --- a/Moblin/Various/Model/ModelAudio.swift
