@@ -1,0 +1,657 @@
+"""Runs Impact Live in an iPad simulator with a pretend GoPro and a pretend Twitch, taps through a match and
+keeps pictures, times and logs. Only the Python that is on every Mac is needed.
+
+Usage: run.py <Moblin.app> <results folder> <ffmpeg> <arm64|x86_64>
+"""
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+APP, OUT, FFMPEG, MACHINE = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
+HERE = Path(__file__).resolve().parent
+BUNDLE = "sa.impactsport.live"
+CAMERA_URL = "rtmp://127.0.0.1:1935/live/gopro"
+TWITCH_URL = "rtmp://127.0.0.1:1936/app/testkey"
+HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or ("720" if MACHINE == "x86_64" else "1080")
+START = time.time()
+DEADLINE = START + 13 * 60  # the whole script, simulator start included
+PICTURES, LOGS, WORK = OUT / "pictures", OUT / "logs", OUT.parent / "work"
+for folder in (PICTURES, LOGS, WORK):
+    folder.mkdir(parents=True, exist_ok=True)
+events, failures = [], []
+lock = threading.Lock()
+
+
+def say(text, kind="note"):
+    now = time.time()
+    line = f"{time.strftime('%H:%M:%S', time.localtime(now))}.{int(now * 1000) % 1000:03d} +{now - START:6.1f}s {text}"
+    with lock:
+        print(line, flush=True)
+        with open(OUT / "steps.txt", "a") as file:
+            file.write(line + "\n")
+        events.append({"time": now, "kind": kind, "text": text})
+        (WORK / "events.json").write_text(json.dumps({"events": events, "twitch": twitch.starts, "camera": camera.zero}))
+
+
+def run(*command, timeout=30, check=False):
+    try:
+        done = subprocess.run([str(c) for c in command], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        say(f"TIMEOUT after {timeout} s: {' '.join(str(c) for c in command[:5])}")
+        if check:
+            raise
+        return ""
+    if done.returncode and check:
+        raise RuntimeError(f"{' '.join(str(c) for c in command[:5])}: {done.stderr.strip()[-600:]}")
+    return done.stdout
+
+
+class Camera:
+    """The pretend GoPro. The clock in its picture always shows the time since it was first started."""
+
+    def __init__(self):
+        self.zero, self.process, self.wanted, self.restarts = None, None, False, 0
+        threading.Thread(target=self._keep_on, daemon=True).start()
+
+    def _keep_on(self):
+        """If the app drops the connection, the pretend GoPro tries again, as the real one does."""
+        while True:
+            time.sleep(1)
+            process = self.process
+            if self.wanted and process and process.poll() is not None and self.restarts < 30:
+                self.restarts += 1
+                say(f"The pretend GoPro lost its connection (code {process.returncode}), trying again", "problem")
+                self.start()
+
+    def start(self):
+        offset = 0
+        if self.zero is None:
+            self.zero = time.time()
+        else:
+            offset = int(time.time() - self.zero) + 1
+            time.sleep(max(0, self.zero + offset - time.time()))
+        log = open(LOGS / "pretend-gopro.txt", "a")
+        self.process = subprocess.Popen(
+            [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-ss", str(offset), "-i", str(HERE / "gopro.mp4"),
+             "-c", "copy", "-f", "flv", CAMERA_URL], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        self.wanted = True
+        say(f"Pretend GoPro on, its clock shows {offset // 60}:{offset % 60:02d}", "camera")
+
+    def stop(self):
+        self.wanted = False
+        if self.process:
+            self.process.send_signal(signal.SIGKILL)
+            self.process.wait(10)
+            self.process = None
+            say(f"Pretend GoPro off, its clock was at {self.clock()}", "camera")
+
+    def clock(self):
+        if self.zero is None:
+            return "-"
+        seconds = time.time() - self.zero
+        return f"{int(seconds) // 60}:{seconds % 60:04.1f}"
+
+
+class Twitch:
+    """The pretend Twitch: ffmpeg waits for the app and keeps all it gets. If nothing comes, MediaMTX is tried."""
+
+    def __init__(self):
+        self.starts, self.process, self.stopping, self.mediamtx = [], None, False, None
+        self.connected = None
+
+    def start(self):
+        threading.Thread(target=self._loop, daemon=True).start()
+        threading.Thread(target=self._watch, daemon=True).start()
+
+    def _loop(self):
+        number = 0
+        while not self.stopping and self.mediamtx is None:
+            number += 1
+            log = open(LOGS / "pretend-twitch.txt", "a")
+            log.write(f"--- waiting for stream {number}\n")
+            log.flush()
+            self.process = subprocess.Popen(
+                [FFMPEG, "-hide_banner", "-nostats", "-loglevel", "info", "-listen", "1", "-analyzeduration", "2M", "-i", TWITCH_URL,
+                 "-map", "0:v?", "-map", "0:a?", "-c", "copy", "-flush_packets", "1", "-f", "flv", str(WORK / f"twitch-{number}.flv")],
+                stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+            self.process.wait()
+            time.sleep(0.5)
+            if number > 40:
+                return
+
+    def _watch(self):
+        seen = set()
+        while not self.stopping:
+            for path in self.files():
+                if path.name not in seen and path.stat().st_size > 1000:
+                    seen.add(path.name)
+                    self.starts.append({"file": path.name, "time": self.connected or time.time()})
+                    self.connected = None
+                    say(f"Pretend Twitch gets pictures: {path.name}", "twitch")
+            time.sleep(0.2)
+
+    def files(self):
+        return sorted(p for p in WORK.rglob("*") if p.suffix in (".flv", ".mp4"))
+
+    def got(self):
+        return sum(p.stat().st_size for p in self.files())
+
+    def use_mediamtx(self):
+        say("ffmpeg as pretend Twitch got nothing, trying MediaMTX")
+        tools = OUT.parent / "mediamtx"
+        tools.mkdir(exist_ok=True)
+        run("brew", "install", "-q", "mediamtx", timeout=120)
+        (tools / "test.yml").write_text(
+            "rtsp: no\nhls: no\nwebrtc: no\nsrt: no\nrtmp: yes\nrtmpAddress: :1936\npaths:\n  all_others:\n"
+            f"    record: yes\n    recordPath: {WORK}/mediamtx-%Y-%m-%d_%H-%M-%S-%f\n    recordFormat: fmp4\n")
+        self.mediamtx = "starting"
+        self.process.kill()
+        time.sleep(1)
+        log = open(LOGS / "pretend-twitch.txt", "a")
+        self.mediamtx = subprocess.Popen(["mediamtx", tools / "test.yml"], stdin=subprocess.DEVNULL,
+                                         stdout=log, stderr=log)
+
+    def stop(self):
+        self.stopping = True
+        for process in (self.process, self.mediamtx):
+            if isinstance(process, subprocess.Popen) and process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+
+
+camera, twitch = Camera(), Twitch()
+
+
+class App:
+    def __init__(self):
+        self.device, self.documents, self.pid, self.number, self.crashes, self.launches = "", None, None, 0, 0, 0
+        self.latest, self.cameras = {}, []
+
+    # ---- simulator
+    def choose_device(self):
+        devices = json.loads(run("xcrun", "simctl", "list", "-j", "devices", "available", timeout=120) or "{}")
+        found = []
+        for runtime, items in devices.get("devices", {}).items():
+            match = re.search(r"iOS-(\d+)-(\d+)", runtime)
+            if match:
+                for item in items:
+                    if "iPad" in item["name"] and "11" in item["name"]:
+                        found.append(((int(match[1]), int(match[2])), "Air" in item["name"], item))
+        if found:
+            version, _, item = max(found, key=lambda f: (f[0], f[1]))
+            say(f"iPad simulator: {item['name']}, iPadOS {version[0]}.{version[1]}")
+            return item["udid"]
+        types = json.loads(run("xcrun", "simctl", "list", "-j", "devicetypes", timeout=60) or "{}").get("devicetypes", [])
+        pads = [t["identifier"] for t in types if "iPad" in t["name"] and "11" in t["name"]]
+        say(f"No ready 11-inch iPad, making one: {pads[-1:]}")
+        return run("xcrun", "simctl", "create", "Impact test iPad", pads[-1], timeout=90, check=True).strip()
+
+    def boot(self):
+        self.device = self.choose_device()
+        (WORK / "device.txt").write_text(self.device)
+        run("xcrun", "simctl", "boot", self.device, timeout=240)
+        run("xcrun", "simctl", "bootstatus", self.device, "-b", timeout=360)
+        say("The iPad simulator is on")
+        run("xcrun", "simctl", "ui", self.device, "appearance", "light", timeout=30)
+
+    def install(self):
+        for attempt in range(3):
+            try:
+                run("xcrun", "simctl", "install", self.device, APP, timeout=150, check=True)
+                break
+            except Exception as error:
+                say(f"Install try {attempt + 1} failed: {error}")
+                time.sleep(5)
+        else:
+            raise RuntimeError("The app could not be installed")
+        for service in ("microphone", "photos-add", "motion"):
+            run("xcrun", "simctl", "privacy", self.device, "grant", service, BUNDLE, timeout=30)
+        self.documents = Path(run("xcrun", "simctl", "get_app_container", self.device, BUNDLE, "data", timeout=60,
+                                  check=True).strip()) / "Documents"
+        self.documents.mkdir(parents=True, exist_ok=True)
+        say("The app is installed")
+
+    def launch(self):
+        self.launches += 1
+        environment = dict(os.environ, SIMCTL_CHILD_IMPACT_TEST_HEIGHT=HEIGHT)
+        command = ["xcrun", "simctl", "launch", f"--stdout={LOGS.resolve()}/console-{self.launches}.txt",
+                   f"--stderr={LOGS.resolve()}/console-errors-{self.launches}.txt", self.device, BUNDLE]
+        done = subprocess.run(command, capture_output=True, text=True, timeout=120, env=environment)
+        match = re.search(r": (\d+)", done.stdout)
+        self.pid = int(match[1]) if match else None
+        say(f"App opened (time {self.launches}), process {self.pid} {done.stderr.strip()[-300:]}")
+        self.wait("the app answers", lambda s: s.get("overlayPage") is not None, 90)
+
+    def is_alive(self):
+        if self.pid is None:
+            return False
+        try:
+            os.kill(self.pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+
+    def check_alive(self):
+        if self.is_alive():
+            return True
+        self.crashes += 1
+        failures.append("the app closed by itself")
+        say(f"PROBLEM: the app closed by itself (number {self.crashes})", "problem")
+        if self.crashes <= 3:
+            self.pid = None
+            self.launch()
+        return False
+
+    # ---- talking to the app
+    def ask(self, target, text="", timeout=8):
+        self.number += 1
+        answer = self.documents / "impact-test-out.txt"
+        answer.unlink(missing_ok=True)
+        temporary = self.documents / "impact-test.tmp"
+        temporary.write_text(f"//impact {self.number} {target}\n{text}")
+        temporary.rename(self.documents / "impact-test.js")
+        end = time.time() + timeout
+        while time.time() < end:
+            try:
+                reply = json.loads(answer.read_text())
+                if reply["id"] == str(self.number):
+                    return reply["ok"], reply["value"]
+            except (FileNotFoundError, ValueError):
+                pass
+            time.sleep(0.05)
+        return False, "no answer"
+
+    def status(self):
+        ok, value = self.ask("status")
+        self.latest = value if ok and isinstance(value, dict) else {}
+        return self.latest
+
+    def page(self):
+        """What the buttons page knows (N from the app, O from the scoreboard)."""
+        ok, value = self.ask("control", """JSON.stringify({gopro:N.gopro,net:N.net,mbps:+(N.mbps||0).toFixed(2),muted:N.muted,
+            replay:N.replay,reel:N.reel,clips:N.clips,live:N.live,twitch:N.twitch,mic:N.mic,sounds:[1,2,3,4].map(k=>D.marks[k].sound),
+            screen:O&&O.screen,score:O&&O.S.pts,shown:O&&O.shown,wait:O&&O.wait,match:O&&O.match,sheet,
+            buttons:document.querySelectorAll('[data-a]').length})""")
+        try:
+            return json.loads(value) if ok else {"error": value}
+        except ValueError:
+            return {"error": value}
+
+    def tap(self, button, timeout=8):
+        ok, value = self.ask("control", """(s=>{const b=document.querySelector('[data-a="'+s+'"]');if(!b)return 'NOT THERE';
+            if(b.disabled)return 'DISABLED';b.click();return 'ok'})(%s)""" % json.dumps(button), timeout)
+        good = ok and value == "ok"
+        say(f"Tap {button}: {value}   [GoPro clock {camera.clock()}]", "tap" if good else "problem")
+        if not good:
+            failures.append(f"tap {button}: {value}")
+        return good
+
+    def wait(self, what, test, timeout, needed=True):
+        end = time.time() + min(timeout, max(3, DEADLINE - time.time()))
+        started = time.time()
+        while time.time() < end:
+            status = self.status()
+            if status and test(status):
+                say(f"OK {what}, after {time.time() - started:.1f} s")
+                return True
+            if not self.is_alive():
+                break
+            time.sleep(0.2)
+        say(f"NOT SEEN: {what}, in {time.time() - started:.0f} s. {json.dumps(self.latest)}", "problem" if needed else "note")
+        if needed:
+            failures.append(f"not seen: {what}")
+        return False
+
+    def wait_page(self, what, test, timeout):
+        end = time.time() + timeout
+        started = time.time()
+        page = {}
+        while time.time() < end:
+            page = self.page()
+            try:
+                if test(page):
+                    say(f"OK {what}, after {time.time() - started:.1f} s")
+                    return page
+            except (KeyError, TypeError):
+                pass
+            time.sleep(0.2)
+        say(f"NOT SEEN: {what}, in {timeout} s. {json.dumps(page)}", "problem")
+        failures.append(f"not seen: {what}")
+        return page
+
+    def picture(self, name):
+        def take(path):
+            png = WORK / f"{name}.png"
+            run("xcrun", "simctl", "io", self.device, "screenshot", "--type=png", png, timeout=25)
+            if not png.exists():
+                say(f"No picture {name}", "problem")
+                return
+            size = run("sips", "-g", "pixelWidth", "-g", "pixelHeight", png, timeout=15)
+            numbers = [int(n) for n in re.findall(r"pixel\w+: (\d+)", size)]
+            turn = []
+            if len(numbers) == 2 and numbers[1] > numbers[0]:
+                turn = ["-r", "90" if self.latest.get("orientation") == 4 else "270"]
+            run("sips", *turn, "-Z", "1600", "-s", "format", "jpeg", "-s", "formatOptions", "75", png, "--out", path, timeout=25)
+            png.unlink(missing_ok=True)
+        say(f"Picture {name}   [GoPro clock {camera.clock()}]", "picture")
+        thread = threading.Thread(target=take, args=(PICTURES / f"{name}.jpg",))
+        thread.start()
+        self.cameras.append(thread)
+
+    def log_all(self):
+        say(f"   app:  {json.dumps(self.status())}")
+        say(f"   page: {json.dumps(self.page())}")
+
+    def keep_logs(self):
+        source = self.documents and self.documents / "impact-test-log.txt"
+        if source and source.exists():
+            shutil.copy(source, LOGS / "app-log-full.txt")
+
+
+app = App()
+
+
+def step(function):
+    if time.time() > DEADLINE:
+        say(f"SKIPPED {function.__doc__}: no time left", "problem")
+        return
+    if app.launches and not app.is_alive():
+        app.check_alive()
+    say(f"=== {function.__doc__}", "step")
+    (OUT / "reached.txt").write_text(function.__doc__ + "\n")
+    try:
+        function()
+    except Exception as error:
+        failures.append(f"{function.__doc__}: {error}")
+        say(f"PROBLEM in this step: {error}\n{traceback.format_exc()}", "problem")
+
+
+def mark(button, name, length):
+    """Taps ACE, BLOCK, BOOM or WOW and follows its pop-up and replay."""
+    if not app.tap(button):
+        return
+    app.picture(f"{name}-1-just-tapped")
+    app.wait(f"{name} pop-up starts (replay waits)", lambda s: "waiting" in s["replay"] or "playing" in s["replay"], 9)
+    time.sleep(0.8)
+    app.picture(f"{name}-2-pop-up")
+    shown = app.wait(f"{name} replay on stream", lambda s: "playing" in s["replay"] or "missed" in s["replay"], 10)
+    if shown and "missed" in app.latest["replay"]:
+        failures.append(f"{name}: replay missed")
+        say(f"PROBLEM: {name} replay was missed", "problem")
+    time.sleep(1.5)
+    app.picture(f"{name}-3-replay")
+    app.wait(f"{name} replay over", lambda s: s["replay"] == "idle", length + 8)
+    app.log_all()
+
+
+def s_boot():
+    """1 Start the iPad simulator"""
+    app.boot()
+
+
+def s_install():
+    """2 Install the app"""
+    app.install()
+
+
+def s_open():
+    """3 Open the app, no camera yet"""
+    app.launch()
+    app.wait_page("the buttons page and the scoreboard are ready", lambda p: p["score"] and p["buttons"] > 5, 40)
+    time.sleep(2)
+    app.picture("01-home-no-camera")
+    app.log_all()
+
+
+def s_camera():
+    """4 Pretend GoPro on"""
+    camera.start()
+    app.wait("camera pictures arrive", lambda s: s["cameraActive"] and s["cameraFramesArriving"], 30)
+    app.wait_page("the page says the camera is on", lambda p: p["gopro"] == "on", 10)
+    app.wait("the recorder keeps the last seconds", lambda s: s["recordingSegments"] >= 3, 25)
+    app.picture("02-home-camera-on")
+    app.log_all()
+
+
+def s_sound():
+    """5 Give BOOM a sound"""
+    shutil.copy(HERE / "boom-tone.wav", app.documents / "boom-tone.wav")
+    say(f"Import: {app.ask('sound 3 boom-tone.wav')}")
+    app.wait_page("the page shows the sound on BOOM", lambda p: p["sounds"][2] == "boom-tone", 8)
+    app.tap("open:marks")
+    time.sleep(0.7)
+    app.picture("03-sounds-page")
+    time.sleep(1)
+    app.tap("close")
+
+
+def s_live():
+    """6 Go live, on Soon"""
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    if not app.wait("connected to the pretend Twitch", lambda s: s["live"] and s["connected"], 20):
+        twitch.use_mediamtx()
+        app.wait("connected to MediaMTX", lambda s: s["live"] and s["connected"], 25)
+    time.sleep(5)
+    app.picture("04-live-soon")
+    app.log_all()
+
+
+def s_court():
+    """7 Court, and zoom for a moment"""
+    app.tap("scr:court")
+    time.sleep(4)
+    app.picture("05-live-court")
+    for _ in range(5):
+        app.ask("control", "act.zoom(1);'ok'")
+        time.sleep(0.15)
+    say("Zoom 1.25")
+    time.sleep(2.5)
+    app.picture("06-zoom")
+    app.ask("control", "send({t:'zoom',v:1});'ok'")
+    say("Zoom back to 1")
+    time.sleep(1.5)
+    app.log_all()
+
+
+def s_points():
+    """8 Three plain points"""
+    for button in ("pt:0", "pt:1", "pt:0"):
+        app.tap(button)
+        time.sleep(1.2)
+    app.picture("07-points-on-their-way")
+    app.wait_page("viewers see 2-1", lambda p: p["shown"]["pts"] == [2, 1], 10)
+    time.sleep(0.8)
+    app.picture("08-points-shown")
+
+
+def s_boom():
+    """9 BOOM: pop-up, sound, replay"""
+    mark("pt:0:3", "09-BOOM", 6)
+
+
+def s_ace():
+    """10 ACE"""
+    mark("pt:1:1", "10-ACE", 6)
+
+
+def s_block():
+    """11 BLOCK"""
+    mark("pt:0:2", "11-BLOCK", 5)
+
+
+def s_wow():
+    """12 WOW"""
+    mark("pt:1:4", "12-WOW", 12)
+
+
+def s_reel():
+    """13 All replays, time-out of 30 s, to the end"""
+    app.wait("the four replays are saved", lambda s: s["reelSet"] >= 4, 8)
+    app.tap("reel:to")
+    app.wait("reel on stream", lambda s: s["reelOnStream"], 14)
+    app.picture("13-reel-1")
+    time.sleep(10)
+    app.picture("13-reel-2")
+    app.log_all()
+    app.wait("reel over", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 30)
+    time.sleep(1.5)
+    app.picture("13-reel-3-after")
+
+
+def s_reel_stop():
+    """14 All replays again, STOP in the middle"""
+    app.tap("reel:to")
+    app.wait("reel on stream", lambda s: s["reelOnStream"], 14)
+    time.sleep(4)
+    app.tap("rstop")
+    app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
+    app.picture("14-reel-stopped")
+
+
+def s_undo():
+    """15 Undo: a plain point, then WOW"""
+    before = app.page()
+    app.tap("pt:0")
+    time.sleep(1.2)
+    app.tap("undo")
+    app.wait_page("the plain point is gone", lambda p: p["score"] == before["score"], 6)
+    clips = app.status().get("reelSet", 0)
+    app.tap("undo")
+    app.wait("the WOW replay is gone too", lambda s: s["reelSet"] == clips - 1, 6)
+    app.picture("15-after-undo")
+    app.log_all()
+
+
+def s_camera_lost():
+    """16 GoPro off for 8 s and on again"""
+    camera.stop()
+    lost = time.time()
+    app.wait_page("viewers see 'back in a moment'", lambda p: p["screen"] == "away", 9)
+    time.sleep(1.5)
+    app.picture("16-camera-lost")
+    time.sleep(max(0, lost + 8 - time.time()))
+    camera.start()
+    app.wait_page("viewers see the court again", lambda p: p["screen"] == "court" and p["gopro"] == "on", 25)
+    app.picture("17-camera-back")
+    app.log_all()
+
+
+def s_boom_again():
+    """17 BOOM after the camera came back"""
+    time.sleep(6)
+    mark("pt:0:3", "18-BOOM-again", 6)
+
+
+def s_mute():
+    """18 Court sound on for 4 s (a quiet 300 Hz tone is the pretend iPad microphone)"""
+    app.tap("mute")
+    time.sleep(4)
+    app.picture("19-court-sound-on")
+    app.tap("mute")
+    app.wait("muted again", lambda s: s["muted"], 5)
+    time.sleep(1.5)
+
+
+def s_end():
+    """19 End the stream by holding the button"""
+    ok, value = app.ask("control", """(()=>{const b=document.querySelector('.end');if(!b)return 'NOT THERE';
+        b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 'ok'})()""")
+    say(f"Hold 'Hold to end': {value}")
+    app.wait("the stream is ended", lambda s: not s["live"], 8)
+    time.sleep(1.5)
+    app.picture("20-ended")
+    app.log_all()
+
+
+def s_reopen():
+    """20 Close the app and open it again: score and sound still there"""
+    before = app.page()
+    time.sleep(2)
+    run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
+    say("App closed")
+    time.sleep(2)
+    app.launch()
+    after = app.wait_page("the page is ready again", lambda p: p["score"] and p["buttons"] > 5, 40)
+    same = {key: before.get(key) == after.get(key) for key in ("score", "sounds", "match")}
+    say(f"Still the same after opening again: {json.dumps(same)}", "note" if all(same.values()) else "problem")
+    if not all(same.values()):
+        failures.append(f"after opening again: {same}")
+    time.sleep(4)
+    app.picture("21-opened-again")
+    app.log_all()
+
+
+def watch_machine():
+    """How busy the Mac is, every 5 s."""
+    with open(LOGS / "how-busy-the-mac-is.txt", "a") as file:
+        while True:
+            top = run("ps", "-A", "-o", "%cpu,rss,comm", "-r", timeout=10).splitlines()[1:8]
+            short = " | ".join(re.sub(r"\S*/", "", " ".join(line.split())) for line in top)
+            file.write(f"+{time.time() - START:.0f}s load {os.getloadavg()[0]:.1f}: {short}\n")
+            file.flush()
+            app.keep_logs()
+            time.sleep(5)
+
+
+def desktop(name):
+    run("screencapture", "-x", "-t", "jpg", PICTURES / f"mac-desktop-{name}.jpg", timeout=15)
+
+
+def main():
+    threading.Thread(target=watch_machine, daemon=True).start()
+    say(f"Machine {MACHINE}, stream height {HEIGHT}")
+    step(s_boot)
+    step(s_install)
+    if app.documents is None:
+        return
+    twitch.start()
+    steps = [s_open, s_camera, s_sound, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_reel, s_reel_stop,
+             s_undo, s_camera_lost, s_boom_again, s_mute, s_end, s_reopen]
+    for number, one in enumerate(steps):
+        step(one)
+        if number == 0:
+            desktop("at-start")
+            if not app.is_alive():
+                say("The app does not stay open, the rest makes no sense", "problem")
+                break
+    desktop("at-end")
+    (OUT / "reached.txt").write_text(f"all {len(steps) + 2} steps were tried\n")
+
+
+try:
+    main()
+except Exception as error:
+    failures.append(f"the test script stopped: {error}")
+    say(traceback.format_exc(), "problem")
+finally:
+    for thread in app.cameras:
+        thread.join(30)
+    camera.stop()
+    twitch.stop()
+    app.keep_logs()
+    if app.device:
+        with open(LOGS / "system-log.txt", "w") as file:
+            try:
+                subprocess.run(["xcrun", "simctl", "spawn", app.device, "log", "show", "--last", "15m", "--style", "compact",
+                                "--predicate", 'process == "Moblin" AND (messageType == error OR messageType == fault)'],
+                               stdout=file, stderr=subprocess.STDOUT, timeout=100)
+            except Exception as error:
+                file.write(f"\n{error}\n")
+    unique = list(dict.fromkeys(failures))
+    (OUT / "problems.txt").write_text("\n".join(unique) + "\n" if unique else "none\n")
+    say(f"Finished with {len(unique)} problems")
+    os._exit(1 if unique else 0)
