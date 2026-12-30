@@ -1,0 +1,285 @@
+# Builds our iPad streaming app (Impact Live) and gives back an .ipa file.
+# Place in the repo: .github/workflows/build.yml
+#
+# The repo only needs this file and our .patch files (any folder, used in name order).
+# Moblin's own code (MIT licence, github.com/eerimoq/moblin) is fetched at one fixed commit.
+# The .ipa is NOT signed. Sideloadly (or AltStore) signs it on his own computer with his own
+# Apple Account, so no password, key or certificate is ever stored on GitHub.
+name: Build the iPad app
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to build
+        type: choice
+        default: ours
+        options:
+          - ours
+          - base
+          - original
+          - ours and base
+          - ours and original
+
+permissions:
+  contents: read
+
+env:
+  MOBLIN_REPO: https://github.com/eerimoq/moblin
+  MOBLIN_COMMIT: d98050f8858e8a637bb36ca5066287d9baef6abb
+  # Default Xcode of the macos-26 image, and the version the project file was last upgraded with.
+  XCODE: '26.6'
+
+jobs:
+  build:
+    name: ${{ matrix.variant }}
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # ours     = Moblin + every patch
+        # base     = Moblin + only patch 0001 (our name and icon, Moblin's own screens)
+        # original = Moblin untouched, only to prove that the build machine works
+        variant: ${{ fromJSON(inputs.what == 'ours and base' && '["ours","base"]' || inputs.what == 'ours and original' && '["ours","original"]' || format('["{0}"]', inputs.what)) }}
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.variant }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        shell: bash
+    env:
+      VARIANT: ${{ matrix.variant }}
+
+    steps:
+      - name: Get our files
+        uses: actions/checkout@v7
+        with:
+          path: ours
+
+      - name: Get Moblin at the fixed commit
+        run: |
+          set -euo pipefail
+          git init -q moblin
+          cd moblin
+          git remote add origin "$MOBLIN_REPO"
+          git fetch -q --depth 1 origin "$MOBLIN_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$MOBLIN_COMMIT"
+          git log -1 --format='Moblin %h, %ad, %s'
+
+      - name: Add our changes
+        run: |
+          set -euo pipefail
+          cd moblin
+          find "$GITHUB_WORKSPACE/ours" -name '*.patch' -not -path '*/.git/*' \
+            | awk -F/ '{print $NF "\t" $0}' | sort | cut -f2- > "$RUNNER_TEMP/patches.txt"
+          if [ "$VARIANT" = original ]; then
+            : > "$RUNNER_TEMP/patches.txt"
+          elif [ "$VARIANT" = base ]; then
+            grep '/0001-[^/]*$' "$RUNNER_TEMP/patches.txt" > "$RUNNER_TEMP/one.txt" || true
+            mv "$RUNNER_TEMP/one.txt" "$RUNNER_TEMP/patches.txt"
+          fi
+          if [ "$VARIANT" != original ] && [ ! -s "$RUNNER_TEMP/patches.txt" ]; then
+            echo "::error::No .patch file found in the repo. Upload the patches folder first."
+            exit 1
+          fi
+          while IFS= read -r patch; do
+            echo "Applying $(basename "$patch")"
+            if ! git apply --whitespace=nowarn "$patch"; then
+              echo "::error::$(basename "$patch") does not fit on Moblin $MOBLIN_COMMIT."
+              exit 1
+            fi
+          done < "$RUNNER_TEMP/patches.txt"
+          # Optional: plain files to lay over the code, kept as files/Moblin/... in the repo.
+          if [ "$VARIANT" = ours ] && [ -d "$GITHUB_WORKSPACE/ours/files" ]; then
+            cp -R "$GITHUB_WORKSPACE/ours/files/." .
+          fi
+          git status --short | sed -n '1,80p'
+
+          if [ "$VARIANT" = original ]; then id=sa.impactsport.moblintest; else id=sa.impactsport.live; fi
+          {
+            echo "DEVELOPMENT_TEAM ="
+            echo "BASE_PRODUCT_BUNDLE_IDENTIFIER = $id"
+            echo "CAPABILITIES = free"
+          } > Config/User.xcconfig
+          cat Config/User.xcconfig
+
+      - name: Choose Xcode and check the machine
+        run: |
+          set -euo pipefail
+          app="/Applications/Xcode_$XCODE.app"
+          if [ ! -d "$app" ]; then
+            app=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+            echo "::warning::Xcode $XCODE is not on this machine any more, using $app"
+          fi
+          echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$app/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          sysctl -n hw.ncpu hw.memsize
+          df -h /
+          # Moblin and MetalPetal compile .metal files. In Xcode 26 that tool is a separate download.
+          if ! xcrun --sdk iphoneos metal --version; then
+            for i in 1 2 3; do xcodebuild -downloadComponent MetalToolchain && break; sleep 10; done
+            xcrun --sdk iphoneos metal --version
+          fi
+
+      - name: Get saved Swift packages
+        uses: actions/cache/restore@v6
+        id: packages
+        with:
+          path: spm
+          key: spm-${{ env.XCODE }}-${{ hashFiles('moblin/Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+
+      - name: Download Swift packages
+        run: |
+          set -euo pipefail
+          cd moblin
+          for i in 1 2 3; do
+            if xcodebuild -resolvePackageDependencies -project Moblin.xcodeproj -scheme Moblin \
+                 -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/spm" \
+                 > "$RUNNER_TEMP/packages.log" 2>&1; then ok=1; break; fi
+            echo "Try $i failed"; tail -20 "$RUNNER_TEMP/packages.log"; sleep 15
+          done
+          if [ -z "${ok:-}" ]; then
+            echo "::error::The Swift packages could not be downloaded. Run the build again; if it repeats, see NOTES.md."
+            exit 1
+          fi
+          sed -n '/Resolved source packages/,$p' "$RUNNER_TEMP/packages.log"
+          resolved=Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          git diff --quiet -- "$resolved" || { echo "::warning::Xcode changed the package versions"; git diff -- "$resolved"; }
+          du -sh "$GITHUB_WORKSPACE/spm"
+
+      - name: Save Swift packages
+        if: steps.packages.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: spm
+          key: ${{ steps.packages.outputs.cache-primary-key }}
+
+      - name: Build
+        run: |
+          set +e -uo pipefail
+          cd moblin
+          log="$RUNNER_TEMP/build.log"
+          : > "$log"
+
+          run_build() {
+            xcodebuild build \
+              -project Moblin.xcodeproj \
+              -scheme Moblin \
+              -configuration Release \
+              -destination 'generic/platform=iOS' \
+              -derivedDataPath "$RUNNER_TEMP/dd" \
+              -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/spm" \
+              -skipPackagePluginValidation \
+              -skipMacroValidation \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+              DEBUG_INFORMATION_FORMAT=dwarf \
+              COMPILER_INDEX_STORE_ENABLE=NO \
+              "$@" >> "$log" 2>&1 &
+            local pid=$! start=$SECONDS
+            while kill -0 "$pid" 2>/dev/null; do
+              sleep 5
+              if [ $(( (SECONDS - start) / 60 )) -ne "${shown:-0}" ]; then
+                shown=$(( (SECONDS - start) / 60 ))
+                printf '%3s min  %s\n' "$shown" "$(grep -E '^[A-Z][A-Za-z]+ ' "$log" | tail -1 | cut -c1-110)"
+              fi
+            done
+            wait "$pid"
+          }
+
+          # Rare: the image has the iOS SDK but Xcode wants the iOS platform package too.
+          places=$(xcodebuild -showdestinations -project Moblin.xcodeproj -scheme Moblin \
+            -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/spm" 2>/dev/null | grep 'Any iOS Device')
+          if [[ "$places" == *"is not installed"* ]]; then
+            echo "::warning::The iOS platform is missing on this machine, downloading it (about 10 GB)"
+            xcodebuild -downloadPlatform iOS
+          fi
+
+          run_build
+          code=$?
+          if [ $code -ne 0 ] && ! grep -q ': error: ' "$log" && grep -qE 'Killed: 9|signal 9|SIGKILL' "$log"; then
+            echo "::warning::The machine ran out of memory. Trying again file by file."
+            run_build SWIFT_COMPILATION_MODE=singlefile
+            code=$?
+          fi
+
+          if [ $code -ne 0 ]; then
+            grep -E '(^|: )(fatal )?error: ' "$log" | sed -e "s#$GITHUB_WORKSPACE/moblin/##g" -e "s#$GITHUB_WORKSPACE/##g" \
+              | awk '!seen[$0]++' > "$RUNNER_TEMP/errors.txt"
+            count=$(wc -l < "$RUNNER_TEMP/errors.txt" | tr -d ' ')
+            {
+              echo "## Build failed ($VARIANT): $count different errors"
+              echo '```'
+              head -60 "$RUNNER_TEMP/errors.txt"
+              echo '```'
+              echo "The whole log is in the build-log file below."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo
+            echo "================ LAST LINES ================"
+            grep -v '^$' "$log" | tail -40 | cut -c1-400
+            echo "================ ERRORS ($count) ================"
+            head -60 "$RUNNER_TEMP/errors.txt"
+            head -8 "$RUNNER_TEMP/errors.txt" | cut -c1-300 | while IFS= read -r line; do echo "::error::$line"; done
+            [ "$count" -gt 0 ] || echo "::error::The build stopped without a compile error. See the last lines above."
+            exit 1
+          fi
+          echo "Build finished after $((SECONDS / 60)) minutes"
+
+      - name: Make the .ipa
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/Moblin.app"
+          test -d "$app" || { echo "::error::Moblin.app was not made"; ls -R "$RUNNER_TEMP/dd/Build/Products" | head -40; exit 1; }
+          # A free Apple Account counts every extension as one more app ID. Ours has none; the untouched one does.
+          rm -rf "$app/PlugIns" "$app/Extensions" "$app/Watch" "$app/_CodeSignature" "$app/embedded.mobileprovision"
+          exe="$app/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")"
+          [[ " $(lipo -archs "$exe") " == *" arm64 "* ]] || { echo "::error::Not an iPad program"; exit 1; }
+          bad=0
+          while IFS= read -r lib; do
+            [ -e "$app/Frameworks/${lib#@rpath/}" ] || { echo "::warning::$lib is not inside the app"; bad=1; }
+          done < <(otool -L "$exe" | awk '/@rpath\//{print $1}')
+          [ $bad = 0 ] && echo "Every library the app needs is inside it."
+          case "$VARIANT" in ours) name=Impact-Live;; base) name=Impact-Live-base;; *) name=Moblin-original;; esac
+          file="$name-build$GITHUB_RUN_NUMBER.ipa"
+          rm -rf "$RUNNER_TEMP/ipa"; mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/$file" Payload)
+          echo "IPA=$file" >> "$GITHUB_ENV"
+          {
+            echo "## $file"
+            echo "| | |"
+            echo "|-|-|"
+            for key in CFBundleDisplayName CFBundleIdentifier CFBundleShortVersionString CFBundleVersion MinimumOSVersion DTSDKName; do
+              echo "| $key | $(/usr/libexec/PlistBuddy -c "Print $key" "$app/Info.plist") |"
+            done
+            echo "| File size | $(du -h "$GITHUB_WORKSPACE/$file" | cut -f1) |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the .ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.IPA }}
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
+      - name: Upload the build log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log-${{ matrix.variant }}
+          path: |
+            ${{ runner.temp }}/build.log
+            ${{ runner.temp }}/packages.log
+            ${{ runner.temp }}/errors.txt
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 14
