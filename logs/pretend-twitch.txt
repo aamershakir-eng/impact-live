@@ -1,0 +1,40 @@
+--- waiting for stream 1
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.017000
+  Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:2: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:2 -> #0:0 (copy)
+  Stream #0:1 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-1.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fe7bc707fc0] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fe7bd905000] video:55873KiB audio:1498KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.407046%
+frame=14549 fps= 20 q=-1.0 Lsize=   58178KiB time=00:12:08.12 bitrate= 654.6kbits/s speed=   1x elapsed=0:12:07.30    
+--- waiting for stream 2
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.001000
+  Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:2: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:2 -> #0:0 (copy)
+  Stream #0:1 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-2.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7f7f82905480] Error during demuxing: Input/output error
+[out#0/flv @ 0x7f7f829081c0] video:3889KiB audio:11KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.442657%
+frame= 1200 fps= 27 q=-1.0 Lsize=    3956KiB time=00:00:44.92 bitrate= 721.4kbits/s speed=1.02x elapsed=0:00:43.86    
+--- waiting for stream 3
+[rtmp @ 0x7fad78f05300] Cannot open connection tcp://127.0.0.1:1936?listen&listen_timeout=-1&tcp_nodelay=0
+Error opening input file rtmp://127.0.0.1:1936/app/testkey.
+Exiting normally, received signal 15.
