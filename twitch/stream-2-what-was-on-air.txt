@@ -1,0 +1,49 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:00.3              >> Tap golive: ok   [GoPro clock 5:04.1]
+0:00.0 to 0:03.3   LIVE, camera clock 5:05.1 to 5:08.4
+0:03.4 to 0:03.8   LIVE, camera clock 5:08.4 to 5:08.9
+0:03.7              >> Tap scr:court: ok   [GoPro clock 5:08.1]
+0:03.9 to 0:04.8   LIVE, camera clock 5:08.9 to 5:09.9
+0:04.9 to 0:05.8   LIVE, camera clock 5:09.9 to 5:10.9
+0:05.9 to 0:06.3   LIVE, camera clock 5:10.9 to 5:11.4
+0:06.4 to 0:08.0   LIVE, camera clock 5:11.4 to 5:13.1
+0:07.1              >> Tap pt:1:3: ok   [GoPro clock 5:11.5]
+0:08.1 to 0:08.2   LIVE, camera clock 5:13.1 to 5:13.3
+0:08.3 to 0:08.5   LIVE, camera clock 5:13.3 to 5:13.6
+0:08.6 to 0:08.7   LIVE, camera clock 5:13.6 to 5:13.8
+0:08.8 to 0:08.9   STANDING STILL, camera clock 5:13.8 to 5:13.8
+0:09.0 to 0:09.1   STANDING STILL, camera clock 5:14.0 to 5:14.0
+0:09.2 to 0:09.3   STANDING STILL, camera clock 5:14.2 to 5:14.2
+0:09.4 to 0:09.5   STANDING STILL, camera clock 5:14.4 to 5:14.4
+0:09.6 to 0:09.7   STANDING STILL, camera clock 5:14.7 to 5:14.7
+0:09.8 to 0:09.9   STANDING STILL, camera clock 5:14.9 to 5:14.9
+0:10.0 to 0:10.1   STANDING STILL, camera clock 5:15.1 to 5:15.1
+0:10.2 to 0:10.3   STANDING STILL, camera clock 5:15.3 to 5:15.3
+0:10.4 to 0:10.5   STANDING STILL, camera clock 5:15.5 to 5:15.5
+0:10.6 to 0:10.7   STANDING STILL, camera clock 5:15.7 to 5:15.7
+0:10.8 to 0:10.9   STANDING STILL, camera clock 5:15.8 to 5:15.8
+0:11.0 to 0:11.1   LIVE, camera clock 5:16.0 to 5:16.2
+0:11.2 to 0:11.3   LIVE, camera clock 5:16.2 to 5:16.4
+0:11.4 to 0:11.8   LIVE, camera clock 5:16.4 to 5:16.9
+0:11.9 to 0:12.3   LIVE, camera clock 5:16.9 to 5:17.4
+0:12.4 to 0:12.6   LIVE, camera clock 5:17.4 to 5:17.6
+0:12.7 to 0:18.5   no camera picture that can be read (screen, clip over it, away or zoom)
+0:28.2              >> === 21 Close the app and open it again: score and sound still there
+0:32.9              >> Tap share: ok   [GoPro clock 5:37.3]
+0:59.6              >> The pretend GoPro lost its connection (code 224), trying again
+1:00.6              >> Pretend GoPro on, its clock shows 6:05
+1:01.8              >> The pretend GoPro lost its connection (code 195), trying again
+1:02.7              >> Pretend GoPro on, its clock shows 6:07
+1:03.7              >> The pretend GoPro lost its connection (code 195), trying again
+1:04.7              >> Pretend GoPro on, its clock shows 6:09
+1:05.8              >> The pretend GoPro lost its connection (code 195), trying again
+1:06.6              >> Pretend GoPro on, its clock shows 6:11
+1:07.9              >> The pretend GoPro lost its connection (code 195), trying again
+1:08.8              >> Pretend GoPro on, its clock shows 6:13
+1:09.8              >> The pretend GoPro lost its connection (code 195), trying again
+1:10.8              >> Pretend GoPro on, its clock shows 6:15
+1:12.1              >> The pretend GoPro lost its connection (code 224), trying again
+1:13.2              >> Pretend GoPro on, its clock shows 6:17
+1:25.5              >> Pretend GoPro off, its clock was at 6:29.9

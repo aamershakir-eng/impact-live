@@ -1,0 +1,108 @@
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 21.267 with rate 1.050 after a lag of 0.377s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 34.453 with rate 1.050 after a lag of 0.314s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 34.560 with rate 1.050 after a lag of 0.783s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 34.688 with rate 1.050 after a lag of 1.121s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 34.867 with rate 1.050 after a lag of 1.753s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 35.264 with rate 1.050 after a lag of 2.368s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 35.285 with rate 1.050 after a lag of 3.234s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 35.300 with rate 1.050 after a lag of 10.821s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 35.333 with rate 1.050 after a lag of 12.107s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 35.467 with rate 1.050 after a lag of 12.809s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 37.397 with rate 1.050 after a lag of 13.216s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 43.392 with rate 1.050 after a lag of 13.592s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 43.456 with rate 1.050 after a lag of 14.014s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 44.587 with rate 1.050 after a lag of 14.352s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 54.464 with rate 1.050 after a lag of 14.801s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 56.853 with rate 1.050 after a lag of 15.167s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 58.496 with rate 1.050 after a lag of 15.501s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 58.600 with rate 1.050 after a lag of 15.817s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 60.096 with rate 1.050 after a lag of 16.352s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 60.181 with rate 1.050 after a lag of 16.652s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 60.300 with rate 1.050 after a lag of 17.026s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 60.433 with rate 1.050 after a lag of 17.733s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 60.833 with rate 1.050 after a lag of 18.365s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 61.461 with rate 1.050 after a lag of 18.892s
+[vist#0:0/h264 @ 0x7fb4d7205580] Resumed reading at pts 61.600 with rate 1.050 after a lag of 19.253s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 62.123 with rate 1.050 after a lag of 19.735s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 64.981 with rate 1.050 after a lag of 20.159s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 65.749 with rate 1.050 after a lag of 20.461s
+[aist#0:1/aac @ 0x7fb4d7205000] Resumed reading at pts 66.389 with rate 1.050 after a lag of 20.777s
+[aist#0:1/aac @ 0x7fb560705f80] Resumed reading at pts 0.523 with rate 1.050 after a lag of 0.545s
+[aist#0:1/aac @ 0x7fb560705f80] Resumed reading at pts 0.779 with rate 1.050 after a lag of 1.047s
+[aist#0:1/aac @ 0x7fb560705f80] Resumed reading at pts 13.131 with rate 1.050 after a lag of 1.426s
+[aist#0:1/aac @ 0x7fb560705f80] Resumed reading at pts 13.493 with rate 1.050 after a lag of 1.854s
+[aost#0:1/aac @ 0x7fb560707800] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x7fb560708600] Error muxing a packet
+[out#0/flv @ 0x7fb560708600] Task finished with error code: -32 (Broken pipe)
+[out#0/flv @ 0x7fb560708600] Terminating thread with return code -32 (Broken pipe)
+[flv @ 0x7fb560706240] Failed to update header with correct duration.
+[flv @ 0x7fb560706240] Failed to update header with correct filesize.
+[out#0/flv @ 0x7fb560708600] Error writing trailer: Broken pipe
+[out#0/flv @ 0x7fb560708600] Error closing file: Broken pipe
+[tcp @ 0x7f87e2f0ba40] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7f87e2f0b780] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7f87e2f065c0] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[aist#0:1/aac @ 0x7fab9cf05dc0] Resumed reading at pts 65.648 with rate 1.050 after a lag of 0.486s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 65.667 with rate 1.050 after a lag of 0.962s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 65.700 with rate 1.050 after a lag of 1.603s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 66.167 with rate 1.050 after a lag of 2.304s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 66.500 with rate 1.050 after a lag of 2.689s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 72.233 with rate 1.050 after a lag of 3.078s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 73.667 with rate 1.050 after a lag of 6.517s
+[aist#0:1/aac @ 0x7fab9cf05dc0] Resumed reading at pts 74.053 with rate 1.050 after a lag of 6.825s
+[aist#0:1/aac @ 0x7fab9cf05dc0] Resumed reading at pts 75.120 with rate 1.050 after a lag of 7.179s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 75.600 with rate 1.050 after a lag of 7.586s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 75.833 with rate 1.050 after a lag of 7.903s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 76.867 with rate 1.050 after a lag of 8.203s
+[vist#0:0/h264 @ 0x7fab9cf05c40] Resumed reading at pts 78.333 with rate 1.050 after a lag of 8.654s
+[aist#0:1/aac @ 0x7fab9cf05dc0] Resumed reading at pts 79.152 with rate 1.050 after a lag of 9.068s
+[aist#0:1/aac @ 0x7fab9cf05dc0] Resumed reading at pts 79.685 with rate 1.050 after a lag of 9.636s
+[aost#0:1/aac @ 0x7fab9d806200] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x7fab9cf06080] Error muxing a packet
+[out#0/flv @ 0x7fab9cf06080] Task finished with error code: -32 (Broken pipe)
+[out#0/flv @ 0x7fab9cf06080] Terminating thread with return code -32 (Broken pipe)
+[flv @ 0x7fab9cf06140] Failed to update header with correct duration.
+[flv @ 0x7fab9cf06140] Failed to update header with correct filesize.
+[out#0/flv @ 0x7fab9cf06080] Error writing trailer: Broken pipe
+[out#0/flv @ 0x7fab9cf06080] Error closing file: Broken pipe
+[tcp @ 0x7fb809804080] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7fb807712580] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7fb807707740] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x7fbb5c209900] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7fbb5c209680] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7fbb5c207300] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x7fb1b4710dc0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7fb1b4710d00] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7fb1b4706fc0] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x7f7aeb112140] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7f7aeb112080] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7f7aeb107500] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x7fb9eb712340] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7fb9eb712280] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7fb9eb708500] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[aost#0:1/aac @ 0x7fdc3aa07b00] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x7fdc3a906d00] Error muxing a packet
+[out#0/flv @ 0x7fdc3a906d00] Task finished with error code: -32 (Broken pipe)
+[out#0/flv @ 0x7fdc3a906d00] Terminating thread with return code -32 (Broken pipe)
+[flv @ 0x7fdc3a906dc0] Failed to update header with correct duration.
+[flv @ 0x7fdc3a906dc0] Failed to update header with correct filesize.
+[out#0/flv @ 0x7fdc3a906d00] Error writing trailer: Broken pipe
+[out#0/flv @ 0x7fdc3a906d00] Error closing file: Broken pipe
+[vist#0:0/h264 @ 0x7f77daf12980] Resumed reading at pts 1.567 with rate 1.050 after a lag of 0.339s
+[aist#0:1/aac @ 0x7f77daf12b00] Resumed reading at pts 2.349 with rate 1.050 after a lag of 0.760s
+[vist#0:0/h264 @ 0x7f77daf12980] Resumed reading at pts 2.533 with rate 1.050 after a lag of 1.678s
