@@ -1,8 +1,9 @@
-# Runs our iPad app in an iPad simulator with a pretend GoPro and a pretend Twitch and keeps the evidence.
+# Runs our iPad app in iPad simulators with a pretend GoPro and a pretend Twitch and keeps the evidence.
 # Place in the repo: .github/workflows/test.yml, together with the folder test/.
 #
-# Starts by itself when the app or the test changes on main. The results land on the branches
-# test-results-arm and test-results-intel (each one commit, replaced every time). Look at whichever comes first.
+# The match is split into parts (see PARTS in test/run.py). Every part runs at the same time on its own Mac, from its
+# own clean start, and puts its results on its own branch: test-results-core, -looks, -extras, -link, and -full for
+# the whole match in one go, which only starts by hand.
 name: Test in the iPad simulator
 
 on:
@@ -11,18 +12,19 @@ on:
     paths:
       - '**.patch'
       - 'files/**'
-      - 'test/**'
-      - '.github/workflows/test.yml'
+      - 'test/run.py'
+      - 'test/analyze.py'
+      - 'test/build.sh'
+      - 'test/simulator_fixes.py'
+      - 'test/not_needed_services.txt'
+      - 'test/gopro.part-*'
+      - 'test/boom-tone.wav'
   workflow_dispatch:
     inputs:
-      machine:
-        description: Which free GitHub machine (both = whichever is free first)
-        type: choice
-        default: both
-        options:
-          - both
-          - arm
-          - intel
+      parts:
+        description: Which parts, with commas (core, looks, extras, link), or all, or full for the whole match in one go
+        type: string
+        default: all
       height:
         description: Stream picture height (automatic = as in the app, 720)
         type: choice
@@ -42,25 +44,41 @@ env:
   XCODE: '26.6'
 
 jobs:
-  test:
-    name: test on ${{ matrix.machine }}
-    runs-on: ${{ matrix.machine }}
-    timeout-minutes: 100
-    strategy:
-      fail-fast: false
-      matrix:
-        machine: ${{ fromJSON(inputs.machine == 'arm' && '["macos-26"]' || inputs.machine == 'intel' && '["macos-26-intel"]' || '["macos-26","macos-26-intel"]') }}
+  app:
+    name: get the app ready
+    runs-on: macos-26
+    timeout-minutes: 80
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.machine }}
+      group: impact-parts-app
       cancel-in-progress: true
     defaults:
       run:
         shell: bash
     env:
-      BRANCH: ${{ matrix.machine == 'macos-26-intel' && 'test-results-intel' || 'test-results-arm' }}
-      IMPACT_TEST_HEIGHT: ${{ (inputs.height == '1080' || inputs.height == '720' || inputs.height == '480') && inputs.height || '' }}
-
+      BRANCH: test-results-app
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
     steps:
+      - name: Pick the parts
+        id: plan
+        env:
+          PARTS: ${{ inputs.parts || 'all' }}
+        run: |
+          set -euo pipefail
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, os
+          every = ["core", "looks", "extras", "link"]
+          wanted = [p.strip() for p in os.environ["PARTS"].split(",") if p.strip()]
+          parts = []
+          for part in wanted:
+              parts += every if part == "all" else [part]
+          parts = list(dict.fromkeys(parts))
+          unknown = [p for p in parts if p not in every + ["full"]]
+          if unknown or not parts:
+              raise SystemExit(f"There is no part {unknown}")
+          print("parts=" + json.dumps(parts))
+          EOF
+
       - name: Get our files
         uses: actions/checkout@v7
         with:
@@ -94,6 +112,7 @@ jobs:
         id: app
         uses: actions/cache/restore@v6
         with:
+          lookup-only: true
           path: simapp
           key: simapp-${{ runner.arch }}-${{ env.XCODE }}-${{ hashFiles('ours/**/*.patch', 'ours/files/**/*.swift', 'ours/test/build.sh', 'ours/test/simulator_fixes.py') }}
 
@@ -186,6 +205,73 @@ jobs:
           path: simapp
           key: ${{ steps.app.outputs.cache-primary-key }}
 
+      - name: Put the results on their branch
+        if: failure() && steps.ready.outcome != 'skipped'
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          bash ours/test/push.sh "$RUNNER_TEMP/results" "$BRANCH"
+          cat "$RUNNER_TEMP/results/status.txt" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+  part:
+    name: test ${{ matrix.part }}
+    needs: app
+    runs-on: macos-26
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.app.outputs.parts) }}
+    concurrency:
+      group: impact-parts-${{ matrix.part }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        shell: bash
+    env:
+      BRANCH: test-results-${{ matrix.part }}
+      IMPACT_PART: ${{ matrix.part }}
+      IMPACT_TEST_HEIGHT: ${{ (inputs.height == '1080' || inputs.height == '720' || inputs.height == '480') && inputs.height || '' }}
+    steps:
+      - name: Get our files
+        uses: actions/checkout@v7
+        with:
+          path: ours
+          persist-credentials: false
+
+      - name: Get ready
+        id: ready
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/results/logs" "$RUNNER_TEMP/work"
+          echo "RESULTS=$RUNNER_TEMP/results" >> "$GITHUB_ENV"
+          app="/Applications/Xcode_$XCODE.app"
+          if [ ! -d "$app" ]; then
+            app=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+            echo "::warning::Xcode $XCODE is not on this machine any more, using $app"
+          fi
+          echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$app/Contents/Developer"
+          {
+            xcodebuild -version
+            sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+            df -h / | tail -1
+            xcrun simctl list runtimes
+            xcrun simctl list devices available | grep -E 'iPad|--' || true
+          } 2>&1 | tee "$RUNNER_TEMP/results/logs/machine.txt"
+
+      - name: Get the built app of an earlier run
+        id: app
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          path: simapp
+          key: simapp-${{ runner.arch }}-${{ env.XCODE }}-${{ hashFiles('ours/**/*.patch', 'ours/files/**/*.swift', 'ours/test/build.sh', 'ours/test/simulator_fixes.py') }}
+
       - name: Look inside the app
         id: inside
         run: |
@@ -196,7 +282,7 @@ jobs:
           pages=ours/files/Moblin/Impact/ImpactWeb.bundle
           [ -d "$pages" ] && cp "$pages"/* simapp/Moblin.app/ImpactWeb.bundle/
           { echo; echo "Tested with these web pages:"; ls -l simapp/Moblin.app/ImpactWeb.bundle; } >> "$RESULTS/build/what-is-inside.txt"
-          if [ "${{ steps.app.outputs.cache-hit }}" = true ]; then echo "The app was built in an earlier run, same code" > "$RESULTS/build/result.txt"; fi
+          echo "Part $IMPACT_PART" > "$RESULTS/build/result.txt"
           cat "$RESULTS/build/what-is-inside.txt"
 
       - name: Get ffmpeg and the picture tools
