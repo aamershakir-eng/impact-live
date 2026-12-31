@@ -37,10 +37,10 @@ index a37c814873fbbb80a0368eb357e975fa3be80247..0ca14370dc9b86bceddf83afeb7b2793
  				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 diff --git a/Moblin/Impact/ImpactClipSave.swift b/Moblin/Impact/ImpactClipSave.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..e0689993d22fd1e58af613884a71341ab0ae5ff0
+index 0000000000000000000000000000000000000000..f5616722aac7b75a3d3765b30d12d9ed5434364c
 --- /dev/null
 +++ b/Moblin/Impact/ImpactClipSave.swift
-@@ -0,0 +1,356 @@
+@@ -0,0 +1,370 @@
 +@preconcurrency import AVFoundation
 +import Photos
 +
@@ -54,6 +54,10 @@ index 0000000000000000000000000000000000000000..e0689993d22fd1e58af613884a71341a
 +private let undoTime = 20.0
 +private let recordingTimeout = 15.0
 +private let minimumFreeBytes: UInt64 = 1_000_000_000
++/// Photos can be busy for a moment. After the last try the clip waits until the app is opened again.
++private let maximumPhotosTries = 3
++private let photosRetryTime = 20.0
++private let maximumLeftOverAge = 3.0 * 24 * 3600
 +private let impactClipSaveQueue = DispatchQueue(label: "com.eerimoq.impact-clip-save", qos: .utility)
 +
 +private struct ImpactSavedClip {
@@ -152,7 +156,9 @@ index 0000000000000000000000000000000000000000..e0689993d22fd1e58af613884a71341a
 +        if let error {
 +            logger.info("impact-clip-save: Photos did not take the clip: \(error)")
 +        }
-+        url.remove()
++        if isSaved {
++            url.remove()
++        }
 +        DispatchQueue.main.async {
 +            completion(isSaved)
 +        }
@@ -319,13 +325,17 @@ index 0000000000000000000000000000000000000000..e0689993d22fd1e58af613884a71341a
 +        add(url: url(id: job.mark.id), name: impactCleanFileName(name), date: job.date)
 +    }
 +
-+    private func add(url: URL, name: String, date: Date) {
++    private func add(url: URL, name: String, date: Date, number: Int = 1) {
 +        impactAddToPhotos(url: url, name: name, date: date) { isSaved in
 +            self.isFailed = !isSaved
 +            if isSaved {
 +                self.latestName = name
 +                self.countSaved()
 +                logger.info("impact-clip-save: \(name) is in Photos")
++            } else if number < maximumPhotosTries {
++                DispatchQueue.main.asyncAfter(deadline: .now() + photosRetryTime) {
++                    self.add(url: url, name: name, date: date, number: number + 1)
++                }
 +            }
 +            self.refresh()
 +        }
@@ -342,6 +352,10 @@ index 0000000000000000000000000000000000000000..e0689993d22fd1e58af613884a71341a
 +            }
 +            let values = try? url.resourceValues(forKeys: [.contentModificationDateKey])
 +            let date = values?.contentModificationDate ?? Date()
++            guard date.timeIntervalSinceNow > -maximumLeftOverAge else {
++                url.remove()
++                continue
++            }
 +            add(url: url, name: "Clip \(impactFileTime(date: date, hasSeconds: true))", date: date)
 +        }
 +    }
@@ -689,10 +703,10 @@ index 0000000000000000000000000000000000000000..ed72fe222a23da98bdcd259b8bba83be
 +}
 diff --git a/Moblin/Impact/ImpactCopy.swift b/Moblin/Impact/ImpactCopy.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..ffb9da826fb2acd7ecdf50606ee04b7673c37be7
+index 0000000000000000000000000000000000000000..0942a0b5f9489dc5cdbcc98c74e268fd39bc6824
 --- /dev/null
 +++ b/Moblin/Impact/ImpactCopy.swift
-@@ -0,0 +1,127 @@
+@@ -0,0 +1,143 @@
 +import Foundation
 +
 +private let enabledKey = "impactCopy"
@@ -717,6 +731,7 @@ index 0000000000000000000000000000000000000000..ffb9da826fb2acd7ecdf50606ee04b76
 +    private var numberOfFileFailures = 0
 +    private var freeBytes = getAvailableDiskSpace() ?? 0
 +    private var ticks = 0
++    private var cleanTick = 5
 +
 +    /// Nil when nothing of ours is recorded. If the recorder starts over in a match, the rest is a file of its own.
 +    func fileName() -> String? {
@@ -749,6 +764,7 @@ index 0000000000000000000000000000000000000000..ffb9da826fb2acd7ecdf50606ee04b76
 +        var values = URLResourceValues()
 +        values.isExcludedFromBackup = true
 +        try? directory.setResourceValues(values)
++        removeEmptyFiles()
 +        name = impactCleanFileName([impactFileTime(date: Date()), match].filter { !$0.isEmpty }
 +            .joined(separator: " - "))
 +        numberOfFileFailures = impactNumberOfRecordingFileFailures.value
@@ -770,6 +786,7 @@ index 0000000000000000000000000000000000000000..ffb9da826fb2acd7ecdf50606ee04b76
 +        }
 +        model.stopRecording()
 +        isRunning = false
++        cleanTick = ticks + 5
 +        freeBytes = getAvailableDiskSpace() ?? 0
 +        logger.info("impact-copy: Stopped")
 +    }
@@ -781,6 +798,9 @@ index 0000000000000000000000000000000000000000..ffb9da826fb2acd7ecdf50606ee04b76
 +            freeBytes = getAvailableDiskSpace() ?? 0
 +        }
 +        guard isRunning else {
++            if ticks == cleanTick {
++                removeEmptyFiles()
++            }
 +            return
 +        }
 +        if !model.isLive {
@@ -803,12 +823,22 @@ index 0000000000000000000000000000000000000000..ffb9da826fb2acd7ecdf50606ee04b76
 +        return ["on": isEnabled, "rec": isRunning, "left": minutesLeft(model: model), "err": problem]
 +    }
 +
-+    /// Name and size of every file, for the test.
++    /// Name and size of every file.
 +    func files() -> [[String: Any]] {
 +        let directory = impactCopyDirectory()
 +        let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
 +        return names.filter { $0.hasSuffix(".mp4") }.sorted().map { name in
 +            ["name": name, "bytes": Int(directory.appending(component: name).fileSize)]
++        }
++    }
++
++    /// Left behind when the recorder had to start over before anything came. Never while a file is being made.
++    private func removeEmptyFiles() {
++        let directory = impactCopyDirectory()
++        for file in files() where file["bytes"] as? Int == 0 {
++            if let name = file["name"] as? String {
++                directory.appending(component: name).remove()
++            }
 +        }
 +    }
 +
@@ -1046,10 +1076,10 @@ index 0000000000000000000000000000000000000000..aabc6a9dc28bfdcdd79da75ea4f891a0
 +}
 diff --git a/Moblin/Impact/ImpactEvents.swift b/Moblin/Impact/ImpactEvents.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..65c2288a62ab5199e3553691240278f434ce1a7d
+index 0000000000000000000000000000000000000000..71f81317cf7411ef2884ab937720901ef8ad1405
 --- /dev/null
 +++ b/Moblin/Impact/ImpactEvents.swift
-@@ -0,0 +1,309 @@
+@@ -0,0 +1,310 @@
 +import Foundation
 +
 +private let maximumStreams = 20
@@ -1151,8 +1181,9 @@ index 0000000000000000000000000000000000000000..65c2288a62ab5199e3553691240278f4
 +        isRunning = false
 +    }
 +
-+    func timeout(isOn: Bool, team: Int) {
-+        append(what: isOn ? "Time-out" : "Time-out ends", team: teams.indices.contains(team) ? teams[team] : "")
++    func timeout(isOn: Bool, team: Int, isTechnical: Bool) {
++        let name = isTechnical ? "Technical time-out" : "Time-out"
++        append(what: isOn ? name : "\(name) ends", team: teams.indices.contains(team) ? teams[team] : "")
 +    }
 +
 +    /// Nil when the pick is for a point that viewers have not seen yet.
@@ -1680,13 +1711,19 @@ index 0000000000000000000000000000000000000000..5f0f11742801f9bf92b5fc4d5d0d2209
 +}
 diff --git a/Moblin/Impact/ImpactFrameClock.swift b/Moblin/Impact/ImpactFrameClock.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..6b7fae8f19e2d19bca2e953dcb74860643a37712
+index 0000000000000000000000000000000000000000..18eca8a83a508695aa24f6e19e4ac41016f6dd9b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactFrameClock.swift
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,80 @@
 +import Foundation
 +
 +let impactCameraFrames = ImpactFrameClock()
++/// How smooth the picture is, since the app started: left out because the iPad was late, and shown twice because the
++/// GoPro was late.
++let impactSkippedPictures = Atomic<Int>(0)
++let impactRepeatedPictures = Atomic<Int>(0)
++/// The stream shows a picture 2 seconds after it came, so viewers first see that nothing comes when this is over 2.
++private let goneForViewersTime = Duration.seconds(5)
 +#if targetEnvironment(simulator)
 +/// Only to show in the automatic test that the old way got stuck.
 +let impactIsOldStart = ProcessInfo.processInfo.environment["IMPACT_TEST_OLD_START"] == "1"
@@ -1732,6 +1769,18 @@ index 0000000000000000000000000000000000000000..6b7fae8f19e2d19bca2e953dcb748606
 +        return ContinuousClock.now - latest < .seconds(3)
 +    }
 +
++    /// A short hole in the Wi-Fi is hardly seen. The board would hide more than the hole does.
++    func isGoneForViewers() -> Bool {
++        lock.lock()
++        defer {
++            lock.unlock()
++        }
++        guard let latest else {
++            return true
++        }
++        return ContinuousClock.now - latest > goneForViewersTime
++    }
++
 +    func isSteady() -> Bool {
 +        guard isArriving() else {
 +            return false
@@ -1748,18 +1797,22 @@ index 0000000000000000000000000000000000000000..6b7fae8f19e2d19bca2e953dcb748606
 +}
 diff --git a/Moblin/Impact/ImpactInternetCheck.swift b/Moblin/Impact/ImpactInternetCheck.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..0c79b777d06ee536374be532b16e6f9cd63d4b39
+index 0000000000000000000000000000000000000000..2f6db74102f313c9b9ad832bf9fbceadc611b612
 --- /dev/null
 +++ b/Moblin/Impact/ImpactInternetCheck.swift
-@@ -0,0 +1,292 @@
+@@ -0,0 +1,253 @@
 +import Foundation
 +
 +private let uploadUrl = URL(string: "https://speed.cloudflare.com/__up")!
 +private let uploadTime = 8.0
++private let noAnswerTime = 12.0
++/// Small pieces on slow internet, big ones on fast. Only what the other side has answered counts, because the iPad
++/// itself takes a whole megabyte at once and sends it later.
++private let smallestPiece = 16000
++private let biggestPiece = 1_000_000
++private let quickPieceTime = 0.8
 +/// The first moments only fill the queues on the way.
 +private let warmUpTime = 1.5
-+private let noAnswerTime = 12.0
-+private let bodySize = 1_000_000
 +private let maximumBytes = 15_000_000
 +private let numberOfUploads = 3
 +
@@ -1773,46 +1826,6 @@ index 0000000000000000000000000000000000000000..0c79b777d06ee536374be532b16e6f9c
 +        .r720
 +    } else {
 +        .r1080
-+    }
-+}
-+
-+private enum ImpactUploadEnd {
-+    case done
-+    case failed(unsentBytes: Int)
-+    case refused
-+}
-+
-+/// Counts what really goes out.
-+private final class ImpactUploadCounter: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
-+    private let sentBytes: Atomic<Int64> = .init(0)
-+    private let onEnd: @Sendable (ImpactUploadEnd) -> Void
-+
-+    init(onEnd: @escaping @Sendable (ImpactUploadEnd) -> Void) {
-+        self.onEnd = onEnd
-+    }
-+
-+    func total() -> Int64 {
-+        sentBytes.value
-+    }
-+
-+    func urlSession(
-+        _: URLSession,
-+        task _: URLSessionTask,
-+        didSendBodyData bytesSent: Int64,
-+        totalBytesSent _: Int64,
-+        totalBytesExpectedToSend _: Int64
-+    ) {
-+        sentBytes.mutate { $0 += bytesSent }
-+    }
-+
-+    func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
-+        if error != nil {
-+            onEnd(.failed(unsentBytes: max(bodySize - Int(task.countOfBytesSent), 0)))
-+        } else if let response = task.response as? HTTPURLResponse, response.statusCode < 400 {
-+            onEnd(.done)
-+        } else {
-+            onEnd(.refused)
-+        }
 +    }
 +}
 +
@@ -1842,15 +1855,16 @@ index 0000000000000000000000000000000000000000..0c79b777d06ee536374be532b16e6f9c
 +    private var isHalved = false
 +    private var onPicture: (@MainActor (ImpactPicture) -> Void)?
 +    private var session: URLSession?
-+    private var counter: ImpactUploadCounter?
 +    private var body = Data()
++    private var pieceSize = smallestPiece
 +    private var plannedBytes = 0
 +    private var runningUploads = 0
-+    private var latestBytes: Int64 = 0
-+    private var latestByteTime = ContinuousClock.now
-+    private var firstByteTime: ContinuousClock.Instant?
-+    private var warmTime: ContinuousClock.Instant?
-+    private var warmBytes: Int64 = 0
++    private var startTime = ContinuousClock.now
++    private var latestAnswerTime = ContinuousClock.now
++    /// The measuring starts with an answer and ends with one.
++    private var measureTime: ContinuousClock.Instant?
++    private var measuredBytes = 0
++    private var isWarm = false
 +    private let timer = MainTimer()
 +
 +    /// isHalved: the same upload has to carry the stream twice.
@@ -1862,34 +1876,25 @@ index 0000000000000000000000000000000000000000..0c79b777d06ee536374be532b16e6f9c
 +        self.onPicture = onPicture
 +        state = .run
 +        number += 1
-+        let number = number
-+        let counter = ImpactUploadCounter(onEnd: { [weak self] end in
-+            guard let self else {
-+                return
-+            }
-+            DispatchQueue.main.async {
-+                self.uploadEnded(end, number: number)
-+            }
-+        })
-+        self.counter = counter
 +        let configuration = URLSessionConfiguration.ephemeral
 +        configuration.httpShouldSetCookies = false
 +        configuration.httpMaximumConnectionsPerHost = numberOfUploads
 +        configuration.timeoutIntervalForRequest = 20
-+        session = URLSession(configuration: configuration, delegate: counter, delegateQueue: nil)
-+        body = Data(count: bodySize)
++        session = URLSession(configuration: configuration)
++        body = Data(count: biggestPiece)
 +        body.withUnsafeMutableBytes { buffer in
 +            if let address = buffer.baseAddress {
 +                arc4random_buf(address, buffer.count)
 +            }
 +        }
++        pieceSize = smallestPiece
 +        plannedBytes = 0
 +        runningUploads = 0
-+        latestBytes = 0
-+        latestByteTime = .now
-+        firstByteTime = nil
-+        warmTime = nil
-+        warmBytes = 0
++        startTime = .now
++        latestAnswerTime = startTime
++        measureTime = nil
++        measuredBytes = 0
++        isWarm = false
 +        for _ in 0 ..< numberOfUploads {
 +            upload()
 +        }
@@ -1941,82 +1946,88 @@ index 0000000000000000000000000000000000000000..0c79b777d06ee536374be532b16e6f9c
 +    }
 +
 +    private func upload() {
-+        guard state == .run, let session, plannedBytes + bodySize <= maximumBytes else {
++        guard state == .run, let session, plannedBytes + pieceSize <= maximumBytes else {
 +            return
 +        }
-+        plannedBytes += bodySize
++        let size = pieceSize
++        let number = number
++        let sendTime = ContinuousClock.now
++        plannedBytes += size
 +        runningUploads += 1
 +        var request = URLRequest(url: url())
 +        request.httpMethod = "POST"
 +        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
 +        request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
-+        session.uploadTask(with: request, from: body).resume()
++        let task = session.uploadTask(with: request, from: body.prefix(size)) { @Sendable [weak self] _, response, error in
++            let statusCode = (response as? HTTPURLResponse)?.statusCode
++            let isAnswered = error == nil
++            DispatchQueue.main.async {
++                self?.uploadEnded(size: size,
++                                  sendTime: sendTime,
++                                  statusCode: isAnswered ? statusCode : nil,
++                                  number: number)
++            }
++        }
++        task.resume()
 +    }
 +
-+    private func uploadEnded(_ end: ImpactUploadEnd, number: Int) {
++    private func uploadEnded(size: Int, sendTime: ContinuousClock.Instant, statusCode: Int?, number: Int) {
 +        guard number == self.number, state == .run else {
 +            return
 +        }
 +        runningUploads -= 1
-+        switch end {
-+        case .done:
-+            upload()
-+            if runningUploads == 0 {
-+                // Everything went out before the time was up. Very fast internet.
-+                update()
-+                finish(at: latestByteTime)
-+            }
-+        case let .failed(unsentBytes):
-+            plannedBytes -= unsentBytes
++        guard let statusCode else {
++            plannedBytes -= size
 +            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
 +                if number == self.number {
 +                    self.upload()
 +                }
 +            }
-+        case .refused:
++            return
++        }
++        guard statusCode < 400 else {
 +            logger.info("impact: Internet check refused")
 +            fail()
++            return
++        }
++        let now = ContinuousClock.now
++        latestAnswerTime = now
++        if measureTime == nil || (!isWarm && startTime.duration(to: now).seconds >= warmUpTime) {
++            isWarm = startTime.duration(to: now).seconds >= warmUpTime
++            measureTime = now
++            measuredBytes = 0
++        } else {
++            measuredBytes += size
++        }
++        if sendTime.duration(to: now).seconds < quickPieceTime {
++            pieceSize = min(max(pieceSize, size * 2), biggestPiece)
++        }
++        upload()
++        if runningUploads == 0 {
++            // Everything went out before the time was up. Very fast internet.
++            finish()
 +        }
 +    }
 +
 +    private func update() {
-+        guard state == .run, let counter else {
++        guard state == .run else {
 +            return
 +        }
 +        let now = ContinuousClock.now
-+        let bytes = counter.total()
-+        if bytes > latestBytes {
-+            latestBytes = bytes
-+            latestByteTime = now
-+            firstByteTime = firstByteTime ?? now
-+        } else if latestByteTime.duration(to: now).seconds > noAnswerTime {
++        if latestAnswerTime.duration(to: now).seconds > noAnswerTime {
 +            fail()
-+            return
-+        }
-+        guard let firstByteTime else {
-+            return
-+        }
-+        let elapsed = firstByteTime.duration(to: now).seconds
-+        if warmTime == nil, elapsed >= warmUpTime {
-+            warmTime = now
-+            warmBytes = bytes
-+        }
-+        if elapsed >= uploadTime, bytes > warmBytes {
-+            finish(at: now)
++        } else if startTime.duration(to: now).seconds >= uploadTime, measuredBytes > 0 {
++            finish()
 +        }
 +    }
 +
-+    private func finish(at time: ContinuousClock.Instant) {
-+        guard state == .run, let firstByteTime else {
++    private func finish() {
++        guard state == .run, let measureTime, measuredBytes > 0 else {
++            fail()
 +            return
 +        }
-+        var bytes = latestBytes
-+        var seconds = firstByteTime.duration(to: time).seconds
-+        if let warmTime, warmTime.duration(to: time) > .milliseconds(500) {
-+            bytes -= warmBytes
-+            seconds = warmTime.duration(to: time).seconds
-+        }
-+        let mbps = Double(bytes) * 8 / max(seconds, 0.25) / 1_000_000
++        let seconds = measureTime.duration(to: latestAnswerTime).seconds
++        let mbps = Double(measuredBytes) * 8 / max(seconds, 0.25) / 1_000_000
 +        let mbpsForPicture = isHalved ? mbps / 2 : mbps
 +        let picture = impactPictureForUpload(mbps: mbpsForPicture)
 +        result = Result(mbps: (mbps * 100).rounded() / 100, picture: picture, isLow: mbpsForPicture < lowMbps)
@@ -2039,7 +2050,6 @@ index 0000000000000000000000000000000000000000..0c79b777d06ee536374be532b16e6f9c
 +        timer.stop()
 +        session?.invalidateAndCancel()
 +        session = nil
-+        counter = nil
 +        onPicture = nil
 +        body = Data()
 +    }
@@ -2999,10 +3009,10 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +}
 diff --git a/Moblin/Impact/ImpactPicture.swift b/Moblin/Impact/ImpactPicture.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..56558eacef764940ea06de987da9927280cafa56
+index 0000000000000000000000000000000000000000..25c8aec94631033f0ce5a03d9318a10ec7aa283d
 --- /dev/null
 +++ b/Moblin/Impact/ImpactPicture.swift
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,133 @@
 +import Foundation
 +
 +private let pictureKey = "impactPicture"
@@ -3051,7 +3061,7 @@ index 0000000000000000000000000000000000000000..56558eacef764940ea06de987da99272
 +    func streamBitrate() -> UInt32 {
 +        switch self {
 +        case .r480:
-+            900_000
++            1_200_000
 +        case .r720:
 +            3_000_000
 +        case .r1080:
@@ -3087,8 +3097,9 @@ index 0000000000000000000000000000000000000000..56558eacef764940ea06de987da99272
 +        self == .r1080 ? 6_000_000 : 4_000_000
 +    }
 +
++    /// The smallest one until he picks one, or the internet check does. It is the safe one on weak internet.
 +    static func load() -> ImpactPicture {
-+        UserDefaults.standard.string(forKey: pictureKey).flatMap { ImpactPicture(rawValue: $0) } ?? .r720
++        UserDefaults.standard.string(forKey: pictureKey).flatMap { ImpactPicture(rawValue: $0) } ?? .r480
 +    }
 +
 +    func store() {
@@ -3163,7 +3174,7 @@ index 0000000000000000000000000000000000000000..5bd2f91e5d5cd60d5a30fb9f205ab347
 +}
 diff --git a/Moblin/Impact/ImpactReel.swift b/Moblin/Impact/ImpactReel.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f485733bcd58acb02ae79090528a233123c5cfb0
+index 0000000000000000000000000000000000000000..a2750c7c1da9815079edd805ca0c7823166f3bfb
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReel.swift
 @@ -0,0 +1,551 @@
@@ -3177,7 +3188,7 @@ index 0000000000000000000000000000000000000000..f485733bcd58acb02ae79090528a2331
 +private let newestFirstSeconds = 45.0
 +private let saveTimeout = 8.0
 +private let pendingSavesTimeout = 2.5
-+private let firstPictureTimeout = 10.0
++private let firstPictureTimeout = 20.0
 +private let impactReelQueue = DispatchQueue(label: "com.eerimoq.impact-reel", qos: .userInitiated)
 +
 +enum ImpactReelState: Equatable {
@@ -3720,7 +3731,7 @@ index 0000000000000000000000000000000000000000..f485733bcd58acb02ae79090528a2331
 +}
 diff --git a/Moblin/Impact/ImpactReelEffect.swift b/Moblin/Impact/ImpactReelEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..a7d2337cc1df31690661b818a4b2e83ff9b6f3af
+index 0000000000000000000000000000000000000000..4d17ca1384a5cefbf18b474b5c8e9e4ab6e8cc31
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReelEffect.swift
 @@ -0,0 +1,457 @@
@@ -3730,7 +3741,7 @@ index 0000000000000000000000000000000000000000..a7d2337cc1df31690661b818a4b2e83f
 +
 +private let clipPictureTimeout = 4.0
 +/// With one clip there is nothing to go on to, so wait longer for it before the first picture.
-+private let onlyClipPictureTimeout = 9.0
++private let firstClipPictureTimeout = 9.0
 +private let stingersTimeout = 2.0
 +private let minimumClipTime = 1.5
 +private let prepareNextTime = 2.0
@@ -4107,7 +4118,7 @@ index 0000000000000000000000000000000000000000..a7d2337cc1df31690661b818a4b2e83f
 +            return .failed
 +        }
 +        let state = player.getState()
-+        let timeout = phase == .preparing && items.count == 1 ? onlyClipPictureTimeout : clipPictureTimeout
++        let timeout = phase == .preparing ? firstClipPictureTimeout : clipPictureTimeout
 +        if case .waiting = state, now - max(player.createdTime, waitingSince) > timeout {
 +            return .failed
 +        }
@@ -5145,10 +5156,10 @@ index 0000000000000000000000000000000000000000..4f3095893b01a8f10eb0763a313c73cb
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..74d8dbe071eeb5bc6c0577e0d27e0494c9f71e2d
+index 0000000000000000000000000000000000000000..f03bcd887d8ae0f6ae34f65bdefdea21bd078af1
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1658 @@
+@@ -0,0 +1,1661 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -6083,7 +6094,7 @@ index 0000000000000000000000000000000000000000..74d8dbe071eeb5bc6c0577e0d27e0494
 +    private func updateAway() {
 +        if model?.isLive == true, screen == "court" {
 +            // Replays need no camera. Viewers keep watching them.
-+            let isGone = isCameraStopped || !impactCameraFrames.isArriving()
++            let isGone = isCameraStopped || impactCameraFrames.isGoneForViewers()
 +            if !isAway, isGone, !isReplayOnStream {
 +                isAway = true
 +                sendToOverlay(["t": "screen", "v": "away"])
@@ -6113,8 +6124,9 @@ index 0000000000000000000000000000000000000000..74d8dbe071eeb5bc6c0577e0d27e0494
 +        guard model.isStreamConnected(), !isUploadStuck(model: model) else {
 +            return "lost"
 +        }
-+        // Every connection starts at 1 Mbps and climbs slowly, so 1080p needs about 16 seconds for half.
-+        if let bitsPerSecond = model.bitrate.bitsPerSecond, bitsPerSecond < Int64(model.stream.bitrate / 2),
++        // Every connection starts low and climbs, so 1080p needs about 12 seconds for half. 480p is good with less.
++        let goodPart: UInt32 = model.stream.bitrate <= 1_500_000 ? 3 : 2
++        if let bitsPerSecond = model.bitrate.bitsPerSecond, bitsPerSecond < Int64(model.stream.bitrate / goodPart),
 +           model.streamStartTime.map({ $0.duration(to: .now) > .seconds(20) }) ?? true
 +        {
 +            return "weak"
@@ -6638,7 +6650,9 @@ index 0000000000000000000000000000000000000000..74d8dbe071eeb5bc6c0577e0d27e0494
 +        case "feedNow":
 +            loadFeedNow()
 +        case "timeout":
-+            events.timeout(isOn: message["on"] as? Bool ?? true, team: message["team"] as? Int ?? -1)
++            events.timeout(isOn: message["on"] as? Bool ?? true,
++                           team: message["team"] as? Int ?? -1,
++                           isTechnical: message["tech"] as? Bool ?? false)
 +            link.timeoutChanged(isOn: message["on"] as? Bool ?? true)
 +        case "duck":
 +            ImpactSoundInjector.shared.setDuck(on: message["on"] as? Bool ?? true)
@@ -6809,10 +6823,10 @@ index 0000000000000000000000000000000000000000..74d8dbe071eeb5bc6c0577e0d27e0494
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..97aa12444615b5fe55c2759ac13022f746c5715d
+index 0000000000000000000000000000000000000000..4d6d7e51a236a39e1495e82b0857e2472f3ed1e0
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,810 @@
+@@ -0,0 +1,812 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import CoreBluetooth
@@ -7592,6 +7606,8 @@ index 0000000000000000000000000000000000000000..97aa12444615b5fe55c2759ac13022f7
 +        values["testMicBuffers"] = ImpactSimulatorMicrophone.shared.numberOfBuffers
 +        values["sounds"] = sounds
 +        values["fps"] = model.currentFps ?? 0
++        values["skippedPictures"] = impactSkippedPictures.value
++        values["repeatedPictures"] = impactRepeatedPictures.value
 +        values["failedEncodings"] = numberOfFailedEncodings
 +        values["resolution"] = model.stream.resolution.rawValue
 +        values["clipSave"] = clipSaveValues()
@@ -8071,6 +8087,166 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +    private func impactSoundUrl(k: Int) -> URL {
 +        createAndGetDirectory(root: .applicationSupportDirectory, name: "Impact", "sounds")
 +            .appending(component: "\(k).wav")
++    }
++}
+diff --git a/Moblin/Impact/ImpactUploadControl.swift b/Moblin/Impact/ImpactUploadControl.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3bfdee7effdd1d37c19cf8c4652cab4ade6ebc8
+--- /dev/null
++++ b/Moblin/Impact/ImpactUploadControl.swift
+@@ -0,0 +1,154 @@
++import Foundation
++
++/// The upload at the court is often under 1 Mbps. Never lower than this, or nothing can be seen.
++private let minimumBitrate = 150_000.0
++/// Pictures that wait longer than this in line say that the upload is weaker than the stream.
++private let maximumWait = 0.7
++/// The line is short enough to try a better picture.
++private let shortWait = 0.35
++/// The part of the upload that is used. The rest empties the line and carries what TCP adds.
++private let share = 0.87
++/// Quick up to what the upload carried the latest time, then slowly beyond it.
++private let carefulTime = 15.0
++/// The step up at a tick when nothing says that the upload is weak. 125 kbps a second.
++private let smallestStep = 25000.0
++/// On a weak upload the first answer takes seconds. A server that is silent for longer never answers.
++private let silentTime = 6.0
++
++/// Picks the video bitrate for RTMP. Moblin's own way for SRT takes at least 250 kbps away five times a second while
++/// the line is long, and goes on until the next answer of the server. Under 1.5 Mbps that ends at the very bottom each
++/// time, and the picture is a blur most of the time. This one goes right to what the server says that it gets.
++class ImpactUploadControl: AdaptiveBitrate {
++    private var targetBitrate: Double
++    private var currentBitrate: Double
++    private var latestAnswerTime: ContinuousClock.Instant?
++    private var latestWait = 0.0
++    private var latestDecreaseTime: ContinuousClock.Instant?
++    private var latestWeakTime: ContinuousClock.Instant?
++    /// What the upload carried when it was full, with the sound.
++    private var knownUpload: Double?
++    /// The way to the server and back without a line. The older half is forgotten after a minute.
++    private var shortestRttMs: (Double, Double) = (.infinity, .infinity)
++    private var shortestRttTime = ContinuousClock.now
++    private let startTime = ContinuousClock.now
++
++    /// Low for a small picture, as that is picked for weak internet. It climbs within seconds.
++    static func startBitrate(targetBitrate: UInt32) -> UInt32 {
++        if targetBitrate <= 1_500_000 {
++            min(targetBitrate, 500_000)
++        } else if targetBitrate <= 3_000_000 {
++            800_000
++        } else {
++            1_000_000
++        }
++    }
++
++    init(targetBitrate: UInt32, startBitrate: UInt32, delegate: any AdaptiveBitrateDelegate) {
++        self.targetBitrate = Double(targetBitrate)
++        currentBitrate = Double(startBitrate)
++        super.init(delegate: delegate)
++    }
++
++    override func setTargetBitrate(bitrate: UInt32) {
++        targetBitrate = Double(bitrate)
++        currentBitrate = min(currentBitrate, targetBitrate)
++    }
++
++    override func getCurrentBitrate() -> UInt32 {
++        UInt32(currentBitrate)
++    }
++
++    override func getCurrentMaximumBitrateInKbps() -> Int64 {
++        Int64((knownUpload ?? targetBitrate) / 1000)
++    }
++
++    /// To be called every 200 ms while the server takes the stream.
++    func update(upload: RtmpUpload, audioBitrate: Double) {
++        let previousBitrate = getCurrentBitrate()
++        if upload.isAnswering, let answerTime = upload.answerTime {
++            updateWithAnswers(upload, answerTime, audioBitrate)
++        } else {
++            updateWithoutAnswers(upload, audioBitrate)
++        }
++        let bitrate = getCurrentBitrate()
++        if bitrate != previousBitrate {
++            delegate?.adaptiveBitrateSetVideoStreamBitrate(bitrate: bitrate)
++        }
++    }
++
++    private func updateWithAnswers(_ upload: RtmpUpload,
++                                   _ answerTime: ContinuousClock.Instant,
++                                   _ audioBitrate: Double)
++    {
++        let isNew = answerTime != latestAnswerTime
++        if isNew {
++            latestAnswerTime = answerTime
++            updateLatestWait(rttMs: upload.rttMs)
++        }
++        let uploadBitrate = max(upload.arrivedBitrate ?? currentBitrate + audioBitrate, 100_000)
++        // The server only answers now and then, so some bytes are always without an answer.
++        let overdueBytes = max(upload.bytesInFlight - 1.2 * upload.answerStep, 0)
++        let overdueWait = overdueBytes * 8 / uploadBitrate
++        // An old answer says nothing new, and must not lower the picture again and again.
++        let wait = max(isNew ? latestWait : 0, overdueWait)
++        if wait > maximumWait {
++            var bitrate = 0.7 * (currentBitrate + audioBitrate)
++            if upload.arrivedBitrate != nil {
++                bitrate = share * uploadBitrate
++                if wait > 2 * maximumWait {
++                    // Room to empty the line in about three seconds.
++                    bitrate -= max(upload.bytesInFlight - upload.answerStep / 2, 0) * 8 / 3
++                }
++                knownUpload = uploadBitrate
++            }
++            decrease(bitrate - audioBitrate, wait)
++        } else if max(latestWait, overdueWait) < shortWait, answerTime.duration(to: .now).seconds < 2 {
++            increase(audioBitrate)
++        }
++    }
++
++    /// Only what still waits in the iPad is known.
++    private func updateWithoutAnswers(_ upload: RtmpUpload, _ audioBitrate: Double) {
++        let wait = upload.unsentBytes * 8 / (currentBitrate + audioBitrate)
++        if wait > maximumWait {
++            decrease(0.7 * currentBitrate, wait)
++        } else if wait < shortWait, startTime.duration(to: .now).seconds > silentTime {
++            increase(audioBitrate)
++        }
++    }
++
++    private func updateLatestWait(rttMs: Double) {
++        guard rttMs > 0 else {
++            return
++        }
++        if shortestRttTime.duration(to: .now).seconds > 60 {
++            shortestRttMs = (shortestRttMs.1, .infinity)
++            shortestRttTime = .now
++        }
++        shortestRttMs.1 = min(shortestRttMs.1, rttMs)
++        latestWait = (rttMs - min(shortestRttMs.0, shortestRttMs.1)) / 1000
++    }
++
++    private func decrease(_ bitrate: Double, _ wait: Double) {
++        latestWeakTime = .now
++        if let latestDecreaseTime, latestDecreaseTime.duration(to: .now).seconds < 1 {
++            return
++        }
++        latestDecreaseTime = .now
++        currentBitrate = min(max(min(0.95 * currentBitrate, bitrate), minimumBitrate), targetBitrate)
++        logAdaptiveAcion(actionTaken: """
++        Upload: \(Int(currentBitrate / 1000))k, \(formatThreeDecimals(wait)) s in line
++        """)
++    }
++
++    private func increase(_ audioBitrate: Double) {
++        let step = if let knownUpload, let latestWeakTime,
++                      latestWeakTime.duration(to: .now).seconds < carefulTime
++        {
++            min(max((share * knownUpload - audioBitrate - currentBitrate) / 4, 0.003 * currentBitrate), smallestStep)
++        } else {
++            max(smallestStep, 0.02 * currentBitrate)
++        }
++        currentBitrate = min(currentBitrate + step, targetBitrate)
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactZoomEffect.swift b/Moblin/Impact/ImpactZoomEffect.swift
@@ -9053,7 +9229,7 @@ index d616f273a50895307a3045e45bc6f22462a5f3ff..703cd0ffafe3bca06c0bf583de2c5f50
          let status = VTDecompressionSessionCreate(
              allocator: kCFAllocatorDefault,
 diff --git a/Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift b/Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift
-index bb6f6713b309641f34ab671fed8f36990203c1df..010c5f129f4c347f85bd241339d946d2b197f5ee 100644
+index bb6f6713b309641f34ab671fed8f36990203c1df..46f524cfcb9509593cde891ed7efb1fa80075ed3 100644
 --- a/Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift
 +++ b/Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift
 @@ -46,6 +46,7 @@ class VideoEncoder: @unchecked Sendable {
@@ -9064,7 +9240,7 @@ index bb6f6713b309641f34ab671fed8f36990203c1df..010c5f129f4c347f85bd241339d946d2
  
      init(lockQueue: DispatchQueue, colorRange: SettingsStreamColorRange) {
          self.lockQueue = lockQueue
-@@ -75,6 +76,15 @@ class VideoEncoder: @unchecked Sendable {
+@@ -75,6 +76,20 @@ class VideoEncoder: @unchecked Sendable {
          }
      }
  
@@ -9077,10 +9253,15 @@ index bb6f6713b309641f34ab671fed8f36990203c1df..010c5f129f4c347f85bd241339d946d2
 +        isKeyFrameNeeded = true
 +    }
 +
++    /// Call on the lock queue.
++    func requestKeyFrame() {
++        isKeyFrameNeeded = true
++    }
++
      func encodeImageBuffer(_ imageBuffer: CVImageBuffer, presentationTimeStamp: CMTime, duration: CMTime) {
          guard isRunning else {
              return
-@@ -94,10 +104,13 @@ class VideoEncoder: @unchecked Sendable {
+@@ -94,10 +109,13 @@ class VideoEncoder: @unchecked Sendable {
              session = makeSession(settings: settings, videoSize: oldBitrateVideoSize)
          }
          updateBitrate(settings: settings)
@@ -9336,34 +9517,59 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..bf4860daaf5b5698cc48251308efc06b
 +}
 +#endif
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift b/Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift
-index 26f47d8c9e223f8565f206c5ced3bb97f20fbe10..59f430f75d3640046df89bba93fcc12a5b2d78dd 100644
+index 26f47d8c9e223f8565f206c5ced3bb97f20fbe10..b4dfef7c60d79bbbe3ee3524d9a4ced3805f7f4e 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift
 +++ b/Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift
-@@ -2,6 +2,8 @@ import AVFoundation
+@@ -2,6 +2,10 @@ import AVFoundation
  import Collections
  
  private let deltaLimit = 0.03
 +/// The recorder fills a gap with silence when it is shorter than 10 seconds.
 +private let maximumCatchUpTime = 5.0
++/// Sound that is this late still goes out in full.
++private let maximumLateTime = 1.0
  
  protocol BufferedAudioSampleBufferDelegate: AnyObject {
      func didOutputBufferedSampleBuffer(cameraId: UUID, sampleBuffer: CMSampleBuffer)
-@@ -289,7 +291,9 @@ class BufferedAudio: @unchecked Sendable {
+@@ -289,7 +293,15 @@ class BufferedAudio: @unchecked Sendable {
                  \(presentationTimeStamp.seconds) \
                  and clock is \(currentPresentationTimeStamp.seconds)
                  """)
 -                outputCounter += 1
-+                // All missing steps at once, as for the picture. One gap instead of many small ones.
++                // The timer merges ticks that come late. Their sound is in the buffer, so it goes out now and there
++                // is no hole. After a long stop all missing steps are left out at once, one gap instead of many.
 +                let missingTime = min(-deltaFromCalculatedToClock.seconds, maximumCatchUpTime)
-+                outputCounter += max(Int64(missingTime * sampleRate / frameLength), 1)
++                let missingSteps = max(Int64(missingTime * sampleRate / frameLength), 1)
++                if missingTime <= maximumLateTime {
++                    outputLateSampleBuffers(count: missingSteps)
++                } else {
++                    outputCounter += missingSteps
++                }
              }
              presentationTimeStamp = makePresentationTimeStamp(outputCounter)
          }
+@@ -300,4 +312,16 @@ class BufferedAudio: @unchecked Sendable {
+         }
+         delegate?.didOutputBufferedSampleBuffer(cameraId: cameraId, sampleBuffer: sampleBuffer)
+     }
++
++    private func outputLateSampleBuffers(count: Int64) {
++        for _ in 0 ..< count {
++            let presentationTimeStamp = makePresentationTimeStamp(outputCounter)
++            if let sampleBuffer = getBufferedSampleBuffer(presentationTimeStamp.seconds)?
++                .replacePresentationTimeStamp(presentationTimeStamp)
++            {
++                delegate?.didOutputBufferedSampleBuffer(cameraId: cameraId, sampleBuffer: sampleBuffer)
++            }
++            outputCounter += 1
++        }
++    }
+ }
 diff --git a/Moblin/Media/HaishinKit/Media/Processor.swift b/Moblin/Media/HaishinKit/Media/Processor.swift
-index aff28da606c72ff134d70934593ce8bcb3df64b2..2ccd7392f8878b025e97585cf5fefd0a1e409a7b 100644
+index aff28da606c72ff134d70934593ce8bcb3df64b2..fe517ee16c142ba05f86e03e5e0f62304a31b3dd 100644
 --- a/Moblin/Media/HaishinKit/Media/Processor.swift
 +++ b/Moblin/Media/HaishinKit/Media/Processor.swift
-@@ -326,7 +326,14 @@ final class Processor: @unchecked Sendable {
+@@ -326,12 +326,25 @@ final class Processor: @unchecked Sendable {
      }
  
      func startEncoding(_ delegate: any AudioEncoderDelegate & VideoEncoderDelegate) {
@@ -9378,6 +9584,17 @@ index aff28da606c72ff134d70934593ce8bcb3df64b2..2ccd7392f8878b025e97585cf5fefd0a
          logger.info("processor: Starting encoding")
          video.startEncoding(self)
          audio.startEncoding(self)
+     }
+ 
++    func requestKeyFrame() {
++        processorPipelineQueue.async {
++            self.video.encoder.requestKeyFrame()
++        }
++    }
++
+     func stopEncoding(_ delegate: any AudioEncoderDelegate & VideoEncoderDelegate) {
+         streams.removeAll(where: { $0.delegate === delegate })
+         if streams.isEmpty {
 diff --git a/Moblin/Media/HaishinKit/Media/Recorder.swift b/Moblin/Media/HaishinKit/Media/Recorder.swift
 index 6a73aa03672790308f0e1ecef14fdcb18d19c2cb..ccc905695df19a4dd0c8047e9202e4ec5f8c4f6c 100644
 --- a/Moblin/Media/HaishinKit/Media/Recorder.swift
@@ -9516,6 +9733,18 @@ index 6a73aa03672790308f0e1ecef14fdcb18d19c2cb..ccc905695df19a4dd0c8047e9202e4ec
                          ))
                      }
                  default:
+diff --git a/Moblin/Media/HaishinKit/Media/Video/BufferedVideo.swift b/Moblin/Media/HaishinKit/Media/Video/BufferedVideo.swift
+index df1dd88029f973961519b6dfb80f87e29d7946f0..6cfe69593090cbaa63380f388b54acbe0a63097c 100644
+--- a/Moblin/Media/HaishinKit/Media/Video/BufferedVideo.swift
++++ b/Moblin/Media/HaishinKit/Media/Video/BufferedVideo.swift
+@@ -111,6 +111,7 @@ class BufferedVideo {
+     {
+         if numberOfBuffersConsumed == 0 {
+             stats.incrementDuplicated()
++            impactRepeatedPictures.mutate { $0 += 1 }
+         } else if numberOfBuffersConsumed > 1 {
+             stats.incrementDropped(count: numberOfBuffersConsumed - 1)
+         }
 diff --git a/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift b/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift
 index 8d656b62c67ee4f28a9e2c859d696383470dfa3f..9ce28a7a92e7e5bcb61e4275efcc08146242bbaa 100644
 --- a/Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift
@@ -9583,26 +9812,32 @@ index 8d656b62c67ee4f28a9e2c859d696383470dfa3f..9ce28a7a92e7e5bcb61e4275efcc0814
          }
          if isSceneSwitchTransition {
 diff --git a/Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift b/Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift
-index 3cf905985cf0b0c2f7235b8cd2239573b9e436eb..c16c53c15594b6ac889a1479e2a888c10be36d42 100644
+index 3cf905985cf0b0c2f7235b8cd2239573b9e436eb..eb2c6da57eec1ae35f658bf448ee5d4485aba11d 100644
 --- a/Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift
 +++ b/Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift
-@@ -6,6 +6,7 @@ import VideoToolbox
+@@ -6,6 +6,9 @@ import VideoToolbox
  import Vision
  
  private let deltaLimit = 0.03
 +private let maximumCatchUpTime = 5.0
++/// After a stop the pictures in between go out thinned, at the usual pace, so viewers see motion and no freeze.
++private let catchUpTime = 0.25
  
  struct DetectionJob {
      let videoSourceId: UUID
-@@ -564,7 +565,10 @@ final class VideoUnit: NSObject, @unchecked Sendable {
+@@ -564,7 +567,14 @@ final class VideoUnit: NSObject, @unchecked Sendable {
                  \(presentationTimeStamp.seconds) \
                  and clock is \(currentPresentationTimeStamp.seconds)
                  """)
 -                outputCounter += 1
-+                // All missing steps at once, so one gap instead of a second of late pictures. Never past the clock,
-+                // and one picture per tick as always.
++                // Leaves out one picture per tick when little is missing, and more the further it is behind. Never
++                // past the clock, and one picture per tick as always.
 +                let missingTime = min(-deltaFromCalculatedToClock.seconds, maximumCatchUpTime)
-+                outputCounter += max(Int64(missingTime * captureSession.getFps()), 1)
++                let missingPictures = Int64(missingTime * captureSession.getFps())
++                let wantedPictures = Int64((missingTime / catchUpTime).rounded(.up))
++                let skippedPictures = max(min(wantedPictures, missingPictures), 1)
++                outputCounter += skippedPictures
++                impactSkippedPictures.mutate { $0 += Int(skippedPictures) }
              }
              presentationTimeStamp = makePresentationTimeStamp()
          }
@@ -9656,17 +9891,20 @@ index 581f2e8ae74dfa82e8a778228237136815eaacb3..9b829ff039eb6e9b25e1ea5dc04052bd
          totalBytesSending - totalBytesSent > 100_000_000
      }
 diff --git a/Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift b/Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift
-index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb7497588220de4f62 100644
+index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..a53a20711b496fad29128b87287558798481b696 100644
 --- a/Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift
 +++ b/Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift
-@@ -144,6 +144,14 @@ func makeRtmpVideoFrame(_ format: VideoEncoderSettings.Format,
+@@ -144,6 +144,17 @@ func makeRtmpVideoFrame(_ format: VideoEncoderSettings.Format,
      return buffer
  }
  
-+// About half a megabyte in line for longer than a moment: the upload is weaker than the stream. A big key frame alone
-+// is gone again within that moment.
++// Leaving out pictures is a freeze for the viewers, and a lower bitrate is only a blur. So this is only for when the
++// lowest bitrate is still too much and the line is so long that they are far behind. The number of packets alone says
++// little: half a megabyte is 8 seconds at 0.5 Mbps, and less than a second at 6 Mbps.
 +private let dropVideoPacketsInFlight: UInt32 = 400
++private let dropVideoSecondsInLine = 8.0
 +private let resumeVideoPacketsInFlight: UInt32 = 150
++private let resumeVideoSecondsInLine = 1.5
 +private let dropVideoAfter: Duration = .seconds(1)
 +// TCP itself gives up after 20 seconds. This is for when it does not.
 +private let maximumSecondsWithoutAnswer = 30.0
@@ -9674,7 +9912,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
  enum RtmpStatusCode: String {
      case connectClosed = "NetConnection.Connect.Closed"
      case connectFailed = "NetConnection.Connect.Failed"
-@@ -191,6 +199,17 @@ enum RtmpDisconnectReason: Equatable {
+@@ -191,6 +202,17 @@ enum RtmpDisconnectReason: Equatable {
      case connectionLost
      case serverError(code: String, description: String?)
  
@@ -9692,7 +9930,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
      func toString() -> String {
          switch self {
          case .connectFailed:
-@@ -220,6 +239,12 @@ enum RtmpDisconnectReason: Equatable {
+@@ -220,6 +242,12 @@ enum RtmpDisconnectReason: Equatable {
      }
  }
  
@@ -9705,7 +9943,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
  private enum State {
      case initialized
      case open
-@@ -228,6 +253,8 @@ private enum State {
+@@ -228,6 +256,8 @@ private enum State {
  
  class RtmpStream: @unchecked Sendable {
      let info = RtmpStreamInfo()
@@ -9714,7 +9952,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
      let name: String
      private var streamId: UInt32 = 0
      private var state: State = .initialized
-@@ -246,6 +273,11 @@ class RtmpStream: @unchecked Sendable {
+@@ -246,6 +276,12 @@ class RtmpStream: @unchecked Sendable {
      private let statsTimer: SimpleTimer
      private let queue: DispatchQueue
      private var timestamps = RtmpTimestamps()
@@ -9722,11 +9960,12 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
 +    private let wish: Atomic<RtmpWish> = .init(RtmpWish())
 +    private var isWaitingForKeyFrame = true
 +    private var isDroppingVideo = false
++    private var isKeyFrameRequested = false
 +    private var overloadedSince: ContinuousClock.Instant?
      private var serverError: (code: String, description: String?)?
      private var connectTimedOut = false
      private let processor: Processor
-@@ -267,24 +299,65 @@ class RtmpStream: @unchecked Sendable {
+@@ -267,24 +303,65 @@ class RtmpStream: @unchecked Sendable {
      }
  
      func connect() {
@@ -9771,9 +10010,9 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
 +                return
 +            }
 +            connectInternal()
-         }
-     }
- 
++        }
++    }
++
 +    private func isWished(_ number: Int) -> Bool {
 +        let wish = wish.value
 +        return wish.isOn && wish.number == number
@@ -9783,17 +10022,17 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
 +    func impactCut() {
 +        queue.async {
 +            self.socket.close(isDisconnected: true)
-+        }
-+    }
+         }
+     }
 +    #endif
-+
+ 
      private func connectInternal() {
 +        // Never two at a time.
 +        socket.close(isDisconnected: false)
          connectTimedOut = false
          startConnectTimer()
          connectSocket(url)
-@@ -302,7 +375,12 @@ class RtmpStream: @unchecked Sendable {
+@@ -302,7 +379,12 @@ class RtmpStream: @unchecked Sendable {
          if scheme == "rtmps" {
              socket.connect(host: host, port: uri.port ?? 443, tlsOptions: .init())
          } else {
@@ -9807,7 +10046,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
          }
      }
  
-@@ -363,6 +441,8 @@ class RtmpStream: @unchecked Sendable {
+@@ -363,6 +445,8 @@ class RtmpStream: @unchecked Sendable {
      }
  
      private func reportDisconnected(handshakeDone: Bool) {
@@ -9816,7 +10055,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
          let reason = makeDisconnectReason(handshakeDone: handshakeDone)
          logger.info("rtmp: \(name): Disconnected: \(reason)")
          delegate?.rtmpStreamDisconnected(self, reason: reason)
-@@ -461,8 +541,20 @@ class RtmpStream: @unchecked Sendable {
+@@ -461,8 +545,20 @@ class RtmpStream: @unchecked Sendable {
          }
          _ = socket.write(chunk: chunk)
          statsTimer.startPeriodic(interval: 1.0) { [weak self] in
@@ -9838,7 +10077,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
      }
  
      private func handleClosed() {
-@@ -508,7 +600,7 @@ class RtmpStream: @unchecked Sendable {
+@@ -508,7 +604,7 @@ class RtmpStream: @unchecked Sendable {
          guard let completion = callCompletions.removeValue(forKey: message.transactionId) else {
              switch message.commandName {
              case .close:
@@ -9847,7 +10086,7 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
              default:
                  if case let .object(data) = message.arguments.first, case let .string(code) = data["code"] {
                      var description: String?
-@@ -539,6 +631,8 @@ class RtmpStream: @unchecked Sendable {
+@@ -539,6 +635,8 @@ class RtmpStream: @unchecked Sendable {
          }
          let oldState = self.state
          self.state = state
@@ -9856,17 +10095,18 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
          logger.info("rtmp: \(name): Stream state \(oldState) -> \(state)")
          if oldState == .publishing {
              sendFCUnpublish()
-@@ -638,6 +732,9 @@ class RtmpStream: @unchecked Sendable {
+@@ -638,6 +736,10 @@ class RtmpStream: @unchecked Sendable {
          timestamps = RtmpTimestamps()
          videoChunkType = .zero
          audioChunkType = .zero
 +        isWaitingForKeyFrame = true
 +        isDroppingVideo = false
++        isKeyFrameRequested = false
 +        overloadedSince = nil
          dataTimeStamps.removeAll()
      }
  
-@@ -757,9 +854,53 @@ class RtmpStream: @unchecked Sendable {
+@@ -757,9 +859,66 @@ class RtmpStream: @unchecked Sendable {
          handleEncodedVideoBuffer(buffer, 0)
      }
  
@@ -9879,14 +10119,27 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
 +        let isAnswering = info.isAnswering()
 +        let packetsInFlight = info.stats.value.packetsInFlight
 +        if isDroppingVideo {
-+            guard isSync, !isAnswering || packetsInFlight < resumeVideoPacketsInFlight else {
++            guard !isAnswering || packetsInFlight < resumeVideoPacketsInFlight
++                || (info.secondsInLine() ?? .infinity) < resumeVideoSecondsInLine
++            else {
++                return true
++            }
++            guard isSync else {
++                // Or the viewers wait up to two seconds more for the next one.
++                if !isKeyFrameRequested {
++                    isKeyFrameRequested = true
++                    processor.requestKeyFrame()
++                }
 +                return true
 +            }
 +            logger.info("rtmp: \(name): The line is short again. Sending video.")
 +            isDroppingVideo = false
++            isKeyFrameRequested = false
 +            return false
 +        }
-+        guard isAnswering, packetsInFlight > dropVideoPacketsInFlight else {
++        guard isAnswering, packetsInFlight > dropVideoPacketsInFlight,
++              (info.secondsInLine() ?? 0) > dropVideoSecondsInLine
++        else {
 +            overloadedSince = nil
 +            return false
 +        }
@@ -9921,10 +10174,10 @@ index 0e5e5da0c12fa316bb81616293fb7a1bd30649ff..df0dbe3edc2a0048dc2c2eeb74975882
              sampleBuffer.decodeTimeStamp
          } else {
 diff --git a/Moblin/Media/HaishinKit/Rtmp/RtmpStreamInfo.swift b/Moblin/Media/HaishinKit/Rtmp/RtmpStreamInfo.swift
-index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b90b323ff 100644
+index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..0c89205c61b5f55fe355f7ff2be8eb709cfcd47b 100644
 --- a/Moblin/Media/HaishinKit/Rtmp/RtmpStreamInfo.swift
 +++ b/Moblin/Media/HaishinKit/Rtmp/RtmpStreamInfo.swift
-@@ -9,8 +9,29 @@ private struct SendTiming {
+@@ -9,8 +9,43 @@ private struct SendTiming {
  struct RtmpStreamStats {
      var rttMs: Double = 0
      var packetsInFlight: UInt32 = 0
@@ -9932,6 +10185,19 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
 +    var unsentPackets: UInt32 = 0
  }
  
++/// How the upload is, to pick the bitrate.
++struct RtmpUpload {
++    let isAnswering: Bool
++    let rttMs: Double
++    let answerTime: ContinuousClock.Instant?
++    /// Written, but the server has not said that it got them.
++    let bytesInFlight: Double
++    /// How many bytes there are between two answers.
++    let answerStep: Double
++    let arrivedBitrate: Double?
++    let unsentBytes: Double
++}
++
 +private struct RtmpAcknowledgement {
 +    let bytes: Int64
 +    let time: ContinuousClock.Instant
@@ -9941,6 +10207,7 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
 +private struct RtmpAnswer {
 +    /// It answers often enough to tell how the upload is. False when it never answers.
 +    var isFrequent = false
++    var step: Int64 = 0
 +    /// Since when an answer is due. nil when little is on its way.
 +    var waitingSince: ContinuousClock.Instant?
 +    /// The latest ten seconds, to know the real speed.
@@ -9954,7 +10221,7 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
  class RtmpStreamInfo {
      var bitrateStats: Atomic<BitrateStats> = .init(BitrateStats(speedChangeRate: 30))
      private(set) var stats: Atomic<RtmpStreamStats> = .init(RtmpStreamStats())
-@@ -18,6 +39,11 @@ class RtmpStreamInfo {
+@@ -18,6 +53,11 @@ class RtmpStreamInfo {
      private var latestWrittenSequence: Int64 = 0
      private var latestAckedSequenceLow: UInt32 = 0
      private var latestAckedSequenceHigh: Int64 = 0
@@ -9966,7 +10233,7 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
  
      func clear() {
          stats.mutate { $0 = RtmpStreamStats() }
-@@ -25,6 +51,42 @@ class RtmpStreamInfo {
+@@ -25,6 +65,62 @@ class RtmpStreamInfo {
          latestWrittenSequence = 0
          latestAckedSequenceLow = 0
          latestAckedSequenceHigh = 0
@@ -10003,13 +10270,33 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
 +        return Double(last.bytes - first.bytes) * 8 / max(duration + overdue, 1)
 +    }
 +
++    func upload() -> RtmpUpload {
++        let stats = stats.value
++        let answer = answer.value
++        return RtmpUpload(isAnswering: answer.isFrequent,
++                          rttMs: stats.rttMs,
++                          answerTime: answer.history.last?.time,
++                          bytesInFlight: Double(stats.packetsInFlight) * 1400,
++                          answerStep: Double(answer.step),
++                          arrivedBitrate: acknowledgedBitrate(),
++                          unsentBytes: Double(stats.unsentPackets) * 1400)
++    }
++
++    /// How far behind the live picture the server is. nil when it does not say so.
++    func secondsInLine() -> Double? {
++        guard let bitrate = acknowledgedBitrate() else {
++            return nil
++        }
++        return Double(stats.value.packetsInFlight) * 1400 * 8 / max(bitrate, 50000)
++    }
++
 +    func onUnsent(bytes: Int64) {
 +        let unsentPackets = UInt32(min(max(bytes, 0), Int64(UInt32.max)) / 1400)
 +        stats.mutate { $0.unsentPackets = unsentPackets }
      }
  
      func onTimeout() {
-@@ -41,9 +103,11 @@ class RtmpStreamInfo {
+@@ -41,9 +137,11 @@ class RtmpStreamInfo {
          stats.mutate {
              $0.packetsInFlight = packetsInFlight
          }
@@ -10021,7 +10308,7 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
          if sequence < latestAckedSequenceLow {
              // Twitch rolls over at Int32.max. Bug?
              if latestAckedSequenceLow <= Int32.max {
-@@ -53,6 +117,7 @@ class RtmpStreamInfo {
+@@ -53,6 +151,7 @@ class RtmpStreamInfo {
              }
          }
          latestAckedSequenceLow = sequence
@@ -10029,7 +10316,7 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
          var ackedSendTiming: SendTiming?
          while let sendTiming = sendTimings.first {
              if latestAckedSequence() > sendTiming.sequence {
-@@ -72,6 +137,41 @@ class RtmpStreamInfo {
+@@ -72,6 +171,43 @@ class RtmpStreamInfo {
          }
      }
  
@@ -10043,9 +10330,11 @@ index d0a03d1da32b22ee52eb4b21fdac32463c43b4b9..328b44342531ea5b06017ffb7411530b
 +        ackStep = min(step, latestAckStep ?? step)
 +        latestAckStep = step
 +        let isFrequent = ackStep <= maximumAckStep
++        let answerStep = ackStep
 +        let now = ContinuousClock.now
 +        answer.mutate {
 +            $0.isFrequent = isFrequent
++            $0.step = answerStep
 +            if let latest = $0.history.last, latest.time.duration(to: now) < .milliseconds(200) {
 +                return
 +            }
@@ -10465,7 +10754,7 @@ index 4488eb595602cd90adc0dfb2db0a6ef18936ab74..ea264e34442abfe057c86da1b7ad072b
      }
  }
 diff --git a/Moblin/Various/Media.swift b/Moblin/Various/Media.swift
-index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa091b3327b9 100644
+index b85206ed4e21d545866419b5b7668df367429278..35832fbc6bc90d111c9076ad5704b6b9a3d13e24 100644
 --- a/Moblin/Various/Media.swift
 +++ b/Moblin/Various/Media.swift
 @@ -9,7 +9,7 @@ protocol MediaDelegate: AnyObject {
@@ -10477,17 +10766,19 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
      func mediaOnRistConnected()
      func mediaOnRistDisconnected()
      func mediaOnWhipConnected()
-@@ -48,6 +48,9 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -48,6 +48,11 @@ final class Media: NSObject, @unchecked Sendable {
          rtmpStreams.first
      }
  
 +    /// YouTube, only while he streams to Twitch and YouTube. Also one of rtmpStreams.
 +    private var impactSecondStream: RtmpStream?
++    /// Of the RTMP stream that ended last.
++    private var impactLatestBitrate: (bitrate: UInt32, time: ContinuousClock.Instant)?
 +
      private var srtStreamNew: SrtStreamMoblin?
      private var srtStreamOld: SrtStreamOfficial?
      private var ristStream: RistStream?
-@@ -112,6 +115,7 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -112,6 +117,7 @@ final class Media: NSObject, @unchecked Sendable {
          mobcamStopStream()
          stopPreviewStream()
          rtmpStreams.removeAll()
@@ -10495,11 +10786,19 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
          srtStreamNew = nil
          srtStreamOld = nil
          ristStream = nil
-@@ -442,7 +446,19 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -442,15 +448,25 @@ final class Media: NSObject, @unchecked Sendable {
      }
  
      private func updateAdaptiveBitrateRtmp(overlay: Bool, rtmpStream: RtmpStream) -> ([String], [String])? {
 -        let stats = rtmpStream.info.stats.value
+-        adaptiveBitrate?.update(stats: StreamStats(
+-            rttMs: stats.rttMs,
+-            packetsInFlight: Double(stats.packetsInFlight),
+-            transportBitrate: streamTransportBitrate(),
+-            latency: nil,
+-            mbpsSendRate: nil,
+-            relaxed: nil
+-        ))
 +        // Before the server takes the stream nothing is sent, which looks like the best upload there is.
 +        guard rtmpStreams.contains(where: { $0.isPublishing.value }) else {
 +            return nil
@@ -10513,9 +10812,15 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
 +                RtmpStreamStats(rttMs: max($0.rttMs, $1.rttMs),
 +                                packetsInFlight: max($0.packetsInFlight, $1.packetsInFlight))
 +            }
-         adaptiveBitrate?.update(stats: StreamStats(
-             rttMs: stats.rttMs,
-             packetsInFlight: Double(stats.packetsInFlight),
++        let upload = (flowingStreams.isEmpty ? [rtmpStream] : flowingStreams)
++            .map { $0.info.upload() }
++            .max { $0.bytesInFlight + $0.unsentBytes < $1.bytesInFlight + $1.unsentBytes }
++        if let upload, let uploadControl = adaptiveBitrate as? ImpactUploadControl {
++            uploadControl.update(upload: upload, audioBitrate: Double(audioEncoderSettings.bitrate))
++        }
+         guard overlay else {
+             return nil
+         }
 @@ -522,8 +538,8 @@ final class Media: NSObject, @unchecked Sendable {
      private func streamTransportBitrate() -> Int64? {
          if !limitAdaptiveBitrateByTransportBitrate {
@@ -10610,7 +10915,7 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
      private func queryContains(queryItems: [URLQueryItem], name: String) -> Bool {
          queryItems.contains(where: { parameter in parameter.name == name })
      }
-@@ -594,6 +686,7 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -594,18 +686,27 @@ final class Media: NSObject, @unchecked Sendable {
      }
  
      func rtmpStartStream(url: String,
@@ -10618,12 +10923,21 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
                           targetBitrate: UInt32,
                           adaptiveBitrate adaptiveBitrateEnabled: Bool)
      {
-@@ -602,10 +695,14 @@ final class Media: NSObject, @unchecked Sendable {
-                                                       delegate: self,
-                                                       rttMax: 500,
-                                                       pifMax: 100)
+         if adaptiveBitrateEnabled {
+-            adaptiveBitrate = AdaptiveBitrateSrtFight(targetBitrate: targetBitrate,
+-                                                      delegate: self,
+-                                                      rttMax: 500,
+-                                                      pifMax: 100)
 +            // The rate of the stream before, or the highest one, would be too much for a weak upload.
-+            videoEncoderSettings.bitrate = min(targetBitrate, UInt32(adaptiveBitrateStart))
++            var startBitrate = ImpactUploadControl.startBitrate(targetBitrate: targetBitrate)
++            if let impactLatestBitrate, impactLatestBitrate.time.duration(to: .now) < .seconds(60) {
++                // It comes back after a drop, likely on the same weak upload.
++                startBitrate = min(startBitrate, max(impactLatestBitrate.bitrate, 300_000))
++            }
++            adaptiveBitrate = ImpactUploadControl(targetBitrate: targetBitrate,
++                                                  startBitrate: startBitrate,
++                                                  delegate: self)
++            videoEncoderSettings.bitrate = startBitrate
 +            commitVideoEncoderSettings()
          } else {
              adaptiveBitrate = nil
@@ -10633,7 +10947,17 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
          for rtmpStream in rtmpStreams {
              rtmpStream.connect()
          }
-@@ -989,10 +1086,11 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -615,6 +716,9 @@ final class Media: NSObject, @unchecked Sendable {
+         for rtmpStream in rtmpStreams {
+             rtmpStream.disconnect()
+         }
++        if let uploadControl = adaptiveBitrate as? ImpactUploadControl {
++            impactLatestBitrate = (uploadControl.getCurrentBitrate(), .now)
++        }
+         adaptiveBitrate = nil
+     }
+ 
+@@ -989,10 +1093,11 @@ final class Media: NSObject, @unchecked Sendable {
          attachCamera(params: params, onSuccess: onSuccess)
      }
  
@@ -10647,7 +10971,7 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
          processor?.attachAudio(params: params)
      }
  
-@@ -1024,7 +1122,7 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -1024,7 +1129,7 @@ final class Media: NSObject, @unchecked Sendable {
          let params = AudioUnitAttachParams(
              device: AVCaptureDevice.default(for: .audio),
              builtinDelay: builtinDelay,
@@ -10656,7 +10980,7 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
          )
          processor?.attachAudio(params: params) {
              self.delegate.mediaError(error: $0)
-@@ -1075,10 +1173,13 @@ final class Media: NSObject, @unchecked Sendable {
+@@ -1075,10 +1180,13 @@ final class Media: NSObject, @unchecked Sendable {
          case .h265hevc:
              AVVideoCodecType.hevc
          }
@@ -10672,7 +10996,7 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
          ]
          var compressionProperties: [String: Any] = [:]
          if let videoBitrate {
-@@ -1309,8 +1410,8 @@ extension Media: RtmpStreamDelegate {
+@@ -1309,8 +1417,8 @@ extension Media: RtmpStreamDelegate {
          DispatchQueue.main.async {
              if rtmpStream === self.rtmpStream {
                  self.delegate.mediaOnRtmpDisconnected(reason)
@@ -10683,7 +11007,7 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
                  rtmpStream.reconnectSoon()
              }
          }
-@@ -1320,7 +1421,7 @@ extension Media: RtmpStreamDelegate {
+@@ -1320,7 +1428,7 @@ extension Media: RtmpStreamDelegate {
          DispatchQueue.main.async {
              if rtmpStream === self.rtmpStream {
                  self.delegate.mediaOnRtmpConnected()
@@ -10693,7 +11017,7 @@ index b85206ed4e21d545866419b5b7668df367429278..914a1a50d439dc7e06168257c923aa09
              }
          }
 diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
-index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..071adb5366c00e8a1f626cb17b9eab95d95f8acb 100644
+index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..e88b27560a2ef9da6d8210ea9024bf4fcf1d015b 100644
 --- a/Moblin/Various/Model/Model.swift
 +++ b/Moblin/Various/Model/Model.swift
 @@ -514,6 +514,8 @@ final class Model: NSObject, ObservableObject {
@@ -10705,17 +11029,7 @@ index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..071adb5366c00e8a1f626cb17b9eab95
      @Published var sceneSettingsPanelSceneId = 1
      @Published var cameraControlEnabled = false
      @Published var stream: SettingsStream = fallbackStream
-@@ -943,6 +945,9 @@ final class Model: NSObject, ObservableObject {
-     func updateAdaptiveBitrateRtmpIfEnabled() {
-         var settings = adaptiveBitrateFastSettings
-         settings.rttDiffHighAllowedSpike = 500
-+        // The upload at the court is 0.2 to 1.5 Mbps. Bigger steps make the picture sharp and blurry in turns.
-+        settings.pifDiffIncreaseFactor = 25000
-+        settings.minimumBitrate = 150_000
-         media.setAdaptiveBitrateSettings(settings: settings)
-     }
- 
-@@ -1250,6 +1255,7 @@ final class Model: NSObject, ObservableObject {
+@@ -1250,6 +1252,7 @@ final class Model: NSObject, ObservableObject {
          addObserver(UIApplication.willResignActiveNotification, #selector(handleApplicationDidChangeActive))
          addObserver(UIApplication.didBecomeActiveNotification, #selector(handleApplicationDidChangeActive))
          addObserver(AVAudioSession.routeChangeNotification, #selector(handleAudioRouteChange))
@@ -10723,7 +11037,7 @@ index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..071adb5366c00e8a1f626cb17b9eab95
          if #available(iOS 26, *) {
              addObserver(
                  AVAudioSession.availableInputsChangeNotification,
-@@ -2456,7 +2462,7 @@ final class Model: NSObject, ObservableObject {
+@@ -2456,7 +2459,7 @@ final class Model: NSObject, ObservableObject {
      }
  
      func updateScreenAutoOff() {
