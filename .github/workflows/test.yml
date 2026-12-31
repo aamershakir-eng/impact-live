@@ -2,7 +2,7 @@
 # Place in the repo: .github/workflows/test.yml, together with the folder test/.
 #
 # The match is split into parts (see PARTS in test/run.py). Every part runs at the same time on its own Mac, from its
-# own clean start, and puts its results on its own branch: test-results-core, -looks, -extras, -link, and -full for
+# own clean start, and puts its results on its own branch: test-results-core, -looks, -extras, -link, -added, and -full for
 # the whole match in one go, which only starts by hand.
 name: Test in the iPad simulator
 
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Which parts, with commas (core, looks, extras, link), or all, or full for the whole match in one go
+        description: Which parts, with commas (core, looks, extras, link, added), or all, or full for the whole match in one go
         type: string
         default: all
       machine:
@@ -74,7 +74,7 @@ jobs:
           set -euo pipefail
           python3 - >> "$GITHUB_OUTPUT" <<'EOF'
           import json, os
-          every = ["core", "looks", "extras", "link"]
+          every = ["core", "looks", "extras", "link", "added"]
           wanted = [p.strip() for p in os.environ["PARTS"].split(",") if p.strip()]
           parts = []
           for part in wanted:

@@ -1,7 +1,7 @@
-# Installs build 10 in an iPad simulator, fills it in, installs the new app on top without deleting anything, and
+# Installs build 13 in an iPad simulator, fills it in, installs the new app on top without deleting anything, and
 # checks that the GoPro, the sounds, the picture choice, the replays and the settings are still there and work.
 # Place in the repo: .github/workflows/upgrade.yml. The results land on the branch test-results-upgrade.
-name: Install over build 10
+name: Install over build 13
 
 on:
   push:
@@ -53,15 +53,15 @@ jobs:
             xcrun simctl list devices available | grep -E 'iPad|--' || true
           } 2>&1 | tee "$RUNNER_TEMP/results/logs/machine.txt"
 
-      # ---- build 10, the one on his iPad
-      - name: Get the files of build 10
+      # ---- build 13, the one on his iPad
+      - name: Get the files of build 13
         uses: actions/checkout@v7
         with:
-          ref: 2c425afe38925a3706d8a755091b1132a377b8cd
+          ref: eef33ee31b7914e4ce3ea6ccada0ef462e2d8f3b
           path: ours
           persist-credentials: false
 
-      - name: Get the built app of build 10
+      - name: Get the built app of build 13
         id: old
         uses: actions/cache/restore@v6
         with:
@@ -109,9 +109,10 @@ jobs:
           echo "build old app $code" >> "$RESULTS/exit-codes.txt"
           exit $code
 
-      - name: Put build 10 aside
+      - name: Put build 13 aside
         run: |
           rm -rf oldapp && mv simapp oldapp
+          cp ours/files/Moblin/Impact/ImpactWeb.bundle/* oldapp/Moblin.app/ImpactWeb.bundle/
           cat oldapp/what-is-inside.txt
 
       # ---- the new one
@@ -201,7 +202,7 @@ jobs:
           cp simapp/what-is-inside.txt "$RESULTS/build/"
           cp ours/files/Moblin/Impact/ImpactWeb.bundle/* simapp/Moblin.app/ImpactWeb.bundle/
           { echo; echo "With these web pages:"; ls -l simapp/Moblin.app/ImpactWeb.bundle; } >> "$RESULTS/build/what-is-inside.txt"
-          echo "Build 10 first, then commit ${GITHUB_SHA:0:7} on top" > "$RESULTS/build/result.txt"
+          echo "Build 13 first, then commit ${GITHUB_SHA:0:7} on top" > "$RESULTS/build/result.txt"
 
       - name: Get ffmpeg and the picture tools
         id: tools
@@ -230,7 +231,7 @@ jobs:
             || echo "::warning::No numpy or Pillow, the contact sheets will be plain"
           exit 0
 
-      - name: Install build 10, fill it in, install the new app on top
+      - name: Install build 13, fill it in, install the new app on top
         id: play
         timeout-minutes: 40
         run: |
