@@ -1,0 +1,108 @@
+16:03:22.223 settings: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+16:03:22.257 streaming-history: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+16:03:22.257 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+16:03:23.409 keychain: Failed to query items of server www.twitch.tv with status -34018
+16:03:23.410 keychain: Failed to query items of server kick.com with status -34018
+16:03:23.410 keychain: Failed to query items of server doink.tv with status -34018
+16:03:23.411 keychain: Failed to query items of server www.youtube.com with status -34018
+16:03:23.442 rtmp-server: State change to ready
+16:03:23.442 rtmp-server: Listening on port 1935
+16:03:23.533 audio: Preferred sample rate: 48000.0
+16:03:23.536 Thermal state: nominal
+16:03:23.555 watch: Not supported
+16:03:23.559 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+16:03:24.263 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+16:03:24.265 store: Icon product AppIconKing not found
+16:03:24.265 store: Icon product AppIconQueen not found
+16:03:24.265 store: Icon product AppIconLooking not found
+16:03:24.265 store: Icon product AppIconPixels not found
+16:03:24.265 store: Icon product AppIconHeart not found
+16:03:24.265 store: Icon product AppIconPink not found
+16:03:24.265 store: Icon product AppIconHappy not found
+16:03:24.265 store: Icon product AppIconMillionaire not found
+16:03:24.265 store: Icon product AppIconBillionaire not found
+16:03:24.265 store: Icon product AppIconTrillionaire not found
+16:03:24.265 store: Icon product AppIconTetris not found
+16:03:24.265 store: Icon product AppIconTub not found
+16:03:24.265 store: Icon product AppIconGoblin not found
+16:03:24.265 store: Icon product AppIconGoblina not found
+16:03:24.266 store: Icon product AppIconIreland not found
+16:03:24.266 store: Icon product AppIconPeru not found
+16:03:25.031 remote-control-relay: Control connected.
+16:03:26.551 rtmp-server: State change to ready
+16:03:26.552 rtmp-server: Listening on port 1935
+16:03:27.646 rtmp-server: Client TCP connected
+16:03:27.652 rtmp-server: client: State change idle -> connecting
+16:03:27.656 rtmp-server: client: Chunk size from client: 1024
+16:03:27.661 rtmp-server: client: Unsupported command releaseStream
+16:03:27.662 rtmp-server: client: State change connecting -> connected
+16:03:27.662 rtmp-server: Number of clients: 1
+16:03:27.683 rtmp-server: client: Ignoring AMF-0 data
+16:03:27.696 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:03:27.696 rtmp-server: client: <AVAudioFormat 0x121d15f40:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:03:27.760 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:03:38.404 stream: Start
+16:03:38.418 stream: State disconnected -> connecting
+16:03:38.426 adaptive-bitrate: Using settings AdaptiveBitrateSettings(packetsInFlight: 200, rttDiffHighFactor: 0.9, rttDiffHighAllowedSpike: 500.0, rttDiffHighMinDecrease: 250000, pifDiffIncreaseFactor: 100000, minimumBitrate: 50000)
+16:03:41.549 Device not ready to zoom
+16:03:42.056 buffered-audio: Adjust PTS forward in time. Calculated is 692.24546025 and clock is 692.673683291
+16:03:42.056 video-unit: Adjust PTS forward in time. Calculated is 692.266779375 and clock is 692.6738635
+16:03:42.079 buffered-audio: Adjust PTS forward in time. Calculated is 692.288126916 and clock is 692.696295
+16:03:42.081 video-unit: Adjust PTS forward in time. Calculated is 692.333446041 and clock is 692.699034916
+16:03:42.097 buffered-audio: Adjust PTS forward in time. Calculated is 692.330793583 and clock is 692.715135333
+16:03:42.115 video-unit: Adjust PTS forward in time. Calculated is 692.400112708 and clock is 692.732914625
+16:03:42.122 buffered-audio: Adjust PTS forward in time. Calculated is 692.37346025 and clock is 692.739624958
+16:03:42.141 buffered-audio: Adjust PTS forward in time. Calculated is 692.416126916 and clock is 692.758967166
+16:03:42.149 video-unit: Adjust PTS forward in time. Calculated is 692.466779375 and clock is 692.766864083
+16:03:42.162 buffered-audio: Adjust PTS forward in time. Calculated is 692.458793583 and clock is 692.779460458
+16:03:42.183 video-unit: Adjust PTS forward in time. Calculated is 692.533446041 and clock is 692.801054458
+16:03:42.188 buffered-audio: Adjust PTS forward in time. Calculated is 692.50146025 and clock is 692.805867375
+16:03:42.206 buffered-audio: Adjust PTS forward in time. Calculated is 692.544126916 and clock is 692.824039291
+16:03:42.216 video-unit: Adjust PTS forward in time. Calculated is 692.600112708 and clock is 692.833968333
+16:03:42.228 buffered-audio: Adjust PTS forward in time. Calculated is 692.586793583 and clock is 692.845809208
+16:03:42.247 buffered-audio: Adjust PTS forward in time. Calculated is 692.62946025 and clock is 692.864659791
+16:03:42.248 video-unit: Adjust PTS forward in time. Calculated is 692.666779375 and clock is 692.865197625
+16:03:42.268 buffered-audio: Adjust PTS forward in time. Calculated is 692.672126916 and clock is 692.88551775
+16:03:42.281 video-unit: Adjust PTS forward in time. Calculated is 692.733446041 and clock is 692.89909825
+16:03:42.289 buffered-audio: Adjust PTS forward in time. Calculated is 692.714793583 and clock is 692.907133833
+16:03:42.314 buffered-audio: Adjust PTS forward in time. Calculated is 692.75746025 and clock is 692.931350875
+16:03:42.314 video-unit: Adjust PTS forward in time. Calculated is 692.800112708 and clock is 692.932026458
+16:03:42.335 buffered-audio: Adjust PTS forward in time. Calculated is 692.800126916 and clock is 692.952259333
+16:03:42.353 video-unit: Adjust PTS forward in time. Calculated is 692.866779375 and clock is 692.970756375
+16:03:42.358 buffered-audio: Adjust PTS forward in time. Calculated is 692.842793583 and clock is 692.975887458
+16:03:42.377 buffered-audio: Adjust PTS forward in time. Calculated is 692.88546025 and clock is 692.994353416
+16:03:42.384 video-unit: Adjust PTS forward in time. Calculated is 692.933446041 and clock is 693.001902416
+16:03:42.401 buffered-audio: Adjust PTS forward in time. Calculated is 692.928126916 and clock is 693.018405833
+16:03:42.416 video-unit: Adjust PTS forward in time. Calculated is 693.000112708 and clock is 693.03410425
+16:03:42.422 buffered-audio: Adjust PTS forward in time. Calculated is 692.970793583 and clock is 693.039339958
+16:03:42.439 buffered-audio: Adjust PTS forward in time. Calculated is 693.01346025 and clock is 693.056247416
+16:03:42.730 buffered-audio: Adjust PTS forward in time. Calculated is 693.312126916 and clock is 693.3472645
+16:03:59.557 rtmp: Main: Connection is ready.
+16:03:59.565 rtmp: Main: Setting socket state uninitialized -> versionSent
+16:03:59.784 rtmp: Main: Setting socket state versionSent -> ackSent
+16:03:59.784 rtmp: Main: Setting socket state ackSent -> handshakeDone
+16:03:59.879 rtmp: Main: Status NetConnection.Connect.Success
+16:04:00.013 rtmp: Command message error: eof: 02000b6f6e46435075626c697368
+16:04:00.023 rtmp: Main: Stream state initialized -> open
+16:04:00.229 rtmp: Main: Status NetStream.Publish.Start
+16:04:00.229 rtmp: Main: Stream state open -> publishing
+16:04:00.229 processor: Starting encoding
+16:04:00.230 stream: State connecting -> connected
+16:04:00.235 video-encoder: Starting with codec h264
+16:04:00.285 buffered-audio: Adjust PTS forward in time. Calculated is 710.86946025 and clock is 710.902227958
+16:05:07.731 rtmp: Main: Connection closed by server
+16:05:07.732 rtmp: Main: Setting socket state handshakeDone -> closed
+16:05:07.732 rtmp: Main: Status NetConnection.Connect.Closed
+16:05:07.749 rtmp: Main: Disconnected: connectionLost
+16:05:07.750 rtmp: Main: Stream state publishing -> initialized
+16:05:07.750 stream: Disconnected with reason: RTMP disconnected with reason connectionLost
+16:05:07.750 stream: State connected -> disconnected
+16:05:07.750 rtmp: Main: Setting socket state uninitialized -> closed
+16:05:07.754 processor: Stopping encoding
+16:05:07.755 processor: Stopping encoding
+16:05:07.755 processor: Stopping encoding
+16:05:07.787 buffered-audio: Adjust PTS forward in time. Calculated is 778.368126916 and clock is 778.40436925
+16:05:08.880 rtmp-server: client: Stopping with reason: Connection closed
+16:05:08.886 rtmp-server: client: State change connected -> idle
+16:05:08.886 rtmp-server: Number of clients: 0
+16:05:08.892 buffered-audio: GoPro (RTMP): Stopping output.

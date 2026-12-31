@@ -1,0 +1,274 @@
+15:54:30.532 +   0.0s The packets keep their size: [Errno 22] Invalid argument
+15:54:30.533 +   0.0s Machine arm64, 18 runs: [('ours', 720, '0.8'), ('ours', 480, '0.8'), ('moblin', 480, '0.8'), ('moblin', 720, '0.8'), ('ours', 720, '0.5'), ('ours', 480, '0.5'), ('moblin', 480, '0.5'), ('moblin', 720, '0.5'), ('ours', 720, '1.5'), ('ours', 480, '1.5'), ('moblin', 480, '1.5'), ('moblin', 720, '1.5'), ('ours', 480, 'dip'), ('moblin', 480, 'dip'), ('ours', 720, 'unlimited'), ('ours', 480, 'unlimited'), ('moblin', 480, 'unlimited'), ('moblin', 720, 'unlimited')]
+15:54:52.970 +  22.4s The pretend GoPro has a busy picture now, 4.2 Mbps
+15:54:53.440 +  22.9s iPad simulator: iPad Air 11-inch (M4), iPadOS 26.5
+15:54:53.442 +  22.9s 172 services of the simulated iPad are switched off
+15:55:51.856 +  81.3s The iPad simulator is on
+15:55:57.626 +  87.1s The simulator says 172 services are off, 66 of its programs are running
+15:56:34.670 + 124.1s The Mac is calm after the start of the simulator, after 37 s
+15:56:47.542 + 137.0s The app is installed
+15:56:49.741 + 139.2s Moblin is installed
+15:56:50.960 + 140.4s App opened (time 1), process 6058 
+15:56:54.722 + 144.2s OK the app answers, after 3.7 s
+15:57:07.688 + 157.2s Moblin opened, process 6397 
+15:57:10.860 + 160.3s OK Moblin answers, after 3.2 s
+15:57:54.114 + 203.6s The Mac is calm before the first run, after 32 s
+15:57:54.116 + 203.6s === 1 of 18: Impact Live at 720, upload 0.8
+15:57:56.260 + 205.7s App opened (time 2), process 8282 
+15:57:58.613 + 208.1s OK the app answers, after 1.2 s
+15:58:01.204 + 210.7s OK the buttons page and the scoreboard are ready, after 1.8 s
+15:58:02.084 + 211.6s Picture 720: (True, '1280x720')
+15:58:02.365 + 211.8s OK the picture is 720, after 0.3 s
+15:58:02.384 + 211.9s Pretend GoPro on, its clock shows 0:00
+15:58:05.539 + 215.0s OK camera pictures arrive, after 3.1 s
+15:59:07.207 + 276.7s OK the simulator is ready for the microphone, after 61.7 s
+15:59:10.402 + 279.9s Tap golive: ok   [GoPro clock 1:08.0]
+15:59:14.552 + 284.0s OK the first picture is at Twitch, after 4.1 s
+16:00:20.743 + 350.2s Picture ours-720-0.8   [GoPro clock 2:18.4]
+16:00:25.097 + 354.6s Pretend GoPro off, its clock was at 2:22.7
+16:00:30.682 + 360.2s    {"speed": "0.8", "app": "Impact Live", "height": 720, "video": "h264 1280x720", "pictures": 1550, "per_second": 25.833333333333332, "share": 86.11111111111111, "left_out": {">0.15": 1, ">0.5": 1, ">2.0": 1, "seconds": 6.832999999999998, "longest": 6.832999999999998}, "nothing_came": {">0.15": 48, ">0.5": 0, ">2.0": 0, "seconds": 10.702070474624634, "longest": 0.33037376403808594}, "readable": 100.0, "new_per_second": 25.833333333333332, "frozen": {">0.15": 1, ">0.5": 1, ">2.0": 1, "seconds": 6.832999999999998, "longest": 6.832999999999998}, "behind_most": 6.7759130001068115, "behind_end": 2.254992961883545, "age_start": 4.776180116335553, "age_end": 6.1246330022812, "stops": 5, "stopped": 5.731971025466919, "kbps": 798.9333333333334, "video_kbps": 791.0749333333333, "sound_kbps": 2.9226666666666663, "kbps_lowest": 784.0000000000008, "wanted_kbps": 150.0, "app_fps": 30.0, "app_left_out": 204, "failed": 0, "connections": 1, "answers": 127, "load": 16.80010986328125, "idle": 24.29625, "app_cpu": 145.075}
+16:00:30.684 + 360.2s === 2 of 18: Impact Live at 480, upload 0.8
+16:00:31.064 + 360.5s App opened (time 3), process 14145 
+16:00:33.410 + 362.9s OK the app answers, after 2.3 s
+16:00:34.701 + 364.2s OK the buttons page and the scoreboard are ready, after 1.0 s
+16:00:35.404 + 364.9s Picture 480: (True, '854x480')
+16:00:35.604 + 365.1s OK the picture is 480, after 0.2 s
+16:00:35.607 + 365.1s Pretend GoPro on, its clock shows 0:00
+16:00:38.271 + 367.7s OK camera pictures arrive, after 2.7 s
+16:01:40.701 + 430.2s OK the simulator is ready for the microphone, after 62.4 s
+16:01:43.995 + 433.5s Tap golive: ok   [GoPro clock 1:08.4]
+16:01:47.718 + 437.2s OK the first picture is at Twitch, after 3.7 s
+16:02:54.260 + 503.7s Picture ours-480-0.8   [GoPro clock 2:18.7]
+16:02:57.311 + 506.8s Pretend GoPro off, its clock was at 2:21.7
+16:03:02.887 + 512.4s    {"speed": "0.8", "app": "Impact Live", "height": 480, "video": "h264 854x480", "pictures": 1800, "per_second": 30.0, "share": 100.0, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 67, ">0.5": 0, ">2.0": 0, "seconds": 15.367262363433838, "longest": 0.4352419376373291}, "readable": 100.0, "new_per_second": 30.0, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 0.9477310180664062, "behind_end": 0.21566510200500488, "age_start": 2.6417300224304228, "age_end": 2.4814309835433903, "stops": 0, "stopped": 0.0, "kbps": 680.5962666666667, "video_kbps": 672.6601333333333, "sound_kbps": 2.9994666666666667, "kbps_lowest": 583.8271999999998, "wanted_kbps": 654.3212592592593, "app_fps": 30.0, "app_left_out": 0, "failed": 0, "connections": 1, "answers": 107, "load": 6.71136474609375, "idle": 20.30625, "app_cpu": 126.3625}
+16:03:02.890 + 512.4s === 3 of 18: Moblin at 480, upload 0.8
+16:03:03.117 + 512.6s Moblin opened, process 8284 
+16:03:18.371 + 527.8s Moblin was opened but not started by the simulator. Once more.
+16:03:20.922 + 530.4s Moblin opened, process 20564 
+16:03:24.479 + 533.9s OK Moblin answers, after 3.5 s
+16:03:24.486 + 534.0s Pretend GoPro on, its clock shows 0:00
+16:03:25.384 + 534.9s The pretend GoPro lost its connection (code 195), trying again
+16:03:25.623 + 535.1s Pretend GoPro on, its clock shows 0:01
+16:03:26.642 + 536.1s The pretend GoPro lost its connection (code 195), trying again
+16:03:27.591 + 537.1s Pretend GoPro on, its clock shows 0:03
+16:03:30.455 + 539.9s OK camera pictures arrive, after 6.0 s
+16:04:01.645 + 571.1s OK the first picture is at Twitch, after 31.2 s
+16:05:07.057 + 636.5s Picture moblin-480-0.8   [GoPro clock 1:42.6]
+16:05:08.887 + 638.4s Pretend GoPro off, its clock was at 1:44.4
+16:05:11.592 + 641.1s    {"speed": "0.8", "app": "Moblin", "height": 480, "video": "h264 854x480", "pictures": 1797, "per_second": 29.95, "share": 99.83333333333333, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 40, ">0.5": 0, ">2.0": 0, "seconds": 8.875391244888306, "longest": 0.430469274520874}, "readable": 100.0, "new_per_second": 29.95, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 0.9389598369598389, "behind_end": 0.11783814430236816, "age_start": 2.259146642684936, "age_end": 2.2294414361318005, "stops": 0, "stopped": 0.0, "kbps": 659.0304, "video_kbps": 631.2433333333333, "sound_kbps": 22.864, "kbps_lowest": 472.30559999999923, "wanted_kbps": 582.6818181818181, "app_fps": 30.0, "app_left_out": null, "failed": 0, "connections": 1, "answers": 104, "load": 4.896267361111111, "idle": 59.208888888888886, "app_cpu": 49.27777777777778}
+16:05:11.594 + 641.1s === 4 of 18: Moblin at 720, upload 0.8
+16:05:12.323 + 641.8s Moblin opened, process 25397 
+16:05:14.979 + 644.4s OK Moblin answers, after 2.7 s
+16:05:14.987 + 644.5s Pretend GoPro on, its clock shows 0:00
+16:05:18.126 + 647.6s OK camera pictures arrive, after 3.1 s
+16:05:52.633 + 682.1s OK the first picture is at Twitch, after 34.5 s
+16:06:58.561 + 748.0s Picture moblin-720-0.8   [GoPro clock 1:43.6]
+16:07:00.310 + 749.8s Pretend GoPro off, its clock was at 1:45.3
+16:07:03.629 + 753.1s    {"speed": "0.8", "app": "Moblin", "height": 720, "video": "h264 1280x720", "pictures": 1824, "per_second": 30.4, "share": 101.33333333333333, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 47, ">0.5": 0, ">2.0": 0, "seconds": 9.371217727661133, "longest": 0.2716050148010254}, "readable": 100.0, "new_per_second": 30.4, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 1.3491029739379883, "behind_end": 0.28522276878356934, "age_start": 4.5529056072235115, "age_end": 3.688397955894473, "stops": 0, "stopped": 0.0, "kbps": 799.8666666666667, "video_kbps": 797.7753333333334, "sound_kbps": 0.0, "kbps_lowest": 786.2400000000008, "wanted_kbps": 50.0, "app_fps": 30.0, "app_left_out": null, "failed": 0, "connections": 1, "answers": 127, "load": 2.9962565104166665, "idle": 59.794444444444444, "app_cpu": 64.11111111111111}
+16:07:03.632 + 753.1s === 5 of 18: Impact Live at 720, upload 0.5
+16:07:07.033 + 756.5s App opened (time 4), process 29958 
+16:07:08.167 + 757.6s OK the app answers, after 0.3 s
+16:07:09.183 + 758.7s OK the buttons page and the scoreboard are ready, after 1.0 s
+16:07:09.916 + 759.4s Picture 720: (True, '1280x720')
+16:07:10.027 + 759.5s OK the picture is 720, after 0.1 s
+16:07:10.047 + 759.5s Pretend GoPro on, its clock shows 0:00
+16:07:12.730 + 762.2s OK camera pictures arrive, after 2.7 s
+16:08:14.579 + 824.0s OK the simulator is ready for the microphone, after 61.8 s
+16:08:17.933 + 827.4s Tap golive: ok   [GoPro clock 1:07.9]
+16:08:22.821 + 832.3s OK the first picture is at Twitch, after 4.9 s
+16:09:29.671 + 899.1s Pretend GoPro off, its clock was at 2:19.6
+16:09:35.350 + 904.8s    {"speed": "0.5", "app": "Impact Live", "height": 720, "video": "h264 1280x720", "pictures": 958, "per_second": 15.966666666666667, "share": 53.22222222222222, "left_out": {">0.15": 4, ">0.5": 4, ">2.0": 4, "seconds": 26.833000000000006, "longest": 7.067}, "nothing_came": {">0.15": 116, ">0.5": 0, ">2.0": 0, "seconds": 25.580058336257935, "longest": 0.43550586700439453}, "readable": 93.32638164754952, "new_per_second": 14.9, "frozen": {">0.15": 4, ">0.5": 4, ">2.0": 4, "seconds": 26.833000000000006, "longest": 7.067}, "behind_most": 7.489995002746582, "behind_end": 3.725377082824707, "age_start": 9.070962794621785, "age_end": 7.720875000953669, "stops": 4, "stopped": 5.479474067687988, "kbps": 500.08, "video_kbps": 493.21826666666664, "sound_kbps": 2.930133333333333, "kbps_lowest": 488.3199999999997, "wanted_kbps": 150.0, "app_fps": 30.0, "app_left_out": 828, "failed": 0, "connections": 1, "answers": 76, "load": 5.78619384765625, "idle": 29.72625, "app_cpu": 141.6375}
+16:09:35.353 + 904.8s === 6 of 18: Impact Live at 480, upload 0.5
+16:09:35.766 + 905.2s App opened (time 5), process 35969 
+16:09:38.185 + 907.7s OK the app answers, after 2.4 s
+16:09:39.390 + 908.9s OK the buttons page and the scoreboard are ready, after 1.1 s
+16:09:40.064 + 909.5s Picture 480: (True, '854x480')
+16:09:40.269 + 909.7s OK the picture is 480, after 0.2 s
+16:09:40.272 + 909.7s Pretend GoPro on, its clock shows 0:00
+16:09:40.686 + 910.2s The pretend GoPro lost its connection (code 195), trying again
+16:09:41.390 + 910.9s Pretend GoPro on, its clock shows 0:01
+16:09:42.517 + 912.0s The pretend GoPro lost its connection (code 195), trying again
+16:09:43.367 + 912.8s Pretend GoPro on, its clock shows 0:03
+16:09:45.944 + 915.4s OK camera pictures arrive, after 5.7 s
+16:10:45.339 + 974.8s OK the simulator is ready for the microphone, after 59.4 s
+16:10:48.684 + 978.2s Tap golive: ok   [GoPro clock 1:08.4]
+16:10:51.402 + 980.9s OK the first picture is at Twitch, after 2.7 s
+16:11:58.697 +1048.2s Pretend GoPro off, its clock was at 2:18.4
+16:12:04.433 +1053.9s    {"speed": "0.5", "app": "Impact Live", "height": 480, "video": "h264 854x480", "pictures": 1801, "per_second": 30.016666666666666, "share": 100.05555555555556, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 116, ">0.5": 2, ">2.0": 0, "seconds": 21.666006803512573, "longest": 0.5670340061187744}, "readable": 99.94450610432852, "new_per_second": 30.0, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 1.3462529182434082, "behind_end": 1.032599925994873, "age_start": 3.2658568461736053, "age_end": 3.1521017471949335, "stops": 0, "stopped": 0.0, "kbps": 499.8476, "video_kbps": 491.5744, "sound_kbps": 3.0005333333333333, "kbps_lowest": 484.86079999999936, "wanted_kbps": 413.77714814814817, "app_fps": 30.0, "app_left_out": 0, "failed": 0, "connections": 1, "answers": 79, "load": 5.315700954861111, "idle": 35.413333333333334, "app_cpu": 112.16666666666667}
+16:12:04.435 +1053.9s === 7 of 18: Moblin at 480, upload 0.5
+16:12:04.615 +1054.1s Moblin opened, process 29959 
+16:12:19.855 +1069.3s Moblin was opened but not started by the simulator. Once more.
+16:12:22.220 +1071.7s Moblin opened, process 42876 
+16:12:25.120 +1074.6s OK Moblin answers, after 2.9 s
+16:12:25.155 +1074.6s Pretend GoPro on, its clock shows 0:00
+16:12:28.303 +1077.8s OK camera pictures arrive, after 3.1 s
+16:13:02.706 +1112.2s OK the first picture is at Twitch, after 34.4 s
+16:14:09.772 +1179.2s Pretend GoPro off, its clock was at 1:44.6
+16:14:12.564 +1182.0s    {"speed": "0.5", "app": "Moblin", "height": 480, "video": "h264 854x480", "pictures": 1820, "per_second": 30.333333333333332, "share": 101.11111111111111, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "nothing_came": {">0.15": 83, ">0.5": 0, ">2.0": 0, "seconds": 15.216189622879028, "longest": 0.4058239459991455}, "readable": 100.0, "new_per_second": 30.333333333333332, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "behind_most": 1.5521440505981445, "behind_end": 0.2433328628540039, "age_start": 3.695542120933535, "age_end": 2.406792275110881, "stops": 0, "stopped": 0.0, "kbps": 479.0190666666667, "video_kbps": 476.60266666666666, "sound_kbps": 0.0, "kbps_lowest": 404.8591999999999, "wanted_kbps": 237.51785714285714, "app_fps": 29.785714285714285, "app_left_out": null, "failed": 0, "connections": 1, "answers": 77, "load": 3.29840087890625, "idle": 60.47625, "app_cpu": 48.05}
+16:14:12.566 +1182.0s === 8 of 18: Moblin at 720, upload 0.5
+16:14:12.909 +1182.4s Moblin opened, process 47354 
+16:14:15.743 +1185.2s OK Moblin answers, after 2.8 s
+16:14:15.749 +1185.2s Pretend GoPro on, its clock shows 0:00
+16:14:18.785 +1188.3s OK camera pictures arrive, after 3.0 s
+16:14:54.185 +1223.7s OK the first picture is at Twitch, after 35.4 s
+16:16:01.001 +1290.5s Pretend GoPro off, its clock was at 1:45.3
+16:16:03.878 +1293.3s    {"speed": "0.5", "app": "Moblin", "height": 720, "video": "h264 1280x720", "pictures": 1137, "per_second": 18.95, "share": 63.166666666666664, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 102, ">0.5": 0, ">2.0": 0, "seconds": 21.7555513381958, "longest": 0.4620552062988281}, "readable": 100.0, "new_per_second": 18.95, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 24.845725774765015, "behind_end": 25.091688632965088, "age_start": 7.291290140151975, "age_end": 28.83744939963023, "stops": 14, "stopped": 21.968567848205566, "kbps": 499.7066666666667, "video_kbps": 497.11359999999996, "sound_kbps": 0.0, "kbps_lowest": 490.55999999999966, "wanted_kbps": 50.0, "app_fps": 30.0, "app_left_out": null, "failed": 0, "connections": 1, "answers": 77, "load": 3.02325439453125, "idle": 59.06125, "app_cpu": 64.35000000000001}
+16:16:03.880 +1293.3s === 9 of 18: Impact Live at 720, upload 1.5
+16:16:06.925 +1296.4s App opened (time 6), process 51885 
+16:16:07.785 +1297.3s OK the app answers, after 0.7 s
+16:16:08.658 +1298.1s OK the buttons page and the scoreboard are ready, after 0.9 s
+16:16:09.300 +1298.8s Picture 720: (True, '1280x720')
+16:16:09.570 +1299.0s OK the picture is 720, after 0.3 s
+16:16:09.578 +1299.0s Pretend GoPro on, its clock shows 0:00
+16:16:12.217 +1301.7s OK camera pictures arrive, after 2.6 s
+16:17:14.127 +1363.6s OK the simulator is ready for the microphone, after 61.9 s
+16:17:17.408 +1366.9s Tap golive: ok   [GoPro clock 1:07.8]
+16:17:20.388 +1369.9s OK the first picture is at Twitch, after 3.0 s
+16:18:27.420 +1436.9s Pretend GoPro off, its clock was at 2:17.8
+16:18:34.635 +1444.1s    {"speed": "1.5", "app": "Impact Live", "height": 720, "video": "h264 1280x720", "pictures": 1795, "per_second": 29.916666666666668, "share": 99.72222222222221, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "nothing_came": {">0.15": 73, ">0.5": 0, ">2.0": 0, "seconds": 15.937023639678955, "longest": 0.3756701946258545}, "readable": 100.0, "new_per_second": 29.916666666666668, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "behind_most": 1.131112813949585, "behind_end": 0.10088992118835449, "age_start": 2.1467468818028763, "age_end": 2.2036382834116637, "stops": 0, "stopped": 0.0, "kbps": 1231.6432, "video_kbps": 1223.6921333333332, "sound_kbps": 3.0005333333333333, "kbps_lowest": 1042.9664000000018, "wanted_kbps": 1214.6636481481482, "app_fps": 29.962962962962962, "app_left_out": 0, "failed": 0, "connections": 1, "answers": 174, "load": 6.0035400390625, "idle": 20.82125, "app_cpu": 154.4875}
+16:18:34.638 +1444.1s === 10 of 18: Impact Live at 480, upload 1.5
+16:18:35.143 +1444.6s App opened (time 7), process 57500 
+16:18:37.746 +1447.2s OK the app answers, after 2.6 s
+16:18:39.424 +1448.9s OK the buttons page and the scoreboard are ready, after 1.3 s
+16:18:40.396 +1449.9s Picture 480: (True, '854x480')
+16:18:40.597 +1450.1s OK the picture is 480, after 0.2 s
+16:18:40.601 +1450.1s Pretend GoPro on, its clock shows 0:00
+16:18:43.119 +1452.6s OK camera pictures arrive, after 2.5 s
+16:19:44.901 +1514.4s OK the simulator is ready for the microphone, after 61.8 s
+16:19:48.209 +1517.7s Tap golive: ok   [GoPro clock 1:07.6]
+16:19:50.951 +1520.4s OK the first picture is at Twitch, after 2.7 s
+16:20:58.133 +1587.6s Pretend GoPro off, its clock was at 2:17.5
+16:21:04.373 +1593.8s    {"speed": "1.5", "app": "Impact Live", "height": 480, "video": "h264 854x480", "pictures": 1797, "per_second": 29.95, "share": 99.83333333333333, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 67, ">0.5": 0, ">2.0": 0, "seconds": 13.073540449142456, "longest": 0.2765178680419922}, "readable": 100.0, "new_per_second": 29.95, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 0.27302074432373047, "behind_end": 0.14600396156311035, "age_start": 2.20505103270213, "age_end": 2.2473919153213444, "stops": 0, "stopped": 0.0, "kbps": 1205.9013333333332, "video_kbps": 1197.0323999999998, "sound_kbps": 2.996266666666667, "kbps_lowest": 1086.7424000000021, "wanted_kbps": 1193.9814814814815, "app_fps": 30.0, "app_left_out": 0, "failed": 0, "connections": 1, "answers": 172, "load": 8.77667236328125, "idle": 25.365000000000002, "app_cpu": 140.8625}
+16:21:04.376 +1593.8s === 11 of 18: Moblin at 480, upload 1.5
+16:21:04.545 +1594.0s Moblin opened, process 51888 
+16:21:19.683 +1609.2s Moblin was opened but not started by the simulator. Once more.
+16:21:22.080 +1611.5s Moblin opened, process 63965 
+16:21:24.984 +1614.5s OK Moblin answers, after 2.9 s
+16:21:24.995 +1614.5s Pretend GoPro on, its clock shows 0:00
+16:21:25.187 +1614.7s The pretend GoPro lost its connection (code 195), trying again
+16:21:26.123 +1615.6s Pretend GoPro on, its clock shows 0:01
+16:21:27.268 +1616.7s The pretend GoPro lost its connection (code 195), trying again
+16:21:28.104 +1617.6s Pretend GoPro on, its clock shows 0:03
+16:21:31.092 +1620.6s OK camera pictures arrive, after 6.1 s
+16:22:01.708 +1651.2s OK the first picture is at Twitch, after 30.6 s
+16:23:08.943 +1718.4s Pretend GoPro off, its clock was at 1:44.0
+16:23:11.960 +1721.4s    {"speed": "1.5", "app": "Moblin", "height": 480, "video": "h264 854x480", "pictures": 1800, "per_second": 30.0, "share": 100.0, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "nothing_came": {">0.15": 91, ">0.5": 0, ">2.0": 0, "seconds": 16.94688653945923, "longest": 0.29135823249816895}, "readable": 100.0, "new_per_second": 30.0, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "behind_most": 0.3121349811553955, "behind_end": 0.09726786613464355, "age_start": 2.233255894978843, "age_end": 2.1898312012354566, "stops": 0, "stopped": 0.0, "kbps": 1019.3401333333333, "video_kbps": 1017.3958666666667, "sound_kbps": 0.0, "kbps_lowest": 967.0576000000013, "wanted_kbps": 1000.0, "app_fps": 30.0, "app_left_out": null, "failed": 0, "connections": 1, "answers": 155, "load": 3.4611002604166665, "idle": 64.27777777777777, "app_cpu": 50.72222222222222}
+16:23:11.962 +1721.4s === 12 of 18: Moblin at 720, upload 1.5
+16:23:12.375 +1721.8s Moblin opened, process 68509 
+16:23:15.233 +1724.7s OK Moblin answers, after 2.8 s
+16:23:15.316 +1724.8s Pretend GoPro on, its clock shows 0:00
+16:23:15.741 +1725.2s The pretend GoPro lost its connection (code 195), trying again
+16:23:16.398 +1725.9s Pretend GoPro on, its clock shows 0:01
+16:23:17.444 +1726.9s The pretend GoPro lost its connection (code 195), trying again
+16:23:18.307 +1727.8s Pretend GoPro on, its clock shows 0:03
+16:23:21.230 +1730.7s OK camera pictures arrive, after 5.9 s
+16:23:52.357 +1761.8s OK the first picture is at Twitch, after 31.1 s
+16:24:59.731 +1829.2s Pretend GoPro off, its clock was at 1:44.5
+16:25:03.470 +1832.9s    {"speed": "1.5", "app": "Moblin", "height": 720, "video": "h264 1280x720", "pictures": 1792, "per_second": 29.866666666666667, "share": 99.55555555555556, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "nothing_came": {">0.15": 73, ">0.5": 0, ">2.0": 0, "seconds": 17.034910440444946, "longest": 0.4031240940093994}, "readable": 100.0, "new_per_second": 29.866666666666667, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "behind_most": 0.7453839778900146, "behind_end": 0.2217719554901123, "age_start": 2.142969934145608, "age_end": 2.3533476352691665, "stops": 0, "stopped": 0.0, "kbps": 1287.2961333333333, "video_kbps": 1285.2870666666668, "sound_kbps": 0.0, "kbps_lowest": 887.0576000000008, "wanted_kbps": 1330.2516363636364, "app_fps": 29.927272727272726, "app_left_out": null, "failed": 0, "connections": 1, "answers": 182, "load": 3.5299479166666665, "idle": 27.945555555555554, "app_cpu": 65.16666666666667}
+16:25:03.474 +1832.9s === 13 of 18: Impact Live at 480, upload dip
+16:25:05.627 +1835.1s App opened (time 8), process 73170 
+16:25:07.083 +1836.6s OK the app answers, after 1.3 s
+16:25:08.757 +1838.2s OK the buttons page and the scoreboard are ready, after 1.5 s
+16:25:09.299 +1838.8s Picture 480: (True, '854x480')
+16:25:09.403 +1838.9s OK the picture is 480, after 0.1 s
+16:25:09.407 +1838.9s Pretend GoPro on, its clock shows 0:00
+16:25:12.193 +1841.7s OK camera pictures arrive, after 2.8 s
+16:25:29.356 +1858.8s OK the simulator is ready for the microphone, after 17.2 s
+16:25:32.621 +1862.1s Tap golive: ok   [GoPro clock 0:23.2]
+16:25:44.630 +1874.1s OK the first picture is at Twitch, after 12.0 s
+16:26:51.909 +1941.4s Pretend GoPro off, its clock was at 1:42.5
+16:26:57.716 +1947.2s    {"speed": "dip", "app": "Impact Live", "height": 480, "video": "h264 854x480", "pictures": 1792, "per_second": 29.866666666666667, "share": 99.55555555555556, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "nothing_came": {">0.15": 101, ">0.5": 1, ">2.0": 0, "seconds": 20.50066089630127, "longest": 1.1420938968658447}, "readable": 100.0, "new_per_second": 29.866666666666667, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06700000000000017}, "behind_most": 9.169222831726074, "behind_end": 0.13258790969848633, "age_start": 2.145616292953491, "age_end": 2.190919089317319, "stops": 3, "stopped": 7.403749942779541, "kbps": 751.4622666666667, "video_kbps": 745.2148000000001, "sound_kbps": 2.9994666666666667, "kbps_lowest": 295.6799999999999, "wanted_kbps": 690.7319814814815, "app_fps": 29.925925925925927, "app_left_out": 0, "failed": 0, "connections": 1, "answers": 115, "load": 11.5211181640625, "idle": 5.735, "app_cpu": 124.0125}
+16:26:57.719 +1947.2s === 14 of 18: Moblin at 480, upload dip
+16:26:57.948 +1947.4s Moblin opened, process 73171 
+16:27:13.065 +1962.5s Moblin was opened but not started by the simulator. Once more.
+16:27:15.669 +1965.1s Moblin opened, process 78606 
+16:27:18.635 +1968.1s OK Moblin answers, after 2.9 s
+16:27:18.686 +1968.2s Pretend GoPro on, its clock shows 0:00
+16:27:21.500 +1971.0s OK camera pictures arrive, after 2.8 s
+16:27:55.310 +2004.8s OK the first picture is at Twitch, after 33.8 s
+16:29:02.348 +2071.8s Pretend GoPro off, its clock was at 1:43.7
+16:29:05.233 +2074.7s    {"speed": "dip", "app": "Moblin", "height": 480, "video": "h264 854x480", "pictures": 1799, "per_second": 29.983333333333334, "share": 99.94444444444444, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06599999999999895}, "nothing_came": {">0.15": 97, ">0.5": 1, ">2.0": 0, "seconds": 18.161677837371826, "longest": 1.0187430381774902}, "readable": 100.0, "new_per_second": 29.983333333333334, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.06599999999999895}, "behind_most": 7.544826030731201, "behind_end": 0.03612399101257324, "age_start": 2.2321260849634825, "age_end": 2.2108953078587845, "stops": 3, "stopped": 5.842554807662964, "kbps": 642.4734666666667, "video_kbps": 640.7298666666667, "sound_kbps": 0.0, "kbps_lowest": 295.6799999999999, "wanted_kbps": 521.3, "app_fps": 30.0, "app_left_out": null, "failed": 0, "connections": 1, "answers": 104, "load": 5.161892361111111, "idle": 65.34333333333333, "app_cpu": 45.044444444444444}
+16:29:05.236 +2074.7s === 15 of 18: Impact Live at 720, upload unlimited
+16:29:07.599 +2077.1s App opened (time 9), process 83369 
+16:29:08.887 +2078.4s OK the app answers, after 0.4 s
+16:29:10.168 +2079.6s OK the buttons page and the scoreboard are ready, after 0.2 s
+16:29:11.024 +2080.5s Picture 720: (True, '1280x720')
+16:29:11.235 +2080.7s OK the picture is 720, after 0.2 s
+16:29:11.245 +2080.7s Pretend GoPro on, its clock shows 0:00
+16:29:12.191 +2081.7s The pretend GoPro lost its connection (code 195), trying again
+16:29:12.365 +2081.8s Pretend GoPro on, its clock shows 0:01
+16:29:13.526 +2083.0s The pretend GoPro lost its connection (code 195), trying again
+16:29:14.370 +2083.8s Pretend GoPro on, its clock shows 0:03
+16:29:17.137 +2086.6s OK camera pictures arrive, after 5.9 s
+16:30:16.650 +2146.1s OK the simulator is ready for the microphone, after 59.5 s
+16:30:19.984 +2149.5s Tap golive: ok   [GoPro clock 1:08.7]
+16:30:22.429 +2151.9s OK the first picture is at Twitch, after 2.4 s
+16:31:29.556 +2219.0s Pretend GoPro off, its clock was at 2:18.3
+16:31:36.940 +2226.4s    {"speed": "unlimited", "app": "Impact Live", "height": 720, "video": "h264 1280x720", "pictures": 1802, "per_second": 30.033333333333335, "share": 100.11111111111111, "left_out": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "nothing_came": {">0.15": 160, ">0.5": 0, ">2.0": 0, "seconds": 27.01017165184021, "longest": 0.19695425033569336}, "readable": 100.0, "new_per_second": 30.033333333333335, "frozen": {">0.15": 0, ">0.5": 0, ">2.0": 0, "seconds": 0, "longest": 0.034000000000006025}, "behind_most": 0.1804952621459961, "behind_end": 0.07328629493713379, "age_start": 2.25306266943614, "age_end": 2.225976355870557, "stops": 0, "stopped": 0.0, "kbps": 2805.1518666666666, "video_kbps": 2796.996933333333, "sound_kbps": 3.003733333333333, "kbps_lowest": 1562.6432, "wanted_kbps": 2858.6584074074076, "app_fps": 30.0, "app_left_out": 0, "failed": 0, "connections": 1, "answers": 348, "load": 6.91693115234375, "idle": 25.005, "app_cpu": 154.2625}
+16:31:36.943 +2226.4s No time left for 3 more runs
+16:31:36.944 +2226.4s 
+Impact Live against Moblin itself, same pretend GoPro, same slow upload
+
+upload     app          set to  moving pics/s  freezes  frozen s  longest s  player stops  stopped s  behind most s  behind at end s  kbps  lowest 5 s  Mac idle %
+0.8        Impact Live  720              25.8    1/1/1       6.8       6.83             5        5.7            6.8              2.3   799         784          24  
+0.8        Impact Live  480              30.0    0/0/0       0.0       0.03             0        0.0            0.9              0.2   681         584          20  
+0.8        Moblin       480              29.9    0/0/0       0.0       0.03             0        0.0            0.9              0.1   659         472          59  
+0.8        Moblin       720              30.4    0/0/0       0.0       0.03             0        0.0            1.3              0.3   800         786          60  
+0.5        Impact Live  720              14.9    4/4/4      26.8       7.07             4        5.5            7.5              3.7   500         488          30  
+0.5        Impact Live  480              30.0    0/0/0       0.0       0.03             0        0.0            1.3              1.0   500         485          35  
+0.5        Moblin       480              30.3    0/0/0       0.0       0.07             0        0.0            1.6              0.2   479         405          60  
+0.5        Moblin       720              18.9    0/0/0       0.0       0.03            14       22.0           24.8             25.1   500         491          59  
+1.5        Impact Live  720              29.9    0/0/0       0.0       0.07             0        0.0            1.1              0.1  1232        1043          21  
+1.5        Impact Live  480              29.9    0/0/0       0.0       0.03             0        0.0            0.3              0.1  1206        1087          25  
+1.5        Moblin       480              30.0    0/0/0       0.0       0.07             0        0.0            0.3              0.1  1019         967          64  
+1.5        Moblin       720              29.9    0/0/0       0.0       0.07             0        0.0            0.7              0.2  1287         887          28  
+dip        Impact Live  480              29.9    0/0/0       0.0       0.07             3        7.4            9.2              0.1   751         296           6  
+dip        Moblin       480              30.0    0/0/0       0.0       0.07             3        5.8            7.5              0.0   642         296          65  
+unlimited  Impact Live  720              30.0    0/0/0       0.0       0.03             0        0.0            0.2              0.1  2805        1563          25  
+
+upload     app          set to  pics/s  % of 30  holes  holes s  nothing came  longest wait s  age start>end s  video kbps  sound kbps  app aims at  app fps  app left out          video  connections  load  app cpu %
+0.8        Impact Live  720       25.8       86  1/1/1      6.8        48/0/0            0.33          4.8>6.1         791           3          150     30.0           204  h264 1280x720            1    17        145  
+0.8        Impact Live  480       30.0      100  0/0/0      0.0        67/0/0            0.44          2.6>2.5         673           3          654     30.0             0   h264 854x480            1     7        126  
+0.8        Moblin       480       29.9      100  0/0/0      0.0        40/0/0            0.43          2.3>2.2         631          23          583     30.0             -   h264 854x480            1     5         49  
+0.8        Moblin       720       30.4      101  0/0/0      0.0        47/0/0            0.27          4.6>3.7         798           0           50     30.0             -  h264 1280x720            1     3         64  
+0.5        Impact Live  720       16.0       53  4/4/4     26.8       116/0/0            0.44          9.1>7.7         493           3          150     30.0           828  h264 1280x720            1     6        142  
+0.5        Impact Live  480       30.0      100  0/0/0      0.0       116/2/0            0.57          3.3>3.2         492           3          414     30.0             0   h264 854x480            1     5        112  
+0.5        Moblin       480       30.3      101  0/0/0      0.0        83/0/0            0.41          3.7>2.4         477           0          238     29.8             -   h264 854x480            1     3         48  
+0.5        Moblin       720       18.9       63  0/0/0      0.0       102/0/0            0.46         7.3>28.8         497           0           50     30.0             -  h264 1280x720            1     3         64  
+1.5        Impact Live  720       29.9      100  0/0/0      0.0        73/0/0            0.38          2.1>2.2        1224           3         1215     30.0             0  h264 1280x720            1     6        154  
+1.5        Impact Live  480       29.9      100  0/0/0      0.0        67/0/0            0.28          2.2>2.2        1197           3         1194     30.0             0   h264 854x480            1     9        141  
+1.5        Moblin       480       30.0      100  0/0/0      0.0        91/0/0            0.29          2.2>2.2        1017           0         1000     30.0             -   h264 854x480            1     3         51  
+1.5        Moblin       720       29.9      100  0/0/0      0.0        73/0/0            0.40          2.1>2.4        1285           0         1330     29.9             -  h264 1280x720            1     4         65  
+dip        Impact Live  480       29.9      100  0/0/0      0.0       101/1/0            1.14          2.1>2.2         745           3          691     29.9             0   h264 854x480            1    12        124  
+dip        Moblin       480       30.0      100  0/0/0      0.0        97/1/0            1.02          2.2>2.2         641           0          521     30.0             -   h264 854x480            1     5         45  
+unlimited  Impact Live  720       30.0      100  0/0/0      0.0       160/0/0            0.20          2.3>2.2        2797           3         2859     30.0             0  h264 1280x720            1     7        154  
+
+What the numbers mean (each line: 60 seconds live, from 5 seconds after the first picture came)
+
+First table, what a viewer sees
+  moving pics/s    different GoPro pictures that arrived in each second, 30 is perfect. Read from the bar code in the
+                   picture, so a picture that is only repeated does not count. This is the best number for "smooth".
+  freezes          how often the same picture stays for more than 0.15 / 0.5 / 2 seconds inside the stream, because
+                   pictures were left out or repeated
+  frozen s         all those freezes together, longest s = the longest one
+  player stops     a player that starts with 2 seconds in hand runs dry so often, stopped s = seconds it stands still
+                   (after a stop it waits until it has 1 second in hand again)
+  behind           how many seconds the picture comes later than the fastest one of this run. Growing = the upload is too slow
+                   for what the app sends
+  kbps             all that got through the slow upload, on average and in the lowest 5 seconds
+  Mac idle %       near 0 = the Mac could not keep up, then trust only big differences. Look at the lines "unlimited":
+                   what is not smooth there comes from the slow Mac, not from the upload.
+
+Second table, why
+  pics/s, % of 30  pictures that arrived, also repeated ones, and their share of 30 a second
+  holes            times between two pictures inside the stream over 0.15 / 0.5 / 2 seconds: the app left pictures out
+  nothing came     the same on the clock on the wall: nothing arrived for so long
+  age              how old the GoPro picture is when it arrives, at the start and at the end of the minute
+  app aims at      the video kbps that the app chose by itself, app fps = pictures that it says it makes
+  app left out     pictures that Impact Live left out on purpose. Moblin never does that.
+  connections      more than 1 = the stream broke and came back
+
+The upload "dip": 1.5 Mbps, after 15 seconds 0.3 Mbps, after 30 seconds 1.0 Mbps.
+In both apps the simulator uses an average bitrate, as it can't make a constant one. On the iPad both use constant.
+
+16:31:36.949 +2226.4s Finished: 15 runs with results, 0 problems

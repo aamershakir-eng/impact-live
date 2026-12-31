@@ -1,0 +1,26 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 26.7.3, run 3, commit 9933718
+finished:      2026-12-31 16:31 UTC
+job:           success
+test reached:  run 15 of 18
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    ours1
+  success    plain
+  skipped    code
+  skipped    build
+  skipped    ours2
+  skipped    ours3
+  skipped    buildnew
+  success    inside
+  success    tools
+  success    play
+
+Exit codes:
+play 0
+
+Impact Live of commit 9933718 against Moblin d98050f
+
+Problems the test saw:
+none
