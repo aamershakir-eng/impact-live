@@ -4,11 +4,13 @@ keeps pictures, times and logs. Only the Python that is on every Mac is needed.
 Usage: run.py <Moblin.app> <results folder> <ffmpeg> <arm64|x86_64>
 """
 import array
+import bisect
 import json
 import math
 import operator
 import os
 import plistlib
+import random
 import re
 import shutil
 import signal
@@ -589,7 +591,7 @@ def s_sound():
 
 def s_switches():
     """5b Every new look has its own switch, and all of them are on"""
-    keys = ["names", "calm", "intro", "ending", "winner", "colors", "gold", "flip", "tag", "snames", "dot", "duck"]
+    keys = ["names", "calm", "intro", "ending", "winner", "colors", "gold", "flip", "tag", "snames", "dot", "duck", "k1"]
     values = app.js("({%s})" % ",".join(f"{key}:D.{key}" for key in keys)) or {}
     say(f"Switches: {values}")
     missing = [key for key in keys if key not in values]
@@ -686,11 +688,11 @@ def s_wow():
     mark("pt:1:4", "12-WOW", 12)
 
 
-LOOKS = ("calm", "winner", "ending", "tag", "snames", "dot", "colors", "gold", "flip")
+LOOKS = ("calm", "winner", "ending", "tag", "snames", "dot", "colors", "gold", "flip", "k1")
 
 
 def looks(on):
-    app.ask("control", """(()=>{%s.forEach(k=>{if(!!D[k]!==%s)act.opt(k)});draw();return 'ok'})()""" % (json.dumps(LOOKS), "true" if on else "false"))
+    app.ask("control", """(()=>{%s.forEach(k=>{if(k in D&&!!D[k]!==%s)act.opt(k)});draw();return 'ok'})()""" % (json.dumps(LOOKS), "true" if on else "false"))
 
 
 def s_side_by_side():
@@ -1288,7 +1290,8 @@ def s_schedule():
     second = app.ask("overlay", read)
     say(f"Next, three seconds later: {second}")
     app.look("next")
-    if "بعد 44:" not in str(first[1]) or first == second:
+    # In the look "under the lights" every digit of the countdown stands alone: 4 4 : 5 8
+    if "بعد 44:" not in re.sub(r"(?<=[\d:]) (?=[\d:])", "", str(first[1])) or first == second:
         failures.append("the countdown on Next is not right")
     app.ask("overlay", "{const w=sc.contentWindow;w.Date.now=w.realNow;'ok'}")
     app.tap("scr:court")
@@ -1913,7 +1916,12 @@ def t_copy_killed():
 # ---- the part stage: the iPad's own camera on air, and the replay with the match in a small box
 WIDE, HIGH = 854, 480  # the size in which the pictures are looked at
 WHOLE = (0, 0, 1, 1)  # places are parts of the picture: left, top, width, height
-BOARD, LOGO, SCORE = (0.475, 0.035, 0.5, 0.15), (0.02, 0.03, 0.29, 0.16), (0.64, 0.035, 0.17, 0.115)
+BOARD, LOGO, SCORE = (0.475, 0.035, 0.5, 0.15), (0.02, 0.03, 0.29, 0.16), (0.645, 0.037, 0.15, 0.115)
+# The scoreboard in the look "under the lights": the two white plates with the points, the dark wings, the dark ribbon below
+PLATES, WINGS, RIBBON = SCORE, ((0.525, 0.037, 0.08, 0.115), (0.84, 0.037, 0.085, 0.115)), (0.475, 0.165, 0.49, 0.03)
+MIDDLE_BOARD = -0.222  # so far to the left the scoreboard stands in the middle, with the two pictures side by side
+# What the logo and the scoreboard cover of the picture below them, in both looks
+COVERED, COVERED_SIDE = ((0, 0, 0.33, 0.172), (0.44, 0, 0.56, 0.21)), ((0.218, 0, 0.56, 0.21),)
 # The replay's box is at the bottom right too. The test puts it higher, or it hides the bar code of the replay.
 SMALL, REPLAY_SMALL = (0.672, 0.648, 0.297, 0.297), (0.672, 0.215, 0.297, 0.297)
 SIDE_COURT, SIDE_IPAD = (0, 0, 0.497, 1), (0.503, 0, 0.497, 1)
@@ -2021,9 +2029,9 @@ class Shot:
         white = [i for i, column in enumerate(columns) if sum(kind(p) == "w" for p in column) > 0.6 * len(column)]
         return (sum(white) / len(white) + 0.5) / len(columns) if white else None
 
-    def markers(self, area=WHOLE, hidden=None):
+    def markers(self, area=WHOLE, hidden=None, covered=()):
         """How many black squares are where they belong if the iPad's picture fills this place and keeps its form, and how
-        far away the worst one is."""
+        far away the worst one is. Squares near the hidden place or under a covered place do not count."""
         x, y, w, h = area
         size = max(w * WIDE / 1280, h * HIGH / 720)
         left, top = (x + w / 2) * WIDE - 640 * size, (y + h / 2) * HIGH - 360 * size
@@ -2034,10 +2042,13 @@ class Shot:
                 continue
             if hidden and hidden[0] - 0.05 < px / WIDE < hidden[0] + hidden[2] + 0.05 and hidden[1] - 0.05 < py / HIGH < hidden[1] + hidden[3] + 0.05:
                 continue
+            if any(a - 0.01 < px / WIDE < a + c + 0.01 and b - 0.01 < py / HIGH < b + d + 0.01 for a, b, c, d in covered):
+                continue
             reach = int(half * 2.2)
             dark = [(spot, line) for line in range(max(0, int(py) - reach), min(HIGH, int(py) + reach + 1))
                     for spot in range(max(0, int(px) - reach), min(WIDE, int(px) + reach + 1))
-                    if max(self.data[(line * WIDE + spot) * 3:(line * WIDE + spot) * 3 + 3]) < 90]
+                    if max(self.data[(line * WIDE + spot) * 3:(line * WIDE + spot) * 3 + 3]) < 90
+                    and not any(a <= spot / WIDE < a + c and b <= line / HIGH < b + d for a, b, c, d in covered)]
             if len(dark) < 0.4 * (2 * half) ** 2:
                 worst = 1.0
                 continue
@@ -2185,8 +2196,14 @@ def ipad_and_box(shot):
     return shot.share("g", (0, 0.25, 0.64, 0.6), 4) > 0.85 and shot.share("g", inside) < 0.15
 
 
-def board_there(shot):
-    return shot.share("w", BOARD) > 0.25
+def board_there(shot, aside=0.0):
+    """The scoreboard. The older look is mostly white. The look "under the lights" (k1) has two white plates for the points
+    in the middle, dark wings on both sides and a dark ribbon below."""
+    def at(area):
+        return area[0] + aside, *area[1:]
+    if shot.share("w", at(BOARD)) > 0.25:
+        return True
+    return shot.share("w", at(PLATES)) > 0.4 and all(shot.share("d", at(area)) > 0.45 for area in (WINGS[0], WINGS[1], RIBBON))
 
 
 def court_full(shot):
@@ -2194,7 +2211,13 @@ def court_full(shot):
 
 
 def away_there(shot):
-    """The screen "back in a moment" is white over the whole lower half."""
+    """The screen "back in a moment" is white over the whole lower half. In the look "under the lights" it is a white panel
+    with a red strip on top, in the middle of a dark arena."""
+    if shot.share("w", (0.13, 0.36, 0.74, 0.3), 4) > 0.55 and shot.share("wd", (0.13, 0.36, 0.74, 0.3), 4) > 0.85:
+        red = [p for row in shot.rows((0.13, 0.25, 0.74, 0.055), 4) for p in row]
+        around = shot.share("d", (0.02, 0.4, 0.06, 0.28)) > 0.7 and shot.share("d", (0.92, 0.4, 0.06, 0.28)) > 0.7
+        if around and sum(r > 150 and g < 110 and b < 120 for r, g, b in red) > 0.5 * len(red):
+            return True
     return shot.share("wd", (0.02, 0.52, 0.96, 0.34), 4) > 0.9 and shot.share("w", (0.02, 0.52, 0.96, 0.34), 4) > 0.5
 
 
@@ -2384,8 +2407,9 @@ def learn_live(shot):
 
 
 def same_score(shot, wanted):
+    """The same digits. The noise of a weak picture changes a pixel a little, another digit changes some of them a lot."""
     a, b = shot.small(SCORE), wanted.small(SCORE)
-    return sum(abs(x - y) for x, y in zip(a, b)) / len(a) < 4
+    return sum(abs(x - y) > 60 for x, y in zip(a, b)) / len(a) < 0.015
 
 
 def moves(what, read):
@@ -2495,7 +2519,7 @@ def v_both():
     app.look("both")
     app.picture("s04-both-buttons")
     if shot:
-        found, worst = shot.markers(hidden=SMALL)
+        found, worst = shot.markers(hidden=SMALL, covered=COVERED)
         check("the iPad's picture behind the box fills the screen", found >= 3 and worst < 0.02, (found, worst))
         if not board_there(shot):
             problem("the scoreboard is not there on Both")
@@ -2517,9 +2541,10 @@ def v_both():
                    ("the iPad camera on the right", SIDE_IPAD, lambda s: wide(s.place(lambda p: kind(p) in "gw", (0.35, 0.3, 0.65, 0.5))))], "s05-side-by-side")
     app.look("side-by-side")
     if shot:
-        middle_board = shot.share("w", (0.27, 0.035, 0.46, 0.1))
-        check("the scoreboard is in the middle", middle_board > 0.2 and shot.share("w", (0.8, 0.035, 0.18, 0.1)) < 0.2, middle_board)
-        found, worst = shot.markers(SIDE_IPAD)
+        middle_board = {kinds: round(shot.share(kinds, (0.27, 0.035, 0.46, 0.1)), 2) for kinds in "wd"}
+        right = shot.share("wd", (0.8, 0.035, 0.18, 0.1))
+        check("the scoreboard is in the middle", board_there(shot, MIDDLE_BOARD) and right < 0.25, (middle_board, round(right, 2)))
+        found, worst = shot.markers(SIDE_IPAD, covered=COVERED_SIDE)
         check("the iPad's picture is cut, not squeezed", found >= 2 and worst < 0.02, (found, worst))
     since = air.now()
     stage("switch stageSide off")
@@ -2681,7 +2706,7 @@ def boxes(start, end, every=250):
             def mine(p):
                 near, far = (max(abs(a - b) for a, b in zip(p, c)) for c in (color, other))
                 return near < 45 and near < far
-            place = shot.place(mine, (0.55, 0.195, 0.45, 0.4))
+            place = shot.place(mine, (0.55, 0.203, 0.45, 0.392))  # the scoreboard ends just above
             place = place and (place[0], place[1], place[2], place[3] / COLOR_PART)
         result.append({"shot": shot, "around": around, "inside": inside, "code": code, "box": inside is not None or is_near(place, REPLAY_SMALL, 0.05),
                        "place": place, "unsure": inside is None and not differs and round(around) % 8 == 0})
@@ -2896,6 +2921,26 @@ def keep_clips():
         say(f"{copy.name}: " + " ".join(line.strip() for line in done.stderr.splitlines() if "Video:" in line))
 
 
+def s_bracket():
+    """18f The knockout bracket on stream, in versions that have it"""
+    if not app.has("scr:bracket"):
+        say("No knockout bracket in this version")
+        return
+    app.tap("scr:bracket")
+    app.wait_page("the bracket is on", lambda p: p["screen"] == "bracket", 8)
+    time.sleep(2)
+    app.picture("18f-bracket")
+    app.look("bracket")
+    time.sleep(2.5)
+    if not app.has("scr:court"):
+        app.tap_if_there("close")
+    app.tap("scr:court")
+    app.wait_page("the court is back after the bracket", lambda p: p["screen"] == "court", 8)
+    time.sleep(2)
+    app.look("court-after-bracket")
+    time.sleep(2)
+
+
 def s_reopen():
     """21 Close the app and open it again: score and sound still there"""
     before, added = app.page(), app.js("D.added")
@@ -3038,13 +3083,13 @@ START_LIVE = [s_open, s_camera, s_sound, s_switches, s_live, s_court]
 PARTS = {
     "": START_LIVE + [
         s_points, s_boom, s_ace, s_side_by_side, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note, s_undo, s_camera_lost,
-        s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_added, s_camera_stop, s_end, s_practice,
+        s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_added, s_bracket, s_camera_stop, s_end, s_practice,
         s_picture, s_reopen],
     "core": START_LIVE + [
         s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop, s_undo, s_camera_lost, s_boom_again, s_mute, s_end],
     "looks": START_LIVE + [s_ace, s_side_by_side, s_dot, s_note, s_set_end, s_set_2, s_set_3, s_end],
     "technical": START_LIVE + [s_technical, s_set_end, s_end],
-    "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
+    "extras": START_LIVE + [s_ace, s_bracket, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
     "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],
     "both": [s_open, s_camera, t_youtube, t_both, t_drop],
@@ -3053,6 +3098,1028 @@ PARTS = {
     "stage": [v_open, s_camera, s_live, v_court, v_ipad, v_both, v_back, v_sound_on, v_quick, v_boom, v_camera_fails, v_replay_box, v_time_out,
               v_gopro_lost, v_end, s_end],
 }
+
+
+# ---- the part long: about 24 minutes live in one go, everything mixed, faults on purpose, measured all the time
+LONG_SEED = int(os.environ.get("IMPACT_LONG_SEED") or 2027)  # the same number = the same taps in the same order
+LONG_MINUTES = 24
+LONG_PORT = 1946  # the pretend Twitch waits here, the app sends to 1936, and the upload in between can be made weak
+LONG_COLUMNS = ["seconds_live", "situation", "pictures_per_second", "longest_gap_s", "nothing_came_s", "behind_s", "picture_delay_s", "app_fps",
+                "repeated_per_second", "left_out", "upload_kbps", "app_wants_kbps", "memory_mb", "rss_mb", "cpu_percent", "threads", "web_memory_mb",
+                "live", "connected", "mac_load"]
+LONG_SITUATIONS = ["plain court", "replay with live box", "time-out replays", "Both", "iPad camera", "screens", "weak upload", "Twitch away", "GoPro away"]
+
+
+class LongLink:
+    """The way from the app to the pretend Twitch. It can be slow (rate in Mbps) or away. When it is slow it takes little at a
+    time, so that the app feels it as a weak upload in real life."""
+
+    def __init__(self):
+        self.rate, self.away, self.sockets, self.passed, self.connections = None, False, [], [], 0
+
+    def start(self):
+        threading.Thread(target=self._serve, daemon=True).start()
+
+    def _serve(self):
+        while True:
+            if self.away:
+                time.sleep(0.1)
+                continue
+            server = socket.socket()
+            server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            server.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 64 * 1024)
+            try:
+                server.setsockopt(socket.IPPROTO_TCP, socket.TCP_MAXSEG, 1400)
+            except OSError:
+                pass
+            server.settimeout(0.3)
+            try:
+                server.bind(("127.0.0.1", 1936))
+                server.listen(8)
+                while not self.away:
+                    try:
+                        app_side, _ = server.accept()
+                    except socket.timeout:
+                        continue
+                    app_side.settimeout(None)
+                    threading.Thread(target=self._connect, args=(app_side,), daemon=True).start()
+            except OSError as error:
+                say(f"The way to the pretend Twitch can't be opened: {error}")
+                time.sleep(1)
+            finally:
+                server.close()
+
+    def _connect(self, app_side):
+        end = time.time() + 8
+        while True:
+            try:
+                far_side = socket.create_connection(("127.0.0.1", LONG_PORT), timeout=5)
+                break
+            except OSError:
+                if time.time() > end or self.away:
+                    app_side.close()
+                    return
+                time.sleep(0.2)
+        far_side.settimeout(None)
+        for one in (app_side, far_side):
+            one.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        self.connections += 1
+        self.sockets = [app_side, far_side]
+        threading.Thread(target=self._pass, args=(far_side, app_side, False), daemon=True).start()
+        self._pass(app_side, far_side, True)
+
+    def _pass(self, source, target, is_upload):
+        free = 0.0
+        try:
+            while True:
+                rate = self.rate if is_upload else None
+                data = source.recv(65536 if rate is None else 1400)
+                if not data:
+                    break
+                if rate is not None:
+                    free = max(free, time.time() - 0.1) + len(data) * 8 / (rate * 1_000_000)
+                    time.sleep(max(0, min(free - time.time(), 2)))
+                target.sendall(data)
+                if is_upload:
+                    self.passed.append((time.time(), len(data)))
+                    if len(self.passed) > 60000:
+                        del self.passed[:30000]
+        except OSError:
+            pass
+        for one in (source, target):
+            try:
+                one.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            one.close()
+
+    def kbps(self, seconds=20):
+        now = time.time()
+        return sum(size for at, size in list(self.passed) if at > now - seconds) * 8 / 1000 / seconds
+
+    def go_away(self):
+        self.away = True
+        for one in self.sockets:
+            try:
+                one.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+    def come_back(self):
+        self.away = False
+
+
+class LongAir(Air):
+    """Reads along on its own, so that it does not disturb the checks. Only the times of the pictures, nothing is decoded."""
+
+    def __init__(self):
+        super().__init__()
+        self.streams, self.seen, self.latest_at = [], 0, None  # a stream = {"base": wall clock of its time 0, "times": [ms]}
+
+    def update(self):
+        before = self.path
+        super().update()
+        if self.path is None:
+            return
+        if self.path != before:
+            self.streams.append({"base": None, "times": []})
+            self.seen = 0
+        now, stream = time.time(), self.streams[-1]
+        new = [t["time"] for t in self.tags[self.seen:] if t["kind"] == 9 and not t["head"]]
+        self.seen = len(self.tags)
+        if new:
+            base = now - max(new) / 1000
+            stream["base"] = base if stream["base"] is None else min(stream["base"], base)
+            stream["times"] += new
+            self.latest_at = now
+
+    def _cut(self, tags, name):
+        return super()._cut(tags, f"long-{name}")
+
+    def behind(self):
+        """How many seconds later than the fastest ones the newest picture came."""
+        stream = self.streams[-1] if self.streams else None
+        return time.time() - stream["base"] - max(stream["times"][-60:]) / 1000 if stream and stream["times"] else None
+
+    def pictures(self):
+        """The wall clock of every picture, stream by stream."""
+        return [[stream["base"] + t / 1000 for t in sorted(stream["times"])] for stream in self.streams if stream["times"]]
+
+
+def long_libproc():
+    """The Mac's own numbers of a process, without stopping it for a moment as vmmap does."""
+    try:
+        import ctypes
+        library = ctypes.CDLL("/usr/lib/libproc.dylib")
+
+        def read(pid):
+            usage = (ctypes.c_uint8 * 1024)()  # rusage_info_v0: 16 bytes id, then 64-bit numbers. The 8th is the physical footprint
+            task = (ctypes.c_uint8 * 96)()  # proc_taskinfo: 6 64-bit numbers, then 32-bit ones. The 10th is the number of threads
+            footprint = threads = None
+            if library.proc_pid_rusage(int(pid), 0, ctypes.byref(usage)) == 0:
+                footprint = int.from_bytes(bytes(usage)[16 + 7 * 8:16 + 8 * 8], "little") / 1e6
+            if library.proc_pidinfo(int(pid), 4, ctypes.c_uint64(0), ctypes.byref(task), 96) == 96:
+                threads = int.from_bytes(bytes(task)[48 + 9 * 4:48 + 10 * 4], "little")
+            return footprint, threads
+        return read
+    except Exception as error:
+        say(f"No libproc here, memory is read with ps: {error}")
+        return lambda pid: (None, None)
+
+
+def long_cpu_seconds(text):
+    """The time column of ps, as 12:34.56 or 1-02:03:04."""
+    days, _, rest = text.rpartition("-")
+    total = 0.0
+    for piece in rest.split(":"):
+        total = total * 60 + float(piece)
+    return total + (int(days) * 86400 if days else 0)
+
+
+class LongMonitor:
+    """Writes a line into long.csv every 5 s. The main thread says with now_is() what viewers should see."""
+
+    def __init__(self):
+        self.air, self.link, self.reading, self.asking = LongAir(), LongLink(), threading.Lock(), threading.RLock()
+        self.labels, self.rows, self.zero, self.stop = [(0.0, "screens", False)], [], None, False
+        self.excused = 0.0  # until then pictures may be missing, on purpose
+        self.fault, self.counts, self.trouble, self.failed = False, {}, {}, set()
+
+    # ---- what is going on
+    def now_is(self, situation):
+        if self.labels[-1][1:] != (situation, self.fault):
+            self.labels.append((time.time(), situation, self.fault))
+
+    def label(self, at):
+        return next((one for one in reversed(self.labels) if one[0] <= at), self.labels[0])
+
+    def count(self, what):
+        self.counts[what] = self.counts.get(what, 0) + 1
+
+    # ---- the measuring
+    def start(self):
+        self.zero = time.time()
+        original = app.ask
+
+        def ask(*arguments, **words):  # two threads ask the app now, one after the other
+            with self.asking:
+                return original(*arguments, **words)
+        app.ask = ask
+        self.read = long_libproc()
+        threading.Thread(target=self._safely, args=(self._watch_pictures, 0.5), daemon=True).start()
+        threading.Thread(target=self._safely, args=(self._write_row, 5), daemon=True).start()
+
+    def _safely(self, function, every):
+        next_time = time.time() + every
+        while not self.stop:
+            time.sleep(max(0, next_time - time.time()))
+            next_time = max(next_time + every, time.time())
+            try:
+                function()
+            except Exception as error:
+                if str(error) not in self.failed:
+                    self.failed.add(str(error))
+                    say(f"The measuring stumbled: {error}\n{traceback.format_exc()}")
+
+    def _watch_pictures(self):
+        with self.reading:
+            self.air.update()
+        now, latest = time.time(), self.air.latest_at
+        if latest is None:
+            return
+        gap, since = now - latest, self.trouble.get("gap")
+        if gap > 5 and now > self.excused and not since:
+            self.trouble["gap"] = latest
+        elif since and gap <= 5:
+            self.trouble["gap"] = None
+            self.no_pictures(latest - since, since)
+
+    def no_pictures(self, seconds, since):
+        load = os.getloadavg()[0]
+        text = f"viewers got no pictures for {seconds:.0f} s, {since - self.zero:.0f} s after the start ({self.label(since)[1]}, load of this Mac {load:.0f})"
+        if load > 25 and seconds < 15:
+            say(f"SLOW MACHINE, {text}")
+        else:
+            problem(text)
+
+    def process(self, pid):
+        """Memory (as the iPad counts it), rss, processor seconds so far, threads."""
+        words = run("ps", "-o", "rss=", "-o", "time=", "-p", pid, timeout=10).split()
+        rss, seconds = (float(words[0]) / 1000, long_cpu_seconds(words[1])) if len(words) >= 2 else (None, None)
+        footprint, threads = self.read(pid)
+        if threads is None:
+            threads = max(0, len(run("ps", "-M", "-p", pid, timeout=10).splitlines()) - 1) or None
+        return footprint or rss, rss, seconds, threads
+
+    def web_memory(self):
+        """The two web pages (buttons and scoreboard) run in programs of their own."""
+        total = 0.0
+        for line in run("ps", "-A", "-ww", "-o", "pid=", "-o", "rss=", "-o", "comm=", timeout=10).splitlines():
+            words = line.split(None, 2)
+            if len(words) == 3 and "com.apple.WebKit" in words[2] and ("RuntimeRoot" in words[2] or "CoreSimulator" in words[2]):
+                total += self.read(words[0])[0] or float(words[1]) / 1000
+        return total or None
+
+    def _write_row(self):
+        now, row, last = time.time(), dict.fromkeys(LONG_COLUMNS), self.rows[-1] if self.rows else {}
+        since = last.get("at", now - 5)
+        spent = max(now - since, 0.1)
+        row.update({"at": now, "pid": app.pid, "seconds_live": round(now - self.zero, 1), "mac_load": round(os.getloadavg()[0], 1)})
+        row.update(long_pictures(self.air.pictures()[-2:], since - 1, now - 1))
+        row["nothing_came_s"] = round(now - self.air.latest_at, 1) if self.air.latest_at else None
+        behind = self.air.behind()
+        row["behind_s"] = round(max(behind, 0), 1) if behind is not None else None
+        parts = [(min(b[0], now - 1) - max(a[0], since - 1), a[1], a[2]) for a, b in zip(self.labels, self.labels[1:] + [(now, "", False)])]
+        _, row["situation"], row["fault"] = max(parts)
+        if app.pid and app.is_alive():
+            memory, rss, seconds, threads = self.process(app.pid)
+            row.update({"memory_mb": memory and round(memory), "rss_mb": rss and round(rss), "threads": threads, "cpu_seconds": seconds})
+            if seconds is not None and last.get("cpu_seconds") is not None and last.get("pid") == app.pid:
+                row["cpu_percent"] = round(100 * (seconds - last["cpu_seconds"]) / spent)
+            web = self.web_memory()
+            row["web_memory_mb"] = web and round(web)
+            self._ask_the_app(now, row, last, spent)
+        if len(self.rows) % 6 == 5 and row["situation"] == "plain court" and self.label(now - 2)[1:] == ("plain court", False):
+            row["picture_delay_s"] = self.delay()
+        self.rows.append(row)
+        self.write_all([row])
+
+    def write_all(self, new=None):
+        """All lines, or only new ones at the end."""
+        with open(OUT / "long.csv", "a" if new else "w") as file:
+            if new is None or len(self.rows) == 1:
+                file.write(",".join(LONG_COLUMNS) + "\n")
+            for row in new or self.rows:
+                file.write(",".join("" if row[c] is None else str(row[c]) for c in LONG_COLUMNS) + "\n")
+
+    def _ask_the_app(self, now, row, last, spent):
+        ok, status = app.ask("status")
+        if not ok or not isinstance(status, dict) or not status:
+            self.trouble["silent"] = self.trouble.get("silent", 0) + 1
+            if self.trouble["silent"] == 5:
+                (say if os.getloadavg()[0] > 25 else problem)(f"the app has not answered for 25 s, {now - self.zero:.0f} s after the start")
+            return
+        self.trouble["silent"] = 0
+        row.update({"app_fps": status.get("fps"), "live": int(bool(status.get("live"))), "connected": int(bool(status.get("connected"))),
+                    "app_wants_kbps": round((status.get("videoBitrate") or 0) / 1000), "upload_kbps": round(self.link.kbps(5)),
+                    "repeated": status.get("repeatedPictures"), "dropped": status.get("droppedVideo")})
+        for name, source, turn in (("repeated_per_second", "repeated", lambda v: round(v / spent, 1)), ("left_out", "dropped", int)):
+            if row[source] is not None and last.get(source) is not None and row[source] >= last[source]:
+                row[name] = turn(row[source] - last[source])
+        bad = not row["live"] or (not row["connected"] and time.time() > self.excused)
+        self.trouble["off"] = self.trouble.get("off", 0) + 1 if bad else 0
+        if self.trouble["off"] == 2:
+            problem(f"the stream is not live, {now - self.zero:.0f} s after the start: live {status.get('live')}, connected {status.get('connected')}, {status.get('net')}")
+
+    def delay(self):
+        """From the pretend GoPro to the viewer, from the bar code. One picture, so it costs little."""
+        with self.reading:
+            shot, now = self.air.newest(), time.time()
+            came = self.air.streams[-1]["base"] + shot.time / 1000 if shot else now
+        code = shot and shot.code()
+        return None if code is None or camera.zero is None else round((came - camera.zero - code + 240) % 480 - 240, 1)
+
+
+long = LongMonitor()
+
+
+def long_pictures(streams, start, end):
+    """Pictures per second and the longest time between two of them, between two moments on the wall clock."""
+    inside, before = [], []
+    for times in streams:
+        first = bisect.bisect_left(times, start)
+        inside += times[first:bisect.bisect_left(times, end)]
+        before += times[max(first - 1, 0):first]
+    inside.sort()
+    points = [max(before + [start - 5])] + inside + [end]
+    return {"pictures_per_second": round(len(inside) / max(end - start, 0.1), 1), "longest_gap_s": round(max(b - a for a, b in zip(points, points[1:])), 2)}
+
+
+def long_table(rows, streams, labels, zero, end):
+    """By situation and by time. Every picture counts for what was on at its moment. Gives the lines and the numbers."""
+    marks = labels + [(end, "", False)]
+    pieces = [(max(a[0], zero), min(b[0], end), a[1], a[2]) for a, b in zip(marks, marks[1:]) if b[0] > zero and a[0] < end]
+    pictures = sorted(at for times in streams for at in times)
+
+    def numbers(wanted, rows_wanted, trim=1.0):
+        seconds, count, longest = 0.0, 0, 0.0
+        for start, stop, what, fault in pieces:
+            for a, b in wanted(start, stop, what, fault):
+                a += trim  # the change itself belongs to neither
+                if b - a < 1:
+                    continue
+                inside = pictures[bisect.bisect_left(pictures, a):bisect.bisect_left(pictures, b)]
+                seconds, count = seconds + b - a, count + len(inside)
+                longest = max([longest] + [y - x for x, y in zip([a] + inside, inside + [b])])
+        mine = [r for r in rows if rows_wanted(r)]
+
+        def usual(key):
+            return middle([r[key] for r in mine if r.get(key) is not None])
+
+        def average(key):
+            values = [r[key] for r in mine if r.get(key) is not None]
+            return sum(values) / len(values) if values else None
+        return {"seconds": seconds, "fps": count / seconds if seconds else None, "gap": longest if seconds else None, "delay": usual("picture_delay_s"),
+                "behind": max([r["behind_s"] for r in mine if r.get("behind_s") is not None], default=None), "late": usual("behind_s"), "repeated": average("repeated_per_second"),
+                "memory": usual("memory_mb"), "web": usual("web_memory_mb"), "cpu": average("cpu_percent"), "threads": usual("threads"), "load": average("mac_load")}
+
+    result = {}
+    for name in LONG_SITUATIONS:
+        on_purpose = name in LONG_SITUATIONS[-3:]  # the time after a fault is no plain court yet
+        result[name] = numbers(lambda a, b, what, fault: [(a, b)] if what == name and fault == on_purpose else [],
+                               lambda r: r["situation"] == name and bool(r.get("fault")) == on_purpose)
+
+    def between(first, last, only=None):
+        def times(a, b, what, fault):
+            return [] if fault or (only and what != only) else [(max(a, first), min(b, last))]
+        calm = lambda r: first <= r["at"] <= last and not any(f and a - 1 <= r["at"] <= b + 5 for a, b, _, f in pieces)
+        return numbers(times, lambda r: calm(r) and (not only or r["situation"] == only))
+    result["first 5 minutes"] = between(zero, zero + 300)
+    result["minutes 5 to 10"] = between(zero + 300, zero + 600)
+    result["last 5 minutes"] = between(end - 300, end)
+    result["first 5, plain court"] = between(zero, zero + 300, "plain court")
+    result["last 5, plain court"] = between(end - 300, end, "plain court")
+    for name, first, last in (("minutes 5 to 10", zero + 300, zero + 600), ("last 5 minutes", end - 300, end)):
+        for key, source in (("memory", "memory_mb"), ("web", "web_memory_mb")):  # memory counts in every situation, also after a fault
+            result[name][key] = middle([r[source] for r in rows if first <= r["at"] <= last and r.get(source) is not None])
+    titles = [("", None, 0), ("seconds", "seconds", 0), ("pics/s", "fps", 1), ("longest gap s", "gap", 2), ("delay s", "delay", 1), ("behind most s", "behind", 1),
+              ("repeated/s", "repeated", 1), ("memory MB", "memory", 0), ("web MB", "web", 0), ("cpu %", "cpu", 0), ("threads", "threads", 0), ("Mac load", "load", 0)]
+    lines = [[t[0] for t in titles]] + [[name] + ["-" if row[key] is None else f"{row[key]:.{digits}f}" for _, key, digits in titles[1:]]
+                                        for name, row in result.items()]
+    widths = [max(len(line[i]) for line in lines) for i in range(len(titles))]
+    text = ["  ".join(cell.ljust(w) if i == 0 else cell.rjust(w) for i, (cell, w) in enumerate(zip(line, widths))) for line in lines]
+    return text, result
+
+
+def long_verdict(result, minutes):
+    """Did it get worse with time? Gives (is it a problem, text)."""
+    found, early, first, last = [], result["minutes 5 to 10"], result["first 5 minutes"], result["last 5 minutes"]
+    if minutes < 15:
+        return [(False, f"Only {minutes:.0f} minutes were live, too short to compare the start with the end")]
+    for key, name in (("memory", "the app"), ("web", "the app's web pages")):
+        a, b = early[key], last[key]
+        if a and b:
+            found.append((b > 1.25 * a and b - a > 150, f"memory of {name}: {a:.0f} MB in minutes 5 to 10, {b:.0f} MB in the last 5 minutes"))
+    pairs = [(first["fps"], last["fps"], "everything"), (result["first 5, plain court"]["fps"], result["last 5, plain court"]["fps"], "plain court")]
+    pairs = [p for p in pairs if p[0] and p[1]]
+    worse = bool(pairs) and all(b < 0.88 * a for a, b, _ in pairs)
+    text = "pictures per second in the first and in the last 5 minutes: " + ", ".join(f"{name} {a:.1f} then {b:.1f}" for a, b, name in pairs)
+    load_a, load_b = first["load"] or 0, last["load"] or 0
+    if worse and (load_b > 25 or load_b > 1.6 * load_a + 4):
+        worse, text = False, f"SLOW MACHINE, {text} (load of this Mac {load_a:.0f} then {load_b:.0f})"
+    found.append((worse, text))
+    if last["late"] is not None:
+        found.append((last["late"] > 3 and load_b <= 25, f"in the last 5 minutes the picture usually comes {last['late']:.1f} s later than the fastest"))
+    if first["delay"] is not None and last["delay"] is not None:
+        found.append((last["delay"] - first["delay"] > 2 and load_b <= 25, f"from the GoPro to the viewer it takes {first['delay']:.1f} s at first and {last['delay']:.1f} s in the last 5 minutes"))
+    return found
+
+
+class LongFault:
+    """with LongFault("GoPro away"): what happens in it is on purpose. pictures = pictures may be missing in it, and some time after."""
+
+    def __init__(self, name, pictures=False, after=30):
+        self.name, self.pictures, self.after = name, pictures, after
+
+    def __enter__(self):
+        say(f"--- fault on purpose: {self.name}   [{time.time() - long.zero:.0f} s live]", "step")
+        long.count(f"fault: {self.name}")
+        long.fault = True
+        if self.pictures:
+            long.excused = time.time() + 600
+        long.now_is(self.name)
+
+    def __exit__(self, *_):
+        long.excused = time.time() + self.after if self.pictures else long.excused
+        long.fault = False
+        long.now_is("plain court")
+        say(f"--- the fault is over: {self.name}", "step")
+
+
+def l_state():
+    return app.js("({to:TO,tq:TQ,over:O.over,mo:O.matchOver,cur:O.S.cur,pts:O.S.pts[O.S.cur],reel:N.reel.s,set:N.reel.set,all:N.reel.all,rep:N.replay.s,v:N.stage.v,scr:O.screen,"
+                  "intro:!!O.intro,sheet})") or {}
+
+
+def l_court(since, limit=6):
+    """Viewers have the GoPro alone and the scoreboard, and the microphone is off."""
+    long.now_is("plain court")
+    shot, _ = court_again(since, limit=limit)
+    return shot
+
+
+def l_recorder():
+    """A replay needs some seconds of the GoPro."""
+    app.wait("the recorder has enough", lambda s: s["recordingSegments"] >= 4 and s["recordingAge"] != "none" and float(s["recordingAge"]) < 5, 60)
+
+
+def l_stop_replays():
+    since = air.now()
+    app.tap("rstop")
+    reel_must_stop("with STOP")
+    return since
+
+
+def l_settle(dice):
+    """Before every action: the app is open and live, on the court, without a page over it and without old replays."""
+    if not app.is_alive():
+        app.check_alive()
+        if app.pid is None or not app.is_alive():
+            raise RuntimeError("the app does not stay open")
+        app.wait("camera pictures arrive", lambda s: s["cameraActive"] and s["cameraFramesArriving"], 45)
+        stage("high on")
+        l_go_live()
+    now = l_state()
+    if now.get("sheet"):
+        app.tap("close")
+    if now.get("v") != "court":
+        view("court")
+    if now.get("over"):
+        return l_a_set(dice)
+    if now.get("to") or now.get("reel") == "play":
+        l_court(l_stop_replays(), 8)
+    if now.get("scr") != "court":
+        l_back_to_court()
+
+
+def l_back_to_court():
+    since = air.now()
+    app.tap("scr:court")
+    time.sleep(1)
+    app.wait_page("the court without an intro", lambda p: p["screen"] == "court" and not p["intro"], 30)
+    l_court(max(since, air.now() - 2000), 20)
+
+
+def l_point(dice, k=0):
+    """One point. The 21st brings the technical time-out by itself, a set or a match can end with it."""
+    team = dice.randrange(2)
+    app.tap(f"pt:{team}:{k}" if k else f"pt:{team}")
+    long.count(["point", "ACE", "BLOCK", "BOOM", "WOW"][k])
+    return team
+
+
+def l_technical_due(now):
+    return not now.get("over") and now.get("cur", 2) < 2 and sum(now.get("pts") or [0]) == 21 and app.js("D.tech!==false")
+
+
+def l_quiet():
+    """The next point brings no technical time-out and does not end the set."""
+    points = l_state().get("pts") or [0]
+    return sum(points) != 20 and max(points) < 13
+
+
+def l_after_point():
+    now = l_state()
+    if now.get("over"):
+        return False
+    if l_technical_due(now):
+        end = time.time() + 45
+        while time.time() < end and not app.js("TO"):
+            time.sleep(0.5)
+        if app.js("TO"):
+            say("The technical time-out came by itself")
+            long.count("technical time-out")
+            long.now_is("time-out replays")
+            time.sleep(10)
+            l_court(l_stop_replays(), 8)
+        else:
+            say("No technical time-out at 21 points this time")
+    return True
+
+
+def l_a_points(dice):
+    """Plain points"""
+    for _ in range(dice.randint(2, 4)):
+        l_point(dice)
+        time.sleep(dice.uniform(1.5, 4))
+        if not l_after_point():
+            return
+    app.wait_page("viewers have the right score", lambda p: p["wait"] == [] and p["shown"]["pts"] == p["score"][p["shown"]["cur"]], 20)
+
+
+def l_replay_on(what, seconds=18):
+    """Waits until the replay is on stream. Says False when there is none."""
+    if not app.wait(f"{what}: the replay is on stream", lambda s: "playing" in s["replay"] or "missed" in s["replay"], seconds):
+        return False
+    if "missed" in app.latest["replay"]:
+        problem(f"{what}: the replay was missed")
+        return False
+    long.now_is("replay with live box")
+    return True
+
+
+def l_replay_over(what):
+    """Looks once at the replay with the live box, then waits for its end."""
+    time.sleep(2.5)
+    now = air.now()
+    looks = [b for b in boxes(now - 900, now, 300) if not b["unsure"]] if air.live is not None else []
+    if looks:
+        good = any(b["box"] for b in looks)
+        say(f"{what}: the replay is {looks[-1]['around']:.0f} s old, the match in the box: {good}, {looks[-1]['inside']}")
+        long.count("replay seen with the box" if good else "replay seen without the box")
+    else:
+        long.count("replay not readable in the one look")
+    app.wait(f"{what}: the replay is over", lambda s: s["replay"] == "idle", 26)
+    now = l_state()
+    if l_technical_due(now) or now.get("over"):  # other replays follow by themselves
+        long.now_is("screens")
+    else:
+        l_court(air.now())
+
+
+def l_a_mark(dice):
+    """ACE, BLOCK, BOOM or WOW with its replay and the live box"""
+    l_recorder()
+    k = dice.choice([1, 2, 3, 3, 4])
+    name, team = ["", "ACE", "BLOCK", "BOOM", "WOW"][k], l_point(dice, k)
+    who = dice.randrange(-1, 2)
+    if k < 4 and app.has(f"who:{team}:{who}"):
+        app.tap(f"who:{team}:{who}")
+    if l_state().get("over"):
+        return
+    if l_replay_on(name):
+        l_replay_over(name)
+    l_after_point()
+
+
+def l_a_now(dice):
+    """Replay now, without a point"""
+    l_recorder()
+    if app.has("rnow") and app.tap("rnow") and l_replay_on("Replay now"):
+        l_replay_over("Replay now")
+
+
+def l_time_out(dice):
+    if app.status().get("reelSet", 0) < 1:
+        say("No replay in this set yet, so one comes first")
+        l_a_mark(dice)
+        if l_state().get("over"):
+            return False
+    if not app.tap("brk"):
+        return False
+    long.count("time-out")
+    time.sleep(0.5)
+    who = f"tm:{dice.randrange(-1, 2)}"
+    if app.has(who):
+        app.tap(who)
+    if app.wait("time-out: the replays are on stream", lambda s: s["reelOnStream"], 18):
+        long.now_is("time-out replays")
+    return True
+
+
+def l_a_time_out(dice):
+    """A time-out with replays until STOP"""
+    if l_time_out(dice):
+        time.sleep(dice.uniform(15, 25))
+        if app.status().get("reel") == "idle":
+            problem("the time-out replays stopped by themselves")
+        l_court(l_stop_replays(), 8)
+
+
+LONG_VIEWS = {"ipad": ("iPad camera", ipad_full), "both": ("Both", ipad_and_box)}
+
+
+def l_show(name, dice, point=False):
+    since = view(name)
+    long.now_is(LONG_VIEWS[name][0])
+    long.count(LONG_VIEWS[name][0])
+    wait_air(f"{LONG_VIEWS[name][0]}", LONG_VIEWS[name][1], 6, since)
+    if point:
+        l_point(dice)
+    time.sleep(dice.uniform(6, 11))
+    return since
+
+
+def l_from_camera():
+    since = view("court")
+    l_court(since)
+    wait_sound("the iPad's microphone is off on the GoPro", MIC, False, 6, since)
+
+
+def l_a_cameras(dice):
+    """The camera buttons: iPad camera and Both in turn, sometimes over the GoPro, then back"""
+    names = dice.choice([["ipad"], ["both"], ["ipad", "both"], ["both", "ipad"], ["both", "ipad", "both"]])
+    point = dice.random() < 0.5 and l_quiet()
+    for number, name in enumerate(names):
+        since = l_show(name, dice, point and number == 0)
+        if number == 0:
+            wait_sound("viewers hear the iPad's microphone", MIC, True, 6, since)
+    l_from_camera()
+
+
+def l_a_quick(dice):
+    """The camera buttons twice, quickly"""
+    names = dice.choice([["ipad", "court", "ipad", "court"], ["both", "court", "both", "court"], ["ipad", "both", "ipad", "court"], ["both", "ipad", "court"]])
+    since = air.now()
+    long.now_is("screens")  # changes too fast to count for one of them
+    for name in names:
+        view(name, note=False)
+        time.sleep(dice.uniform(0.1, 0.5))
+    long.count("quick camera taps")
+    wait_stage("after the quick taps the app is on the GoPro, the microphone off", lambda s: s.get("v") == "court" and s.get("shown") == "court" and not s.get("mic"))
+    l_court(since, 10)
+    time.sleep(3)
+    now = air.now()
+    wrong = [round(s.time / 1000, 1) for s in air.shots(now - 2000, now, 400) if s.share("g", WHOLE, 6) > 0.1]
+    if wrong:
+        problem(f"after the quick taps the picture is on the wrong camera again at {wrong}")
+    wait_sound("the iPad's microphone is off after the quick taps", MIC, False, 6, now - 1500)
+
+
+def l_a_screens(dice):
+    """The screens Soon, Next and Thanks, then Court"""
+    names = ["soon", "next", "thanks"]
+    dice.shuffle(names)
+    long.now_is("screens")
+    for name in names[:dice.randint(2, 3)]:
+        app.tap(f"scr:{name}")
+        long.count("screen")
+        app.wait_page(f"the screen {name}", lambda p: p["screen"] == name, 10)
+        time.sleep(dice.uniform(2, 4))
+    l_back_to_court()
+
+
+def l_a_message(dice):
+    """A message to viewers, shown and hidden"""
+    words = dice.choice(["Back in 5 minutes", "المباراة القادمة بعد قليل", "Next match soon"])
+    app.tap("open:note")
+    time.sleep(0.5)
+    app.ask("control", """(()=>{const b=document.querySelector('[data-txt="msg"]');b.value=%s;
+        b.dispatchEvent(new Event('input',{bubbles:true}));return 'ok'})()""" % json.dumps(words))
+    app.tap("note")
+    long.count("message")
+    app.wait_page("the message is on", lambda p: p["note"] == words, 8)
+    time.sleep(dice.uniform(3, 6))
+    if not app.has("hide"):
+        app.tap("open:note")
+        time.sleep(0.5)
+    app.tap("hide")
+    app.ask("control", "act.close&&act.close();draw();'ok'")
+    app.wait_page("the message is off", lambda p: p["note"] == "", 8)
+
+
+def l_a_undo(dice):
+    """A point by mistake, and Undo"""
+    before = app.page().get("score")
+    l_point(dice)
+    time.sleep(dice.uniform(0.6, 2.5))
+    app.tap("undo")
+    long.count("undo")
+    app.wait_page("the point is gone", lambda p: p["score"] == before, 8)
+    time.sleep(1)
+
+
+def l_a_zoom(dice):
+    """Zoom in, some seconds, zoom out"""
+    steps = dice.randint(1, 4)
+    for _ in range(steps):
+        app.tap("zoom:2")
+        time.sleep(0.6)
+    long.count("zoom")
+    time.sleep(dice.uniform(3, 6))
+    for _ in range(steps):
+        app.tap("zoom:-2")
+        time.sleep(0.6)
+    shown = app.ask("control", "document.querySelector('.zm b').innerText.trim()")[1]
+    if "1.00" not in str(shown):
+        problem(f"the zoom does not go back: {shown}")
+
+
+def l_a_set(dice):
+    """The set ends, its replays start by themselves, STOP, then the next set or a new match"""
+    if not l_state().get("over"):
+        finish_set(dice.randrange(2))
+    long.count("end of a set")
+    app.wait_page("viewers see the end of the set", lambda p: p["wait"] == [], 20)
+    now = l_state()
+    if now.get("all" if now.get("mo") else "set"):
+        app.wait("the replays start by themselves", lambda s: s["reelOnStream"], 50)
+        long.now_is("time-out replays")
+        time.sleep(dice.uniform(8, 14))
+        l_stop_replays()
+    else:
+        time.sleep(8)
+    long.now_is("screens")
+    if now.get("mo"):
+        return l_new_match(dice)
+    app.tap("next")
+    app.wait_page("viewers see the next set", lambda p: p["shown"]["cur"] == now["cur"] + 1, 14)
+    time.sleep(5)
+    l_court(air.now(), 10)
+
+
+def l_new_match(dice):
+    long.count("end of a match")
+    app.tap("open:matches")
+    time.sleep(0.7)
+    current = app.page().get("match")
+    read = "[...document.querySelectorAll('[data-a^=\"match:\"]')].map(b=>+b.dataset.a.slice(6))"
+    numbers = [n for n in app.js(read) or [] if n != current]
+    if not numbers:
+        days = app.js("[...document.querySelectorAll('[data-a^=\"day:\"]')].map(b=>b.dataset.a)") or []
+        for day in days:
+            app.tap(day)
+            time.sleep(0.4)
+            numbers = [n for n in app.js(read) or [] if n != current]
+            if numbers:
+                break
+    if not numbers:
+        problem("there is no other match in the list")
+        app.tap("close")
+        return
+    number = dice.choice(numbers)
+    app.tap(f"match:{number}")
+    time.sleep(0.4)
+    if app.has(f"match:{number}"):
+        app.tap(f"match:{number}")
+    app.wait_page("the new match is on, 0-0", lambda p: p["match"] == number and p["score"][0] == [0, 0], 10)
+    for name in ("next", "soon"):
+        app.tap(f"scr:{name}")
+        time.sleep(4)
+    l_back_to_court()
+
+
+# ---- the faults
+def l_gopro_returns(since_lost, seconds):
+    """The GoPro was off for some seconds. Waits until the app has its picture again."""
+    time.sleep(max(0, since_lost + seconds - time.time()))
+    camera.start()
+    app.wait_page("the app has the GoPro again", lambda p: p["gopro"] == "on", 45)
+
+
+def l_gopro_off():
+    camera.stop()
+    return time.time()
+
+
+def l_court_after_fault():
+    app.wait_page("viewers see the court again", lambda p: p["screen"] == "court" and p["gopro"] == "on", 45)
+    l_court(air.now(), 15)
+    l_recorder()
+
+
+def l_f_replay(dice):
+    """F1 The GoPro drops during a replay with the live box"""
+    if not l_quiet():
+        l_a_set(dice)
+    l_recorder()
+    l_point(dice, 4)
+    if not l_replay_on("WOW before the drop"):
+        return
+    time.sleep(2.5)
+    with LongFault("GoPro away"):
+        l_gopro_returns(l_gopro_off(), 9)
+        app.wait("the replay is over", lambda s: s["replay"] == "idle", 30)
+        l_court_after_fault()
+
+
+def l_f_both(dice):
+    """F3 The GoPro drops during Both"""
+    l_show("both", dice)
+    with LongFault("GoPro away"):
+        since, lost = air.now(), l_gopro_off()
+        inside = (SMALL[0] + 0.03, SMALL[1] + 0.03, SMALL[2] - 0.06, SMALL[3] - 0.06)
+        wait_air("the box goes away when the GoPro is lost", lambda s: s.share("g", inside) > 0.7 and s.share("g", (0, 0.25, 0.64, 0.6), 4) > 0.85, 10, since)
+        l_gopro_returns(lost, 10)
+        since = air.now()
+        if stage().get("v") == "both":
+            wait_air("the GoPro is in the box again", ipad_and_box, 15, since)
+        since = view("court")
+        l_court_after_fault()
+        wait_sound("the iPad's microphone is off on the GoPro", MIC, False, 6, since)
+
+
+def l_f_ipad(dice):
+    """F5 The GoPro drops during an interview on the iPad camera"""
+    l_show("ipad", dice)
+    with LongFault("GoPro away"):
+        since = air.now()
+        l_gopro_returns(l_gopro_off(), 10)
+        time.sleep(2)
+        covered = [round(s.time / 1000, 1) for s in air.shots(since, air.now(), 500) if not ipad_full(s)]
+        if covered:
+            problem(f"something else than the interview is on while the GoPro is lost, at {covered[:10]}")
+        check("still on the iPad camera with its microphone", stage().get("v") == "ipad" and stage().get("mic") is True, stage())
+        since = view("court")
+        l_court_after_fault()
+        wait_sound("the iPad's microphone is off on the GoPro", MIC, False, 6, since)
+
+
+def l_f_time_out(dice):
+    """F6 The GoPro drops during a time-out"""
+    if not l_time_out(dice):
+        return
+    time.sleep(5)
+    with LongFault("GoPro away"):
+        l_gopro_returns(l_gopro_off(), 9)
+        time.sleep(3)
+        now = l_state()
+        if now.get("to") or now.get("reel") == "play":
+            l_stop_replays()
+        l_court_after_fault()
+
+
+def l_f_weak(dice):
+    """F2 The upload gets weak for 40 s"""
+    usual = long.link.kbps(20) / 1000
+    # The test film is so simple that it may need less than 0.5 Mbps. Then that would not be weak.
+    rate = max(0.15, min(0.5, 0.5 * usual))
+    with LongFault("weak upload", pictures=True, after=20):
+        say(f"The app sends {usual:.2f} Mbps, from now on only {rate:.2f} Mbps get through")
+        long.link.rate, end = rate, time.time() + 40
+        while time.time() < end:
+            if l_quiet():
+                l_point(dice)
+            time.sleep(min(6, max(0.1, end - time.time())))
+        behind = long.air.behind() or 0
+        long.link.rate = None
+        say(f"The upload is good again. Viewers were {behind:.1f} s behind at the end of it")
+        started = time.time()
+        while time.time() - started < 60 and (long.air.behind() or 0) > 3:
+            time.sleep(0.5)
+        took = time.time() - started
+        if (long.air.behind() or 0) > 3:
+            problem(f"60 s after the weak upload viewers are still {long.air.behind():.1f} s behind")
+        else:
+            say(f"OK viewers are not behind any more, after {took:.1f} s")
+        status = app.status()
+        check("live and connected after the weak upload", status.get("live") and status.get("connected"), {k: status.get(k) for k in ("live", "connected", "net")})
+        l_court(air.now(), 10)
+    say(f"Connections to the pretend Twitch so far: {long.link.connections}")
+
+
+def l_f_twitch(dice):
+    """F4 Twitch goes away for 15 s"""
+    with LongFault("Twitch away", pictures=True, after=10):
+        before = long.link.connections
+        long.link.go_away()
+        time.sleep(4)
+        say(f"The app says {app.status().get('net')}, connected {app.latest.get('connected')}")
+        time.sleep(11)
+        long.link.come_back()
+        started, old = time.time(), air.path
+        twitch.connected = None
+        if app.wait("the app connects to Twitch again by itself", lambda s: s["live"] and s["connected"] and long.link.connections > before, 60):
+            too_late("Twitch again", time.time() - started, 25)
+        while air.path == old and time.time() < started + 90:
+            air.update()
+            time.sleep(0.5)
+        if air.path == old:
+            problem("the pretend Twitch gets no new stream after it was away")
+        else:
+            say(f"OK viewers have pictures again {time.time() - started:.1f} s after Twitch came back")
+        l_court(0 if air.path != old else air.now(), 40)
+
+
+# ---- the part itself
+def l_open():
+    """3 Open the app"""
+    s_open()
+    if HEIGHT == "app":  # the small picture, as in the part stage: the Mac makes in software what the iPad has parts for
+        app.ask("picture 480")
+        app.wait("the picture is 480", lambda s: s["resolution"] == "854x480", 8)
+    stage("switch liveBox on")
+    stage("high on")
+
+
+def l_connect():
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("connected to the pretend Twitch", lambda s: s["live"] and s["connected"], 40)
+
+
+def l_go_live():
+    l_connect()
+    l_back_to_court()
+
+
+def l_live():
+    """6 Go live, court. From here on everything is measured"""
+    l_connect()
+    long.start()
+    l_back_to_court()
+    app.wait("the app is muted", lambda s: s["muted"], 4)
+
+
+LONG_DECK = [l_a_points, l_a_points, l_a_points, l_a_mark, l_a_mark, l_a_mark, l_a_cameras, l_a_cameras, l_a_quick, l_a_time_out, l_a_screens, l_a_message,
+             l_a_undo, l_a_zoom, l_a_now]
+LONG_FIXED = [(3.0, l_a_set), (5.5, l_f_replay), (7.5, l_f_weak), (9.5, l_f_both), (11.0, l_a_set), (12.5, l_f_twitch), (14.5, l_f_ipad), (15.5, l_a_set),
+              (16.5, l_f_time_out), (21.5, l_a_set)]  # minutes live. No fault in the first and in the last 5 minutes
+
+
+def long_order(rounds=600):
+    """The actions in their order, always the same for the same seed. Each has its own dice."""
+    dice, order = random.Random(LONG_SEED), []
+    while len(order) < rounds:
+        deck = LONG_DECK[:]
+        dice.shuffle(deck)
+        order += deck
+    return order[:rounds]
+
+
+def l_play():
+    """8 The long match: everything mixed, with faults on purpose"""
+    end = min(long.zero + LONG_MINUTES * 60, DEADLINE - 110)
+    say(f"Seed {LONG_SEED}, live until {(end - long.zero) / 60:.1f} minutes")
+    if end - long.zero < 20 * 60:
+        say("The start took long, so this part is shorter than planned")
+    order, fixed, number = long_order(), LONG_FIXED[:], 0
+    while time.time() < end:
+        live = (time.time() - long.zero) / 60
+        if fixed and live >= fixed[0][0]:
+            name, dice = fixed.pop(0)[1], random.Random(LONG_SEED * 1000 + 900 + len(fixed))
+        else:
+            name, dice = order[number], random.Random(LONG_SEED * 1000 + number)
+            number += 1
+        if end - time.time() < 25:
+            time.sleep(max(0, end - time.time()))
+            break
+        try:
+            l_settle(dice)
+            say(f"--- {live:.1f} min, action {number}: {name.__doc__}", "step")
+            name(dice)
+        except Exception as error:
+            problem(f"{name.__doc__}: {error}")
+            say(traceback.format_exc())
+            if not app.is_alive() and app.crashes >= 3:
+                raise RuntimeError("the app closed too often, the long match stops here")
+            long.link.rate, long.fault = None, False
+            long.link.come_back()
+            if camera.process is None:
+                camera.start()
+        long.now_is("plain court")
+        time.sleep(dice.uniform(1, 3))
+
+
+def l_table():
+    """9 What was measured"""
+    end, long.stop = time.time(), True
+    time.sleep(1)
+    if long.trouble.get("gap"):
+        long.no_pictures(end - long.trouble["gap"], long.trouble["gap"])
+    minutes = (end - long.zero) / 60
+    pictures = long.air.pictures()
+    for row in long.rows:  # again, now that also the late pictures are there
+        row.update(long_pictures(pictures, row["at"] - 6, row["at"] - 1))
+    long.write_all()
+    text, result = long_table(long.rows, pictures, long.labels, long.zero, end - 2)
+    say(f"Done in {minutes:.1f} minutes live (seed {LONG_SEED}): {json.dumps(long.counts, ensure_ascii=False)}")
+    say("\n" + "\n".join(text))
+    say("Faults on purpose do not count in the lines by time. longest gap = between two pictures in the stream, behind = the picture came so much later than "
+        "the fastest, repeated = the app sent the same GoPro picture again, web = the programs that draw the buttons and the scoreboard")
+    for bad, line in long_verdict(result, minutes):
+        problem(line) if bad else say(line if line.startswith(("Only", "SLOW")) else f"OK {line}")
+    boxed, plain = (long.counts.get(f"replay seen {how} the box", 0) for how in ("with", "without"))
+    if plain > 1 and plain > boxed:
+        problem(f"the match is not in the small box of the replays: {plain} replays without, {boxed} with it")
+    (OUT / "long.txt").write_text("\n".join(text) + "\n")
+
+
+PARTS["long"] = [l_open, s_camera, s_sound, l_live, l_play, l_table, s_end]
+if PART == "long":
+    twitch.url = f"rtmp://127.0.0.1:{LONG_PORT}/app/testkey"
+    long.link.start()
+    DEADLINE = START + 41 * 60
 
 
 def main():
