@@ -258,6 +258,12 @@ def main():
     after = on_disk()
     before = dict(disk)
     check("on disk", before, after)
+    saved = plistlib.loads((container() / "Library" / "Preferences" / f"{BUNDLE}.plist").read_bytes()).get("impactStreamKeyTwitch")
+    was = str(disk["stream"]["url"]).rsplit("/", 1)[-1]
+    if was and saved == was:
+        say("KEPT the stream key: the new app took it along")
+    else:
+        problem(f"the stream key was not taken along: was {was!r}, now {saved!r}")
 
     say("=== Live with the new app", "step")
     open_app()
