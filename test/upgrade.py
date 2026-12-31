@@ -1,4 +1,4 @@
-"""Installs build 10 in the iPad simulator, fills it in as he did, then installs the new app on top without deleting
+"""Installs build 13 in the iPad simulator, fills it in as he did, then installs the new app on top without deleting
 anything, and checks that all of it is still there and works.
 
 Usage: upgrade.py <new Moblin.app> <results folder> <ffmpeg> <arm64|x86_64> <old Moblin.app>
@@ -173,10 +173,10 @@ def check_sound(name, tapped):
 
 
 def fill_in_old_app():
-    say("=== Fill in build 10 as he did", "step")
+    say("=== Fill in build 13 as he did", "step")
     app.install()
     open_app()
-    app.picture("01-build-10")
+    app.picture("01-build-13")
     for k, (name, tone) in SOUNDS.items():
         subprocess.run([FFMPEG, "-v", "error", "-nostdin", "-y", "-f", "lavfi", "-i", f"sine=frequency={tone}:duration=1.5:sample_rate=48000",
                         str(app.documents / f"{name}.wav")], timeout=30)
@@ -204,7 +204,7 @@ def fill_in_old_app():
     settings_file().write_text(json.dumps(data))
     open_app()
     # The simulator always uses its own stream key, so the key itself is only checked in the code.
-    say("Live with build 10")
+    say("Live with build 13")
     camera_on()
     go_live()
     app.tap("pt:0")
@@ -218,7 +218,7 @@ def fill_in_old_app():
     end_live()
     say(f"Picture 1080: {app.ask('picture 1080')}")
     time.sleep(6)
-    app.picture("04-build-10-filled-in")
+    app.picture("04-build-13-filled-in")
     screen = on_screen()
     camera.stop()
     end_app()
@@ -228,7 +228,7 @@ def fill_in_old_app():
 def main():
     global APP
     old, new = bundle(OLD), bundle(NEW)
-    say(f"Build 10: {old}, new: {new}")
+    say(f"Build 13: {old}, new: {new}")
     if old[0] != new[0] or new[0] != BUNDLE:
         problem(f"the app has another identity: {old[0]}, {new[0]}")
     app.boot()
@@ -238,7 +238,7 @@ def main():
     folder = container()
 
     say("=== Install the new app on top, nothing deleted", "step")
-    (OUT / "reached.txt").write_text("the new app on top of build 10\n")
+    (OUT / "reached.txt").write_text("the new app on top of build 13\n")
     APP = NEW
     app.install()
     say(f"The same data folder: {folder == container()}")
@@ -269,14 +269,14 @@ def main():
         app.tap("brk")
         time.sleep(0.5)
         app.tap_if_there("tm:0")
-        app.wait("the replays of build 10 play in the time-out", lambda s: s["reelOnStream"], 18)
+        app.wait("the replays of build 13 play in the time-out", lambda s: s["reelOnStream"], 18)
         time.sleep(2)
         app.picture("07-old-replay-in-new-app")
         app.tap("rstop")
         app.wait("the time-out replays stop", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
         time.sleep(6)
     else:
-        problem("no replay of build 10 is left to play")
+        problem("no replay of build 13 is left to play")
     tapped = press("pt:0:3", "08-new-BOOM", OPTIONS[3][1])
     check_sound("BOOM", tapped)
     app.wait("the new replay is saved too", lambda s: s["reelSet"] >= (count or 0) + 1, 10)
@@ -289,6 +289,28 @@ def main():
         problem("the times do not have the BOOM")
     app.log_all()
     end_live()
+
+    say("=== Add a match, then install once more on top", "step")
+    app.tap("open:matches")
+    if app.tap_if_there("add"):
+        for button in ("tms:0", "team:alnoor-A", "team:radwa-A"):
+            app.tap(button)
+        app.ask("control", "act.fday(riyadhDay(1));draw();'ok'")
+        app.tap("save")
+        added = app.js("D.added")
+        say(f"Added: {json.dumps(added, ensure_ascii=False)[:300]}")
+        app.tap(f"match:{added[0]['id']}")
+        app.tap_if_there(f"match:{added[0]['id']}")
+        time.sleep(3)
+        camera.stop()
+        before = on_screen()
+        end_app()
+        app.install()
+        open_app()
+        check("added match", before, on_screen())
+        app.picture("10-added-match-after-one-more-install")
+        if not added or app.js("D.added") != added or not app.js(f"MATCHES.some(m=>m[0]==={added[0]['id']})"):
+            problem("his own match is gone after installing on top")
     (OUT / "reached.txt").write_text("everything was tried\n")
 
 

@@ -248,7 +248,7 @@ class App:
         end = "})()</script></body>"
         if "impactTest" not in text:
             assert text.count(end) == 1, "the end of control.html is not as expected"
-            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw"))
+            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw", "F", "MATCHES", "title", "riyadhDay"))
             page.write_text(text.replace(end, f"/*impactTest*/Object.defineProperties(window,{{{names}}});" + end))
 
     def install(self):
@@ -1253,8 +1253,9 @@ def keep_clips():
 
 def s_reopen():
     """21 Close the app and open it again: score and sound still there"""
-    before = app.page()
+    before, added = app.page(), app.js("D.added")
     keep_clips()
+    time.sleep(2)
     app.tap("share")
     time.sleep(3)
     app.picture("22b-share")
@@ -1268,9 +1269,101 @@ def s_reopen():
     say(f"Still the same after opening again: {json.dumps(same)}", "note" if all(same.values()) else "problem")
     if not all(same.values()):
         failures.append(f"after opening again: {same}")
+    if added != app.js("D.added"):
+        problem(f"his own matches changed after opening again: {app.js('D.added')}")
+    elif added:
+        app.tap("open:matches")
+        app.tap(f"day:{added[0]['day']}")
+        app.tap(f"chg:{added[0]['id']}")
+        app.tap("addx")
+        app.tap("close")
+        say(f"OK his own {len(added)} match is still there after opening again")
     time.sleep(4)
     app.picture("23-opened-again")
     app.log_all()
+
+
+def s_added():
+    """18e A match he adds himself: two teams, a day, a time, one changed player. Then it must work like the tour's own"""
+    app.tap("open:matches")
+    time.sleep(0.5)
+    if not app.tap_if_there("add"):
+        return
+    time.sleep(0.5)
+    app.picture("24a-add-match")
+    app.tap("save")
+    if not app.js("F&&F.bad"):
+        problem("a match without teams can be saved")
+    app.tap("tms:0")
+    time.sleep(0.8)
+    app.picture("24b-choose-a-team")
+    time.sleep(1.5)
+    app.tap("team:alnoor-A")
+    app.tap("team:radwa-A")
+    days = app.js("[...document.querySelectorAll('[data-a^=\"fday:\"]')].map(b=>b.dataset.a.slice(5))") or [""]
+    tomorrow = days[1] if len(days) > 1 else ""
+    app.tap(f"fday:{tomorrow}")
+    app.tap("fmin:h:1")
+    app.tap("fmin:m:1")
+    app.ask("control", "(()=>{const e=document.querySelector('[data-f=\"0:p1\"]');e.value='سالم التجربة';"
+                       "e.dispatchEvent(new Event('input',{bubbles:true}));return 'ok'})()")
+    time.sleep(0.6)
+    app.picture("24c-add-match-filled-in")
+    app.tap("save")
+    time.sleep(0.8)
+    saved = app.js("D.added") or []
+    say(f"Added: {json.dumps(saved, ensure_ascii=False)[:500]}")
+    if len(saved) != 1 or saved[0]["day"] != tomorrow or saved[0]["id"] < 100000:
+        problem("the added match is not saved as it was filled in")
+        return
+    number, clock = saved[0]["id"], app.js(f"MATCHES.find(m=>m[0]==={saved[0]['id']})[2]")
+    app.picture("24d-matches-with-his-own")
+    time.sleep(1.5)
+    app.tap(f"match:{number}")
+    if app.has(f"match:{number}"):
+        app.tap(f"match:{number}")
+    app.wait_page("his own match is on, 0-0", lambda p: p["match"] == number and p["score"][0] == [0, 0], 6)
+    names = app.js("[O.A,O.B].map(t=>[t.name,t.letter,t.p1,t.p2].join(' '))")
+    title = app.js("title()")
+    say(f"On the scoreboard: {names}, the title: {title}")
+    if "سالم التجربة" not in str(names) or "Alnoor A vs Radwa A" not in str(title):
+        problem(f"his own match has the wrong names or title: {names} {title}")
+    app.tap("scr:next")
+    time.sleep(3)
+    text = app.ask("overlay", "sc.contentDocument.getElementById('s').innerText.replace(/\\s+/g,' ')")[1]
+    say(f"Next: {text}")
+    if clock.split(" ")[0] not in str(text) or "سالم" not in str(text):
+        problem("Next does not show his own match and its time")
+    app.picture("24e-next-with-his-own")
+    app.look("next-his-own")
+    time.sleep(2)
+    app.tap("scr:court")
+    app.wait_page("the intro of his own match plays", lambda p: p["intro"], 6)
+    time.sleep(3)
+    app.look("intro-his-own")
+    time.sleep(6)
+    app.tap("pt:1")
+    time.sleep(5)
+    mark("pt:0:3", "24f-BOOM-his-own", 6, 0)
+    lines = str(app.ask("events")[1]).splitlines()
+    say(f"The last times: {lines[-2:]}")
+    if "النور A x رضوى A" not in lines[-1]:
+        problem("the times do not have the name of his own match")
+    app.tap("open:matches")
+    app.tap(f"day:{tomorrow}")
+    app.tap(f"chg:{number}")
+    app.ask("control", "(()=>{const e=document.querySelector('[data-f=\"1:p2\"]');e.value='ماجد التجربة';"
+                       "e.dispatchEvent(new Event('input',{bubbles:true}));return 'ok'})()")
+    time.sleep(0.4)
+    app.tap("save")
+    time.sleep(1)
+    page = app.page()
+    if app.js("O.B.p2") != "ماجد التجربة" or page["score"][0] != [1, 1]:
+        problem(f"a change during the match: {app.js('O.B.p2')}, the score is {page['score'][0]}")
+    else:
+        say("OK a player changed during the match, the score stayed")
+    app.tap_if_there("close")
+    time.sleep(1.5)
 
 
 def watch_machine():
@@ -1300,13 +1393,14 @@ START_LIVE = [s_open, s_camera, s_sound, s_switches, s_live, s_court]
 PARTS = {
     "": START_LIVE + [
         s_points, s_boom, s_ace, s_side_by_side, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note, s_undo, s_camera_lost,
-        s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_camera_stop, s_end, s_practice,
+        s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_added, s_camera_stop, s_end, s_practice,
         s_picture, s_reopen],
     "core": START_LIVE + [
         s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop, s_undo, s_camera_lost, s_boom_again, s_mute, s_end],
     "looks": START_LIVE + [s_ace, s_side_by_side, s_dot, s_note, s_set_end, s_set_2, s_set_3, s_end],
     "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
+    "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
 }
 
 
