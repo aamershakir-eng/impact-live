@@ -36,9 +36,19 @@ jobs:
           set -uo pipefail
           mkdir -p "$RUNNER_TEMP/a" "$RUNNER_TEMP/x" "$RUNNER_TEMP/out"
           sha=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .head_sha)
-          gh run download "$RUN" -D "$RUNNER_TEMP/a" -p '*.ipa'
-          ipa=$(find "$RUNNER_TEMP/a" -name '*.ipa' -type f | head -1)
+          # The build keeps the app file as it is, so this is the very file that is downloaded from the run page.
+          read -r id name < <(gh api "repos/$GH_REPO/actions/runs/$RUN/artifacts" \
+            --jq '.artifacts[] | select(.name | endswith(".ipa")) | "\(.id) \(.name)"' | head -1)
+          ipa="$RUNNER_TEMP/a/$name"
+          gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$ipa"
+          ls -l "$ipa"
           unzip -q "$ipa" -d "$RUNNER_TEMP/x"
+          ls "$RUNNER_TEMP/x"
+          if [ ! -d "$RUNNER_TEMP/x/Payload" ]; then
+            inner=$(find "$RUNNER_TEMP/x" -name '*.ipa' | head -1)
+            unzip -q "$inner" -d "$RUNNER_TEMP/x"
+            ipa="$inner"
+          fi
           git worktree add -q "$RUNNER_TEMP/src" "$sha"
           python3 - "$ipa" "$RUNNER_TEMP/x" "$RUNNER_TEMP/src" "$sha" > "$RUNNER_TEMP/out/report.txt" <<'PY'
           import sys, os, re, glob, hashlib, plistlib
