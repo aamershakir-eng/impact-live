@@ -64,7 +64,7 @@ class Camera:
     """The pretend GoPro. The clock in its picture always shows the time since it was first started."""
 
     def __init__(self):
-        self.zero, self.process, self.wanted, self.restarts = None, None, False, 0
+        self.zero, self.process, self.wanted, self.restarts, self.url, self.limit = None, None, False, 0, CAMERA_URL, 30
         threading.Thread(target=self._keep_on, daemon=True).start()
 
     def _keep_on(self):
@@ -72,7 +72,7 @@ class Camera:
         while True:
             time.sleep(1)
             process = self.process
-            if self.wanted and process and process.poll() is not None and self.restarts < 30:
+            if self.wanted and process and process.poll() is not None and self.restarts < self.limit:
                 self.restarts += 1
                 say(f"The pretend GoPro lost its connection (code {process.returncode}), trying again", "problem")
                 self.start()
@@ -87,7 +87,7 @@ class Camera:
         log = open(LOGS / "pretend-gopro.txt", "a")
         self.process = subprocess.Popen(
             [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-ss", str(offset % 480), "-i", str(HERE / "gopro.mp4"),
-             "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", "-f", "flv", CAMERA_URL], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+             "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", "-f", "flv", self.url], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         self.wanted = True
         say(f"Pretend GoPro on, its clock shows {offset // 60}:{offset % 60:02d}", "camera")
 
@@ -104,6 +104,35 @@ class Camera:
             return "-"
         seconds = time.time() - self.zero
         return f"{int(seconds) // 60}:{seconds % 60:04.1f}"
+
+
+class Follower:
+    """Only in the part gopro. The app's pretend Bluetooth GoPro says where it sends its picture (a small file), and the
+    picture is really sent there. An address where the iPad is not gets the picture too, and it arrives nowhere."""
+
+    def __init__(self):
+        self.url, self.gone = "", None  # gone = an address that does not reach the iPad any more
+
+    def start(self):
+        camera.limit = 10000
+        threading.Thread(target=self._loop, daemon=True).start()
+
+    def _loop(self):
+        while True:
+            time.sleep(0.2)
+            try:
+                state = json.loads((app.documents / "impact-gopro.json").read_text())
+            except (OSError, ValueError, TypeError):
+                continue
+            url = state["url"] if state["status"] in (3, 6) else ""
+            if url and url == self.gone:
+                url = ""
+            if url != self.url:
+                self.url = url
+                camera.stop()
+                if url:
+                    camera.url = url
+                    camera.start()
 
 
 class Twitch:
@@ -182,7 +211,7 @@ camera, twitch = Camera(), Twitch()
 class App:
     def __init__(self):
         self.device, self.documents, self.pid, self.number, self.crashes, self.launches = "", None, None, 0, 0, 0
-        self.latest, self.cameras = {}, []
+        self.latest, self.cameras, self.extra = {}, [], {}
 
     # ---- simulator
     def choose_device(self):
@@ -271,7 +300,7 @@ class App:
 
     def launch(self):
         self.launches += 1
-        environment = dict(os.environ, SIMCTL_CHILD_IMPACT_TEST_HEIGHT=HEIGHT)
+        environment = dict(os.environ, SIMCTL_CHILD_IMPACT_TEST_HEIGHT=HEIGHT, **self.extra)
         command = ["xcrun", "simctl", "launch", f"--stdout={LOGS.resolve()}/console-{self.launches}.txt",
                    f"--stderr={LOGS.resolve()}/console-errors-{self.launches}.txt", self.device, BUNDLE]
         done = subprocess.run(command, capture_output=True, text=True, timeout=120, env=environment)
@@ -328,7 +357,7 @@ class App:
 
     def page(self):
         """What the buttons page knows (N from the app, O from the scoreboard)."""
-        ok, value = self.ask("control", """JSON.stringify({gopro:N.gopro,net:N.net,mbps:+(N.mbps||0).toFixed(2),muted:N.muted,
+        ok, value = self.ask("control", """JSON.stringify({gopro:N.gopro,help:N.goproHelp||'',net:N.net,mbps:+(N.mbps||0).toFixed(2),muted:N.muted,
             replay:N.replay,reel:N.reel,clips:N.clips,live:N.live,twitch:N.twitch,mic:N.mic,sounds:[1,2,3,4].map(k=>D.marks[k].sound),
             screen:O&&O.screen,score:O&&O.S.pts,shown:O&&O.shown,wait:O&&O.wait,match:O&&O.match,sheet,
             intro:!!(O&&O.intro),dots:O&&O.dots||null,note:O&&O.note||'',viewers:N.viewers??null,link:N.link&&{on:N.link.on,url:N.link.url,phones:N.link.phones,err:N.link.err},
@@ -450,6 +479,7 @@ class App:
 
 
 app = App()
+follower = Follower()
 
 
 def step(function):
@@ -1239,6 +1269,215 @@ def s_picture():
     app.wait("the stream is ended", lambda s: not s["live"], 8)
 
 
+# ---- the part gopro: the pretend GoPro also has a Bluetooth side, and everything that went wrong at the court happens here
+OLD_PLACE = "rtmp://127.0.0.1:1999/live/gopro"  # nobody is there
+
+
+def gopro(what=""):
+    ok, value = app.ask("gopro " + (what or "status"))
+    return value if ok and isinstance(value, dict) else {}
+
+
+def picture_back(what, seconds, before=None):
+    """The picture must come back by itself, with a new address given to the GoPro."""
+    if before is not None:
+        end = time.time() + 12
+        while time.time() < end and app.status().get("cameraFramesArriving"):
+            time.sleep(0.3)
+    started = time.time()
+    good = app.wait(what, lambda s: s["cameraActive"] and s["cameraFramesArriving"], seconds)
+    now = gopro()
+    say(f"   {what}: {'picture' if good else 'NO PICTURE'} after {time.time() - started:.0f} s, GoPro {json.dumps(now)}")
+    if before is not None and good and now.get("configurations", 0) <= before.get("configurations", 0):
+        problem(f"{what}: the GoPro did not get a new address")
+    if good and now.get("text") != "Streaming":
+        problem(f"{what}: the picture is there, but Status says {now.get('text')}")
+    return good
+
+
+def g_open():
+    """3 Open the app with a chosen GoPro that is off"""
+    app.extra = {"SIMCTL_CHILD_IMPACT_TEST_GOPRO": "1"}
+    follower.start()
+    app.launch()
+    app.wait_page("the buttons page and the scoreboard are ready", lambda p: p["score"] and p["buttons"] > 5, 40)
+    app.log_all()
+
+
+def g_first():
+    """4 Start camera the first time"""
+    app.tap("gopro")
+    time.sleep(2)
+    app.picture("01-connecting")
+    picture_back("the first picture", 40)
+    app.picture("02-camera-on")
+    app.ask("setup")
+    time.sleep(1.5)
+    app.picture("03-setup-status-streaming")
+    time.sleep(1)
+    app.ask("dismiss")
+
+
+def g_restart():
+    """5 Restart with the picture on"""
+    before = gopro()
+    app.tap("gopro")
+    picture_back("picture after Restart", 45, before)
+
+
+def g_old_by_itself():
+    """6 The fault of Dec 31: the GoPro is still live to an old address, and the app starts it again by itself"""
+    before = gopro("live " + OLD_PLACE)
+    picture_back("picture after an old stream", 50, before)
+    if gopro().get("stopsWhileLive", 0) <= before.get("stopsWhileLive", 0):
+        problem("the old stream was not stopped first")
+
+
+def g_old_tap():
+    """7 The same, but he taps the button himself, and once more right after"""
+    before = gopro("live " + OLD_PLACE)
+    app.wait_page("the page says connecting", lambda p: p["gopro"] == "try", 12)
+    app.tap("gopro")
+    time.sleep(2)
+    app.tap("gopro")
+    time.sleep(1.5)
+    app.picture("04-second-tap")
+    time.sleep(1)
+    app.ask("dismiss")
+    picture_back("picture after his tap", 45, before)
+
+
+def leave(seconds):
+    say(f"He opens the iPad's Settings for {seconds} s")
+    run("xcrun", "simctl", "launch", app.device, "com.apple.Preferences", timeout=30)
+    time.sleep(seconds)
+    done = run("xcrun", "simctl", "launch", app.device, BUNDLE, timeout=60)
+    say(f"Back in the app {done.strip()}")
+    time.sleep(1)
+    app.ask("orient")
+
+
+def g_leave():
+    """8 Leave the app while the camera is on, come back: once long, once short, once while it is starting"""
+    for seconds in (15, 2):
+        leave(seconds)
+        picture_back(f"picture after {seconds} s in Settings", 50)
+    app.tap("gopro")
+    time.sleep(6)
+    leave(8)
+    picture_back("picture after leaving during the start", 60)
+
+
+def g_wifi():
+    """9 The iPad's Wi-Fi goes away and comes back with another address"""
+    address = run("ipconfig", "getifaddr", "en0").strip() or run("ipconfig", "getifaddr", "en1").strip()
+    say(f"The Mac has {'an address' if address else 'NO address'} on its network")
+    before = gopro()
+    follower.gone = before.get("url")
+    gopro("wifi")
+    page = app.wait_page("the page says that the iPad is not on Wi-Fi", lambda p: p["gopro"] == "try" and p["help"] == "nowifi", 15)
+    app.picture("05-no-wifi")
+    time.sleep(3)
+    now = gopro("wifi " + (address or "localhost"))
+    picture_back("picture on the new address", 50, now)
+    if (address or "localhost") not in gopro().get("url", ""):
+        problem("the GoPro still has the old address")
+    follower.gone = None
+
+
+def g_no_picture():
+    """10 The GoPro says that it is live, but no picture comes"""
+    gopro("mute")
+    app.tap("gopro")
+    end = time.time() + 40
+    texts, wrong = [], 0
+    while time.time() < end:
+        now = gopro()
+        if now.get("text") not in texts:
+            texts.append(now.get("text"))
+        wrong = wrong + 1 if now.get("text") == "Streaming" and not app.status().get("cameraFramesArriving") else 0
+        if wrong == 3:
+            problem("Status says Streaming without a picture")
+        if app.page().get("help") == "nopic":
+            break
+        time.sleep(1)
+    say(f"Status said: {texts}")
+    app.wait_page("the page says that no picture comes", lambda p: p["help"] == "nopic", 15)
+    app.picture("06-no-picture-help")
+    time.sleep(2)
+    gopro("unmute")
+    picture_back("picture when the GoPro sends again", 70)
+    app.wait_page("the help is gone", lambda p: p["help"] == "" and p["gopro"] == "on", 8)
+
+
+def g_off():
+    """11 The GoPro is off, then on"""
+    gopro("off")
+    app.wait_page("the page says that it can't find the GoPro", lambda p: p["help"] == "find", 50)
+    app.picture("07-cannot-find")
+    time.sleep(2)
+    gopro("on")
+    picture_back("picture when the GoPro is on again", 50)
+
+
+def g_closed():
+    """12 The app is swiped away while the GoPro stays live, then opened again"""
+    say(f"Before: {json.dumps(gopro())}")
+    run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
+    time.sleep(4)
+    app.launch()
+    picture_back("picture after opening the app again", 50)
+
+
+def g_480():
+    """13 The small Twitch picture, live, and leaving the app while live"""
+    app.ask("picture 480")
+    app.wait("the picture is 480", lambda s: s["resolution"] == "854x480", 8)
+    picture_back("picture after the change to 480", 50)
+    app.wait("the recorder works", lambda s: s["recorderRunning"] and s["recordingSegments"] >= 4 and float(s["recordingAge"]) < 4, 70)
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("live", lambda s: s["live"] and s["connected"], 25)
+    app.tap("scr:court")
+    time.sleep(8)
+    app.picture("08-live-480")
+    app.look("live at 480")
+    mark("pt:1:3", "09-BOOM-480", 6)
+    before = gopro()
+    leave(6)
+    time.sleep(3)
+    now = gopro()
+    if now.get("configurations") != before.get("configurations"):
+        say("The camera was started again after leaving while live")
+    picture_back("picture after leaving while live", 40)
+    app.wait("still live", lambda s: s["live"] and s["connected"], 20)
+    say("The GoPro falls back to an old address while live")
+    before = gopro("live " + OLD_PLACE)
+    picture_back("picture while live after an old stream", 50, before)
+    time.sleep(6)
+
+
+def g_old_way():
+    """14 Proof: the old way of starting gets stuck, as it did at the court"""
+    gopro("live " + OLD_PLACE)
+    run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
+    time.sleep(3)
+    app.extra["SIMCTL_CHILD_IMPACT_TEST_OLD_START"] = "1"
+    app.launch()
+    end, since = time.time() + 30, None
+    now = {}
+    while time.time() < end and not (since and time.time() - since > 8):
+        now = gopro()
+        stuck = now.get("state") == "streaming" and now.get("status") != 3 and now.get("configurations") == 0
+        since = (since or time.time()) if stuck else None
+        time.sleep(0.5)
+    say(f"With the old way: {json.dumps(now)}")
+    if since:
+        say("OK the old way is stuck: the app thinks it streams, the GoPro got no address")
+    else:
+        problem("the old way did not get stuck, so this test does not show the fault")
+
+
 def keep_clips():
     """The newest saved replay as it is in the app, to look at its colors."""
     clips = sorted((app.documents.parent / "Library").rglob("reel/*.mp4"), key=lambda p: p.stat().st_mtime)
@@ -1400,6 +1639,7 @@ PARTS = {
     "looks": START_LIVE + [s_ace, s_side_by_side, s_dot, s_note, s_set_end, s_set_2, s_set_3, s_end],
     "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
+    "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_off, g_closed, g_480, s_end, g_old_way],
     "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
 }
 
