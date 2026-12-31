@@ -32,6 +32,7 @@ on:
         options:
           - macos-26
           - macos-15
+          - macos-26-intel
       height:
         description: Stream picture height (automatic = as in the app, 720)
         type: choice
@@ -239,7 +240,7 @@ jobs:
       run:
         shell: bash
     env:
-      BRANCH: test-results-${{ matrix.part }}${{ inputs.machine == 'macos-15' && '-15' || '' }}
+      BRANCH: test-results-${{ matrix.part }}${{ inputs.machine == 'macos-15' && '-15' || inputs.machine == 'macos-26-intel' && '-intel' || '' }}
       IMPACT_PART: ${{ matrix.part }}
       IMPACT_TEST_HEIGHT: ${{ (inputs.height == '1080' || inputs.height == '720' || inputs.height == '480') && inputs.height || '' }}
     steps:

@@ -9,12 +9,20 @@ on:
     paths:
       - 'test/upgrade.py'
   workflow_dispatch:
+    inputs:
+      machine:
+        description: Which free GitHub Mac (macos-26 is sometimes full)
+        type: choice
+        default: macos-26
+        options:
+          - macos-26
+          - macos-26-intel
 
 permissions:
   contents: write
 
 concurrency:
-  group: upgrade
+  group: upgrade-${{ inputs.machine || 'macos-26' }}
   cancel-in-progress: true
 
 env:
@@ -24,7 +32,7 @@ env:
 
 jobs:
   upgrade:
-    runs-on: macos-26
+    runs-on: ${{ inputs.machine || 'macos-26' }}
     timeout-minutes: 150
     defaults:
       run:
@@ -246,4 +254,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           STEPS: ${{ toJSON(steps) }}
           JOB_STATUS: ${{ job.status }}
-        run: bash ours/test/push.sh "$RUNNER_TEMP/results" test-results-upgrade
+        run: bash ours/test/push.sh "$RUNNER_TEMP/results" "test-results-upgrade$([ "$(uname -m)" = arm64 ] || echo -intel)"
