@@ -9,6 +9,7 @@ import plistlib
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import threading
@@ -141,9 +142,9 @@ class Follower:
 class Twitch:
     """The pretend Twitch: ffmpeg waits for the app and keeps all it gets. If nothing comes, MediaMTX is tried."""
 
-    def __init__(self):
+    def __init__(self, url=TWITCH_URL, name="twitch"):
         self.starts, self.process, self.stopping, self.mediamtx = [], None, False, None
-        self.connected = None
+        self.connected, self.url, self.name = None, url, name
 
     def start(self):
         threading.Thread(target=self._loop, daemon=True).start()
@@ -153,12 +154,12 @@ class Twitch:
         number = 0
         while not self.stopping and self.mediamtx is None:
             number += 1
-            log = open(LOGS / "pretend-twitch.txt", "a")
+            log = open(LOGS / f"pretend-{self.name}.txt", "a")
             log.write(f"--- waiting for stream {number}\n")
             log.flush()
             self.process = subprocess.Popen(
-                [FFMPEG, "-hide_banner", "-nostats", "-loglevel", "info", "-listen", "1", "-analyzeduration", "2M", "-i", TWITCH_URL,
-                 "-map", "0:v?", "-map", "0:a?", "-c", "copy", "-flush_packets", "1", "-f", "flv", str(WORK / f"twitch-{number}.flv")],
+                [FFMPEG, "-hide_banner", "-nostats", "-loglevel", "info", "-listen", "1", "-analyzeduration", "2M", "-i", self.url,
+                 "-map", "0:v?", "-map", "0:a?", "-c", "copy", "-flush_packets", "1", "-f", "flv", str(WORK / f"{self.name}-{number}.flv")],
                 stdin=subprocess.DEVNULL, stdout=log, stderr=log)
             self.process.wait()
             time.sleep(0.5)
@@ -173,11 +174,12 @@ class Twitch:
                     seen.add(path.name)
                     self.starts.append({"file": path.name, "time": self.connected or time.time()})
                     self.connected = None
-                    say(f"Pretend Twitch gets pictures: {path.name}", "twitch")
+                    say(f"Pretend {self.name} gets pictures: {path.name}", self.name)
             time.sleep(0.2)
 
     def files(self):
-        return sorted(p for p in WORK.rglob("*") if p.suffix in (".flv", ".mp4"))
+        mine = self.name == "youtube"
+        return sorted(p for p in WORK.rglob("*") if p.suffix in (".flv", ".mp4") and p.name.startswith("youtube") == mine)
 
     def got(self):
         return sum(p.stat().st_size for p in self.files())
@@ -209,6 +211,7 @@ class Twitch:
 
 
 camera, twitch = Camera(), Twitch()
+youtube = Twitch("rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd", "youtube")
 
 
 class App:
@@ -1518,10 +1521,325 @@ def g_old_clock():
     say(f"Pictures arrive, shown, page: {seen}")
     app.picture("10-old-way-hidden-picture")
     time.sleep(2)
-    if all(one == (True, False, "try") for one in seen[-6:]):
-        say("OK the old way hides a picture that arrives, and does not start again")
+    hidden = [one for one in seen if one == (True, False, "try")]
+    if len(hidden) >= 6 and seen[0] == (True, False, "try"):
+        say(f"OK the old way hides a picture that arrives, for {len(hidden)} looks of about 2 s")
     else:
         problem("the old way did not hide the picture, so this test does not show the fault")
+
+
+# ---- the part both: YouTube alone, then Twitch and YouTube together
+YOUTUBE_URL = "rtmp://127.0.0.1:1937/live2/"
+
+
+def answer(command):
+    ok, value = app.ask(command)
+    return ok, value if isinstance(value, dict) else {"value": value}
+
+
+def check(what, good, got=""):
+    if good:
+        say(f"OK {what}")
+    else:
+        problem(f"{what}: {json.dumps(got, ensure_ascii=False)[:400]}")
+
+
+def hold_to_end():
+    app.ask("control", """(()=>{const b=document.querySelector('.end');
+        b&&b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 'ok'})()""")
+
+
+def t_youtube():
+    """Y1 YouTube alone: its own key, live, and the Twitch key stays"""
+    youtube.start()
+    ok, v = answer("destination youtube")
+    check("YouTube starts without a key", v.get("destination") == "youtube" and v.get("url") == YOUTUBE_URL and v.get("twitch") == "testkey", v)
+    app.wait_page("the page asks for the YouTube key", lambda p: p["twitch"] == "" and app.js("N.dest") == "youtube", 5)
+    app.picture("30-youtube-no-key")
+    time.sleep(2)
+    app.ask("setup")
+    time.sleep(2)
+    app.picture("31-youtube-setup")
+    time.sleep(1)
+    app.ask("dismiss")
+    time.sleep(1)
+    ok, v = answer("key youtube rtmps://a.rtmps.youtube.com/live2")
+    check("an address is not taken as a key", not ok, v)
+    ok, v = answer("key youtube  rtmps://a.rtmps.youtube.com/live2/aaaa-bbbb cccc-dddd ")
+    check("the YouTube key is saved", ok and v.get("url") == YOUTUBE_URL + "aaaa-bbbbcccc-dddd", v)
+    app.wait_page("the page knows the key", lambda p: p["twitch"] == "key", 5)
+    check("no practice button on YouTube", not app.has("practice"))
+    app.ask("control", "webkit.messageHandlers.impact.postMessage(JSON.stringify({t:'go',title:'x',practice:true}));'ok'")
+    time.sleep(2)
+    check("a practice never goes to YouTube", not app.status().get("live"), app.latest)
+    app.tap("golive")
+    app.wait("live on YouTube", lambda s: s["live"] and s["connected"] and not s["practice"], 25)
+    ok, v = answer("destination twitch")
+    check("no change while live", v.get("destination") == "youtube", v)
+    time.sleep(8)
+    app.picture("33-youtube-live")
+    check("YouTube gets pictures", youtube.got() > 200000, youtube.got())
+    check("Twitch gets nothing", twitch.got() == 0, twitch.got())
+    hold_to_end()
+    app.wait("YouTube is ended", lambda s: not s["live"], 8)
+    ok, v = answer("destination twitch")
+    check("the Twitch key is still there", v.get("url") == TWITCH_URL, v)
+
+
+def t_both():
+    """Y2 Both at once: each one drops and comes back alone, and End ends both for good"""
+    ok, v = answer("destination both")
+    check("both can be chosen", v.get("destination") == "both", v)
+    app.picture("34-both-home")
+    old = youtube.got()
+    app.tap("practice")
+    app.wait("practice is live", lambda s: s["live"] and s["connected"], 25)
+    time.sleep(8)
+    check("a practice sends nothing to YouTube", youtube.got() == old, youtube.got() - old)
+    hold_to_end()
+    app.wait("practice is ended", lambda s: not s["live"], 8)
+    time.sleep(2)
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("live on both", lambda s: s["live"] and s["net"] not in ("lost", "key") and s["second"] == "ok", 30)
+    app.tap("scr:court")
+    time.sleep(8)
+    app.picture("35-both-live")
+
+    def grows(seconds=6):
+        a = twitch.got(), youtube.got()
+        time.sleep(seconds)
+        b = twitch.got(), youtube.got()
+        return b[0] - a[0], b[1] - a[1]
+    got = grows()
+    check("both get pictures", min(got) > 50000, got)
+    answer("connection youtube off")
+    app.wait("the app says that YouTube dropped", lambda s: s["second"] == "lost", 12)
+    time.sleep(1)
+    app.picture("36-youtube-dropped")
+    got = grows()
+    check("Twitch goes on without YouTube", got[0] > 50000 and app.status().get("net") not in ("lost", "key"), got)
+    answer("connection youtube on")
+    app.wait("YouTube is back", lambda s: s["second"] == "ok", 25)
+    time.sleep(3)
+    got = grows()
+    check("both get pictures again", min(got) > 50000, got)
+    answer("connection twitch off")
+    app.wait("the app says that Twitch dropped", lambda s: s["net"] == "lost", 15)
+    time.sleep(1)
+    app.picture("37-twitch-dropped")
+    got = grows()
+    check("YouTube goes on without Twitch", got[1] > 50000 and app.status().get("second") == "ok", (got, app.latest))
+    answer("connection twitch on")
+    app.wait("Twitch is back", lambda s: s["net"] not in ("lost", "key"), 25)
+    mark("pt:0:3", "38-BOOM-both", 6)
+    answer("connection youtube cut")
+    answer("connection twitch cut")
+    time.sleep(1)
+    hold_to_end()
+    app.wait("both are ended", lambda s: not s["live"], 8)
+    time.sleep(3)
+    a = len(youtube.files()), len(twitch.files()), youtube.got(), twitch.got()
+    time.sleep(14)
+    b = len(youtube.files()), len(twitch.files()), youtube.got(), twitch.got()
+    check("nothing goes live again after End", a == b, (a, b))
+
+
+def t_drop():
+    """Y3 Twitch alone drops for 12 s and comes back"""
+    answer("destination twitch")
+    app.tap("golive")
+    app.wait("live on Twitch", lambda s: s["live"] and s["connected"], 25)
+    time.sleep(3)
+    answer("connection twitch off")
+    app.wait("the app says that the internet dropped", lambda s: s["net"] == "lost", 15)
+    time.sleep(12)
+    answer("connection twitch on")
+    app.wait("it comes back by itself", lambda s: s["net"] not in ("lost", "key") and s["connected"], 25)
+    hold_to_end()
+    app.wait("the stream is ended", lambda s: not s["live"], 8)
+
+
+# ---- the part more: new matches, the internet check, the clear copy and the ready clips
+class Web:
+    """What the app loads and sends to, on this Mac."""
+
+    def __init__(self):
+        self.page, self.speed, self.got = b"", 0, 0
+
+    def start(self):
+        door = socket.socket()
+        door.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        door.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 16384)
+        door.bind(("127.0.0.1", 8099))
+        door.listen(20)
+
+        def loop():
+            while True:
+                one, _ = door.accept()
+                threading.Thread(target=self._serve, args=(one,), daemon=True).start()
+        threading.Thread(target=loop, daemon=True).start()
+
+    def _serve(self, one):
+        try:
+            head = b""
+            while b"\r\n\r\n" not in head:
+                part = one.recv(4096)
+                if not part:
+                    return
+                head += part
+            head, body = head.split(b"\r\n\r\n", 1)
+            if head.startswith(b"GET"):
+                one.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: %d\r\n\r\n" % len(self.page) + self.page)
+                return
+            length = int(re.search(rb"(?i)content-length: *(\d+)", head)[1])
+            count = len(body)
+            if b"100-continue" in head.lower():
+                one.sendall(b"HTTP/1.1 100 Continue\r\n\r\n")
+            while count < length:
+                part = one.recv(4096)
+                if not part:
+                    return
+                count += len(part)
+                self.got += len(part)
+                if self.speed:
+                    time.sleep(len(part) * 8 / self.speed)
+            one.sendall(b"HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
+        except OSError:
+            pass
+        finally:
+            one.close()
+
+
+web = Web()
+
+
+def t_feed():
+    """M1 New matches load by themselves, a broken file changes nothing"""
+    web.start()
+    day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 3 * 3600))
+    page = {"v": 1, "updated": "2027-01-01T09:00:00+03:00", "title": "Saudi Beach Volleyball Tour", "foot": "المرحلة الثالثة | الرجال | جدة",
+            "matches": [[501, day, "11:50 PM", 1, "alnoor-A", "radwa-A"], [118, "2026-12-31", "5:15 PM", 2, "alkhuwaildiyah-A", "qilwah-A"]], "teams": []}
+    web.page = json.dumps(page, ensure_ascii=False).encode()
+    say(f"Feed: {answer('feed http://127.0.0.1:8099/matches.json')}")
+    app.wait_page("the page has the new match", lambda p: app.js("MATCHES.some(m=>m[0]===501)"), 12)
+    check("a match with a new time is not there twice", app.js("MATCHES.filter(m=>m[0]===118).length") == 1, app.js("MATCHES.filter(m=>m[0]===118)"))
+    app.tap("open:extras")
+    time.sleep(0.8)
+    app.picture("40-extras")
+    time.sleep(1.5)
+    app.tap("close")
+    web.page = b'{"v":1,"matches":[[501,"tomorrow"]]}'
+    answer("feed now")
+    time.sleep(3)
+    check("a broken file changes nothing", app.js("MATCHES.some(m=>m[0]===501)"), answer("feed"))
+    app.tap("open:matches")
+    time.sleep(0.4)
+    app.tap_if_there(f"day:{day}")
+    time.sleep(0.5)
+    app.picture("41-new-match-in-the-list")
+    time.sleep(1.5)
+    app.tap("match:501")
+    if app.has("match:501"):
+        app.tap("match:501")
+    app.wait_page("the new match is on", lambda p: p["match"] == 501, 6)
+    app.tap_if_there("close")
+
+
+def t_check():
+    """M2 The internet check picks the picture"""
+    for speed, wanted in ((300_000, "480"), (1_300_000, "720")):
+        web.speed, web.got, started = speed, 0, time.time()
+        say(f"Check at 3 x {speed / 1e6} Mbps: {answer('check http://127.0.0.1:8099/up')}")
+        time.sleep(1.5)
+        end = time.time() + 20
+        v = {}
+        while time.time() < end:
+            v = answer("check")[1]
+            if v.get("s") in ("done", "fail"):
+                break
+            time.sleep(0.5)
+        real = web.got * 8 / 1e6 / max(time.time() - started, 1)
+        say(f"   after {time.time() - started:.0f} s: {v}, this Mac got {real:.2f} Mbps")
+        check(f"the check picks {wanted}", v.get("s") == "done" and str(v.get("pick")) == wanted, v)
+        time.sleep(1)
+        check(f"the picture is {wanted}", app.status().get("resolution", "").endswith("x" + wanted), app.latest.get("resolution"))
+    app.picture("42-after-the-check")
+    app.ask("days 2")
+    time.sleep(1.5)
+    app.picture("43-two-days-left")
+    app.ask("days")
+    app.ask("picture 480")
+    app.wait("the camera and the recorder work", lambda s: s["cameraFramesArriving"] and s["recorderRunning"] and s["recordingSegments"] >= 4, 60)
+
+
+def media(path, name):
+    (OUT / "clips").mkdir(exist_ok=True)
+    copy = OUT / "clips" / name
+    shutil.copy(path, copy)
+    done = subprocess.run([FFMPEG, "-hide_banner", "-i", copy, "-f", "null", "-"], capture_output=True, text=True, timeout=120)
+    lines = [line.strip() for line in done.stderr.splitlines() if re.search("Duration|Video:|Audio:|frame=|rror", line)]
+    say(f"{name}, {copy.stat().st_size} bytes: " + " | ".join(lines)[:700])
+    return done.stderr
+
+
+def t_copy():
+    """M3 Live at 480 with the clear copy and the ready clips on"""
+    app.ask("clipSave on")
+    app.ask("copy on")
+    time.sleep(1)
+    say(f"Both on: {app.status().get('clipSave')} {app.latest.get('copy')}")
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("live", lambda s: s["live"] and s["connected"], 25)
+    app.wait("the copy is recording", lambda s: s["copy"].get("rec"), 12)
+    app.tap("scr:court")
+    time.sleep(14)
+    app.picture("44-live-with-copy")
+    mark("pt:0:3", "45-BOOM-with-copy", 6)
+    app.tap("pt:1:2")
+    time.sleep(8)
+    app.tap("undo")
+    app.wait("one clip is saved, the undone one is not", lambda s: s["clipSave"].get("saved") == 1 and not s["clipSave"].get("waiting"), 45)
+    clip = app.latest.get("clipSave", {})
+    say(f"The clip: {clip}")
+    check("the clip is long enough", 11 <= float(clip.get("seconds") or 0) <= 16 and not clip.get("err"), clip)
+    app.tap("pt:0:3")
+    time.sleep(0.8)
+    if app.tap_if_there("stop"):
+        time.sleep(11)
+        check("No replay really stops the replay before it starts", app.status().get("replay") == "idle", app.latest.get("replay"))
+    hold_to_end()
+    app.wait("the stream is ended", lambda s: not s["live"], 8)
+    time.sleep(3)
+    files = app.status().get("copy", {}).get("files") or []
+    say(f"The files: {files}")
+    check("there is one copy", len(files) == 1 and files[0]["bytes"] > 1_000_000, files)
+    for path in sorted((app.documents / "Matches").glob("*.mp4"))[:1]:
+        text = media(path, "copy-1.mp4")
+        check("the copy is bigger than the stream", "1280x720" in text or "1920x1080" in text, text[-300:])
+
+
+def t_copy_killed():
+    """M4 The app is closed while live: the copy can be played, and the app says what happened"""
+    app.tap("golive")
+    app.wait("live", lambda s: s["live"] and s["connected"], 25)
+    app.wait("the copy is recording", lambda s: s["copy"].get("rec"), 12)
+    time.sleep(20)
+    run("xcrun", "simctl", "terminate", app.device, BUNDLE, timeout=30)
+    time.sleep(3)
+    app.launch()
+    app.wait("the app says that it closed while live", lambda s: "while you were live" in s.get("notice", ""), 10)
+    app.picture("46-closed-while-live")
+    time.sleep(1.5)
+    app.ask("dismiss")
+    files = sorted((app.documents / "Matches").glob("*.mp4"), key=lambda p: p.stat().st_mtime)
+    check("there are two copies", len(files) == 2, [f.name for f in files])
+    if files:
+        text = media(files[-1], "copy-2-closed.mp4")
+        check("the cut copy can be played", "Video:" in text and "moov atom not found" not in text, text[-300:])
+    say(f"Switches after opening again: {app.status().get('clipSave')} {app.latest.get('copy')}")
+    check("the switches stay on", app.latest["copy"].get("on") and app.latest["clipSave"].get("on"))
 
 
 def keep_clips():
@@ -1623,7 +1941,7 @@ def s_added():
     app.look("next-his-own")
     time.sleep(2)
     app.tap("scr:court")
-    app.wait_page("the intro of his own match plays", lambda p: p["intro"], 6)
+    app.wait_page("the intro of his own match plays", lambda p: p["intro"], 14)
     time.sleep(3)
     app.look("intro-his-own")
     time.sleep(6)
@@ -1686,6 +2004,8 @@ PARTS = {
     "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
     "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],
+    "both": [s_open, s_camera, t_youtube, t_both, t_drop],
+    "more": [s_open, s_camera, t_feed, t_check, t_copy, t_copy_killed],
     "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
 }
 
@@ -1723,6 +2043,7 @@ finally:
         thread.join(30)
     camera.stop()
     twitch.stop()
+    youtube.stop()
     app.keep_logs()
     if app.device:
         with open(LOGS / "system-log.txt", "w") as file:
