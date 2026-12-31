@@ -1,0 +1,82 @@
+19:27:53.714 twitch: auth: Failed to query item to keychain
+19:27:53.715 kick: auth: Failed to query item to keychain
+19:27:53.716 doink: auth: Failed to query item to keychain
+19:27:53.717 youtube: auth: Failed to query item to keychain
+19:27:53.734 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+19:27:54.417 keychain: Failed to query items of server www.twitch.tv with status -34018
+19:27:54.418 keychain: Failed to query items of server kick.com with status -34018
+19:27:54.418 keychain: Failed to query items of server doink.tv with status -34018
+19:27:54.419 keychain: Failed to query items of server www.youtube.com with status -34018
+19:27:54.452 rtmp-server: State change to ready
+19:27:54.452 rtmp-server: Listening on port 1935
+19:27:54.567 rtmp-server: Client TCP connected
+19:27:54.575 rtmp-server: client: State change idle -> connecting
+19:27:54.577 audio: Preferred sample rate: 48000.0
+19:27:54.584 rtmp-server: client: Chunk size from client: 1024
+19:27:54.608 rtmp-server: client: Unsupported command releaseStream
+19:27:54.609 rtmp-server: client: State change connecting -> connected
+19:27:54.609 rtmp-server: Number of clients: 1
+19:27:54.613 rtmp-server: client: Ignoring AMF-0 data
+19:27:54.622 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+19:27:54.622 rtmp-server: client: <AVAudioFormat 0x60000213a3a0:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+19:27:54.685 rtmp-server: client: Stopping with reason: Server stop
+19:27:54.697 rtmp-server: client: State change connected -> idle
+19:27:54.722 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+19:27:54.888 Thermal state: nominal
+19:27:54.907 rtmp-server: State change to ready
+19:27:54.907 rtmp-server: Listening on port 1935
+19:27:54.978 watch: Not supported
+19:27:55.053 impact: 139802 MB free
+19:27:55.053 impact-test: Started
+19:27:56.372 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+19:27:56.380 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=none
+19:27:56.388 store: Icon product AppIconKing not found
+19:27:56.389 store: Icon product AppIconQueen not found
+19:27:56.389 store: Icon product AppIconLooking not found
+19:27:56.389 store: Icon product AppIconPixels not found
+19:27:56.390 store: Icon product AppIconHeart not found
+19:27:56.390 store: Icon product AppIconPink not found
+19:27:56.390 store: Icon product AppIconHappy not found
+19:27:56.390 store: Icon product AppIconMillionaire not found
+19:27:56.390 store: Icon product AppIconBillionaire not found
+19:27:56.390 store: Icon product AppIconTrillionaire not found
+19:27:56.390 store: Icon product AppIconTetris not found
+19:27:56.390 store: Icon product AppIconTub not found
+19:27:56.390 store: Icon product AppIconGoblin not found
+19:27:56.390 store: Icon product AppIconGoblina not found
+19:27:56.390 store: Icon product AppIconIreland not found
+19:27:56.391 store: Icon product AppIconPeru not found
+19:27:56.906 remote-control-relay: Control connected.
+19:27:57.968 rtmp-server: Client TCP connected
+19:27:57.975 rtmp-server: client: State change idle -> connecting
+19:27:57.981 rtmp-server: client: Chunk size from client: 1024
+19:27:57.988 rtmp-server: client: Unsupported command releaseStream
+19:27:57.990 rtmp-server: client: State change connecting -> connected
+19:27:57.990 rtmp-server: Number of clients: 1
+19:27:57.994 rtmp-server: client: Ignoring AMF-0 data
+19:27:58.006 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+19:27:58.006 rtmp-server: client: <AVAudioFormat 0x600002155c20:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+19:27:58.013 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+19:27:59.058 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=none
+19:28:00.080 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=none
+19:28:02.892 impact-replay: No recording for 8 seconds. Restarting the recorder.
+19:28:02.892 recorder: Failed to finish writing 
+19:28:03.294 rtmp-server: client: Stopping with reason: Connection closed
+19:28:03.295 rtmp-server: client: State change connected -> idle
+19:28:03.295 rtmp-server: Number of clients: 0
+19:28:03.316 buffered-audio: GoPro (RTMP): Stopping output.
+19:28:04.060 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=none
+19:28:12.675 Device not ready to zoom
+19:28:13.064 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=none
+19:28:15.066 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:16.066 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:17.066 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:18.067 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:19.067 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:20.067 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:21.068 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:22.069 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:23.069 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:24.070 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:25.070 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.286
+19:28:26.070 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=1.285

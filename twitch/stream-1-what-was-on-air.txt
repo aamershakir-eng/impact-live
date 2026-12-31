@@ -1,0 +1,124 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:03.2              >> Tap close: ok   [GoPro clock 0:17.0]
+-0:03.2              >> === 5b Every new look has its own switch, and all of them are on
+-0:02.9              >> Tap open:look: ok   [GoPro clock 0:17.3]
+-0:01.7              >> Tap opt:calm: ok   [GoPro clock 0:18.5]
+-0:00.9              >> Tap opt:calm: ok   [GoPro clock 0:19.3]
+-0:00.7              >> Tap close: ok   [GoPro clock 0:19.5]
+-0:00.7              >> === 6 Go live, on Soon
+-0:00.3              >> Tap golive: ok   [GoPro clock 0:19.9]
+0:00.0 to 0:05.7   no camera picture that can be read (screen, clip over it, away or zoom)
+0:05.8 to 0:06.9   REPLAY from -0.8 s before live, camera clock 0:31.0 to 0:32.1
+0:07.0 to 0:14.2   no camera picture that can be read (screen, clip over it, away or zoom)
+0:12.3              >> === 7 Court, and zoom for a moment
+0:12.5              >> Tap scr:court: ok   [GoPro clock 0:32.7]
+0:14.3 to 0:14.4   STANDING STILL, camera clock 0:39.5 to 0:39.5
+0:14.5 to 0:19.4   LIVE, camera clock 0:39.6 to 0:44.5
+0:19.5 to 0:23.7   no camera picture that can be read (screen, clip over it, away or zoom)
+0:23.8 to 0:28.8   REPLAY from -0.9 s before live, camera clock 0:49.0 to 0:54.0
+0:26.3              >> Tap zoom:2: ok   [GoPro clock 0:46.5]
+0:27.1              >> Tap zoom:2: ok   [GoPro clock 0:47.3]
+0:28.9 to 0:29.9   LIVE, camera clock 0:54.0 to 0:55.0
+0:29.7              >> Tap zoom:-2: ok   [GoPro clock 0:49.9]
+0:30.0 to 0:30.3   LIVE, camera clock 0:55.0 to 0:55.4
+0:30.4 to 0:30.5   STANDING STILL, camera clock 0:55.4 to 0:55.4
+0:30.5              >> Tap zoom:-2: ok   [GoPro clock 0:50.7]
+0:30.6 to 0:30.7   STANDING STILL, camera clock 0:55.5 to 0:55.5
+0:30.8 to 0:31.4   LIVE, camera clock 0:55.6 to 0:56.4
+0:31.5 to 0:32.0   LIVE, camera clock 0:56.4 to 0:57.0
+0:32.1 to 0:32.2   LIVE, camera clock 0:57.0 to 0:57.1
+0:32.3 to 0:32.4   LIVE, camera clock 0:57.1 to 0:57.4
+0:32.5 to 0:32.6   STANDING STILL, camera clock 0:57.4 to 0:57.4
+0:32.7 to 0:33.2   LIVE, camera clock 0:57.4 to 0:58.2
+0:33.3 to 0:33.5   STANDING STILL, camera clock 0:58.2 to 0:58.2
+0:33.4              >> Tap open:marks: ok   [GoPro clock 0:53.6]
+0:33.6 to 0:33.8   LIVE, camera clock 0:58.4 to 0:58.9
+0:33.9 to 0:34.0   LIVE, camera clock 0:58.9 to 0:59.0
+0:34.1 to 0:34.3   REPLAY from -0.8 s before live, camera clock 0:59.0 to 0:59.5
+0:34.3              >> Tap delay:1: ok   [GoPro clock 0:54.5]
+0:34.4 to 0:34.8   REPLAY from -0.9 s before live, camera clock 0:59.5 to 1:00.0
+0:34.5              >> Tap delay:-1: ok   [GoPro clock 0:54.7]
+0:34.7              >> Tap close: ok   [GoPro clock 0:54.9]
+0:34.9 to 0:35.6   LIVE, camera clock 1:00.0 to 1:00.7
+0:35.7 to 0:36.3   STANDING STILL, camera clock 1:00.7 to 1:00.7
+0:36.4 to 0:41.9   LIVE, camera clock 1:00.7 to 1:06.2
+0:37.1              >> === 18e A match he adds himself: two teams, a day, a time, one changed player. Then it must work like the tour's own
+0:37.6              >> Tap open:matches: ok   [GoPro clock 0:57.8]
+0:38.6              >> Tap add: ok   [GoPro clock 0:58.8]
+0:39.6              >> Tap save: ok   [GoPro clock 0:59.8]
+0:40.3              >> Tap tms:0: ok   [GoPro clock 1:00.5]
+0:42.0 to 0:49.5   no camera picture that can be read (screen, clip over it, away or zoom)
+0:43.3              >> Tap team:alnoor-A: ok   [GoPro clock 1:03.5]
+0:43.4              >> Tap team:radwa-A: ok   [GoPro clock 1:03.6]
+0:43.8              >> Tap fday:2027-01-01: ok   [GoPro clock 1:04.0]
+0:44.0              >> Tap fmin:h:1: ok   [GoPro clock 1:04.2]
+0:44.4              >> Tap fmin:m:1: ok   [GoPro clock 1:04.5]
+0:45.3              >> Tap save: ok   [GoPro clock 1:05.5]
+0:48.2              >> Tap match:100000: ok   [GoPro clock 1:08.4]
+0:49.5              >> Tap scr:next: ok   [GoPro clock 1:09.7]
+0:49.6 to 0:55.6   LIVE, camera clock 1:13.9 to 1:19.9
+0:55.0              >> Tap scr:court: ok   [GoPro clock 1:15.2]
+0:55.7 to 0:55.9   STANDING STILL, camera clock 1:19.9 to 1:19.9
+0:56.0 to 1:08.7   LIVE, camera clock 1:20.0 to 1:32.7
+1:04.7              >> Tap pt:1: ok   [GoPro clock 1:24.9]
+1:08.8 to 1:16.4   no camera picture that can be read (screen, clip over it, away or zoom)
+1:09.8              >> Tap pt:0:3: ok   [GoPro clock 1:30.0]
+1:10.0              >> Tap who:0:0: ok   [GoPro clock 1:30.2]
+1:16.5 to 1:16.7   LIVE, camera clock 1:40.5 to 1:40.7
+1:16.8 to 1:16.9   STANDING STILL, camera clock 1:40.7 to 1:40.7
+1:17.0 to 1:17.1   STANDING STILL, camera clock 1:41.0 to 1:41.0
+1:17.2 to 1:17.4   STANDING STILL, camera clock 1:41.2 to 1:41.2
+1:17.5 to 1:17.6   STANDING STILL, camera clock 1:41.4 to 1:41.4
+1:17.7 to 1:17.8   STANDING STILL, camera clock 1:41.7 to 1:41.7
+1:17.9 to 1:18.0   STANDING STILL, camera clock 1:41.9 to 1:41.9
+1:18.1 to 1:18.2   LIVE, camera clock 1:42.0 to 1:42.2
+1:18.3 to 1:18.5   LIVE, camera clock 1:42.2 to 1:42.5
+1:18.6 to 1:35.5   LIVE, camera clock 1:42.5 to 1:59.5
+1:22.7              >> Tap open:matches: ok   [GoPro clock 1:42.9]
+1:22.9              >> Tap day:2027-01-01: ok   [GoPro clock 1:43.1]
+1:23.1              >> Tap chg:100000: ok   [GoPro clock 1:43.3]
+1:24.0              >> Tap save: ok   [GoPro clock 1:44.2]
+1:26.0              >> Tap close: ok   [GoPro clock 1:46.2]
+1:27.7              >> === 18d The friend's link: right code, wrong code, one tap counted once, undo, new code, off
+1:28.0              >> Tap open:marks: ok   [GoPro clock 1:48.2]
+1:28.8              >> Tap open:link: ok   [GoPro clock 1:49.0]
+1:30.2              >> Tap link: ok   [GoPro clock 1:50.4]
+1:31.6              >> Tap close: ok   [GoPro clock 1:51.8]
+1:32.0              >> Phone taps pt:0:0 (id 1): 200
+1:32.5              >> Phone taps pt:0:0 (id 1): 200
+1:34.7              >> Phone taps match:120 (id 2): 400 , 0.03 s
+1:34.9              >> Phone taps undo (id 3): 200
+1:35.2              >> Phone taps pt:1:3 (id 4): 200
+1:35.6 to 1:42.3   no camera picture that can be read (screen, clip over it, away or zoom)
+1:42.4 to 1:42.9   LIVE, camera clock 2:07.3 to 2:07.8
+1:43.0 to 1:45.5   no camera picture that can be read (screen, clip over it, away or zoom)
+1:45.6 to 1:45.7   STANDING STILL, camera clock 2:10.5 to 2:10.5
+1:45.8 to 1:45.9   STANDING STILL, camera clock 2:10.7 to 2:10.7
+1:46.0 to 1:53.5   LIVE, camera clock 2:10.8 to 2:18.4
+1:48.7              >> Phone taps timeout:1 (id 5): 200
+1:52.1              >> Phone taps playon (id 6): 200
+1:54.2              >> Tap open:marks: ok   [GoPro clock 2:14.4]
+1:54.9              >> Tap open:link: ok   [GoPro clock 2:15.1]
+1:55.8              >> Tap linknew: ok   [GoPro clock 2:16.0]
+1:56.5              >> Tap linknew: ok   [GoPro clock 2:16.7]
+1:58.1              >> Tap link: ok   [GoPro clock 2:18.3]
+1:59.5              >> Tap close: ok   [GoPro clock 2:19.7]
+1:59.5              >> === 19 End the stream by holding the button
+2:03.1              >> === 21 Close the app and open it again: score and sound still there
+2:05.7              >> Tap share: ok   [GoPro clock 2:25.9]
+2:15.0              >> The pretend GoPro lost its connection (code 224), trying again
+2:16.0              >> Pretend GoPro on, its clock shows 2:36
+2:17.3              >> The pretend GoPro lost its connection (code 195), trying again
+2:17.9              >> Pretend GoPro on, its clock shows 2:38
+2:19.0              >> The pretend GoPro lost its connection (code 195), trying again
+2:19.8              >> Pretend GoPro on, its clock shows 2:40
+2:21.8              >> The pretend GoPro lost its connection (code 224), trying again
+2:23.0              >> Pretend GoPro on, its clock shows 2:43
+2:23.2              >> Tap open:matches: ok   [GoPro clock 2:43.4]
+2:23.4              >> Tap day:2027-01-01: ok   [GoPro clock 2:43.6]
+2:23.6              >> Tap chg:100000: ok   [GoPro clock 2:43.8]
+2:23.7              >> Tap addx: ok   [GoPro clock 2:43.9]
+2:23.9              >> Tap close: ok   [GoPro clock 2:44.1]
+2:28.6              >> Pretend GoPro off, its clock was at 2:48.8

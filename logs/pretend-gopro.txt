@@ -1,0 +1,35 @@
+[vist#0:0/h264 @ 0x7ff3b1206280] Resumed reading at pts 29.567 with rate 1.050 after a lag of 0.384s
+[vist#0:0/h264 @ 0x7ff3b1206280] Resumed reading at pts 36.000 with rate 1.050 after a lag of 0.732s
+[vist#0:0/h264 @ 0x7ff3b1206280] Resumed reading at pts 36.300 with rate 1.050 after a lag of 1.069s
+[vist#0:0/h264 @ 0x7ff3b1206280] Resumed reading at pts 36.333 with rate 1.050 after a lag of 1.425s
+[vist#0:0/h264 @ 0x7ff3b1206280] Resumed reading at pts 37.067 with rate 1.050 after a lag of 1.885s
+[aist#0:1/aac @ 0x7ff3b1204cc0] Resumed reading at pts 55.829 with rate 1.050 after a lag of 2.311s
+[aist#0:1/aac @ 0x7ff3b1204cc0] Resumed reading at pts 150.613 with rate 1.050 after a lag of 0.435s
+[aost#0:1/aac @ 0x7ff3b1206d40] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x7ff3b1204740] Error muxing a packet
+[out#0/flv @ 0x7ff3b1204740] Task finished with error code: -32 (Broken pipe)
+[out#0/flv @ 0x7ff3b1204740] Terminating thread with return code -32 (Broken pipe)
+[flv @ 0x7ff3b1204800] Failed to update header with correct duration.
+[flv @ 0x7ff3b1204800] Failed to update header with correct filesize.
+[out#0/flv @ 0x7ff3b1204740] Error writing trailer: Broken pipe
+[out#0/flv @ 0x7ff3b1204740] Error closing file: Broken pipe
+[tcp @ 0x7ff6a170db40] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7ff6a2114780] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7ff6a2109480] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x7f98df006600] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x7f98df60f240] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x7f98df604080] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[aost#0:1/aac @ 0x7fa9a2807d80] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x7fa9a2806480] Error muxing a packet
+[out#0/flv @ 0x7fa9a2806480] Task finished with error code: -32 (Broken pipe)
+[out#0/flv @ 0x7fa9a2806480] Terminating thread with return code -32 (Broken pipe)
+[flv @ 0x7fa9a2806780] Failed to update header with correct duration.
+[flv @ 0x7fa9a2806780] Failed to update header with correct filesize.
+[out#0/flv @ 0x7fa9a2806480] Error writing trailer: Broken pipe
+[out#0/flv @ 0x7fa9a2806480] Error closing file: Broken pipe
