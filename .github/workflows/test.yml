@@ -25,6 +25,13 @@ on:
         description: Which parts, with commas (core, looks, extras, link), or all, or full for the whole match in one go
         type: string
         default: all
+      machine:
+        description: Which free GitHub Mac plays the parts (macos-26 is sometimes full)
+        type: choice
+        default: macos-26
+        options:
+          - macos-26
+          - macos-15
       height:
         description: Stream picture height (automatic = as in the app, 720)
         type: choice
@@ -46,10 +53,10 @@ env:
 jobs:
   app:
     name: get the app ready
-    runs-on: macos-26
+    runs-on: ${{ inputs.machine || 'macos-26' }}
     timeout-minutes: 80
     concurrency:
-      group: impact-parts-app
+      group: impact-parts-app-${{ inputs.machine || 'macos-26' }}
       cancel-in-progress: true
     defaults:
       run:
@@ -219,20 +226,20 @@ jobs:
   part:
     name: test ${{ matrix.part }}
     needs: app
-    runs-on: macos-26
+    runs-on: ${{ inputs.machine || 'macos-26' }}
     timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
         part: ${{ fromJSON(needs.app.outputs.parts) }}
     concurrency:
-      group: impact-parts-${{ matrix.part }}
+      group: impact-parts-${{ matrix.part }}-${{ inputs.machine || 'macos-26' }}
       cancel-in-progress: true
     defaults:
       run:
         shell: bash
     env:
-      BRANCH: test-results-${{ matrix.part }}
+      BRANCH: test-results-${{ matrix.part }}${{ inputs.machine == 'macos-15' && '-15' || '' }}
       IMPACT_PART: ${{ matrix.part }}
       IMPACT_TEST_HEIGHT: ${{ (inputs.height == '1080' || inputs.height == '720' || inputs.height == '480') && inputs.height || '' }}
     steps:
