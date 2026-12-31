@@ -265,7 +265,7 @@ const act={
 };
 function run(e){const b=e.target.closest('[data-a]');if(!b)return;const[a,...x]=b.dataset.a.split(':');act[a](...x);sync(a);save();draw();ui()}
 /* ---- calm moves, off unless the app switches them on ---- */
-const CM={on:false,to:false,x:0,y:0,ax:0,ay:0,bx:0,by:0,t0:-1e9,key:'',tabs:{},timer:0};
+const CM={on:false,to:false,tq:false,x:0,y:0,ax:0,ay:0,bx:0,by:0,t0:-1e9,key:'',tabs:{},timer:0};
 ['cmP','cmT'].forEach(i=>{const e=document.createElement('div');e.id=i;e.className='cm';e.innerHTML='<div></div>';document.body.append(e);CM.tabs[i]={show:false,at:-1e9,p:0,from:0,side:0,html:''}});
 const soft=x=>x*x*x*(x*(x*6-15)+10); /* leaves and lands without a jerk */
 let cmLead=0;
@@ -282,7 +282,7 @@ function loWant(ph,html){const w=$('#lo .lw'),s=$('#lo .ls');
 function calmDraw(){if(!CM.on&&!LO.ph&&!LO.show&&LO.p===0)return;const S=V.S,k=pointKind(S),r=V.flip?1:0,now=clock(),b=$('#bd'),bar=LO.ph>0;cmLead=CM.timer?0:250;
   const at=CM.on&&!G.hide?bar?2:CM.to?1:0:0,fx=AIR&&now<AIR.end;
   cmTab('cmP',CM.on&&!!k&&!(fx&&AIR.f.k===4)&&!at&&!G.hide,k?k.t:CM.tabs.cmP.side,k?crest(T(k.t))+n(k.match?'نقطة المباراة':'نقطة الشوط')+n(k.match?'MATCH POINT':'SET POINT','en'):'',k&&k.match?'m':'');if(fx&&AIR.f.k===4)setTimeout(draw,AIR.end-now+20);
-  cmTab('cmT',at===1,r,n('وقت مستقطع')+n('TIME-OUT','en'));
+  cmTab('cmT',at===1,r,n(CM.tq?'وقت مستقطع فني':'وقت مستقطع')+n(CM.tq?'TECHNICAL TIME-OUT':'TIME-OUT','en'));
   const w=b.offsetWidth;document.body.classList.toggle('low',at>0);document.body.classList.toggle('wide',at===1);const key=at+':'+w;
   if(CM.key!==key){const p=CM.key[0],quick=RP&&p==='2';CM.key=key;CM.ax=CM.x;CM.ay=CM.y;CM.bx=at?w/2-920:0;CM.by=at===1?836:at===2?872:0;CM.t0=now+cmLead+(p==='2'?450:0);
     if(quick||(p===String(at))){CM.ax=CM.bx;CM.ay=CM.by;CM.t0=-1e9}}
@@ -462,7 +462,7 @@ $('#hs').innerHTML=`<div>${icon('instagram',34)}${n(HANDLES.instagram)}</div><i>
 draw();ui();(document.fonts?.ready||Promise.resolve()).then(()=>{draw();setTimeout(draw,400)});
 
 window.sbTest={MATCHES,TEAMS,MATCHES0,TEAMS0,LOGOS,setMatches(m,t,name){merge(m,t);name=name||'Saudi Beach Volleyball Tour';if(G.title!==name){G.title=name;save();draw()}const x=G.match&&MATCHES.find(x=>x[0]===G.match);if(!x)return;let a;/* his own match follows what he changes. One of the tour takes new teams only before its first point */if(G.match>=1e5)a=[4,5].map(k=>({...byId(x[k])}));else{if(G.S.cur||G.S.pts.flat().some(p=>p)||G.S.adj.some(p=>p)||wait.length)return;a=[4,5].map(k=>{const id=slotTeam(x,k);return id?team(byId(id)):null});if(a.some(q=>!q))return}if(JSON.stringify(a)===JSON.stringify([G.A,G.B]))return;[G.A,G.B]=a;save();draw();ui()},matchOver,switchDue,pointKind,slotTeam,get sumOff(){return sumOff},setDelay(d){G.delay=Math.max(0,Math.min(10,+d));save();ui();window.onState&&window.onState()},setTeam(i,t){G[i?"B":"A"]={...T(i),...t};if(T(i).id)G.edits[T(i).id]={...G.edits[T(i).id],...t};save();draw()},get G(){return G},won,act:a=>{const[x,...y]=a.split(':');if(x==='pt')introStop();if(x==='match')introStop(true);act[x](...y);sync(x);save();draw();ui()},get V(){return V},get wait(){return wait},tick:()=>{last=0}};
-Object.assign(window.sbTest,{calm(on){if(CM.on===on)return;CM.on=on;if(!on){document.body.classList.remove('low','wide');clearTimeout(CM.timer);CM.timer=0;CM.key='';CM.x=CM.y=CM.ax=CM.ay=CM.bx=CM.by=0;LO.ph=0;LO.show=false;LO.p=LO.from=0;$('#lo').className='';$('#bd').style.transform=$('#wow').style.transform='';document.querySelectorAll('.cm').forEach(e=>e.className='cm');Object.values(CM.tabs).forEach(q=>{q.show=false;q.p=q.from=0})}draw()},timeout(on){CM.to=!!on;draw()}});
+Object.assign(window.sbTest,{calm(on){if(CM.on===on)return;CM.on=on;if(!on){document.body.classList.remove('low','wide');clearTimeout(CM.timer);CM.timer=0;CM.key='';CM.x=CM.y=CM.ax=CM.ay=CM.bx=CM.by=0;LO.ph=0;LO.show=false;LO.p=LO.from=0;$('#lo').className='';$('#bd').style.transform=$('#wow').style.transform='';document.querySelectorAll('.cm').forEach(e=>e.className='cm');Object.values(CM.tabs).forEach(q=>{q.show=false;q.p=q.from=0})}draw()},timeout(on,tech){CM.to=!!on;if(on)CM.tq=!!tech;draw()}});
 Object.defineProperties(window.sbTest,Object.getOwnPropertyDescriptors({setPlayer,player,fxOn:()=>!!AIR&&clock()<AIR.end,intro,introStop,get introOn(){return IN.on},feature(k,on){if(k==='calm')window.sbTest.calm(!!on);else if(k in FE){FE[k]=!!on;if(k==='intro'&&!on)introStop(true);draw()}},replay(on){RP=!!on;if(RP){introStop(true);winCut()}draw()},names(){names()}}));
 Object.defineProperties(window.sbTest,Object.getOwnPropertyDescriptors({clubColors,setDot,get dots(){return dotsOf(V.S.cur)},replayTag(r){RT=r;tagDraw()},keepMoving(ms){tickOn(ms);clearTimeout(FL.q);FL.q=setTimeout(rest,ms+60)}}));
 })()</script></body></html>

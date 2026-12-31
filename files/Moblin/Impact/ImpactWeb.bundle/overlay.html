@@ -25,7 +25,7 @@ const cmds={
   act(m){(m.a===undefined?[]:[].concat(m.a)).forEach(a=>B.act(a))},
   screen(m){screen=m.v;const on=screen!=='court';if(on)sc.contentWindow.setWhich(screen);sc.style.visibility=on?'visible':'hidden';ntGo();lastJson='';state()},
   replay(m){sb.contentDocument.getElementById('tag').className=m.on?'on':'';B.replayTag?.(m.on&&m.k>0?{k:+m.k,team:+(m.team??-1),player:m.player||''}:null);B.replay(m.on)},
-  player(m){B.setPlayer(+m.team,+m.i)},feature(m){B.feature(m.name,m.on)},timeout(m){if(m.on&&(m.team===0||m.team===1))B.setDot?.(m.team,true);B.timeout(!!m.on)},dot(m){B.setDot?.(+m.team,!!m.on)},note(m){note=String(m.text||'').trim().slice(0,80);ntShow(note);lastJson='';state()},names(){B.names?.()},intro(){B.intro()},
+  player(m){B.setPlayer(+m.team,+m.i)},feature(m){B.feature(m.name,m.on)},timeout(m){if(m.on&&(m.team===0||m.team===1))B.setDot?.(m.team,true);B.timeout(!!m.on,!!m.tech)},dot(m){B.setDot?.(+m.team,!!m.on)},note(m){note=String(m.text||'').trim().slice(0,80);ntShow(note);lastJson='';state()},names(){B.names?.()},intro(){B.intro()},
   matches(m){B.setMatches(m.m,m.teams,m.title);sc.contentWindow.setMatches(m.m,m.teams,m.foot,m.title)},dest(m){sc.contentWindow.setDest?.(m.v)},delay(m){B.setDelay(m.v)},team(m){B.setTeam(m.i,m.v)},hello(){lastJson='';out({t:'init',matches:B.MATCHES0,teams:B.TEAMS0,logos:B.LOGOS});state()}};
 window.overlay={cmd(m){B&&sc.contentWindow.setWhich?cmds[m.t]?.(m):queue.push(m)}};
 const ready=()=>{const w=sb.contentWindow;if(!w?.sbTest||!sc.contentWindow?.setWhich){setTimeout(ready,40);return}
