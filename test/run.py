@@ -24,6 +24,9 @@ BUNDLE = "sa.impactsport.live"
 CAMERA_URL = "rtmp://127.0.0.1:1935/live/gopro"
 TWITCH_URL = "rtmp://127.0.0.1:1936/app/testkey"
 HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or "app"
+PART = os.environ.get("IMPACT_PART", "").strip()  # empty or full = the whole match in one go
+if PART == "full":
+    PART = ""
 START = time.time()
 DEADLINE = START + 32 * 60  # the whole script, simulator start included
 PICTURES, LOGS, WORK = OUT / "pictures", OUT / "logs", OUT.parent / "work"
@@ -778,6 +781,22 @@ def s_note():
     app.ask("control", "act.sun&&act.sun();draw();'ok'")
 
 
+def s_dot():
+    """14a A short time-out, for the dot that the new set has to clear"""
+    app.tap("brk")
+    time.sleep(0.4)
+    if app.tap_if_there("tm:0"):
+        app.wait_page("the time-out dot of the first team", lambda p: p["dots"] == [True, False], 5)
+    app.wait("reel on stream", lambda s: s["reelOnStream"], 14)
+    app.look("time-out")
+    time.sleep(4)
+    app.tap("rstop")
+    app.wait("reel stopped", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 8)
+    time.sleep(2)
+    if app.page().get("dots"):
+        app.wait_page("the dot stays for the rest of the set", lambda p: p["dots"] == [True, False], 3)
+
+
 def finish_set(team):
     for _ in range(70):
         if app.ask("control", "O.over?'over':'open'")[1] == "over":
@@ -852,6 +871,26 @@ def s_set_3():
     time.sleep(2.5)
     app.look("after-best-plays")
     app.log_all()
+
+
+def s_two_sets():
+    """18c1 A quick match in two sets, with the best plays at the end"""
+    finish_set(0)
+    app.wait_page("viewers see the end of the set", lambda p: p["wait"] == [], 12)
+    time.sleep(3)
+    app.tap("next")
+    app.wait_page("viewers see set 2", lambda p: p["shown"]["cur"] == 1, 10)
+    time.sleep(3)
+    finish_set(0)
+    app.wait_page("the match is over", lambda p: p["wait"] == [], 12)
+    time.sleep(5)
+    app.look("match-end-two-sets")
+    app.picture("18e2-match-end-two-sets")
+    app.wait("the best plays start by themselves", lambda s: s["reelOnStream"], 45)
+    time.sleep(2)
+    app.tap("rstop")
+    reel_must_stop("with STOP")
+    time.sleep(2)
 
 
 def bytes_sent():
@@ -1055,7 +1094,7 @@ def s_practice():
     (OUT / "events.csv").write_text(str(text))
     lines = str(text).splitlines()
     say(f"Saved tap times: {len(lines)} lines, first {lines[:3]}, last {lines[-2:]}")
-    if len(lines) < 20 or "ACE" not in str(text):
+    if len(lines) < (6 if PART else 20) or "ACE" not in str(text):
         failures.append("the tap times are not all there")
     app.tap("practice")
     twitch.connected = time.time() + 0.3
@@ -1256,16 +1295,33 @@ def desktop(name):
     run("screencapture", "-x", "-t", "jpg", PICTURES / f"mac-desktop-{name}.jpg", timeout=15)
 
 
+START_LIVE = [s_open, s_camera, s_sound, s_switches, s_live, s_court]
+# Every part starts from its own clean iPad, so the parts can run at the same time on several Macs.
+PARTS = {
+    "": START_LIVE + [
+        s_points, s_boom, s_ace, s_side_by_side, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note, s_undo, s_camera_lost,
+        s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_camera_stop, s_end, s_practice,
+        s_picture, s_reopen],
+    "core": START_LIVE + [
+        s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop, s_undo, s_camera_lost, s_boom_again, s_mute, s_end],
+    "looks": START_LIVE + [s_ace, s_side_by_side, s_dot, s_note, s_set_end, s_set_2, s_set_3, s_end],
+    "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
+    "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
+}
+
+
 def main():
     threading.Thread(target=watch_machine, daemon=True).start()
-    say(f"Machine {MACHINE}, stream height {HEIGHT}")
+    if PART not in PARTS:
+        problem(f"there is no part called {PART}")
+        return
+    say(f"Machine {MACHINE}, stream height {HEIGHT}, part {PART or 'full'}")
     step(s_boot)
     step(s_install)
     if app.documents is None:
         return
     twitch.start()
-    steps = [s_open, s_camera, s_sound, s_switches, s_live, s_court, s_points, s_boom, s_ace, s_side_by_side, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note,
-             s_undo, s_camera_lost, s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_camera_stop, s_end, s_practice, s_picture, s_reopen]
+    steps = PARTS[PART]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:

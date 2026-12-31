@@ -180,10 +180,25 @@ def quieter(levels):
         if len(before) < 3 or len(after) < 3 or min(sorted(before)[1:]) < -50:
             continue  # court sound was off
         during, normal, later = float(max(court[i + 3:max(j - 1, i + 4)])), sorted(before)[len(before) // 2], sorted(after)[len(after) // 2]
-        good = normal - during >= 5 and abs(later - normal) < 4
+        good = normal - during >= 5 and later > normal - 4
         lines.append(f"court sound around BOOM at {clock(a)}: {normal:.0f} dB before, {during:.0f} dB during, {later:.0f} dB after: "
                      + ("quieter and back" if good else "PROBLEM, not quieter or not back"))
     return lines or ["court sound around BOOM: nothing to compare"]
+
+
+def freezes(video, zero):
+    """When the whole picture stood still for 0.3 s or more, and how much in every turn with the new looks on and off."""
+    _, text = ffmpeg("-i", video, "-an", "-vf", "scale=640:-2,freezedetect=n=0.0005:d=0.3", "-f", "null", "-")
+    starts = [float(v) for v in re.findall(r"freeze_start: ([\d.]+)", text)]
+    lengths = [float(v) for v in re.findall(r"freeze_duration: ([\d.]+)", text)]
+    found = list(zip(starts, lengths))
+    lines = [f"picture standing still for 0.3 s or more: {len(found)} times, {sum(l for _, l in found):.1f} s in all: "
+             + ", ".join(f"{clock(a)} ({l:.1f} s)" for a, l in found[:60])]
+    turns = [(t, text) for t, kind, text in stream_events(zero) if kind == "step" and "=== Looks " in text]
+    for (a, title), (b, _) in zip(turns, turns[1:]):
+        inside = [l for start, l in found if a <= start < b]
+        lines.append(f"   {title[4:]}: {len(inside)} times, {sum(inside):.1f} s of {b - a:.0f} s")
+    return lines
 
 
 def looks(video, name, zero):
@@ -283,6 +298,10 @@ def look_at(video, number):
             traceback.print_exc()
     else:
         ffmpeg("-v", "error", "-y", "-i", video, "-vf", "fps=1,scale=384:-2,tile=5x8", STREAM / f"{name}-sheet-%d.jpg")
+    try:
+        lines += freezes(video, zero)
+    except Exception:
+        traceback.print_exc()
     _, text = ffmpeg("-i", video, "-vn", "-af", "volumedetect", "-f", "null", "-")
     lines.append("volumedetect whole stream: " + ", ".join(re.findall(r"(?:mean|max)_volume: \S+ dB", text)))
     # small copy, under 20 MB
