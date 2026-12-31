@@ -1,0 +1,157 @@
+06:37:36.173 twitch: auth: Failed to query item to keychain
+06:37:36.176 kick: auth: Failed to query item to keychain
+06:37:36.176 doink: auth: Failed to query item to keychain
+06:37:36.177 youtube: auth: Failed to query item to keychain
+06:37:36.225 replays-storage: Failed to load with error dataCorrupted(Swift.DecodingError.Context(codingPath: [], debugDescription: "The given data was not valid JSON.", underlyingError: Optional(Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}))). Using default.
+06:37:37.827 keychain: Failed to query items of server www.twitch.tv with status -34018
+06:37:37.828 keychain: Failed to query items of server kick.com with status -34018
+06:37:37.828 keychain: Failed to query items of server doink.tv with status -34018
+06:37:37.828 keychain: Failed to query items of server www.youtube.com with status -34018
+06:37:37.875 rtmp-server: State change to ready
+06:37:37.875 rtmp-server: Listening on port 1935
+06:37:37.906 audio: Preferred sample rate: 48000.0
+06:37:37.968 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+06:37:38.041 Thermal state: nominal
+06:37:38.051 rtmp-server: State change to ready
+06:37:38.051 rtmp-server: Listening on port 1935
+06:37:38.080 watch: Not supported
+06:37:38.132 impact-test: Started
+06:37:38.812 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+06:37:38.845 store: Icon product AppIconKing not found
+06:37:38.845 store: Icon product AppIconQueen not found
+06:37:38.845 store: Icon product AppIconLooking not found
+06:37:38.845 store: Icon product AppIconPixels not found
+06:37:38.845 store: Icon product AppIconHeart not found
+06:37:38.845 store: Icon product AppIconPink not found
+06:37:38.845 store: Icon product AppIconHappy not found
+06:37:38.845 store: Icon product AppIconMillionaire not found
+06:37:38.845 store: Icon product AppIconBillionaire not found
+06:37:38.845 store: Icon product AppIconTrillionaire not found
+06:37:38.845 store: Icon product AppIconTetris not found
+06:37:38.845 store: Icon product AppIconTub not found
+06:37:38.845 store: Icon product AppIconGoblin not found
+06:37:38.845 store: Icon product AppIconGoblina not found
+06:37:38.845 store: Icon product AppIconIreland not found
+06:37:38.845 store: Icon product AppIconPeru not found
+06:37:39.141 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+06:37:39.840 remote-control-relay: Control connected.
+06:37:40.095 rtmp-server: Client TCP connected
+06:37:40.105 rtmp-server: client: State change idle -> connecting
+06:37:40.112 rtmp-server: client: Chunk size from client: 1024
+06:37:40.119 rtmp-server: client: Unsupported command releaseStream
+06:37:40.120 rtmp-server: client: State change connecting -> connected
+06:37:40.120 rtmp-server: Number of clients: 1
+06:37:40.140 rtmp-server: client: Ignoring AMF-0 data
+06:37:40.159 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+06:37:40.159 rtmp-server: client: <AVAudioFormat 0x600002126e90:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+06:37:40.234 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+06:37:41.140 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+06:37:43.135 impact-test: live=false connected=false cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+06:37:45.416 rtmp-server: client: Stopping with reason: Connection closed
+06:37:45.420 rtmp-server: client: State change connected -> idle
+06:37:45.421 rtmp-server: Number of clients: 0
+06:37:45.458 buffered-audio: GoPro (RTMP): Stopping output.
+06:37:46.042 impact-replay: No recording for 8 seconds. Restarting the recorder.
+06:37:46.042 recorder: Failed to finish writing 
+06:37:46.137 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+06:37:55.995 Device not ready to zoom
+06:37:56.179 video-unit: Adjust PTS forward in time. Calculated is 743.679972874 and clock is 743.765591583
+06:37:56.826 video-unit: Adjust PTS forward in time. Calculated is 743.746639541 and clock is 744.411893916
+06:37:56.862 video-unit: Adjust PTS forward in time. Calculated is 743.813306208 and clock is 744.447842208
+06:37:56.894 video-unit: Adjust PTS forward in time. Calculated is 743.879972874 and clock is 744.480343291
+06:37:56.898 recorder: audio: Inserting 0.030 seconds of silence at 0.000
+06:37:56.898 recorder: audio: Inserting 0.021 seconds of silence at 0.052
+06:37:56.899 recorder: audio: Inserting 0.043 seconds of silence at 0.052
+06:37:56.901 recorder: audio: Inserting 0.064 seconds of silence at 0.052
+06:37:56.902 recorder: audio: Inserting 0.085 seconds of silence at 0.052
+06:37:56.902 recorder: audio: Inserting 0.107 seconds of silence at 0.052
+06:37:56.903 recorder: audio: Inserting 0.021 seconds of silence at 0.180
+06:37:56.904 recorder: audio: Inserting 0.021 seconds of silence at 0.265
+06:37:56.905 recorder: audio: Inserting 0.021 seconds of silence at 0.308
+06:37:56.905 recorder: audio: Inserting 0.043 seconds of silence at 0.308
+06:37:56.907 recorder: audio: Inserting 0.021 seconds of silence at 0.372
+06:37:56.908 recorder: audio: Inserting 0.043 seconds of silence at 0.372
+06:37:56.909 recorder: audio: Inserting 0.021 seconds of silence at 0.436
+06:37:56.910 recorder: audio: Inserting 0.043 seconds of silence at 0.436
+06:37:56.910 recorder: audio: Inserting 0.021 seconds of silence at 0.500
+06:37:56.911 recorder: audio: Inserting 0.043 seconds of silence at 0.500
+06:37:56.912 recorder: audio: Inserting 0.064 seconds of silence at 0.500
+06:37:56.915 recorder: audio: Inserting 0.021 seconds of silence at 0.585
+06:37:56.916 recorder: audio: Inserting 0.043 seconds of silence at 0.585
+06:37:56.918 recorder: audio: Inserting 0.021 seconds of silence at 0.649
+06:37:56.918 recorder: audio: Inserting 0.043 seconds of silence at 0.649
+06:37:56.919 recorder: audio: Inserting 0.064 seconds of silence at 0.649
+06:37:56.919 recorder: audio: Inserting 0.021 seconds of silence at 0.734
+06:37:56.929 video-unit: Adjust PTS forward in time. Calculated is 743.946639541 and clock is 744.515290166
+06:37:56.962 video-unit: Adjust PTS forward in time. Calculated is 744.013306208 and clock is 744.548574666
+06:37:56.994 video-unit: Adjust PTS forward in time. Calculated is 744.079972874 and clock is 744.580161291
+06:37:57.028 video-unit: Adjust PTS forward in time. Calculated is 744.146639541 and clock is 744.614624083
+06:37:57.062 video-unit: Adjust PTS forward in time. Calculated is 744.213306208 and clock is 744.648403375
+06:37:57.094 video-unit: Adjust PTS forward in time. Calculated is 744.279972874 and clock is 744.680172125
+06:37:57.128 video-unit: Adjust PTS forward in time. Calculated is 744.346639541 and clock is 744.714489875
+06:37:57.139 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+06:37:57.162 video-unit: Adjust PTS forward in time. Calculated is 744.413306208 and clock is 744.748447375
+06:37:57.194 video-unit: Adjust PTS forward in time. Calculated is 744.479972874 and clock is 744.780295333
+06:37:57.228 video-unit: Adjust PTS forward in time. Calculated is 744.546639541 and clock is 744.81449925
+06:37:57.262 video-unit: Adjust PTS forward in time. Calculated is 744.613306208 and clock is 744.848251333
+06:37:57.295 video-unit: Adjust PTS forward in time. Calculated is 744.679972874 and clock is 744.880879708
+06:37:57.328 video-unit: Adjust PTS forward in time. Calculated is 744.746639541 and clock is 744.914566708
+06:37:57.362 video-unit: Adjust PTS forward in time. Calculated is 744.813306208 and clock is 744.947852708
+06:37:57.394 video-unit: Adjust PTS forward in time. Calculated is 744.879972874 and clock is 744.980042166
+06:37:57.428 video-unit: Adjust PTS forward in time. Calculated is 744.946639541 and clock is 745.0146395
+06:37:57.462 video-unit: Adjust PTS forward in time. Calculated is 745.013306208 and clock is 745.048578916
+06:37:58.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:37:58.912 recorder: audio: Inserting 0.021 seconds of silence at 2.740
+06:37:59.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=20 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:00.139 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=20 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.966
+06:38:01.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:02.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:03.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:04.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:05.106 recorder: audio: Inserting 0.021 seconds of silence at 8.905
+06:38:05.130 recorder: audio: Inserting 0.021 seconds of silence at 8.948
+06:38:05.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:06.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:07.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:08.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:09.133 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.962
+06:38:10.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:11.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:12.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:12.258 recorder: audio: Inserting 0.021 seconds of silence at 16.073
+06:38:13.136 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.964
+06:38:14.137 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.965
+06:38:14.172 recorder: audio: Inserting 0.021 seconds of silence at 17.972
+06:38:14.193 recorder: audio: Inserting 0.021 seconds of silence at 18.014
+06:38:14.808 recorder: audio: Inserting 0.021 seconds of silence at 18.633
+06:38:15.123 recorder: audio: Inserting 0.021 seconds of silence at 18.932
+06:38:15.136 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.964
+06:38:15.182 recorder: audio: Inserting 0.021 seconds of silence at 18.996
+06:38:16.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:16.576 recorder: audio: Inserting 0.021 seconds of silence at 20.404
+06:38:17.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:18.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:19.138 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.966
+06:38:19.220 recorder: audio: Inserting 0.021 seconds of silence at 23.028
+06:38:20.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=23 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:21.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=24 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:22.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=25 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.964
+06:38:23.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=26 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:24.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=27 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:25.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=28 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:26.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=29 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:27.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=30 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:28.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=31 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:29.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=32 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:30.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=33 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.964
+06:38:31.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=34 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:32.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=35 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:33.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=36 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.964
+06:38:34.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=37 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:35.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=38 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:35.609 recorder: audio: Inserting 0.021 seconds of silence at 39.433
+06:38:36.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=39 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963
+06:38:37.133 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=40 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.962
+06:38:38.135 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=41 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.964
+06:38:39.105 recorder: audio: Inserting 0.021 seconds of silence at 42.932
+06:38:39.134 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=42 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=0.963

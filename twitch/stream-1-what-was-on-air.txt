@@ -1,0 +1,79 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:03.3              >> Tap close: ok   [GoPro clock 0:18.8]
+-0:03.3              >> === 5b Every new look has its own switch, and all of them are on
+-0:02.9              >> Tap open:look: ok   [GoPro clock 0:19.1]
+-0:01.7              >> Tap opt:calm: ok   [GoPro clock 0:20.3]
+-0:01.0              >> Tap opt:calm: ok   [GoPro clock 0:21.1]
+-0:00.8              >> Tap close: ok   [GoPro clock 0:21.2]
+-0:00.8              >> === 6 Go live, on Soon
+-0:00.3              >> Tap golive: ok   [GoPro clock 0:21.7]
+0:00.0 to 0:05.9   no camera picture that can be read (screen, clip over it, away or zoom)
+0:06.0 to 0:07.7   LIVE, camera clock 0:33.2 to 0:34.9
+0:07.8 to 0:14.4   no camera picture that can be read (screen, clip over it, away or zoom)
+0:12.8              >> === 7 Court, and zoom for a moment
+0:13.0              >> Tap scr:court: ok   [GoPro clock 0:35.0]
+0:14.5 to 0:20.0   LIVE, camera clock 0:41.7 to 0:47.2
+0:20.1 to 0:24.5   no camera picture that can be read (screen, clip over it, away or zoom)
+0:24.6 to 0:39.5   LIVE, camera clock 0:51.8 to 1:06.7
+0:27.2              >> Tap zoom:2: ok   [GoPro clock 0:49.2]
+0:28.1              >> Tap zoom:2: ok   [GoPro clock 0:50.1]
+0:30.9              >> Tap zoom:-2: ok   [GoPro clock 0:52.9]
+0:31.7              >> Tap zoom:-2: ok   [GoPro clock 0:53.8]
+0:34.3              >> Tap open:marks: ok   [GoPro clock 0:56.4]
+0:35.1              >> Tap delay:1: ok   [GoPro clock 0:57.1]
+0:35.3              >> Tap delay:-1: ok   [GoPro clock 0:57.3]
+0:35.5              >> Tap close: ok   [GoPro clock 0:57.5]
+0:37.3              >> === 10 ACE
+0:37.6              >> Tap pt:1:1: ok   [GoPro clock 0:59.6]
+0:37.8              >> Tap who:1:0: ok   [GoPro clock 0:59.8]
+0:39.6 to 0:40.2   no camera picture that can be read (screen, clip over it, away or zoom)
+0:40.3 to 0:40.6   REPLAY from 11.4 s before live, camera clock 0:56.1 to 0:56.4
+0:40.7 to 0:46.6   no camera picture that can be read (screen, clip over it, away or zoom)
+0:46.7 to 0:50.4   LIVE, camera clock 1:13.9 to 1:17.6
+0:50.5 to 2:56.3   no camera picture that can be read (screen, clip over it, away or zoom)
+0:54.0              >> === 18d2 Stop camera while live, a wait longer than the app's own 95 s, then start again
+0:54.4              >> Tap scr:court: ok   [GoPro clock 1:16.4]
+0:55.9              >> Tap camstop: ok   [GoPro clock 1:17.9]
+0:57.3              >> Tap camstop: ok   [GoPro clock 1:19.3]
+1:00.0              >> Pretend GoPro off, its clock was at 1:22.0
+1:03.2              >> Tap scr:next: ok   [GoPro clock 1:25.3]
+1:07.8              >> Tap scr:court: ok   [GoPro clock 1:29.8]
+2:52.0              >> Tap pt:0: ok   [GoPro clock 3:14.1]
+2:53.3              >> Tap gopro: ok   [GoPro clock 3:15.4]
+2:56.4 to 3:14.3   REPLAY from 2.7 s before live, camera clock 3:20.8 to 3:38.8
+2:57.2              >> Pretend GoPro on, its clock shows 3:19
+3:11.9              >> Tap pt:0:3: ok   [GoPro clock 3:33.9]
+3:14.4 to 3:14.5   REPLAY from 2.8 s before live, camera clock 3:38.8 to 3:38.8
+3:14.6 to 3:14.8   no camera picture that can be read (screen, clip over it, away or zoom)
+3:14.9 to 3:14.9   camera clock 3:39.1 to 3:39.1
+3:15.0 to 3:15.2   STANDING STILL, camera clock 3:27.6 to 3:27.6
+3:15.3 to 3:15.6   REPLAY from 14.9 s before live, camera clock 3:27.7 to 3:27.9
+3:15.7 to 3:18.2   STANDING STILL, camera clock 3:27.9 to 3:27.9
+3:18.3 to 3:21.2   REPLAY from 14.8 s before live, camera clock 3:30.7 to 3:33.5
+3:21.3 to 3:21.7   no camera picture that can be read (screen, clip over it, away or zoom)
+3:21.8 to 3:21.9   STANDING STILL, camera clock 3:44.3 to 3:44.3
+3:22.0 to 3:22.3   REPLAY from 4.7 s before live, camera clock 3:44.4 to 3:44.8
+3:22.4 to 3:22.5   REPLAY from 4.7 s before live, camera clock 3:44.8 to 3:45.0
+3:22.6 to 3:22.8   REPLAY from 4.6 s before live, camera clock 3:45.0 to 3:45.4
+3:28.9              >> === 19 End the stream by holding the button
+3:32.6              >> === 19b Practice: a private stream that nobody sees
+3:33.0              >> Tap practice: ok   [GoPro clock 3:55.0]
+3:40.5              >> === 20 Change the picture to the other size, go live again for a few seconds, change it back
+3:41.7              >> The pretend GoPro lost its connection (code 224), trying again
+3:42.1              >> Pretend GoPro on, its clock shows 4:04
+4:12.9              >> Tap golive: ok   [GoPro clock 4:34.9]
+4:17.3              >> Tap scr:court: ok   [GoPro clock 4:39.4]
+4:21.0              >> Tap pt:1:3: ok   [GoPro clock 4:43.0]
+4:40.7              >> === 21 Close the app and open it again: score and sound still there
+4:43.8              >> Tap share: ok   [GoPro clock 5:05.9]
+4:54.6              >> The pretend GoPro lost its connection (code 224), trying again
+4:55.0              >> Pretend GoPro on, its clock shows 5:17
+4:56.1              >> The pretend GoPro lost its connection (code 195), trying again
+4:57.5              >> Pretend GoPro on, its clock shows 5:19
+4:59.4              >> The pretend GoPro lost its connection (code 195), trying again
+5:00.1              >> Pretend GoPro on, its clock shows 5:22
+5:01.1              >> The pretend GoPro lost its connection (code 195), trying again
+5:03.7              >> Pretend GoPro on, its clock shows 5:24
+5:09.1              >> Pretend GoPro off, its clock was at 5:31.2

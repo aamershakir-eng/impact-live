@@ -1,0 +1,42 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 15.8.3, run 43, commit a9758be
+finished:      2026-12-31 06:38 UTC
+job:           success
+test reached:  all 14 steps were tried
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    app
+  success    inside
+  success    tools
+  success    play
+  success    look
+
+Exit codes:
+play 0
+look 0
+
+Part extras
+Files in ImpactWeb.bundle inside the built app:
+    149452  control.html
+      5283  overlay.html
+    646036  scoreboard.html
+   2151090  screens.html
+     89645  friend.html
+   1463589  Replay-short-in.mp4
+   1212404  Replay-short-out.mp4
+
+arm64
+
+Tested with these web pages:
+total 11192
+-rw-r--r--  1 runner  staff   149584 Dec 31 06:27 control.html
+-rw-r--r--  1 runner  staff    89645 Dec 31 06:27 friend.html
+-rw-r--r--  1 runner  staff     5283 Dec 31 06:27 overlay.html
+-rw-r--r--  1 runner  staff  1463589 Dec 31 06:27 Replay-short-in.mp4
+-rw-r--r--  1 runner  staff  1212404 Dec 31 06:27 Replay-short-out.mp4
+-rw-r--r--  1 runner  staff   646036 Dec 31 06:27 scoreboard.html
+-rw-r--r--  1 runner  staff  2151090 Dec 31 06:27 screens.html
+
+Problems the test saw:
+none
