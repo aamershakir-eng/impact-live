@@ -1,0 +1,65 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:00.3              >> Tap golive: ok   [GoPro clock 14:42.1]
+0:00.0 to 0:01.9   no camera picture that can be read (screen, clip over it, away or zoom)
+0:02.0 to 0:06.5   LIVE, camera clock 6:45.7 to 6:50.2
+0:05.1              >> Tap scr:court: ok   [GoPro clock 14:47.5]
+0:06.6 to 0:06.7   LIVE, camera clock 6:50.2 to 6:50.2
+0:06.8 to 0:07.1   LIVE, camera clock 6:50.2 to 6:50.6
+0:07.2 to 0:07.3   STANDING STILL, camera clock 6:50.6 to 6:50.6
+0:07.4 to 0:07.5   STANDING STILL, camera clock 6:50.6 to 6:50.6
+0:07.6 to 0:07.9   LIVE, camera clock 6:50.6 to 6:51.0
+0:08.0 to 0:09.0   LIVE, camera clock 6:51.0 to 6:52.1
+0:08.6              >> Tap pt:1:3: ok   [GoPro clock 14:51.0]
+0:09.1 to 0:09.2   LIVE, camera clock 6:52.1 to 6:52.3
+0:09.3 to 0:09.4   STANDING STILL, camera clock 6:52.3 to 6:52.3
+0:09.5 to 0:09.7   LIVE, camera clock 6:52.5 to 6:52.8
+0:09.8 to 0:10.0   STANDING STILL, camera clock 6:52.8 to 6:52.8
+0:10.1 to 0:10.4   STANDING STILL, camera clock 6:52.9 to 6:52.9
+0:10.5 to 0:10.9   REPLAY from 0.9 s before live, camera clock 6:52.9 to 6:53.1
+0:11.0 to 0:11.1   STANDING STILL, camera clock 6:53.1 to 6:53.1
+0:11.2 to 0:11.3   STANDING STILL, camera clock 6:53.2 to 6:53.2
+0:11.4 to 0:11.5   REPLAY from 1.3 s before live, camera clock 6:53.3 to 6:53.3
+0:11.6 to 0:11.8   STANDING STILL, camera clock 6:53.3 to 6:53.3
+0:11.9 to 0:12.1   STANDING STILL, camera clock 6:53.3 to 6:53.3
+0:12.2 to 0:12.5   STANDING STILL, camera clock 6:53.4 to 6:53.4
+0:12.6 to 0:12.7   REPLAY from 2.3 s before live, camera clock 6:53.4 to 6:53.5
+0:12.8 to 0:13.7   REPLAY from 2.1 s before live, camera clock 6:53.5 to 6:54.7
+0:13.8 to 0:14.5   REPLAY from 2.1 s before live, camera clock 6:54.7 to 6:55.5
+0:14.6 to 0:14.9   REPLAY from 2.2 s before live, camera clock 6:55.5 to 6:55.8
+0:15.0 to 0:15.3   REPLAY from 2.2 s before live, camera clock 6:55.8 to 6:56.2
+0:15.4 to 0:16.0   no camera picture that can be read (screen, clip over it, away or zoom)
+0:16.1 to 0:16.7   REPLAY from 11.8 s before live, camera clock 6:47.3 to 6:48.0
+0:16.8 to 0:17.1   REPLAY from 11.9 s before live, camera clock 6:48.0 to 6:48.3
+0:17.2 to 0:19.6   STANDING STILL, camera clock 6:48.3 to 6:48.3
+0:19.7 to 0:19.8   STANDING STILL, camera clock 6:50.6 to 6:50.6
+0:19.9 to 0:20.0   STANDING STILL, camera clock 6:50.6 to 6:50.6
+0:20.1 to 0:20.4   REPLAY from 12.5 s before live, camera clock 6:50.6 to 6:51.0
+0:20.5 to 0:21.5   REPLAY from 12.5 s before live, camera clock 6:51.0 to 6:52.1
+0:21.6 to 0:21.7   REPLAY from 12.5 s before live, camera clock 6:52.1 to 6:52.3
+0:21.8 to 0:21.9   STANDING STILL, camera clock 6:52.3 to 6:52.3
+0:22.0 to 0:22.1   REPLAY from 12.6 s before live, camera clock 6:52.5 to 6:52.6
+0:22.2 to 0:22.5   no camera picture that can be read (screen, clip over it, away or zoom)
+0:22.6 to 0:22.8   STANDING STILL, camera clock 7:01.9 to 7:01.9
+0:22.9 to 0:23.0   STANDING STILL, camera clock 7:01.9 to 7:01.9
+0:23.1 to 0:23.1   camera clock 7:02.1 to 7:02.1
+0:23.2 to 0:23.3   STANDING STILL, camera clock 7:02.6 to 7:02.6
+0:23.4 to 0:23.9   REPLAY from 3.7 s before live, camera clock 7:02.6 to 7:03.3
+0:24.0 to 0:24.1   STANDING STILL, camera clock 7:03.3 to 7:03.3
+0:24.2 to 0:24.5   REPLAY from 3.8 s before live, camera clock 7:03.5 to 7:03.8
+0:24.6 to 0:24.7   REPLAY from 3.8 s before live, camera clock 7:03.8 to 7:04.0
+0:24.8 to 0:24.8   camera clock 7:04.0 to 7:04.0
+0:28.8              >> === 21 Close the app and open it again: score and sound still there
+0:29.5              >> Tap share: NOT THERE   [GoPro clock 15:11.9]
+0:37.1              >> The pretend GoPro lost its connection (code 224), trying again
+0:37.6              >> Pretend GoPro on, its clock shows 15:20
+0:38.8              >> The pretend GoPro lost its connection (code 195), trying again
+0:39.6              >> Pretend GoPro on, its clock shows 15:22
+0:40.7              >> The pretend GoPro lost its connection (code 195), trying again
+0:41.7              >> Pretend GoPro on, its clock shows 15:24
+0:42.7              >> The pretend GoPro lost its connection (code 195), trying again
+0:43.8              >> Pretend GoPro on, its clock shows 15:26
+0:44.8              >> The pretend GoPro lost its connection (code 195), trying again
+0:48.1              >> Pretend GoPro on, its clock shows 15:28
+0:54.0              >> Pretend GoPro off, its clock was at 15:36.4

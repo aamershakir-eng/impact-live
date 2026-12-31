@@ -1,0 +1,47 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 26.7.3, run 31, commit 8a6562a
+finished:      2026-12-31 00:47 UTC
+job:           failure
+test reached:  all 33 steps were tried
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    app
+  success    code
+  success    metal
+  success    packages
+  success    download
+  success    build
+  success    inside
+  success    tools
+  failure    play
+  success    look
+
+Exit codes:
+build 0
+look 0
+
+Build ended with 0 after 5 min
+Files in ImpactWeb.bundle inside the built app:
+    139958  control.html
+      5202  overlay.html
+    645286  scoreboard.html
+   2150633  screens.html
+     89559  friend.html
+   1463589  Replay-short-in.mp4
+   1212404  Replay-short-out.mp4
+
+arm64
+
+Tested with these web pages:
+total 11176
+-rw-r--r--  1 runner  staff   139958 Dec 31 00:23 control.html
+-rw-r--r--  1 runner  staff    89559 Dec 31 00:23 friend.html
+-rw-r--r--  1 runner  staff     5202 Dec 31 00:23 overlay.html
+-rw-r--r--  1 runner  staff  1463589 Dec 31 00:23 Replay-short-in.mp4
+-rw-r--r--  1 runner  staff  1212404 Dec 31 00:23 Replay-short-out.mp4
+-rw-r--r--  1 runner  staff   645286 Dec 31 00:23 scoreboard.html
+-rw-r--r--  1 runner  staff  2150633 Dec 31 00:23 screens.html
+
+Problems the test saw:
+tap share: NOT THERE

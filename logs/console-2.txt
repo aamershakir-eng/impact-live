@@ -1,0 +1,516 @@
+00:42:21.287 twitch: auth: Failed to query item to keychain
+00:42:21.289 kick: auth: Failed to query item to keychain
+00:42:21.289 doink: auth: Failed to query item to keychain
+00:42:21.290 youtube: auth: Failed to query item to keychain
+00:42:21.329 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+00:42:22.640 keychain: Failed to query items of server www.twitch.tv with status -34018
+00:42:22.640 keychain: Failed to query items of server kick.com with status -34018
+00:42:22.641 keychain: Failed to query items of server doink.tv with status -34018
+00:42:22.641 keychain: Failed to query items of server www.youtube.com with status -34018
+00:42:22.792 audio: Preferred sample rate: 48000.0
+00:42:22.804 rtmp-server: State change to ready
+00:42:22.804 rtmp-server: Listening on port 1935
+00:42:22.901 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+00:42:23.019 Thermal state: nominal
+00:42:23.026 rtmp-server: State change to ready
+00:42:23.026 rtmp-server: Listening on port 1935
+00:42:23.078 watch: Not supported
+00:42:23.158 impact-test: Started
+00:42:24.181 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+00:42:24.278 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+00:42:24.282 store: Icon product AppIconKing not found
+00:42:24.282 store: Icon product AppIconQueen not found
+00:42:24.282 store: Icon product AppIconLooking not found
+00:42:24.282 store: Icon product AppIconPixels not found
+00:42:24.282 store: Icon product AppIconHeart not found
+00:42:24.282 store: Icon product AppIconPink not found
+00:42:24.282 store: Icon product AppIconHappy not found
+00:42:24.282 store: Icon product AppIconMillionaire not found
+00:42:24.282 store: Icon product AppIconBillionaire not found
+00:42:24.282 store: Icon product AppIconTrillionaire not found
+00:42:24.282 store: Icon product AppIconTetris not found
+00:42:24.282 store: Icon product AppIconTub not found
+00:42:24.282 store: Icon product AppIconGoblin not found
+00:42:24.282 store: Icon product AppIconGoblina not found
+00:42:24.282 store: Icon product AppIconIreland not found
+00:42:24.282 store: Icon product AppIconPeru not found
+00:42:24.919 remote-control-relay: Control connected.
+00:42:26.211 rtmp-server: Client TCP connected
+00:42:26.223 rtmp-server: client: State change idle -> connecting
+00:42:26.236 rtmp-server: client: Chunk size from client: 1024
+00:42:26.258 rtmp-server: client: Unsupported command releaseStream
+00:42:26.259 rtmp-server: client: State change connecting -> connected
+00:42:26.260 rtmp-server: Number of clients: 1
+00:42:26.298 rtmp-server: client: Ignoring AMF-0 data
+00:42:26.321 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+00:42:26.321 rtmp-server: client: <AVAudioFormat 0x1197c2b20:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+00:42:26.424 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+00:42:27.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+00:42:29.161 impact-test: live=false connected=false cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+00:42:31.021 impact-replay: No recording for 8 seconds. Restarting the recorder.
+00:42:31.022 recorder: Failed to finish writing 
+00:42:31.902 rtmp-server: client: Stopping with reason: Connection closed
+00:42:31.903 rtmp-server: client: State change connected -> idle
+00:42:31.903 rtmp-server: Number of clients: 0
+00:42:31.913 buffered-audio: GoPro (RTMP): Stopping output.
+00:42:31.934 audio-unit: Discarded 1 old buffers before 1573.4321666666667
+00:42:32.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+00:42:40.909 Device not ready to zoom
+00:42:41.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+00:42:41.829 video-unit: Adjust PTS forward in time. Calculated is 1582.556381542 and clock is 1583.356806041
+00:42:41.870 video-unit: Adjust PTS forward in time. Calculated is 1582.623048208 and clock is 1583.39811575
+00:42:41.893 video-unit: Adjust PTS forward in time. Calculated is 1582.689714875 and clock is 1583.421298208
+00:42:41.917 video-unit: Adjust PTS forward in time. Calculated is 1582.756381542 and clock is 1583.445070208
+00:42:41.928 recorder: audio: Inserting 0.018 seconds of silence at 0.000
+00:42:41.929 recorder: audio: Inserting 0.021 seconds of silence at 0.061
+00:42:41.929 recorder: audio: Inserting 0.043 seconds of silence at 0.061
+00:42:41.929 recorder: audio: Inserting 0.064 seconds of silence at 0.061
+00:42:41.929 recorder: audio: Inserting 0.085 seconds of silence at 0.061
+00:42:41.930 recorder: audio: Inserting 0.107 seconds of silence at 0.061
+00:42:41.930 recorder: audio: Inserting 0.128 seconds of silence at 0.061
+00:42:41.930 recorder: audio: Inserting 0.021 seconds of silence at 0.210
+00:42:41.930 recorder: audio: Inserting 0.043 seconds of silence at 0.210
+00:42:41.930 recorder: audio: Inserting 0.064 seconds of silence at 0.210
+00:42:41.930 recorder: audio: Inserting 0.085 seconds of silence at 0.210
+00:42:41.931 recorder: audio: Inserting 0.107 seconds of silence at 0.210
+00:42:41.931 recorder: audio: Inserting 0.128 seconds of silence at 0.210
+00:42:41.931 recorder: audio: Inserting 0.149 seconds of silence at 0.210
+00:42:41.931 recorder: audio: Inserting 0.171 seconds of silence at 0.210
+00:42:41.931 recorder: audio: Inserting 0.021 seconds of silence at 0.402
+00:42:41.931 recorder: audio: Inserting 0.043 seconds of silence at 0.402
+00:42:41.931 recorder: audio: Inserting 0.064 seconds of silence at 0.402
+00:42:41.931 recorder: audio: Inserting 0.085 seconds of silence at 0.402
+00:42:41.931 recorder: audio: Inserting 0.107 seconds of silence at 0.402
+00:42:41.932 recorder: audio: Inserting 0.128 seconds of silence at 0.402
+00:42:41.932 recorder: audio: Inserting 0.021 seconds of silence at 0.552
+00:42:41.932 recorder: audio: Inserting 0.043 seconds of silence at 0.552
+00:42:41.932 recorder: audio: Inserting 0.064 seconds of silence at 0.552
+00:42:41.932 recorder: audio: Inserting 0.085 seconds of silence at 0.552
+00:42:41.932 recorder: audio: Inserting 0.107 seconds of silence at 0.552
+00:42:41.932 recorder: audio: Inserting 0.128 seconds of silence at 0.552
+00:42:41.933 recorder: audio: Inserting 0.149 seconds of silence at 0.552
+00:42:41.933 recorder: audio: Inserting 0.171 seconds of silence at 0.552
+00:42:41.933 recorder: audio: Inserting 0.192 seconds of silence at 0.552
+00:42:41.933 recorder: audio: Inserting 0.213 seconds of silence at 0.552
+00:42:41.933 recorder: audio: Inserting 0.021 seconds of silence at 0.786
+00:42:41.933 recorder: audio: Inserting 0.043 seconds of silence at 0.786
+00:42:41.934 recorder: audio: Inserting 0.064 seconds of silence at 0.786
+00:42:41.934 recorder: audio: Inserting 0.085 seconds of silence at 0.786
+00:42:41.934 recorder: audio: Inserting 0.107 seconds of silence at 0.786
+00:42:41.938 recorder: audio: Inserting 0.128 seconds of silence at 0.786
+00:42:41.945 video-unit: Adjust PTS forward in time. Calculated is 1582.823048208 and clock is 1583.473374541
+00:42:41.980 video-unit: Adjust PTS forward in time. Calculated is 1582.889714875 and clock is 1583.507494208
+00:42:42.014 video-unit: Adjust PTS forward in time. Calculated is 1582.956381542 and clock is 1583.541679125
+00:42:42.027 recorder: audio: Inserting 0.021 seconds of silence at 0.978
+00:42:42.046 video-unit: Adjust PTS forward in time. Calculated is 1583.023048208 and clock is 1583.573423375
+00:42:42.080 video-unit: Adjust PTS forward in time. Calculated is 1583.089714875 and clock is 1583.6074075
+00:42:42.114 video-unit: Adjust PTS forward in time. Calculated is 1583.156381542 and clock is 1583.641696875
+00:42:42.145 video-unit: Adjust PTS forward in time. Calculated is 1583.223048208 and clock is 1583.673052416
+00:42:42.179 video-unit: Adjust PTS forward in time. Calculated is 1583.289714875 and clock is 1583.707326375
+00:42:42.214 video-unit: Adjust PTS forward in time. Calculated is 1583.356381542 and clock is 1583.7418285
+00:42:42.246 video-unit: Adjust PTS forward in time. Calculated is 1583.423048208 and clock is 1583.773434833
+00:42:42.281 video-unit: Adjust PTS forward in time. Calculated is 1583.489714875 and clock is 1583.809111666
+00:42:42.314 video-unit: Adjust PTS forward in time. Calculated is 1583.556381542 and clock is 1583.841528958
+00:42:42.346 video-unit: Adjust PTS forward in time. Calculated is 1583.623048208 and clock is 1583.873451125
+00:42:42.379 video-unit: Adjust PTS forward in time. Calculated is 1583.689714875 and clock is 1583.907255
+00:42:42.414 video-unit: Adjust PTS forward in time. Calculated is 1583.756381542 and clock is 1583.941612
+00:42:42.446 video-unit: Adjust PTS forward in time. Calculated is 1583.823048208 and clock is 1583.973654333
+00:42:42.479 video-unit: Adjust PTS forward in time. Calculated is 1583.889714875 and clock is 1584.007330166
+00:42:42.512 video-unit: Adjust PTS forward in time. Calculated is 1583.956381542 and clock is 1584.039826166
+00:42:42.546 video-unit: Adjust PTS forward in time. Calculated is 1584.023048208 and clock is 1584.073422458
+00:42:42.558 recorder: audio: Inserting 0.021 seconds of silence at 1.512
+00:42:42.902 recorder: audio: Inserting 0.021 seconds of silence at 1.853
+00:42:43.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=19 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:44.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=19 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:44.754 recorder: audio: Inserting 0.021 seconds of silence at 3.709
+00:42:44.806 video-unit: Adjust PTS forward in time. Calculated is 1586.289714875 and clock is 1586.333916416
+00:42:44.860 video-unit: Adjust PTS forward in time. Calculated is 1586.356381542 and clock is 1586.387656333
+00:42:44.861 recorder: audio: Inserting 0.021 seconds of silence at 3.773
+00:42:44.861 recorder: audio: Inserting 0.021 seconds of silence at 3.816
+00:42:45.006 recorder: audio: Inserting 0.021 seconds of silence at 3.944
+00:42:45.064 recorder: audio: Inserting 0.021 seconds of silence at 4.008
+00:42:45.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:45.343 recorder: audio: Inserting 0.021 seconds of silence at 4.285
+00:42:45.410 recorder: audio: Inserting 0.021 seconds of silence at 4.349
+00:42:45.560 recorder: audio: Inserting 0.021 seconds of silence at 4.498
+00:42:45.591 recorder: audio: Inserting 0.021 seconds of silence at 4.541
+00:42:45.781 recorder: audio: Inserting 0.021 seconds of silence at 4.712
+00:42:45.828 recorder: audio: Inserting 0.021 seconds of silence at 4.776
+00:42:45.966 recorder: audio: Inserting 0.021 seconds of silence at 4.904
+00:42:46.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:42:46.186 recorder: audio: Inserting 0.021 seconds of silence at 5.117
+00:42:46.207 recorder: audio: Inserting 0.021 seconds of silence at 5.160
+00:42:46.763 recorder: audio: Inserting 0.021 seconds of silence at 5.714
+00:42:46.790 recorder: audio: Inserting 0.043 seconds of silence at 5.714
+00:42:46.923 recorder: audio: Inserting 0.021 seconds of silence at 5.800
+00:42:46.927 recorder: audio: Inserting 0.021 seconds of silence at 5.842
+00:42:46.930 video-unit: Adjust PTS forward in time. Calculated is 1588.389714875 and clock is 1588.457988416
+00:42:46.981 recorder: audio: Inserting 0.021 seconds of silence at 5.928
+00:42:47.035 recorder: audio: Inserting 0.021 seconds of silence at 5.992
+00:42:47.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:47.233 video-unit: Adjust PTS forward in time. Calculated is 1588.689714875 and clock is 1588.761289333
+00:42:47.238 recorder: audio: Inserting 0.021 seconds of silence at 6.184
+00:42:47.260 video-unit: Adjust PTS forward in time. Calculated is 1588.756381542 and clock is 1588.788223666
+00:42:47.341 recorder: audio: Inserting 0.021 seconds of silence at 6.290
+00:42:47.432 video-unit: Adjust PTS forward in time. Calculated is 1588.923048208 and clock is 1588.959429791
+00:42:47.431 recorder: audio: Inserting 0.021 seconds of silence at 6.354
+00:42:47.494 recorder: audio: Inserting 0.021 seconds of silence at 6.397
+00:42:47.496 video-unit: Adjust PTS forward in time. Calculated is 1588.989714875 and clock is 1589.023466791
+00:42:47.528 recorder: audio: Inserting 0.021 seconds of silence at 6.461
+00:42:47.564 recorder: audio: Inserting 0.021 seconds of silence at 6.504
+00:42:47.644 recorder: audio: Inserting 0.021 seconds of silence at 6.589
+00:42:48.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.124
+00:42:49.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:42:50.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:42:50.954 recorder: audio: Inserting 0.021 seconds of silence at 9.853
+00:42:50.955 recorder: audio: Inserting 0.021 seconds of silence at 9.896
+00:42:50.997 recorder: audio: Inserting 0.043 seconds of silence at 9.896
+00:42:51.010 recorder: audio: Inserting 0.021 seconds of silence at 9.960
+00:42:51.111 video-unit: Adjust PTS forward in time. Calculated is 1592.589714875 and clock is 1592.638664625
+00:42:51.139 recorder: audio: Inserting 0.021 seconds of silence at 10.088
+00:42:51.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:51.743 recorder: audio: Inserting 0.021 seconds of silence at 10.685
+00:42:52.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:42:52.171 recorder: audio: Inserting 0.021 seconds of silence at 11.112
+00:42:52.261 recorder: audio: Inserting 0.021 seconds of silence at 11.218
+00:42:52.926 recorder: audio: Inserting 0.021 seconds of silence at 11.880
+00:42:53.160 recorder: audio: Inserting 0.021 seconds of silence at 12.114
+00:42:53.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:42:53.332 recorder: audio: Inserting 0.021 seconds of silence at 12.285
+00:42:53.756 recorder: audio: Inserting 0.021 seconds of silence at 12.712
+00:42:54.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:42:55.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:55.823 recorder: audio: Inserting 0.021 seconds of silence at 14.781
+00:42:56.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:56.211 recorder: audio: Inserting 0.021 seconds of silence at 15.165
+00:42:57.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:57.560 recorder: audio: Inserting 0.021 seconds of silence at 16.509
+00:42:57.737 recorder: audio: Inserting 0.021 seconds of silence at 16.680
+00:42:58.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:58.428 recorder: audio: Inserting 0.021 seconds of silence at 17.384
+00:42:59.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:42:59.569 recorder: audio: Inserting 0.021 seconds of silence at 18.514
+00:43:00.087 recorder: audio: Inserting 0.021 seconds of silence at 19.026
+00:43:00.140 recorder: audio: Inserting 0.021 seconds of silence at 19.069
+00:43:00.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:00.165 recorder: audio: Inserting 0.021 seconds of silence at 19.112
+00:43:01.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.124
+00:43:02.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:03.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.124
+00:43:04.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:43:05.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=23 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:43:06.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=24 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:07.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=25 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:08.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=26 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:09.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=27 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:10.167 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=28 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.127
+00:43:11.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=29 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:12.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=30 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.125
+00:43:13.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=31 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:14.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=32 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:14.859 recorder: audio: Inserting 0.021 seconds of silence at 33.810
+00:43:15.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=33 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:15.440 recorder: audio: Inserting 0.021 seconds of silence at 34.386
+00:43:16.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=34 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:16.758 recorder: audio: Inserting 0.021 seconds of silence at 35.709
+00:43:17.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=35 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:17.775 recorder: audio: Inserting 0.021 seconds of silence at 36.712
+00:43:17.836 recorder: audio: Inserting 0.021 seconds of silence at 36.754
+00:43:17.858 recorder: audio: Inserting 0.021 seconds of silence at 36.818
+00:43:18.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=36 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:18.371 recorder: audio: Inserting 0.021 seconds of silence at 37.309
+00:43:18.392 recorder: audio: Inserting 0.021 seconds of silence at 37.352
+00:43:19.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=37 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:20.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=38 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:21.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=39 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:22.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=40 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:23.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=41 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:24.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=42 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:25.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=43 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:43:26.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=44 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:43:27.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=45 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:28.163 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=46 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:29.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=47 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:30.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=48 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:31.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=49 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:32.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=50 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.123
+00:43:33.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=51 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.125
+00:43:34.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=52 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:35.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=53 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.124
+00:43:36.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=54 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:37.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=55 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.125
+00:43:38.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=56 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:39.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=57 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:40.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=58 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:41.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=59 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:42.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=60 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:42.231 recorder: audio: Inserting 0.021 seconds of silence at 61.181
+00:43:42.436 recorder: audio: Inserting 0.021 seconds of silence at 61.394
+00:43:43.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=61 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:44.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=62 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:45.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=63 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:46.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=64 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:47.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=65 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:47.776 recorder: audio: Inserting 0.021 seconds of silence at 66.728
+00:43:48.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=66 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:49.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=67 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:50.059 recorder: audio: Inserting 0.021 seconds of silence at 69.010
+00:43:50.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:51.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=69 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:52.160 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=70 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:53.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=71 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:54.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=72 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:55.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=73 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:56.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=74 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:43:56.756 recorder: audio: Inserting 0.021 seconds of silence at 75.709
+00:43:57.161 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=75 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.122
+00:43:58.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.125
+00:43:58.230 recorder: audio: Inserting 0.021 seconds of silence at 77.181
+00:43:59.555 recorder: audio: Inserting 0.021 seconds of silence at 78.482
+00:43:59.578 recorder: audio: Inserting 0.021 seconds of silence at 78.525
+00:43:59.926 recorder: audio: Inserting 0.021 seconds of silence at 78.866
+00:44:00.074 recorder: audio: Inserting 0.021 seconds of silence at 79.016
+00:44:00.959 recorder: audio: Inserting 0.021 seconds of silence at 79.912
+00:44:01.257 recorder: audio: Inserting 0.021 seconds of silence at 80.210
+00:44:02.259 recorder: audio: Inserting 0.021 seconds of silence at 81.213
+00:44:03.160 recorder: audio: Inserting 0.021 seconds of silence at 82.109
+00:44:06.457 recorder: audio: Inserting 0.021 seconds of silence at 85.416
+00:44:07.530 recorder: audio: Inserting 0.021 seconds of silence at 86.482
+00:44:07.957 recorder: audio: Inserting 0.021 seconds of silence at 86.909
+00:44:09.561 recorder: audio: Inserting 0.021 seconds of silence at 88.509
+00:44:10.028 recorder: audio: Inserting 0.021 seconds of silence at 88.978
+00:44:13.158 recorder: audio: Inserting 0.021 seconds of silence at 92.114
+00:44:14.671 recorder: audio: Inserting 0.021 seconds of silence at 93.608
+00:44:14.700 recorder: audio: Inserting 0.021 seconds of silence at 93.650
+00:44:14.862 recorder: audio: Inserting 0.021 seconds of silence at 93.821
+00:44:15.067 recorder: audio: Inserting 0.021 seconds of silence at 94.013
+00:44:15.657 recorder: audio: Inserting 0.021 seconds of silence at 94.610
+00:44:16.205 recorder: audio: Inserting 0.021 seconds of silence at 95.165
+00:44:17.968 recorder: audio: Inserting 0.021 seconds of silence at 96.914
+00:44:18.265 recorder: audio: Inserting 0.021 seconds of silence at 97.213
+00:44:18.725 video-unit: Adjust PTS forward in time. Calculated is 1680.189714875 and clock is 1680.252846416
+00:44:18.727 recorder: audio: Inserting 0.021 seconds of silence at 97.618
+00:44:18.728 recorder: audio: Inserting 0.021 seconds of silence at 97.661
+00:44:18.834 recorder: audio: Inserting 0.043 seconds of silence at 97.661
+00:44:18.834 recorder: audio: Inserting 0.021 seconds of silence at 97.725
+00:44:18.835 recorder: audio: Inserting 0.043 seconds of silence at 97.725
+00:44:18.836 video-unit: Adjust PTS forward in time. Calculated is 1680.256381542 and clock is 1680.363438541
+00:44:18.845 recorder: audio: Inserting 0.064 seconds of silence at 97.725
+00:44:18.907 recorder: audio: Inserting 0.021 seconds of silence at 97.810
+00:44:18.907 video-unit: Adjust PTS forward in time. Calculated is 1680.323048208 and clock is 1680.435000333
+00:44:18.907 recorder: audio: Inserting 0.021 seconds of silence at 97.853
+00:44:18.931 video-unit: Adjust PTS forward in time. Calculated is 1680.389714875 and clock is 1680.45848
+00:44:18.931 recorder: audio: Inserting 0.043 seconds of silence at 97.853
+00:44:19.329 recorder: audio: Inserting 0.021 seconds of silence at 98.280
+00:44:19.800 video-unit: Adjust PTS forward in time. Calculated is 1681.289714875 and clock is 1681.328094333
+00:44:19.805 recorder: audio: Inserting 0.021 seconds of silence at 98.749
+00:44:19.889 recorder: audio: Inserting 0.021 seconds of silence at 98.813
+00:44:19.928 recorder: audio: Inserting 0.021 seconds of silence at 98.856
+00:44:19.969 video-unit: Adjust PTS forward in time. Calculated is 1681.456381542 and clock is 1681.496693416
+00:44:19.969 recorder: audio: Inserting 0.021 seconds of silence at 98.920
+00:44:20.001 recorder: audio: Inserting 0.043 seconds of silence at 98.920
+00:44:20.051 recorder: audio: Inserting 0.021 seconds of silence at 98.984
+00:44:20.072 recorder: audio: Inserting 0.021 seconds of silence at 99.026
+00:44:21.164 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=27 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.124
+00:44:21.167 recorder: audio: Inserting 0.021 seconds of silence at 100.114
+00:44:23.162 impact-test: live=false connected=false cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=3 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.121
+00:44:23.961 recorder: audio: Inserting 0.021 seconds of silence at 102.909
+00:44:24.769 recorder: audio: Inserting 0.021 seconds of silence at 103.720
+00:44:26.564 recorder: audio: Inserting 0.021 seconds of silence at 105.512
+00:44:27.160 recorder: audio: Inserting 0.021 seconds of silence at 106.109
+00:44:28.757 recorder: audio: Inserting 0.021 seconds of silence at 107.709
+00:44:32.369 recorder: audio: Inserting 0.021 seconds of silence at 111.314
+00:44:35.434 video-unit: Adjust PTS forward in time. Calculated is 1696.923048208 and clock is 1696.961541625
+00:44:35.434 recorder: audio: Inserting 0.021 seconds of silence at 114.386
+00:44:38.160 recorder: audio: Inserting 0.021 seconds of silence at 117.117
+00:44:39.958 recorder: audio: Inserting 0.021 seconds of silence at 118.909
+00:44:41.075 recorder: audio: Inserting 0.021 seconds of silence at 120.018
+00:44:41.438 recorder: audio: Inserting 0.021 seconds of silence at 120.381
+00:44:41.968 recorder: audio: Inserting 0.021 seconds of silence at 120.914
+00:44:42.260 recorder: audio: Inserting 0.021 seconds of silence at 121.213
+00:44:43.459 recorder: audio: Inserting 0.021 seconds of silence at 122.408
+00:44:44.763 recorder: audio: Inserting 0.021 seconds of silence at 123.709
+00:44:45.796 recorder: audio: Inserting 0.021 seconds of silence at 124.754
+00:44:46.457 recorder: audio: Inserting 0.021 seconds of silence at 125.416
+00:44:47.527 recorder: audio: Inserting 0.021 seconds of silence at 126.482
+00:44:48.067 recorder: audio: Inserting 0.021 seconds of silence at 127.016
+00:44:48.986 recorder: audio: Inserting 0.021 seconds of silence at 127.933
+00:44:49.729 recorder: audio: Inserting 0.021 seconds of silence at 128.680
+00:44:49.857 recorder: audio: Inserting 0.021 seconds of silence at 128.808
+00:44:51.024 recorder: audio: Inserting 0.021 seconds of silence at 129.960
+00:44:51.057 recorder: audio: Inserting 0.021 seconds of silence at 130.002
+00:44:51.206 recorder: audio: Inserting 0.021 seconds of silence at 130.130
+00:44:51.237 recorder: audio: Inserting 0.021 seconds of silence at 130.173
+00:44:51.268 recorder: audio: Inserting 0.021 seconds of silence at 130.216
+00:44:51.404 recorder: audio: Inserting 0.021 seconds of silence at 130.365
+00:44:52.162 recorder: audio: Inserting 0.021 seconds of silence at 131.112
+00:44:52.761 recorder: audio: Inserting 0.021 seconds of silence at 131.709
+00:44:53.034 recorder: audio: Inserting 0.021 seconds of silence at 131.986
+00:44:54.159 recorder: audio: Inserting 0.021 seconds of silence at 133.117
+00:44:54.772 recorder: audio: Inserting 0.021 seconds of silence at 133.714
+00:44:56.259 recorder: audio: Inserting 0.021 seconds of silence at 135.208
+00:44:57.189 recorder: audio: Inserting 0.021 seconds of silence at 136.125
+00:44:57.229 recorder: audio: Inserting 0.021 seconds of silence at 136.168
+00:44:57.259 recorder: audio: Inserting 0.021 seconds of silence at 136.210
+00:44:58.270 recorder: audio: Inserting 0.021 seconds of silence at 137.213
+00:44:58.557 recorder: audio: Inserting 0.021 seconds of silence at 137.512
+00:44:58.858 recorder: audio: Inserting 0.021 seconds of silence at 137.810
+00:44:59.304 recorder: audio: Inserting 0.021 seconds of silence at 138.258
+00:44:59.583 recorder: audio: Inserting 0.021 seconds of silence at 138.514
+00:45:00.329 recorder: audio: Inserting 0.021 seconds of silence at 139.282
+00:45:00.563 recorder: audio: Inserting 0.021 seconds of silence at 139.517
+00:45:01.161 recorder: audio: Inserting 0.021 seconds of silence at 140.114
+00:45:03.756 recorder: audio: Inserting 0.021 seconds of silence at 142.717
+00:45:03.958 recorder: audio: Inserting 0.021 seconds of silence at 142.909
+00:45:07.197 recorder: audio: Inserting 0.021 seconds of silence at 146.152
+00:45:07.570 recorder: audio: Inserting 0.021 seconds of silence at 146.514
+00:45:08.517 recorder: audio: Inserting 0.021 seconds of silence at 147.453
+00:45:08.551 recorder: audio: Inserting 0.021 seconds of silence at 147.496
+00:45:10.065 recorder: audio: Inserting 0.021 seconds of silence at 149.010
+00:45:10.359 recorder: audio: Inserting 0.021 seconds of silence at 149.309
+00:45:12.697 recorder: audio: Inserting 0.021 seconds of silence at 151.656
+00:45:13.370 recorder: audio: Inserting 0.021 seconds of silence at 152.317
+00:45:13.557 recorder: audio: Inserting 0.021 seconds of silence at 152.509
+00:45:13.884 recorder: audio: Inserting 0.021 seconds of silence at 152.829
+00:45:14.597 recorder: audio: Inserting 0.021 seconds of silence at 153.554
+00:45:15.171 recorder: audio: Inserting 0.021 seconds of silence at 154.109
+00:45:15.199 recorder: audio: Inserting 0.021 seconds of silence at 154.152
+00:45:15.268 recorder: audio: Inserting 0.021 seconds of silence at 154.216
+00:45:15.471 recorder: audio: Inserting 0.021 seconds of silence at 154.408
+00:45:15.902 recorder: audio: Inserting 0.021 seconds of silence at 154.856
+00:45:15.972 recorder: audio: Inserting 0.021 seconds of silence at 154.920
+00:45:17.756 recorder: audio: Inserting 0.021 seconds of silence at 156.712
+00:45:18.969 recorder: audio: Inserting 0.021 seconds of silence at 157.928
+00:45:19.234 recorder: audio: Inserting 0.021 seconds of silence at 158.184
+00:45:23.131 recorder: audio: Inserting 0.021 seconds of silence at 162.066
+00:45:23.159 recorder: audio: Inserting 0.021 seconds of silence at 162.109
+00:45:27.056 recorder: audio: Inserting 0.021 seconds of silence at 166.013
+00:45:33.395 recorder: audio: Inserting 0.021 seconds of silence at 172.349
+00:45:33.757 recorder: audio: Inserting 0.021 seconds of silence at 172.712
+00:45:33.932 recorder: audio: Inserting 0.021 seconds of silence at 172.882
+00:45:34.070 recorder: audio: Inserting 0.021 seconds of silence at 173.010
+00:45:35.567 recorder: audio: Inserting 0.021 seconds of silence at 174.525
+00:45:35.659 recorder: audio: Inserting 0.021 seconds of silence at 174.610
+00:45:36.959 recorder: audio: Inserting 0.021 seconds of silence at 175.912
+00:45:37.429 recorder: audio: Inserting 0.021 seconds of silence at 176.381
+00:45:37.597 recorder: audio: Inserting 0.021 seconds of silence at 176.552
+00:45:38.436 recorder: audio: Inserting 0.021 seconds of silence at 177.384
+00:45:43.656 recorder: audio: Inserting 0.021 seconds of silence at 182.610
+00:45:45.900 recorder: audio: Inserting 0.021 seconds of silence at 184.850
+00:45:45.917 recorder: audio: Inserting 0.043 seconds of silence at 184.850
+00:45:47.634 recorder: audio: Inserting 0.021 seconds of silence at 186.578
+00:45:47.805 recorder: audio: Inserting 0.021 seconds of silence at 186.749
+00:45:48.161 recorder: audio: Inserting 0.021 seconds of silence at 187.112
+00:45:48.336 recorder: audio: Inserting 0.021 seconds of silence at 187.282
+00:45:48.470 recorder: audio: Inserting 0.021 seconds of silence at 187.410
+00:45:48.758 recorder: audio: Inserting 0.021 seconds of silence at 187.709
+00:45:49.159 recorder: audio: Inserting 0.021 seconds of silence at 188.114
+00:45:51.039 recorder: audio: Inserting 0.021 seconds of silence at 189.992
+00:45:51.231 recorder: audio: Inserting 0.021 seconds of silence at 190.162
+00:45:51.270 recorder: audio: Inserting 0.021 seconds of silence at 190.205
+00:45:52.603 recorder: audio: Inserting 0.021 seconds of silence at 191.549
+00:45:52.976 recorder: audio: Inserting 0.021 seconds of silence at 191.912
+00:45:53.012 recorder: audio: Inserting 0.021 seconds of silence at 191.954
+00:45:53.571 recorder: audio: Inserting 0.021 seconds of silence at 192.509
+00:45:53.591 recorder: audio: Inserting 0.021 seconds of silence at 192.552
+00:45:55.158 recorder: audio: Inserting 0.021 seconds of silence at 194.109
+00:45:55.487 recorder: audio: Inserting 0.021 seconds of silence at 194.429
+00:45:55.528 video-unit: Adjust PTS forward in time. Calculated is 1777.023048208 and clock is 1777.055722833
+00:45:55.548 recorder: audio: Inserting 0.021 seconds of silence at 194.493
+00:45:56.258 recorder: audio: Inserting 0.021 seconds of silence at 195.218
+00:45:59.545 recorder: audio: Inserting 0.021 seconds of silence at 198.482
+00:45:59.556 recorder: audio: Inserting 0.043 seconds of silence at 198.482
+00:45:59.882 recorder: audio: Inserting 0.021 seconds of silence at 198.824
+00:46:00.256 recorder: audio: Inserting 0.021 seconds of silence at 199.186
+00:46:00.273 recorder: audio: Inserting 0.021 seconds of silence at 199.229
+00:46:01.237 recorder: audio: Inserting 0.021 seconds of silence at 200.189
+00:46:02.132 recorder: audio: Inserting 0.021 seconds of silence at 201.085
+00:46:03.199 recorder: audio: Inserting 0.021 seconds of silence at 202.152
+00:46:03.513 recorder: audio: Inserting 0.021 seconds of silence at 202.450
+00:46:07.228 recorder: audio: Inserting 0.021 seconds of silence at 206.184
+00:46:10.854 recorder: audio: Inserting 0.021 seconds of silence at 209.810
+00:46:11.041 recorder: audio: Inserting 0.021 seconds of silence at 209.981
+00:46:12.797 recorder: audio: Inserting 0.021 seconds of silence at 211.752
+00:46:13.229 recorder: audio: Inserting 0.021 seconds of silence at 212.178
+00:46:13.760 recorder: audio: Inserting 0.021 seconds of silence at 212.712
+00:46:14.062 recorder: audio: Inserting 0.021 seconds of silence at 213.010
+00:46:15.666 recorder: audio: Inserting 0.021 seconds of silence at 214.610
+00:46:20.092 recorder: audio: Inserting 0.021 seconds of silence at 219.048
+00:46:21.153 recorder: audio: Inserting 0.021 seconds of silence at 220.093
+00:46:22.462 recorder: audio: Inserting 0.021 seconds of silence at 221.416
+00:46:24.135 recorder: audio: Inserting 0.021 seconds of silence at 223.080
+00:46:27.178 recorder: audio: Inserting 0.021 seconds of silence at 226.130
+00:46:27.337 recorder: audio: Inserting 0.021 seconds of silence at 226.280
+00:46:28.777 recorder: audio: Inserting 0.021 seconds of silence at 227.709
+00:46:28.807 recorder: audio: Inserting 0.021 seconds of silence at 227.752
+00:46:33.431 recorder: audio: Inserting 0.021 seconds of silence at 232.381
+00:46:33.731 recorder: audio: Inserting 0.021 seconds of silence at 232.680
+00:46:34.192 recorder: audio: Inserting 0.021 seconds of silence at 233.149
+00:46:34.607 recorder: audio: Inserting 0.021 seconds of silence at 233.554
+00:46:35.324 recorder: audio: Inserting 0.021 seconds of silence at 234.280
+00:46:35.498 recorder: audio: Inserting 0.021 seconds of silence at 234.450
+00:46:36.459 recorder: audio: Inserting 0.021 seconds of silence at 235.410
+00:46:36.640 recorder: audio: Inserting 0.021 seconds of silence at 235.581
+00:46:37.628 recorder: audio: Inserting 0.021 seconds of silence at 236.584
+00:46:37.797 recorder: audio: Inserting 0.021 seconds of silence at 236.754
+00:46:38.660 recorder: audio: Inserting 0.021 seconds of silence at 237.608
+00:46:38.824 recorder: audio: Inserting 0.021 seconds of silence at 237.757
+00:46:39.708 recorder: audio: Inserting 0.021 seconds of silence at 238.653
+00:46:40.249 recorder: audio: Inserting 0.021 seconds of silence at 239.186
+00:46:40.606 recorder: audio: Inserting 0.021 seconds of silence at 239.549
+00:46:40.674 recorder: audio: Inserting 0.021 seconds of silence at 239.613
+00:46:41.856 recorder: audio: Inserting 0.021 seconds of silence at 240.808
+00:46:42.740 recorder: audio: Inserting 0.021 seconds of silence at 241.682
+00:46:42.818 recorder: audio: Inserting 0.021 seconds of silence at 241.768
+00:46:43.551 recorder: audio: Inserting 0.021 seconds of silence at 242.493
+00:46:45.933 recorder: audio: Inserting 0.021 seconds of silence at 244.882
+00:46:46.660 recorder: audio: Inserting 0.021 seconds of silence at 245.608
+00:46:47.968 recorder: audio: Inserting 0.021 seconds of silence at 246.909
+00:46:48.976 recorder: audio: Inserting 0.021 seconds of silence at 247.912
+00:46:48.998 recorder: audio: Inserting 0.021 seconds of silence at 247.954
+00:46:50.030 recorder: audio: Inserting 0.021 seconds of silence at 248.978
+00:46:51.076 video-unit: Adjust PTS forward in time. Calculated is 1832.556381542 and clock is 1832.603545375
+00:46:51.076 recorder: audio: Inserting 0.021 seconds of silence at 249.981
+00:46:51.101 recorder: audio: Inserting 0.021 seconds of silence at 250.024
+00:46:51.118 recorder: audio: Inserting 0.043 seconds of silence at 250.024
+00:46:51.169 recorder: audio: Inserting 0.021 seconds of silence at 250.088
+00:46:51.170 video-unit: Adjust PTS forward in time. Calculated is 1832.656381542 and clock is 1832.69781425
+00:46:51.210 recorder: audio: Inserting 0.021 seconds of silence at 250.130
+00:46:51.241 recorder: audio: Inserting 0.021 seconds of silence at 250.173
+00:46:52.563 recorder: audio: Inserting 0.021 seconds of silence at 251.517
+00:46:52.791 recorder: audio: Inserting 0.021 seconds of silence at 251.752
+00:46:53.135 recorder: audio: Inserting 0.021 seconds of silence at 252.093
+00:46:53.757 recorder: audio: Inserting 0.021 seconds of silence at 252.712
+00:46:55.826 recorder: audio: Inserting 0.021 seconds of silence at 254.781
+00:46:57.274 recorder: audio: Inserting 0.021 seconds of silence at 256.210
+00:46:57.295 recorder: audio: Inserting 0.021 seconds of silence at 256.253
+00:46:58.857 recorder: audio: Inserting 0.021 seconds of silence at 257.810
+00:46:59.331 recorder: audio: Inserting 0.021 seconds of silence at 258.280
+00:47:00.101 recorder: audio: Inserting 0.021 seconds of silence at 259.048
+00:47:00.364 recorder: audio: Inserting 0.021 seconds of silence at 259.325
+00:47:00.921 recorder: audio: Inserting 0.021 seconds of silence at 259.858
+00:47:00.951 recorder: audio: Inserting 0.021 seconds of silence at 259.901
+00:47:09.575 recorder: audio: Inserting 0.021 seconds of silence at 268.520
+00:47:13.565 recorder: audio: Inserting 0.021 seconds of silence at 272.509
+00:47:13.774 recorder: audio: Inserting 0.021 seconds of silence at 272.722
+00:47:14.236 video-unit: Adjust PTS forward in time. Calculated is 1855.723048208 and clock is 1855.764053041
+00:47:14.236 recorder: audio: Inserting 0.021 seconds of silence at 273.149
+00:47:14.238 recorder: audio: Inserting 0.021 seconds of silence at 273.192
+00:47:15.325 recorder: audio: Inserting 0.021 seconds of silence at 274.280
+00:47:15.802 recorder: audio: Inserting 0.021 seconds of silence at 274.749
+00:47:16.033 recorder: audio: Inserting 0.021 seconds of silence at 274.984
+00:47:16.760 recorder: audio: Inserting 0.021 seconds of silence at 275.709
+00:47:18.226 recorder: audio: Inserting 0.021 seconds of silence at 277.181
+00:47:22.106 recorder: audio: Inserting 0.021 seconds of silence at 281.064
+00:47:22.261 recorder: audio: Inserting 0.021 seconds of silence at 281.213
+00:47:26.059 recorder: audio: Inserting 0.021 seconds of silence at 285.010
+00:47:26.190 recorder: audio: Inserting 0.021 seconds of silence at 285.117
+00:47:26.204 recorder: audio: Inserting 0.021 seconds of silence at 285.160
+00:47:27.251 recorder: audio: Inserting 0.021 seconds of silence at 286.205
+00:47:32.883 recorder: audio: Inserting 0.021 seconds of silence at 291.816
+00:47:32.921 recorder: audio: Inserting 0.021 seconds of silence at 291.858
+00:47:32.960 recorder: audio: Inserting 0.021 seconds of silence at 291.901
+00:47:35.268 recorder: audio: Inserting 0.021 seconds of silence at 294.226
+00:47:35.463 recorder: audio: Inserting 0.021 seconds of silence at 294.418
+00:47:39.157 recorder: audio: Inserting 0.021 seconds of silence at 298.109
+00:47:39.558 recorder: audio: Inserting 0.021 seconds of silence at 298.514
