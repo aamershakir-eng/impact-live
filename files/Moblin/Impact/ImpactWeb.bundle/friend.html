@@ -42,12 +42,12 @@ async function poll(){if(polling||gone||document.hidden)return;polling=true;clea
 /* ---- taps: one after the other, each with its own number, so nothing counts twice ---- */
 const id=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const label=a=>{const[x,t,k]=a.split(':');return x==='pt'?`${W[k]} for ${full(+t)}`:x==='undo'?'Undo':x==='playon'?'Play on':`Time-out for ${full(+t)}`};
-const WHY={over:'The set is over. The next set starts from the iPad.',nothing:'There is nothing to undo.',off:'The iPad is not ready yet.'};
+const WHY={over:'The set is over. The next set starts from the iPad.',nothing:'There is nothing to undo.',off:'The iPad is not ready yet.',late:'That tap came too late, so it did not count. Check the score, then tap again.',match:'The iPad has another match now, so that tap did not count.'};
 function tap(a){if(!fresh()||queue.length>2)return;const t=now();if(lastTap[0]===a&&t-lastTap[1]<350)return;lastTap=[a,t];try{navigator.vibrate?.(25)}catch(e){}
-  queue.push({a,id:id(),name:label(a)});draw();run()}
+  queue.push({a,id:id(),name:label(a),at:t,m:S.match});draw();run()}
 async function run(){if(busy)return;busy=true;
   while(queue.length){const q=queue[0],end=now()+9000;let r=null;
-    while(!r&&now()<end){try{const x=await ask('/tap',{method:'POST',body:JSON.stringify({id:q.id,a:q.a})},4500);r=x.d||{ok:false,why:x.status===404?'gone':'failed'}}catch(e){await new Promise(f=>setTimeout(f,400))}
+    while(!r&&now()<end){try{const x=await ask('/tap',{method:'POST',body:JSON.stringify({id:q.id,a:q.a,t:Math.round(now()-q.at),m:q.m})},3000);r=x.d||{ok:false,why:x.status===404?'gone':'failed'}}catch(e){await new Promise(f=>setTimeout(f,400))}
       if(r&&r.why==='busy'){r=null;await new Promise(f=>setTimeout(f,300))}}
     if(r&&r.ok){queue.shift();say(q.name+': done')}
     else{queue=[];if(r&&r.why==='gone')gone=true;say(!r?`No answer. "${q.name}" may not have counted, so check the score.`:WHY[r.why]||`The iPad did not take "${q.name}". Tap it again.`,true,7000)}
