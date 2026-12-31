@@ -508,10 +508,10 @@ index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d
 +}
 diff --git a/Moblin/Impact/ImpactConfigure.swift b/Moblin/Impact/ImpactConfigure.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..ed72fe222a23da98bdcd259b8bba83be3cbd8fd1
+index 0000000000000000000000000000000000000000..cd0467d2f30c2a83a8b3df921a153418ca4957ab
 --- /dev/null
 +++ b/Moblin/Impact/ImpactConfigure.swift
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,190 @@
 +import Foundation
 +
 +let impactTwitchClientId = "y6fux9ks4kxon4zlm17voil4acyour"
@@ -666,6 +666,7 @@ index 0000000000000000000000000000000000000000..ed72fe222a23da98bdcd259b8bba83be
 +        ImpactSimulatorTest.shared.configureStreamKey()
 +        #endif
 +        impactApplyDestination(ImpactDestination.load(), stream: stream)
++        ImpactPicture.startSmall()
 +        impactApplyPicture(ImpactPicture.load(), stream: stream)
 +        stream.fps = 30
 +        stream.codec = .h264avc
@@ -852,10 +853,10 @@ index 0000000000000000000000000000000000000000..0942a0b5f9489dc5cdbcc98c74e268fd
 +}
 diff --git a/Moblin/Impact/ImpactDestination.swift b/Moblin/Impact/ImpactDestination.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..aabc6a9dc28bfdcdd79da75ea4f891a09380f12c
+index 0000000000000000000000000000000000000000..4a1030b79d4c5dc972943eb25e7b5ff5021a608c
 --- /dev/null
 +++ b/Moblin/Impact/ImpactDestination.swift
-@@ -0,0 +1,218 @@
+@@ -0,0 +1,228 @@
 +import Foundation
 +
 +/// When the server's answer is overdue for longer, nothing arrives any more.
@@ -864,15 +865,19 @@ index 0000000000000000000000000000000000000000..aabc6a9dc28bfdcdd79da75ea4f891a0
 +#if targetEnvironment(simulator)
 +private let twitchIngest = impactSimulatorTwitchIngest
 +private let youTubeIngest = impactSimulatorYouTubeIngest
++/// Most parts of the test look at the pretend Twitch.
++private let firstDestination = ImpactDestination.twitch
 +#else
++/// Until he chooses another place.
++private let firstDestination = ImpactDestination.youtube
 +private let twitchIngest = "rtmp://live.twitch.tv/app/"
 +private let youTubeIngest = "rtmps://a.rtmps.youtube.com/live2/"
 +#endif
 +
 +/// Where the stream goes. Both stream keys stay saved, so he can switch without pasting again.
 +enum ImpactDestination: String, CaseIterable, Identifiable {
-+    case twitch
 +    case youtube
++    case twitch
 +    /// The picture is made once and sent twice. Twitch is the main connection, YouTube the second.
 +    case both
 +
@@ -942,7 +947,9 @@ index 0000000000000000000000000000000000000000..aabc6a9dc28bfdcdd79da75ea4f891a0
 +    /// The key alone, also from a full address. Empty when there is no key in it, as in an address that was copied
 +    /// in place of the key.
 +    func findStreamKey(in text: String) -> String {
-+        let text = impactWithoutQuery(text.filter { !$0.isWhitespace })
++        // Also without signs that nobody sees. The address and the key can be copied together.
++        let visible = String(text.unicodeScalars.filter { $0.value > 32 && $0.value < 127 }.map { Character($0) })
++        let text = impactWithoutQuery(visible.replacingOccurrences(of: "/live2", with: "/live2/"))
 +        guard let last = text.split(separator: "/").last.map({ String($0) }) else {
 +            return ""
 +        }
@@ -951,9 +958,12 @@ index 0000000000000000000000000000000000000000..aabc6a9dc28bfdcdd79da75ea4f891a0
 +    }
 +
 +    /// Every key from Twitch starts the same way. Anything else, as his channel's name, would only fail at Go live.
++    /// One from YouTube is about 20 letters and numbers with lines between. The one from Twitch is easily mixed up.
 +    private func isKeyShape(_ streamKey: String) -> Bool {
 +        guard self == .twitch else {
-+            return true
++            return streamKey.count >= 16 && !streamKey.hasPrefix("live_") && streamKey.allSatisfy {
++                $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_"
++            }
 +        }
 +        #if targetEnvironment(simulator)
 +        if streamKey.hasPrefix("testkey") {
@@ -966,11 +976,12 @@ index 0000000000000000000000000000000000000000..aabc6a9dc28bfdcdd79da75ea4f891a0
 +    func notKeyText() -> String {
 +        self == .twitch
 +            ? "That is not a Twitch stream key. The key starts with live_. Copy the key, not the address."
-+            : "That is not a stream key. Copy the key, not the address."
++            : "That is not a YouTube stream key. Copy the key in YouTube Studio, not the address."
 +    }
 +
 +    static func load() -> ImpactDestination {
-+        UserDefaults.standard.string(forKey: destinationKey).flatMap { ImpactDestination(rawValue: $0) } ?? .twitch
++        UserDefaults.standard.string(forKey: destinationKey).flatMap { ImpactDestination(rawValue: $0) }
++            ?? firstDestination
 +    }
 +
 +    func store() {
@@ -3009,13 +3020,14 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +}
 diff --git a/Moblin/Impact/ImpactPicture.swift b/Moblin/Impact/ImpactPicture.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..25c8aec94631033f0ce5a03d9318a10ec7aa283d
+index 0000000000000000000000000000000000000000..36fed4bfcccfd94fc69c206c98b1066506372723
 --- /dev/null
 +++ b/Moblin/Impact/ImpactPicture.swift
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,149 @@
 +import Foundation
 +
 +private let pictureKey = "impactPicture"
++private let startedSmallKey = "impactPictureStartedSmall"
 +private let cameraKey = "impactCamera"
 +
 +/// How big the picture is, to Twitch and from the GoPro. The GoPro follows Twitch until its own size is chosen.
@@ -3104,6 +3116,21 @@ index 0000000000000000000000000000000000000000..25c8aec94631033f0ce5a03d9318a10e
 +
 +    func store() {
 +        UserDefaults.standard.set(rawValue, forKey: pictureKey)
++    }
++
++    /// Once, for whoever had 720 from an older version: on weak internet only 480 stays smooth. The internet check
++    /// brings back 720 where it fits.
++    static func startSmall() {
++        #if !targetEnvironment(simulator)
++        guard !UserDefaults.standard.bool(forKey: startedSmallKey) else {
++            return
++        }
++        UserDefaults.standard.set(true, forKey: startedSmallKey)
++        // The GoPro's own picture stays as it is.
++        let camera = loadCamera()
++        camera.storeCamera()
++        ImpactPicture.r480.store()
++        #endif
 +    }
 +
 +    static func loadCamera() -> ImpactPicture {
@@ -4981,10 +5008,10 @@ index 0000000000000000000000000000000000000000..5067ea6ba4ad3ffbc1e4714b86057765
 +}
 diff --git a/Moblin/Impact/ImpactSetupView.swift b/Moblin/Impact/ImpactSetupView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..4f3095893b01a8f10eb0763a313c73cb5c8f95ec
+index 0000000000000000000000000000000000000000..d5b00545311a99bd286c4c1d3ce7f80104eae0d4
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSetupView.swift
-@@ -0,0 +1,392 @@
+@@ -0,0 +1,396 @@
 +import SwiftUI
 +
 +private struct ImpactCameraSection: View {
@@ -5177,6 +5204,10 @@ index 0000000000000000000000000000000000000000..4f3095893b01a8f10eb0763a313c73cb
 +            .textInputAutocapitalization(.never)
 +            .autocorrectionDisabled()
 +            .onSubmit {
++                save()
++            }
++            // Pasted, and then Done instead of Save.
++            .onDisappear {
 +                save()
 +            }
 +        if isNotKey {
@@ -5379,10 +5410,10 @@ index 0000000000000000000000000000000000000000..4f3095893b01a8f10eb0763a313c73cb
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..8ed7a8d55a68b6c315c9cd9f75dd1e379b5de1e1
+index 0000000000000000000000000000000000000000..f6e54550a3d92fd95e15e6ea1e5e88170fd934a8
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1721 @@
+@@ -0,0 +1,1725 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -6979,6 +7010,10 @@ index 0000000000000000000000000000000000000000..8ed7a8d55a68b6c315c9cd9f75dd1e37
 +            preview(k: message["k"] as? Int ?? 0, volume: message["vol"] as? Double ?? 80)
 +        case "setup":
 +            presentSetup()
++        case "dest":
++            if let destination = ImpactDestination(rawValue: message["v"] as? String ?? "") {
++                changeDestination(destination)
++            }
 +        case "set":
 +            setSwitch(key: message["k"] as? String ?? "", isOn: message["on"] as? Bool ?? false)
 +            sendStatus()
@@ -8696,10 +8731,10 @@ index 0000000000000000000000000000000000000000..fa719bc56f185a1badbc70d7723ffd26
 +}
 diff --git a/Moblin/Impact/ImpactStageEffect.swift b/Moblin/Impact/ImpactStageEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..6ceffbc1c04ffc61ffca87489514b3753a6c9a8a
+index 0000000000000000000000000000000000000000..eaf56bde560d0f6a2e3c4764885ef7d2c24f50de
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStageEffect.swift
-@@ -0,0 +1,524 @@
+@@ -0,0 +1,540 @@
 +import CoreImage
 +import CoreImage.CIFilterBuiltins
 +import MetalPetal
@@ -9037,6 +9072,14 @@ index 0000000000000000000000000000000000000000..6ceffbc1c04ffc61ffca87489514b375
 +        return layout
 +    }
 +
++    /// The iPad's camera alone, with the court next to the picture on the left. From there it slides in, solid.
++    static func makeCourtOutside() -> ImpactStageLayout {
++        var layout = make(.ipad, isSide: false)
++        layout.court = ImpactLayer(rect: CGRect(x: -0.497, y: 0, width: 0.497, height: 1))
++        layout.side = 1
++        return layout
++    }
++
 +    static func between(_ from: ImpactStageLayout, _ to: ImpactStageLayout, _ part: Double) -> ImpactStageLayout {
 +        ImpactStageLayout(court: ImpactLayer.between(from.court, to.court, part),
 +                          ipad: ImpactLayer.between(from.ipad, to.ipad, part),
@@ -9185,10 +9228,17 @@ index 0000000000000000000000000000000000000000..6ceffbc1c04ffc61ffca87489514b375
 +        let isWantedSide = wantedView == .both && isSide
 +        let wanted = isWantedSide ? "side" : wantedView.rawValue
 +        if wanted != goal {
-+            goal = wanted
-+            goalView = wantedView
 +            from = current
 +            to = ImpactStageLayout.make(wantedView, isSide: isWantedSide)
++            let outside = ImpactStageLayout.makeCourtOutside()
++            if isWantedSide, goalView == .ipad, !current.court.isSeen() {
++                from.court = outside.court
++                from.side = outside.side
++            } else if wantedView == .ipad, goal == "side" {
++                to = outside
++            }
++            goal = wanted
++            goalView = wantedView
 +            startTime = now
 +            isMoving = true
 +        }
@@ -9196,7 +9246,8 @@ index 0000000000000000000000000000000000000000..6ceffbc1c04ffc61ffca87489514b375
 +            let part = (now - startTime) / moveTime
 +            if part >= 1 || part < 0 {
 +                isMoving = false
-+                current = to
++                // The court can be outside now. Every other move starts from the usual place.
++                current = ImpactStageLayout.make(goalView, isSide: goal == "side")
 +                let shown = goalView
 +                state.mutate { $0.shown = shown }
 +            } else {
