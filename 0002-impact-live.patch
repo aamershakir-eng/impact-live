@@ -631,10 +631,10 @@ index 0000000000000000000000000000000000000000..1290e1d4b0fa74b11b24c35d95fba1fa
 +}
 diff --git a/Moblin/Impact/ImpactLink.swift b/Moblin/Impact/ImpactLink.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f941a070c888803553a1b723178968534530c875
+index 0000000000000000000000000000000000000000..d81fd076bf40c80562e92aba422c62e180c52b96
 --- /dev/null
 +++ b/Moblin/Impact/ImpactLink.swift
-@@ -0,0 +1,802 @@
+@@ -0,0 +1,806 @@
 +import Foundation
 +import Network
 +import UIKit
@@ -1415,6 +1415,10 @@ index 0000000000000000000000000000000000000000..f941a070c888803553a1b72317896853
 +                     onDone: @escaping @Sendable (String?) -> Void)
 +    {
 +        guard isOn, let onAction, !score.isEmpty else {
++            onDone("off")
++            return
++        }
++        if action.hasPrefix("timeout"), !isLive {
 +            onDone("off")
 +            return
 +        }
@@ -3465,10 +3469,10 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7ef860d50
+index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a86120cdd
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1093 @@
+@@ -0,0 +1,1123 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -3551,6 +3555,7 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +    private var isCameraRestarting = false
 +    /// He stopped it himself, also while live. Nothing starts it again but he.
 +    private(set) var isCameraStopped = false
++    private var cameraStoppedTime = ContinuousClock.now
 +    private var replay: [String: Any] = ["s": "idle"]
 +    private var isReplayPlaying = false
 +    private var isReelPlaying = false
@@ -3652,7 +3657,6 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +            return
 +        }
 +        #endif
-+        isCameraStopped = false
 +        guard let model, let device = model.impactCamera() else {
 +            return
 +        }
@@ -3660,6 +3664,7 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +            presentSetup()
 +            return
 +        }
++        isCameraStopped = false
 +        if model.activeBufferedVideoIds.contains(impactCameraStreamId) {
 +            isCameraRestarting = true
 +            model.stopGoProDeviceLiveStream(device: device)
@@ -3708,6 +3713,7 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +        cameraRestartTimer.stop()
 +        isCameraRestarting = false
 +        isCameraStopped = true
++        cameraStoppedTime = .now
 +        model.stopGoProDeviceLiveStream(device: device)
 +        model.storeSettings()
 +        logger.info("impact: Camera stopped by hand")
@@ -3729,7 +3735,8 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +                "goal": Double(model.stream.bitrate) / 1_000_000,
 +                "net": networkState(model: model),
 +                "gopro": cameraState(model: model),
-+                "camStopped": isCameraStopped,
++                "camStopped": isCameraOff(model: model),
++                "camStillOn": isStoppedCameraFilming(),
 +                "goproName": model.impactCamera()?.bluetoothPeripheralName ?? "GoPro",
 +                "muted": model.audio.muted,
 +                "replay": replay,
@@ -3844,6 +3851,7 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +        isReplayOnStream = isOnStream
 +        replayTag = tag
 +        sendReplayTag()
++        updateAway()
 +    }
 +
 +    private func sendReplayTag() {
@@ -4011,6 +4019,26 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +    func cameraLeft() {
 +        updateAway()
 +        sendStatus()
++    }
++
++    /// Also after the app was opened again with the camera stopped, or never started. Then nothing is reconnecting.
++    private func isCameraOff(model: Model) -> Bool {
++        #if targetEnvironment(simulator)
++        return isCameraStopped
++        #else
++        return isCameraStopped || (model.impactCamera()?.isStarted != true && !isCameraRestarting
++            && !impactCameraFrames.isArriving())
++        #endif
++    }
++
++    /// Without Bluetooth the GoPro does not hear the stop.
++    private func isStoppedCameraFilming() -> Bool {
++        isCameraStopped && cameraStoppedTime.duration(to: .now) > .seconds(12) && impactCameraFrames.isArriving()
++    }
++
++    /// The recorder goes on while the camera is stopped, with a black picture.
++    private func isOnlyBlack(length: Double) -> Bool {
++        isCameraStopped && cameraStoppedTime.duration(to: .now) > .seconds(length)
 +    }
 +
 +    private func updateAway() {
@@ -4224,14 +4252,15 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +        if model.impactHasSound(k: k) {
 +            model.impactPlaySound(k: k, volume: mark.volume)
 +        }
-+        if mark.replay {
++        let isBlack = isOnlyBlack(length: mark.length)
++        if mark.replay, !isBlack {
 +            model.impactCueReplay(k: k, length: mark.length, mark: replayMark)
 +        }
 +        if (1 ... 4).contains(k) {
 +            undoneScore = nil
 +            isMarkPending = true
 +            latestMarkTime = .now
-+            latestReelClipId = model.impactReelSave(k: k, length: mark.length, mark: replayMark)
++            latestReelClipId = isBlack ? nil : model.impactReelSave(k: k, length: mark.length, mark: replayMark)
 +            againReelClipId = latestReelClipId
 +            // Also when this mark has no replay of its own, so Again never plays an older point.
 +            model.impactReplay.latestCue = ImpactReplayCue(k: k,
@@ -4373,6 +4402,7 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +            }
 +            if command["t"] as? String == "screen", let value = command["v"] as? String {
 +                setScreen(value)
++                updateAway()
 +            } else {
 +                if command["t"] as? String == "player" {
 +                    let team = command["team"] as? Int ?? -1
@@ -4438,6 +4468,10 @@ index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7
 +            sendStatus()
 +        case "replayNow":
 +            let length = message["len"] as? Double ?? 8
++            guard !isOnlyBlack(length: length) else {
++                showNotice("The camera is stopped. There is nothing new to replay.")
++                return
++            }
 +            model?.impactCueReplay(k: 0, length: length)
 +            // Right after ACE, BLOCK, BOOM or WOW the same rally is already saved.
 +            if latestMarkTime.map({ $0.duration(to: .now) > .seconds(length) }) ?? true {
@@ -6027,6 +6061,20 @@ index 8c1999866b198b8800d3b1f1609094bed40ffc27..dc5c509125b078726afa94e3daa3157a
      @Published var numberOfChannels: Int = 0
      @Published var sampleRate: Double = 0
  }
+diff --git a/Moblin/Various/Model/ModelGoProDevice.swift b/Moblin/Various/Model/ModelGoProDevice.swift
+index ebb61631b10c26d8c621f48381ed17248b4eff3f..804909385551110b21dc19679e5c8ce3e61ebe36 100644
+--- a/Moblin/Various/Model/ModelGoProDevice.swift
++++ b/Moblin/Various/Model/ModelGoProDevice.swift
+@@ -115,7 +115,9 @@ extension Model {
+     }
+ 
+     private func restartGoProLiveStreamIfNeeded(device: SettingsGoProDevice) {
++        // Bluetooth may drop while the picture still comes over Wi-Fi. Starting again would only stop the picture.
+         guard device.rtmpUrlType == .server, device.autoRestartStream, device.isStarted,
++              !impactCameraFrames.isArriving(),
+               let goProDevice = goProDevices[device.id]
+         else {
+             return
 diff --git a/Moblin/Various/Model/ModelRecording.swift b/Moblin/Various/Model/ModelRecording.swift
 index d5c35c2034f67ebfecfef8746ab47acbdbc94f88..3808272dfb3034231333fb314fabe184de67a762 100644
 --- a/Moblin/Various/Model/ModelRecording.swift
