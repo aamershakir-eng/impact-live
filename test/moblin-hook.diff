@@ -20,6 +20,20 @@ index f685234..40f256c 100644
  			);
  			fileSystemSynchronizedGroups = (
  				030AC5AF2F4988A000496F6F /* Config */,
+diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift
+index 05ac2a58973ab01f561ec22582a4ad3f569e048e..6ff1632c43e23c5e51ab2f2d9ca7bb09ebf6a69e 100644
+--- a/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift
++++ b/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift
+@@ -15,7 +15,8 @@ struct AudioMixerInputStatus: Equatable {
+     let peak: Float
+ }
+ 
+-final class AudioMixerInput {
++// Only used on one audio queue. The converter calls its block back right away, on the same queue.
++final class AudioMixerInput: @unchecked Sendable {
+     private let isBuiltin: Bool
+     private let sampleRate: Double
+     private(set) var numberOfChannels = 0
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 index 81a879e..6ded9ea 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
