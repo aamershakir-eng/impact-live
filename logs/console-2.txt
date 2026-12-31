@@ -1,0 +1,914 @@
+16:31:45.105 twitch: auth: Failed to query item to keychain
+16:31:45.108 kick: auth: Failed to query item to keychain
+16:31:45.108 doink: auth: Failed to query item to keychain
+16:31:45.109 youtube: auth: Failed to query item to keychain
+16:31:45.126 streaming-history: Failed to load with error dataCorrupted(Swift.DecodingError.Context(codingPath: [], debugDescription: "The given data was not valid JSON.", underlyingError: Optional(Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}))). Using default.
+16:31:46.230 keychain: Failed to query items of server www.twitch.tv with status -34018
+16:31:46.230 keychain: Failed to query items of server kick.com with status -34018
+16:31:46.230 keychain: Failed to query items of server doink.tv with status -34018
+16:31:46.230 keychain: Failed to query items of server www.youtube.com with status -34018
+16:31:46.277 rtmp-server: State change to ready
+16:31:46.277 rtmp-server: Listening on port 1935
+16:31:46.303 audio: Preferred sample rate: 48000.0
+16:31:46.366 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+16:31:46.446 Thermal state: nominal
+16:31:46.485 watch: Not supported
+16:31:46.499 impact: GoPro discovering
+16:31:46.499 impact: GoPro connecting
+16:31:46.523 rtmp-server: State change to ready
+16:31:46.523 rtmp-server: Listening on port 1935
+16:31:46.543 impact: 47042 MB free
+16:31:46.544 impact-test: Started
+16:31:47.218 impact: GoPro pairing
+16:31:47.325 gopro: Still live from before. Stopping that first.
+16:31:47.496 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+16:31:47.500 store: Icon product AppIconKing not found
+16:31:47.500 store: Icon product AppIconQueen not found
+16:31:47.500 store: Icon product AppIconLooking not found
+16:31:47.500 store: Icon product AppIconPixels not found
+16:31:47.500 store: Icon product AppIconHeart not found
+16:31:47.500 store: Icon product AppIconPink not found
+16:31:47.500 store: Icon product AppIconHappy not found
+16:31:47.500 store: Icon product AppIconMillionaire not found
+16:31:47.500 store: Icon product AppIconBillionaire not found
+16:31:47.500 store: Icon product AppIconTrillionaire not found
+16:31:47.500 store: Icon product AppIconTetris not found
+16:31:47.500 store: Icon product AppIconTub not found
+16:31:47.500 store: Icon product AppIconGoblin not found
+16:31:47.500 store: Icon product AppIconGoblina not found
+16:31:47.500 store: Icon product AppIconIreland not found
+16:31:47.500 store: Icon product AppIconPeru not found
+16:31:47.563 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=none
+16:31:48.088 remote-control-relay: Control connected.
+16:31:48.150 rtmp-server: Client TCP connected
+16:31:48.158 rtmp-server: client: State change idle -> connecting
+16:31:48.337 rtmp-server: client: Chunk size from client: 1024
+16:31:48.354 rtmp-server: client: Unsupported command releaseStream
+16:31:48.382 rtmp-server: client: State change connecting -> connected
+16:31:48.382 rtmp-server: Number of clients: 1
+16:31:48.386 rtmp-server: client: Ignoring AMF-0 data
+16:31:48.402 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:31:48.403 rtmp-server: client: <AVAudioFormat 0x60000213ce60:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:31:48.500 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:31:49.338 pretend-gopro: liveStreamStateCompleteStayOn rtmp://192.168.64.19:1935/live/gopro
+16:31:49.497 rtmp-server: client: Stopping with reason: Connection closed
+16:31:49.498 rtmp-server: client: State change connected -> idle
+16:31:49.498 rtmp-server: Number of clients: 0
+16:31:49.507 buffered-audio: GoPro (RTMP): Stopping output.
+16:31:50.398 impact: GoPro settingUpWifi
+16:31:53.080 impact: GoPro configuring
+16:31:54.138 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+16:31:54.193 impact: GoPro startingStream
+16:31:54.449 impact-replay: No recording for 8 seconds. Restarting the recorder.
+16:31:54.449 recorder: Failed to finish writing 
+16:31:57.195 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+16:31:57.246 impact: GoPro streaming
+16:31:57.922 rtmp-server: Client TCP connected
+16:31:57.922 rtmp-server: client: State change idle -> connecting
+16:31:57.929 rtmp-server: client: Chunk size from client: 1024
+16:31:57.930 rtmp-server: client: Unsupported command releaseStream
+16:31:57.930 rtmp-server: client: State change connecting -> connected
+16:31:57.931 rtmp-server: Number of clients: 1
+16:31:57.940 rtmp-server: client: Ignoring AMF-0 data
+16:31:57.943 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:31:57.943 rtmp-server: client: <AVAudioFormat 0x600002157b10:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:31:57.947 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:31:58.547 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=none
+16:32:00.547 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=none
+16:32:04.380 Device not ready to zoom
+16:32:04.424 buffered-audio: Adjust PTS forward in time. Calculated is 665.935093458 and clock is 665.989683958
+16:32:04.550 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=none
+16:32:04.575 buffered-audio: Adjust PTS forward in time. Calculated is 666.020426792 and clock is 666.141388333
+16:32:04.577 video-unit: Adjust PTS forward in time. Calculated is 666.057795792 and clock is 666.143445958
+16:32:04.595 video-unit: Adjust PTS forward in time. Calculated is 666.124462458 and clock is 666.161121375
+16:32:04.635 recorder: audio: Inserting 0.017 seconds of silence at 0.000
+16:32:04.635 recorder: audio: Inserting 0.021 seconds of silence at 0.039
+16:32:04.636 recorder: audio: Inserting 0.043 seconds of silence at 0.039
+16:32:04.637 recorder: audio: Inserting 0.021 seconds of silence at 0.103
+16:32:04.640 recorder: audio: Inserting 0.043 seconds of silence at 0.103
+16:32:04.644 recorder: audio: Inserting 0.064 seconds of silence at 0.103
+16:32:04.650 recorder: audio: Inserting 0.085 seconds of silence at 0.103
+16:32:06.553 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=1.049
+16:32:07.548 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=1.044
+16:32:08.547 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= recordingAge=1.044
+16:32:09.150 stream: Start
+16:32:09.163 stream: State disconnected -> connecting
+16:32:09.163 impact: Stream URL query: none
+16:32:09.242 recorder: audio: Inserting 0.021 seconds of silence at 4.753
+16:32:09.549 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:09.837 buffered-audio: Adjust PTS forward in time. Calculated is 671.332426792 and clock is 671.403243916
+16:32:09.838 video-unit: Adjust PTS forward in time. Calculated is 671.357795792 and clock is 671.403743041
+16:32:09.855 recorder: audio: Inserting 0.021 seconds of silence at 5.351
+16:32:09.876 recorder: audio: Inserting 0.043 seconds of silence at 5.351
+16:32:09.936 buffered-audio: Adjust PTS forward in time. Calculated is 671.460426792 and clock is 671.502380791
+16:32:09.977 buffered-audio: Adjust PTS forward in time. Calculated is 671.503093458 and clock is 671.543506708
+16:32:09.979 recorder: audio: Inserting 0.021 seconds of silence at 5.457
+16:32:10.019 buffered-audio: Adjust PTS forward in time. Calculated is 671.545760125 and clock is 671.585416
+16:32:10.020 recorder: audio: Inserting 0.021 seconds of silence at 5.500
+16:32:10.073 buffered-audio: Adjust PTS forward in time. Calculated is 671.588426792 and clock is 671.639418041
+16:32:10.075 video-unit: Adjust PTS forward in time. Calculated is 671.591129125 and clock is 671.640894
+16:32:10.079 recorder: audio: Inserting 0.021 seconds of silence at 5.543
+16:32:10.123 recorder: audio: Inserting 0.021 seconds of silence at 5.607
+16:32:10.266 buffered-audio: Adjust PTS forward in time. Calculated is 671.801760125 and clock is 671.832194791
+16:32:10.368 recorder: audio: Inserting 0.021 seconds of silence at 5.884
+16:32:10.548 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.046
+16:32:10.650 buffered-audio: Adjust PTS forward in time. Calculated is 672.164426792 and clock is 672.216134041
+16:32:10.660 recorder: audio: Inserting 0.021 seconds of silence at 6.161
+16:32:11.549 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:12.498 recorder: audio: Inserting 0.021 seconds of silence at 8.017
+16:32:12.550 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:13.549 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.044
+16:32:13.599 buffered-audio: Adjust PTS forward in time. Calculated is 675.129760125 and clock is 675.164994875
+16:32:13.647 buffered-audio: Adjust PTS forward in time. Calculated is 675.172426792 and clock is 675.21294325
+16:32:13.649 recorder: audio: Inserting 0.021 seconds of silence at 9.127
+16:32:13.656 recorder: audio: Inserting 0.021 seconds of silence at 9.169
+16:32:14.208 recorder: audio: Inserting 0.021 seconds of silence at 9.724
+16:32:14.547 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:14.904 buffered-audio: Adjust PTS forward in time. Calculated is 676.431093458 and clock is 676.470198666
+16:32:14.911 recorder: audio: Inserting 0.021 seconds of silence at 10.428
+16:32:15.547 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.044
+16:32:16.548 impact-test: live=true connected=false net=wait second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:17.546 impact-test: live=true connected=false net=lost second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:18.548 impact-test: live=true connected=false net=lost second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:19.545 impact-test: live=true connected=false net=lost second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:20.546 impact-test: live=true connected=false net=lost second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:21.546 impact-test: live=true connected=false net=lost second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:22.430 rtmp: Main: Setting socket state uninitialized -> closed
+16:32:22.445 rtmp: Main: Connection is ready.
+16:32:22.447 rtmp: Main: Setting socket state uninitialized -> versionSent
+16:32:22.449 rtmp: Main: Setting socket state versionSent -> ackSent
+16:32:22.449 rtmp: Main: Setting socket state ackSent -> handshakeDone
+16:32:22.452 rtmp: Main: Status NetConnection.Connect.Success
+16:32:22.466 rtmp: Command message error: eof: 02000b6f6e46435075626c697368
+16:32:22.489 rtmp: Main: Stream state initialized -> open
+16:32:22.496 rtmp: Main: Status NetStream.Publish.Start
+16:32:22.496 rtmp: Main: Stream state open -> publishing
+16:32:22.503 processor: Starting encoding
+16:32:22.505 stream: State connecting -> connected
+16:32:22.526 video-encoder: Starting with codec h264
+16:32:22.553 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.050
+16:32:22.617 buffered-audio: Adjust PTS forward in time. Calculated is 684.132426792 and clock is 684.182770041
+16:32:23.060 buffered-audio: Adjust PTS forward in time. Calculated is 684.559093458 and clock is 684.625923291
+16:32:23.064 video-unit: Adjust PTS forward in time. Calculated is 684.591129125 and clock is 684.630108541
+16:32:23.079 recorder: audio: Inserting 0.021 seconds of silence at 18.556
+16:32:23.080 recorder: audio: Inserting 0.043 seconds of silence at 18.556
+16:32:23.549 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:23.637 recorder: audio: Inserting 0.021 seconds of silence at 19.153
+16:32:23.832 recorder: audio: Inserting 0.021 seconds of silence at 19.324
+16:32:23.920 buffered-audio: Adjust PTS forward in time. Calculated is 685.433760125 and clock is 685.486325083
+16:32:23.935 recorder: audio: Inserting 0.021 seconds of silence at 19.431
+16:32:23.963 buffered-audio: Adjust PTS forward in time. Calculated is 685.497760125 and clock is 685.528685541
+16:32:23.964 recorder: audio: Inserting 0.043 seconds of silence at 19.431
+16:32:23.982 recorder: audio: Inserting 0.021 seconds of silence at 19.495
+16:32:24.174 recorder: audio: Inserting 0.021 seconds of silence at 19.687
+16:32:24.533 recorder: audio: Inserting 0.021 seconds of silence at 20.049
+16:32:24.546 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:24.634 buffered-audio: Adjust PTS forward in time. Calculated is 686.159093458 and clock is 686.200172041
+16:32:24.678 buffered-audio: Adjust PTS forward in time. Calculated is 686.201760125 and clock is 686.244002166
+16:32:24.683 recorder: audio: Inserting 0.021 seconds of silence at 20.156
+16:32:24.711 recorder: audio: Inserting 0.021 seconds of silence at 20.199
+16:32:24.735 buffered-audio: Adjust PTS forward in time. Calculated is 686.265760125 and clock is 686.301287541
+16:32:24.748 recorder: audio: Inserting 0.021 seconds of silence at 20.263
+16:32:25.074 recorder: audio: Inserting 0.021 seconds of silence at 20.583
+16:32:25.549 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:25.642 buffered-audio: Adjust PTS forward in time. Calculated is 687.161760125 and clock is 687.207950291
+16:32:25.644 recorder: audio: Inserting 0.021 seconds of silence at 21.116
+16:32:25.644 recorder: audio: Inserting 0.021 seconds of silence at 21.159
+16:32:25.688 recorder: audio: Inserting 0.043 seconds of silence at 21.159
+16:32:25.734 buffered-audio: Adjust PTS forward in time. Calculated is 687.268426792 and clock is 687.300444541
+16:32:25.746 recorder: audio: Inserting 0.021 seconds of silence at 21.265
+16:32:25.824 buffered-audio: Adjust PTS forward in time. Calculated is 687.353760125 and clock is 687.38987375
+16:32:25.826 video-unit: Adjust PTS forward in time. Calculated is 687.357795792 and clock is 687.392674041
+16:32:25.858 recorder: audio: Inserting 0.021 seconds of silence at 21.351
+16:32:25.924 buffered-audio: Adjust PTS forward in time. Calculated is 687.439093458 and clock is 687.48984475
+16:32:25.933 recorder: audio: Inserting 0.021 seconds of silence at 21.436
+16:32:25.945 recorder: audio: Inserting 0.043 seconds of silence at 21.436
+16:32:26.562 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.058
+16:32:26.613 recorder: audio: Inserting 0.021 seconds of silence at 22.119
+16:32:26.682 buffered-audio: Adjust PTS forward in time. Calculated is 688.207093458 and clock is 688.248544541
+16:32:26.686 recorder: audio: Inserting 0.021 seconds of silence at 22.204
+16:32:26.716 recorder: audio: Inserting 0.043 seconds of silence at 22.204
+16:32:26.840 recorder: audio: Inserting 0.021 seconds of silence at 22.353
+16:32:27.547 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:27.977 recorder: audio: Inserting 0.021 seconds of silence at 23.484
+16:32:28.545 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=23 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:28.784 buffered-audio: Adjust PTS forward in time. Calculated is 690.319093458 and clock is 690.349857458
+16:32:28.818 recorder: audio: Inserting 0.021 seconds of silence at 24.316
+16:32:28.842 recorder: audio: Inserting 0.021 seconds of silence at 24.359
+16:32:29.548 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=24 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.044
+16:32:29.802 recorder: audio: Inserting 0.021 seconds of silence at 25.319
+16:32:30.408 recorder: audio: Inserting 0.021 seconds of silence at 25.916
+16:32:30.554 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=25 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.051
+16:32:30.639 buffered-audio: Adjust PTS forward in time. Calculated is 692.153760125 and clock is 692.205291166
+16:32:30.651 recorder: audio: Inserting 0.021 seconds of silence at 26.151
+16:32:31.471 recorder: audio: Inserting 0.021 seconds of silence at 26.983
+16:32:31.547 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=26 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:31.577 recorder: audio: Inserting 0.021 seconds of silence at 27.089
+16:32:31.707 buffered-audio: Adjust PTS forward in time. Calculated is 693.241760125 and clock is 693.273087541
+16:32:31.721 recorder: audio: Inserting 0.021 seconds of silence at 27.239
+16:32:31.806 buffered-audio: Adjust PTS forward in time. Calculated is 693.327093458 and clock is 693.372366166
+16:32:31.817 recorder: audio: Inserting 0.021 seconds of silence at 27.324
+16:32:31.832 recorder: audio: Inserting 0.043 seconds of silence at 27.324
+16:32:32.170 recorder: audio: Inserting 0.021 seconds of silence at 27.687
+16:32:32.545 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=27 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.043
+16:32:32.638 recorder: audio: Inserting 0.021 seconds of silence at 28.156
+16:32:32.903 buffered-audio: Adjust PTS forward in time. Calculated is 694.436426792 and clock is 694.469156
+16:32:32.913 recorder: audio: Inserting 0.021 seconds of silence at 28.433
+16:32:33.547 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=28 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.045
+16:32:33.633 buffered-audio: Adjust PTS forward in time. Calculated is 695.140426792 and clock is 695.198682416
+16:32:33.637 recorder: audio: Inserting 0.021 seconds of silence at 29.137
+16:32:33.655 recorder: audio: Inserting 0.043 seconds of silence at 29.137
+16:32:33.841 recorder: audio: Inserting 0.021 seconds of silence at 29.351
+16:32:34.076 recorder: audio: Inserting 0.021 seconds of silence at 29.585
+16:32:34.120 buffered-audio: Adjust PTS forward in time. Calculated is 695.652426792 and clock is 695.686624666
+16:32:34.304 recorder: audio: Inserting 0.021 seconds of silence at 29.820
+16:32:34.552 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=29 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=2 viewers=-1 replayTag= recordingAge=1.048
+16:32:34.629 buffered-audio: Adjust PTS forward in time. Calculated is 696.164426792 and clock is 696.194924625
+16:32:34.649 recorder: audio: Inserting 0.021 seconds of silence at 30.161
+16:32:35.138 recorder: audio: Inserting 0.021 seconds of silence at 30.652
+16:32:35.231 buffered-audio: Adjust PTS forward in time. Calculated is 696.761760125 and clock is 696.797554291
+16:32:35.375 buffered-audio: Adjust PTS forward in time. Calculated is 696.804426792 and clock is 696.941020333
+16:32:35.376 video-unit: Adjust PTS forward in time. Calculated is 696.824462458 and clock is 696.942650125
+16:32:35.381 recorder: audio: Inserting 0.021 seconds of silence at 30.759
+16:32:35.384 recorder: audio: Inserting 0.021 seconds of silence at 30.801
+16:32:35.394 recorder: audio: Inserting 0.043 seconds of silence at 30.801
+16:32:35.395 video-unit: Adjust PTS forward in time. Calculated is 696.891129125 and clock is 696.961069291
+16:32:35.401 recorder: audio: Inserting 0.021 seconds of silence at 30.865
+16:32:35.403 recorder: audio: Inserting 0.043 seconds of silence at 30.865
+16:32:35.423 video-unit: Adjust PTS forward in time. Calculated is 696.957795792 and clock is 696.98884025
+16:32:35.427 recorder: audio: Inserting 0.021 seconds of silence at 30.929
+16:32:35.561 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=30 replay=waiting(3) reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.045
+16:32:35.578 buffered-audio: Adjust PTS forward in time. Calculated is 697.103093458 and clock is 697.143952791
+16:32:35.605 recorder: audio: Inserting 0.021 seconds of silence at 31.100
+16:32:35.634 buffered-audio: Adjust PTS forward in time. Calculated is 697.167093458 and clock is 697.199766541
+16:32:35.650 recorder: audio: Inserting 0.021 seconds of silence at 31.164
+16:32:35.704 recorder: audio: Inserting 0.043 seconds of silence at 31.164
+16:32:35.898 buffered-audio: Adjust PTS forward in time. Calculated is 697.401760125 and clock is 697.4639155
+16:32:35.908 recorder: audio: Inserting 0.021 seconds of silence at 31.399
+16:32:35.932 buffered-audio: Adjust PTS forward in time. Calculated is 697.465760125 and clock is 697.498377208
+16:32:35.941 recorder: audio: Inserting 0.043 seconds of silence at 31.399
+16:32:35.953 recorder: audio: Inserting 0.021 seconds of silence at 31.463
+16:32:36.015 buffered-audio: Adjust PTS forward in time. Calculated is 697.551093458 and clock is 697.581437458
+16:32:36.045 recorder: audio: Inserting 0.021 seconds of silence at 31.548
+16:32:36.537 buffered-audio: Adjust PTS forward in time. Calculated is 698.063093458 and clock is 698.103427541
+16:32:36.545 recorder: audio: Inserting 0.021 seconds of silence at 32.017
+16:32:36.545 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=31 replay=waiting(3) reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.043
+16:32:36.590 buffered-audio: Adjust PTS forward in time. Calculated is 698.105760125 and clock is 698.156172
+16:32:36.591 video-unit: Adjust PTS forward in time. Calculated is 698.124462458 and clock is 698.157303375
+16:32:36.593 recorder: audio: Inserting 0.021 seconds of silence at 32.060
+16:32:36.594 recorder: audio: Inserting 0.021 seconds of silence at 32.103
+16:32:36.640 buffered-audio: Adjust PTS forward in time. Calculated is 698.169760125 and clock is 698.206199208
+16:32:36.646 recorder: audio: Inserting 0.043 seconds of silence at 32.103
+16:32:36.660 recorder: audio: Inserting 0.021 seconds of silence at 32.167
+16:32:36.809 recorder: audio: Inserting 0.021 seconds of silence at 32.316
+16:32:36.843 impact-replay: Recording ready 1.427 seconds after the cue. Playing 0.514 to 6.514 of 7 segments.
+16:32:36.976 recorder: audio: Inserting 0.021 seconds of silence at 32.487
+16:32:37.336 recorder: audio: Inserting 0.021 seconds of silence at 32.849
+16:32:37.546 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=32 replay=waiting(3) reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.043
+16:32:37.875 recorder: audio: Inserting 0.021 seconds of silence at 33.383
+16:32:37.977 recorder: audio: Inserting 0.021 seconds of silence at 33.489
+16:32:38.316 buffered-audio: Adjust PTS forward in time. Calculated is 699.833760125 and clock is 699.88257275
+16:32:38.322 recorder: audio: Inserting 0.021 seconds of silence at 33.831
+16:32:38.340 recorder: audio: Inserting 0.043 seconds of silence at 33.831
+16:32:38.414 recorder: audio: Inserting 0.021 seconds of silence at 33.916
+16:32:38.498 buffered-audio: Adjust PTS forward in time. Calculated is 700.025760125 and clock is 700.064644625
+16:32:38.538 buffered-audio: Adjust PTS forward in time. Calculated is 700.068426792 and clock is 700.103965625
+16:32:38.547 recorder: audio: Inserting 0.021 seconds of silence at 34.023
+16:32:38.550 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=33 replay=waiting(3) reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.046
+16:32:38.572 recorder: audio: Inserting 0.021 seconds of silence at 34.065
+16:32:38.602 buffered-audio: Adjust PTS forward in time. Calculated is 700.132426792 and clock is 700.168110916
+16:32:38.629 recorder: audio: Inserting 0.021 seconds of silence at 34.129
+16:32:38.724 buffered-audio: Adjust PTS forward in time. Calculated is 700.260426792 and clock is 700.290561291
+16:32:38.738 recorder: audio: Inserting 0.021 seconds of silence at 34.236
+16:32:39.122 recorder: audio: Inserting 0.021 seconds of silence at 34.620
+16:32:39.547 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=34 replay=waiting(3) reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.044
+16:32:39.631 buffered-audio: Adjust PTS forward in time. Calculated is 701.156426792 and clock is 701.197220875
+16:32:39.643 recorder: audio: Inserting 0.021 seconds of silence at 35.132
+16:32:39.774 buffered-audio: Adjust PTS forward in time. Calculated is 701.305760125 and clock is 701.340532208
+16:32:39.776 recorder: audio: Inserting 0.021 seconds of silence at 35.281
+16:32:40.536 recorder: audio: Inserting 0.021 seconds of silence at 36.049
+16:32:40.547 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=35 replay=waiting(3) reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.045
+16:32:41.549 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=36 replay=waiting(3) reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.046
+16:32:41.882 recorder: audio: Inserting 0.504 seconds of silence at 36.625
+16:32:41.883 recorder: audio: Inserting 0.021 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.043 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.064 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.085 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.107 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.128 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.149 seconds of silence at 37.150
+16:32:41.883 recorder: audio: Inserting 0.171 seconds of silence at 37.150
+16:32:41.884 recorder: audio: Inserting 0.192 seconds of silence at 37.150
+16:32:41.884 recorder: audio: Inserting 0.213 seconds of silence at 37.150
+16:32:41.884 buffered-audio: Adjust PTS forward in time. Calculated is 702.671093458 and clock is 703.450345583
+16:32:41.884 recorder: audio: Inserting 0.235 seconds of silence at 37.150
+16:32:41.885 video-unit: Adjust PTS forward in time. Calculated is 702.691129125 and clock is 703.451489083
+16:32:41.885 recorder: audio: Inserting 0.264 seconds of silence at 37.150
+16:32:41.917 video-unit: Adjust PTS forward in time. Calculated is 702.857795792 and clock is 703.482968666
+16:32:41.939 video-unit: Adjust PTS forward in time. Calculated is 702.991129125 and clock is 703.504872083
+16:32:41.961 video-unit: Adjust PTS forward in time. Calculated is 703.124462458 and clock is 703.526916791
+16:32:41.987 video-unit: Adjust PTS forward in time. Calculated is 703.224462458 and clock is 703.552892333
+16:32:42.019 video-unit: Adjust PTS forward in time. Calculated is 703.324462458 and clock is 703.585470083
+16:32:42.169 buffered-audio: Adjust PTS forward in time. Calculated is 703.567093458 and clock is 703.735068125
+16:32:42.173 video-unit: Adjust PTS forward in time. Calculated is 703.424462458 and clock is 703.739534
+16:32:42.180 recorder: audio: Inserting 0.128 seconds of silence at 37.564
+16:32:42.200 recorder: audio: Inserting 0.149 seconds of silence at 37.564
+16:32:42.201 video-unit: Adjust PTS forward in time. Calculated is 703.524462458 and clock is 703.766798125
+16:32:42.229 buffered-audio: Adjust PTS forward in time. Calculated is 703.759093458 and clock is 703.795607208
+16:32:42.231 video-unit: Adjust PTS forward in time. Calculated is 703.591129125 and clock is 703.796851833
+16:32:42.233 recorder: audio: Inserting 0.021 seconds of silence at 37.735
+16:32:42.254 video-unit: Adjust PTS forward in time. Calculated is 703.657795792 and clock is 703.820305708
+16:32:42.286 video-unit: Adjust PTS forward in time. Calculated is 703.724462458 and clock is 703.85241025
+16:32:42.313 recorder: audio: Inserting 0.021 seconds of silence at 37.820
+16:32:42.323 video-unit: Adjust PTS forward in time. Calculated is 703.791129125 and clock is 703.889525291
+16:32:42.352 buffered-audio: Adjust PTS forward in time. Calculated is 703.887093458 and clock is 703.917905166
+16:32:42.354 video-unit: Adjust PTS forward in time. Calculated is 703.857795792 and clock is 703.920418333
+16:32:42.368 recorder: audio: Inserting 0.021 seconds of silence at 37.863
+16:32:42.557 video-unit: Adjust PTS forward in time. Calculated is 704.091129125 and clock is 704.122686666
+16:32:42.571 impact-test: live=true connected=true net=weak second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=37 replay=playing(3, 6) reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag=3 1  recordingAge=0.978
+16:32:42.624 buffered-audio: Adjust PTS forward in time. Calculated is 704.121760125 and clock is 704.190501583
+16:32:42.627 video-unit: Adjust PTS forward in time. Calculated is 704.157795792 and clock is 704.192915833
+16:32:42.631 recorder: audio: Inserting 0.064 seconds of silence at 38.097
+16:32:42.684 buffered-audio: Adjust PTS forward in time. Calculated is 704.207093458 and clock is 704.250283375
+16:32:42.690 recorder: audio: Inserting 0.043 seconds of silence at 38.183
+16:32:42.734 video-unit: Adjust PTS forward in time. Calculated is 704.257795792 and clock is 704.300317708
+16:32:42.783 buffered-audio: Adjust PTS forward in time. Calculated is 704.292426792 and clock is 704.349236125
+16:32:42.790 recorder: audio: Inserting 0.021 seconds of silence at 38.289
+16:32:42.878 buffered-audio: Adjust PTS forward in time. Calculated is 704.377760125 and clock is 704.443939083
+16:32:42.879 video-unit: Adjust PTS forward in time. Calculated is 704.391129125 and clock is 704.445315458
+16:32:42.897 recorder: audio: Inserting 0.043 seconds of silence at 38.375
+16:32:42.931 buffered-audio: Adjust PTS forward in time. Calculated is 704.463093458 and clock is 704.497517583
+16:32:42.932 video-unit: Adjust PTS forward in time. Calculated is 704.457795792 and clock is 704.497921708
+16:32:42.938 recorder: audio: Inserting 0.021 seconds of silence at 38.439
+16:32:43.017 buffered-audio: Adjust PTS forward in time. Calculated is 704.527093458 and clock is 704.583081125
+16:32:43.027 recorder: audio: Inserting 0.043 seconds of silence at 38.503
+16:32:43.074 buffered-audio: Adjust PTS forward in time. Calculated is 704.591093458 and clock is 704.640387375
+16:32:43.076 video-unit: Adjust PTS forward in time. Calculated is 704.591129125 and clock is 704.641893333
+16:32:43.089 recorder: audio: Inserting 0.043 seconds of silence at 38.567
+16:32:43.177 buffered-audio: Adjust PTS forward in time. Calculated is 704.676426792 and clock is 704.742856125
+16:32:43.177 video-unit: Adjust PTS forward in time. Calculated is 704.691129125 and clock is 704.743309583
+16:32:43.184 recorder: audio: Inserting 0.064 seconds of silence at 38.652
+16:32:43.258 buffered-audio: Adjust PTS forward in time. Calculated is 704.783093458 and clock is 704.824077583
+16:32:43.259 video-unit: Adjust PTS forward in time. Calculated is 704.791129125 and clock is 704.824984041
+16:32:43.265 recorder: audio: Inserting 0.021 seconds of silence at 38.759
+16:32:43.301 buffered-audio: Adjust PTS forward in time. Calculated is 704.825760125 and clock is 704.86695925
+16:32:43.312 recorder: audio: Inserting 0.021 seconds of silence at 38.801
+16:32:43.348 buffered-audio: Adjust PTS forward in time. Calculated is 704.868426792 and clock is 704.914055083
+16:32:43.356 recorder: audio: Inserting 0.043 seconds of silence at 38.844
+16:32:43.392 video-unit: Adjust PTS forward in time. Calculated is 704.924462458 and clock is 704.957693375
+16:32:43.438 buffered-audio: Adjust PTS forward in time. Calculated is 704.953760125 and clock is 705.004485
+16:32:43.447 recorder: audio: Inserting 0.043 seconds of silence at 38.929
+16:32:43.506 buffered-audio: Adjust PTS forward in time. Calculated is 705.039093458 and clock is 705.072434333
+16:32:43.522 recorder: audio: Inserting 0.021 seconds of silence at 39.015
+16:32:43.551 impact-test: live=true connected=true net=weak second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=38 replay=playing(3, 5) reel=idle reelOnStream=false reelSet=1 muted=true fps=15 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag=3 1  recordingAge=1.046
+16:32:43.552 buffered-audio: Adjust PTS forward in time. Calculated is 705.081760125 and clock is 705.11814875
+16:32:43.558 recorder: audio: Inserting 0.021 seconds of silence at 39.057
+16:32:43.604 buffered-audio: Adjust PTS forward in time. Calculated is 705.124426792 and clock is 705.17045375
+16:32:43.606 video-unit: Adjust PTS forward in time. Calculated is 705.124462458 and clock is 705.1723265
+16:32:43.615 recorder: audio: Inserting 0.021 seconds of silence at 39.121
+16:32:43.678 buffered-audio: Adjust PTS forward in time. Calculated is 705.188426792 and clock is 705.2441425
+16:32:43.679 video-unit: Adjust PTS forward in time. Calculated is 705.191129125 and clock is 705.245418208
+16:32:43.687 recorder: audio: Inserting 0.085 seconds of silence at 39.121
+16:32:43.740 buffered-audio: Adjust PTS forward in time. Calculated is 705.273760125 and clock is 705.306471083
+16:32:43.748 recorder: audio: Inserting 0.021 seconds of silence at 39.249
+16:32:43.791 buffered-audio: Adjust PTS forward in time. Calculated is 705.316426792 and clock is 705.356785583
+16:32:43.791 video-unit: Adjust PTS forward in time. Calculated is 705.324462458 and clock is 705.357523958
+16:32:43.797 recorder: audio: Inserting 0.021 seconds of silence at 39.292
+16:32:43.830 buffered-audio: Adjust PTS forward in time. Calculated is 705.359093458 and clock is 705.396674166
+16:32:43.849 recorder: audio: Inserting 0.021 seconds of silence at 39.335
+16:32:43.912 buffered-audio: Adjust PTS forward in time. Calculated is 705.401760125 and clock is 705.478435583
+16:32:43.913 video-unit: Adjust PTS forward in time. Calculated is 705.424462458 and clock is 705.479501541
+16:32:43.922 recorder: audio: Inserting 0.064 seconds of silence at 39.377
+16:32:43.958 buffered-audio: Adjust PTS forward in time. Calculated is 705.487093458 and clock is 705.5241895
+16:32:43.958 video-unit: Adjust PTS forward in time. Calculated is 705.491129125 and clock is 705.524533833
+16:32:43.959 recorder: audio: Inserting 0.021 seconds of silence at 39.463
+16:32:44.038 buffered-audio: Adjust PTS forward in time. Calculated is 705.572426792 and clock is 705.60466375
+16:32:44.042 recorder: audio: Inserting 0.021 seconds of silence at 39.548
+16:32:44.119 buffered-audio: Adjust PTS forward in time. Calculated is 705.636426792 and clock is 705.684782541
+16:32:44.122 recorder: audio: Inserting 0.043 seconds of silence at 39.612
+16:32:44.205 buffered-audio: Adjust PTS forward in time. Calculated is 705.721760125 and clock is 705.770752
+16:32:44.207 video-unit: Adjust PTS forward in time. Calculated is 705.724462458 and clock is 705.773569791
+16:32:44.216 recorder: audio: Inserting 0.043 seconds of silence at 39.697
+16:32:44.251 buffered-audio: Adjust PTS forward in time. Calculated is 705.785760125 and clock is 705.816897833
+16:32:44.260 recorder: audio: Inserting 0.021 seconds of silence at 39.761
+16:32:44.301 buffered-audio: Adjust PTS forward in time. Calculated is 705.828426792 and clock is 705.867083083
+16:32:44.302 video-unit: Adjust PTS forward in time. Calculated is 705.824462458 and clock is 705.868323041
+16:32:44.305 recorder: audio: Inserting 0.021 seconds of silence at 39.804
+16:32:44.353 buffered-audio: Adjust PTS forward in time. Calculated is 705.871093458 and clock is 705.919014875
+16:32:44.364 recorder: audio: Inserting 0.043 seconds of silence at 39.847
+16:32:44.390 video-unit: Adjust PTS forward in time. Calculated is 705.924462458 and clock is 705.956200083
+16:32:44.428 buffered-audio: Adjust PTS forward in time. Calculated is 705.956426792 and clock is 705.994105708
+16:32:44.512 buffered-audio: Adjust PTS forward in time. Calculated is 706.020426792 and clock is 706.07817375
+16:32:44.524 recorder: audio: Inserting 0.043 seconds of silence at 39.996
+16:32:44.550 impact-test: live=true connected=true net=weak second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=39 replay=playing(3, 4) reel=idle reelOnStream=false reelSet=1 muted=true fps=15 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag=3 1  recordingAge=1.044
+16:32:44.569 buffered-audio: Adjust PTS forward in time. Calculated is 706.084426792 and clock is 706.134691666
+16:32:44.569 video-unit: Adjust PTS forward in time. Calculated is 706.091129125 and clock is 706.135123666
+16:32:44.573 recorder: audio: Inserting 0.043 seconds of silence at 40.060
+16:32:44.674 buffered-audio: Adjust PTS forward in time. Calculated is 706.148426792 and clock is 706.2398025
+16:32:44.675 video-unit: Adjust PTS forward in time. Calculated is 706.157795792 and clock is 706.241116458
+16:32:44.677 recorder: audio: Inserting 0.085 seconds of silence at 40.124
+16:32:44.708 video-unit: Adjust PTS forward in time. Calculated is 706.224462458 and clock is 706.274284416
+16:32:44.757 buffered-audio: Adjust PTS forward in time. Calculated is 706.276426792 and clock is 706.323434125
+16:32:44.758 video-unit: Adjust PTS forward in time. Calculated is 706.291129125 and clock is 706.324314666
+16:32:44.766 recorder: audio: Inserting 0.043 seconds of silence at 40.252
+16:32:44.832 buffered-audio: Adjust PTS forward in time. Calculated is 706.361760125 and clock is 706.398338125
+16:32:44.845 recorder: audio: Inserting 0.021 seconds of silence at 40.337
+16:32:44.896 buffered-audio: Adjust PTS forward in time. Calculated is 706.404426792 and clock is 706.461910375
+16:32:44.897 video-unit: Adjust PTS forward in time. Calculated is 706.424462458 and clock is 706.463237958
+16:32:44.902 recorder: audio: Inserting 0.043 seconds of silence at 40.380
+16:32:44.938 buffered-audio: Adjust PTS forward in time. Calculated is 706.468426792 and clock is 706.504466208
+16:32:44.946 recorder: audio: Inserting 0.021 seconds of silence at 40.444
+16:32:45.008 buffered-audio: Adjust PTS forward in time. Calculated is 706.532426792 and clock is 706.574277541
+16:32:45.040 recorder: audio: Inserting 0.021 seconds of silence at 40.529
+16:32:45.062 buffered-audio: Adjust PTS forward in time. Calculated is 706.596426792 and clock is 706.628677083
+16:32:45.108 recorder: audio: Inserting 0.021 seconds of silence at 40.593
+16:32:45.128 buffered-audio: Adjust PTS forward in time. Calculated is 706.660426792 and clock is 706.694388541
+16:32:45.135 recorder: audio: Inserting 0.021 seconds of silence at 40.636
+16:32:45.204 buffered-audio: Adjust PTS forward in time. Calculated is 706.724426792 and clock is 706.769920583
+16:32:45.207 recorder: audio: Inserting 0.043 seconds of silence at 40.700
+16:32:45.334 buffered-audio: Adjust PTS forward in time. Calculated is 706.852426792 and clock is 706.900048083
+16:32:45.338 recorder: audio: Inserting 0.021 seconds of silence at 40.849
+16:32:45.373 recorder: audio: Inserting 0.043 seconds of silence at 40.849
+16:32:45.424 buffered-audio: Adjust PTS forward in time. Calculated is 706.959093458 and clock is 706.989738708
+16:32:45.473 buffered-audio: Adjust PTS forward in time. Calculated is 707.001760125 and clock is 707.039639333
+16:32:45.482 recorder: audio: Inserting 0.043 seconds of silence at 40.956
+16:32:45.545 impact-test: live=true connected=true net=weak second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=40 replay=playing(3, 3) reel=idle reelOnStream=false reelSet=1 muted=true fps=22 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag=3 1  recordingAge=1.043
+16:32:45.597 buffered-audio: Adjust PTS forward in time. Calculated is 707.108426792 and clock is 707.1627665
+16:32:45.599 recorder: audio: Inserting 0.043 seconds of silence at 41.084
+16:32:45.672 buffered-audio: Adjust PTS forward in time. Calculated is 707.193760125 and clock is 707.238341125
+16:32:45.679 recorder: audio: Inserting 0.021 seconds of silence at 41.191
+16:32:45.768 buffered-audio: Adjust PTS forward in time. Calculated is 707.300426792 and clock is 707.334513166
+16:32:45.776 recorder: audio: Inserting 0.021 seconds of silence at 41.276
+16:32:45.840 buffered-audio: Adjust PTS forward in time. Calculated is 707.364426792 and clock is 707.405964166
+16:32:45.850 recorder: audio: Inserting 0.021 seconds of silence at 41.340
+16:32:45.885 buffered-audio: Adjust PTS forward in time. Calculated is 707.407093458 and clock is 707.451099291
+16:32:45.894 recorder: audio: Inserting 0.043 seconds of silence at 41.383
+16:32:45.926 video-unit: Adjust PTS forward in time. Calculated is 707.457795792 and clock is 707.491815958
+16:32:45.970 buffered-audio: Adjust PTS forward in time. Calculated is 707.492426792 and clock is 707.536108541
+16:32:45.973 recorder: audio: Inserting 0.021 seconds of silence at 41.489
+16:32:46.005 recorder: audio: Inserting 0.043 seconds of silence at 41.489
+16:32:46.069 buffered-audio: Adjust PTS forward in time. Calculated is 707.599093458 and clock is 707.635200916
+16:32:46.110 buffered-audio: Adjust PTS forward in time. Calculated is 707.641760125 and clock is 707.676117791
+16:32:46.117 recorder: audio: Inserting 0.021 seconds of silence at 41.596
+16:32:46.144 recorder: audio: Inserting 0.021 seconds of silence at 41.639
+16:32:46.212 buffered-audio: Adjust PTS forward in time. Calculated is 707.727093458 and clock is 707.778444125
+16:32:46.214 recorder: audio: Inserting 0.043 seconds of silence at 41.703
+16:32:46.277 buffered-audio: Adjust PTS forward in time. Calculated is 707.812426792 and clock is 707.842850875
+16:32:46.280 recorder: audio: Inserting 0.021 seconds of silence at 41.788
+16:32:46.418 buffered-audio: Adjust PTS forward in time. Calculated is 707.940426792 and clock is 707.984633958
+16:32:46.429 recorder: audio: Inserting 0.043 seconds of silence at 41.916
+16:32:46.524 recorder: audio: Inserting 0.021 seconds of silence at 42.023
+16:32:46.547 impact-test: live=true connected=true net=weak second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=41 replay=playing(3, 2) reel=idle reelOnStream=false reelSet=1 muted=true fps=22 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag=3 1  recordingAge=1.044
+16:32:46.558 buffered-audio: Adjust PTS forward in time. Calculated is 708.089760125 and clock is 708.123982416
+16:32:46.566 recorder: audio: Inserting 0.021 seconds of silence at 42.065
+16:32:46.606 buffered-audio: Adjust PTS forward in time. Calculated is 708.132426792 and clock is 708.172180833
+16:32:46.642 buffered-audio: Adjust PTS forward in time. Calculated is 708.175093458 and clock is 708.208285916
+16:32:46.649 recorder: audio: Inserting 0.043 seconds of silence at 42.129
+16:32:46.690 buffered-audio: Adjust PTS forward in time. Calculated is 708.217760125 and clock is 708.256280041
+16:32:46.692 video-unit: Adjust PTS forward in time. Calculated is 708.224462458 and clock is 708.25779525
+16:32:46.726 recorder: audio: Inserting 0.021 seconds of silence at 42.215
+16:32:46.762 buffered-audio: Adjust PTS forward in time. Calculated is 708.281760125 and clock is 708.328125041
+16:32:46.765 recorder: audio: Inserting 0.043 seconds of silence at 42.257
+16:32:46.871 buffered-audio: Adjust PTS forward in time. Calculated is 708.367093458 and clock is 708.437622833
+16:32:46.873 video-unit: Adjust PTS forward in time. Calculated is 708.391129125 and clock is 708.438929125
+16:32:46.880 recorder: audio: Inserting 0.064 seconds of silence at 42.343
+16:32:46.977 buffered-audio: Adjust PTS forward in time. Calculated is 708.495093458 and clock is 708.542752
+16:32:46.979 recorder: audio: Inserting 0.043 seconds of silence at 42.471
+16:32:47.114 buffered-audio: Adjust PTS forward in time. Calculated is 708.644426792 and clock is 708.679851583
+16:32:47.154 buffered-audio: Adjust PTS forward in time. Calculated is 708.687093458 and clock is 708.720651541
+16:32:47.162 recorder: audio: Inserting 0.021 seconds of silence at 42.641
+16:32:47.189 recorder: audio: Inserting 0.021 seconds of silence at 42.684
+16:32:47.211 recorder: audio: Inserting 0.021 seconds of silence at 42.727
+16:32:47.357 recorder: audio: Inserting 0.021 seconds of silence at 42.855
+16:32:47.399 buffered-audio: Adjust PTS forward in time. Calculated is 708.921760125 and clock is 708.965391041
+16:32:47.407 recorder: audio: Inserting 0.043 seconds of silence at 42.897
+16:32:47.479 buffered-audio: Adjust PTS forward in time. Calculated is 709.007093458 and clock is 709.045291541
+16:32:47.486 recorder: audio: Inserting 0.021 seconds of silence at 42.983
+16:32:47.543 buffered-audio: Adjust PTS forward in time. Calculated is 709.071093458 and clock is 709.109448125
+16:32:47.546 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=42 replay=playing(3, 1) reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag=3 1  recordingAge=1.043
+16:32:47.584 recorder: audio: Inserting 0.021 seconds of silence at 43.068
+16:32:47.610 buffered-audio: Adjust PTS forward in time. Calculated is 709.135093458 and clock is 709.175700875
+16:32:47.617 recorder: audio: Inserting 0.021 seconds of silence at 43.111
+16:32:47.664 buffered-audio: Adjust PTS forward in time. Calculated is 709.199093458 and clock is 709.229773833
+16:32:47.665 recorder: audio: Inserting 0.021 seconds of silence at 43.175
+16:32:47.733 buffered-audio: Adjust PTS forward in time. Calculated is 709.263093458 and clock is 709.298844416
+16:32:47.771 recorder: audio: Inserting 0.021 seconds of silence at 43.260
+16:32:47.832 buffered-audio: Adjust PTS forward in time. Calculated is 709.348426792 and clock is 709.39803875
+16:32:47.857 recorder: audio: Inserting 0.043 seconds of silence at 43.324
+16:32:47.888 buffered-audio: Adjust PTS forward in time. Calculated is 709.412426792 and clock is 709.453940708
+16:32:47.889 video-unit: Adjust PTS forward in time. Calculated is 709.424462458 and clock is 709.45518575
+16:32:47.891 recorder: audio: Inserting 0.021 seconds of silence at 43.388
+16:32:47.943 buffered-audio: Adjust PTS forward in time. Calculated is 709.455093458 and clock is 709.509660041
+16:32:47.958 recorder: audio: Inserting 0.021 seconds of silence at 43.452
+16:32:47.995 buffered-audio: Adjust PTS forward in time. Calculated is 709.519093458 and clock is 709.561335791
+16:32:47.997 video-unit: Adjust PTS forward in time. Calculated is 709.524462458 and clock is 709.563034291
+16:32:48.000 recorder: audio: Inserting 0.043 seconds of silence at 43.452
+16:32:48.037 buffered-audio: Adjust PTS forward in time. Calculated is 709.561760125 and clock is 709.603548541
+16:32:48.047 recorder: audio: Inserting 0.021 seconds of silence at 43.516
+16:32:48.084 buffered-audio: Adjust PTS forward in time. Calculated is 709.604426792 and clock is 709.649710625
+16:32:48.092 recorder: audio: Inserting 0.021 seconds of silence at 43.559
+16:32:48.092 recorder: audio: Inserting 0.021 seconds of silence at 43.601
+16:32:48.114 recorder: audio: Inserting 0.043 seconds of silence at 43.601
+16:32:48.154 buffered-audio: Adjust PTS forward in time. Calculated is 709.689760125 and clock is 709.720463041
+16:32:48.155 video-unit: Adjust PTS forward in time. Calculated is 709.691129125 and clock is 709.721306333
+16:32:48.158 recorder: audio: Inserting 0.021 seconds of silence at 43.665
+16:32:48.206 buffered-audio: Adjust PTS forward in time. Calculated is 709.732426792 and clock is 709.7722205
+16:32:48.250 buffered-audio: Adjust PTS forward in time. Calculated is 709.775093458 and clock is 709.816436666
+16:32:48.260 recorder: audio: Inserting 0.021 seconds of silence at 43.729
+16:32:48.290 video-unit: Adjust PTS forward in time. Calculated is 709.824462458 and clock is 709.856539166
+16:32:48.291 recorder: audio: Inserting 0.021 seconds of silence at 43.772
+16:32:48.431 buffered-audio: Adjust PTS forward in time. Calculated is 709.967093458 and clock is 709.997146875
+16:32:48.446 recorder: audio: Inserting 0.021 seconds of silence at 43.964
+16:32:48.561 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=43 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.057
+16:32:48.632 buffered-audio: Adjust PTS forward in time. Calculated is 710.159093458 and clock is 710.198347375
+16:32:48.647 recorder: audio: Inserting 0.021 seconds of silence at 44.135
+16:32:49.540 recorder: audio: Inserting 0.021 seconds of silence at 45.052
+16:32:49.553 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=44 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.048
+16:32:49.628 buffered-audio: Adjust PTS forward in time. Calculated is 711.161760125 and clock is 711.193766958
+16:32:49.639 recorder: audio: Inserting 0.021 seconds of silence at 45.137
+16:32:49.842 recorder: audio: Inserting 0.021 seconds of silence at 45.351
+16:32:50.546 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=45 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.043
+16:32:50.711 recorder: audio: Inserting 0.021 seconds of silence at 46.204
+16:32:51.163 buffered-audio: Adjust PTS forward in time. Calculated is 712.697760125 and clock is 712.729621791
+16:32:51.170 recorder: audio: Inserting 0.021 seconds of silence at 46.673
+16:32:51.318 recorder: audio: Inserting 0.021 seconds of silence at 46.823
+16:32:51.550 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=46 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.047
+16:32:51.632 buffered-audio: Adjust PTS forward in time. Calculated is 713.167093458 and clock is 713.198615666
+16:32:51.646 recorder: audio: Inserting 0.021 seconds of silence at 47.164
+16:32:51.977 buffered-audio: Adjust PTS forward in time. Calculated is 713.487093458 and clock is 713.543007458
+16:32:51.992 recorder: audio: Inserting 0.043 seconds of silence at 47.463
+16:32:52.553 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=47 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.050
+16:32:52.814 recorder: audio: Inserting 0.021 seconds of silence at 48.316
+16:32:53.041 buffered-audio: Adjust PTS forward in time. Calculated is 714.575093458 and clock is 714.606678416
+16:32:53.074 recorder: audio: Inserting 0.021 seconds of silence at 48.551
+16:32:53.148 buffered-audio: Adjust PTS forward in time. Calculated is 714.639093458 and clock is 714.713817083
+16:32:53.148 video-unit: Adjust PTS forward in time. Calculated is 714.657795792 and clock is 714.714159333
+16:32:53.158 recorder: audio: Inserting 0.085 seconds of silence at 48.593
+16:32:53.297 buffered-audio: Adjust PTS forward in time. Calculated is 714.724426792 and clock is 714.863402291
+16:32:53.298 video-unit: Adjust PTS forward in time. Calculated is 714.724462458 and clock is 714.86414325
+16:32:53.311 recorder: audio: Inserting 0.128 seconds of silence at 48.700
+16:32:53.322 video-unit: Adjust PTS forward in time. Calculated is 714.791129125 and clock is 714.888568041
+16:32:53.353 video-unit: Adjust PTS forward in time. Calculated is 714.857795792 and clock is 714.918888083
+16:32:53.546 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=48 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.043
+16:32:53.715 buffered-audio: Adjust PTS forward in time. Calculated is 715.108426792 and clock is 715.281153541
+16:32:53.716 video-unit: Adjust PTS forward in time. Calculated is 715.124462458 and clock is 715.282593166
+16:32:53.729 recorder: audio: Inserting 0.171 seconds of silence at 49.084
+16:32:54.015 buffered-audio: Adjust PTS forward in time. Calculated is 715.300426792 and clock is 715.580886916
+16:32:54.017 video-unit: Adjust PTS forward in time. Calculated is 715.191129125 and clock is 715.582773541
+16:32:54.038 recorder: audio: Inserting 0.256 seconds of silence at 49.297
+16:32:54.089 buffered-audio: Adjust PTS forward in time. Calculated is 715.599093458 and clock is 715.655511666
+16:32:54.090 video-unit: Adjust PTS forward in time. Calculated is 715.291129125 and clock is 715.656574458
+16:32:54.106 recorder: audio: Inserting 0.021 seconds of silence at 49.596
+16:32:54.136 buffered-audio: Adjust PTS forward in time. Calculated is 715.663093458 and clock is 715.702071416
+16:32:54.137 video-unit: Adjust PTS forward in time. Calculated is 715.391129125 and clock is 715.70300375
+16:32:54.141 recorder: audio: Inserting 0.043 seconds of silence at 49.596
+16:32:54.173 buffered-audio: Adjust PTS forward in time. Calculated is 715.705760125 and clock is 715.739065833
+16:32:54.174 video-unit: Adjust PTS forward in time. Calculated is 715.491129125 and clock is 715.739674333
+16:32:54.179 recorder: audio: Inserting 0.021 seconds of silence at 49.660
+16:32:54.219 buffered-audio: Adjust PTS forward in time. Calculated is 715.748426792 and clock is 715.784719458
+16:32:54.219 video-unit: Adjust PTS forward in time. Calculated is 715.557795792 and clock is 715.78556825
+16:32:54.225 recorder: audio: Inserting 0.043 seconds of silence at 49.703
+16:32:54.256 buffered-audio: Adjust PTS forward in time. Calculated is 715.791093458 and clock is 715.821756875
+16:32:54.258 video-unit: Adjust PTS forward in time. Calculated is 715.624462458 and clock is 715.823838041
+16:32:54.260 recorder: audio: Inserting 0.021 seconds of silence at 49.767
+16:32:54.290 video-unit: Adjust PTS forward in time. Calculated is 715.691129125 and clock is 715.856006458
+16:32:54.352 buffered-audio: Adjust PTS forward in time. Calculated is 715.855093458 and clock is 715.917970416
+16:32:54.366 recorder: audio: Inserting 0.021 seconds of silence at 49.852
+16:32:54.366 video-unit: Adjust PTS forward in time. Calculated is 715.757795792 and clock is 715.932145083
+16:32:54.386 buffered-audio: Adjust PTS forward in time. Calculated is 715.919093458 and clock is 715.952006625
+16:32:54.389 video-unit: Adjust PTS forward in time. Calculated is 715.824462458 and clock is 715.954980833
+16:32:54.389 recorder: audio: Inserting 0.021 seconds of silence at 49.895
+16:32:54.427 buffered-audio: Adjust PTS forward in time. Calculated is 715.961760125 and clock is 715.99289375
+16:32:54.429 video-unit: Adjust PTS forward in time. Calculated is 715.891129125 and clock is 715.994924458
+16:32:54.470 buffered-audio: Adjust PTS forward in time. Calculated is 716.004426792 and clock is 716.036177416
+16:32:54.471 video-unit: Adjust PTS forward in time. Calculated is 715.957795792 and clock is 716.036793958
+16:32:54.475 recorder: audio: Inserting 0.043 seconds of silence at 49.959
+16:32:54.543 buffered-audio: Adjust PTS forward in time. Calculated is 716.047093458 and clock is 716.109439291
+16:32:54.544 video-unit: Adjust PTS forward in time. Calculated is 716.024462458 and clock is 716.110027375
+16:32:54.564 recorder: audio: Inserting 0.043 seconds of silence at 50.023
+16:32:54.565 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=49 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.061
+16:32:54.576 buffered-audio: Adjust PTS forward in time. Calculated is 716.111093458 and clock is 716.14231875
+16:32:54.578 video-unit: Adjust PTS forward in time. Calculated is 716.091129125 and clock is 716.143713416
+16:32:54.612 recorder: audio: Inserting 0.021 seconds of silence at 50.108
+16:32:54.704 buffered-audio: Adjust PTS forward in time. Calculated is 716.217760125 and clock is 716.269802875
+16:32:54.719 recorder: audio: Inserting 0.043 seconds of silence at 50.193
+16:32:54.773 buffered-audio: Adjust PTS forward in time. Calculated is 716.281760125 and clock is 716.339260916
+16:32:54.774 video-unit: Adjust PTS forward in time. Calculated is 716.291129125 and clock is 716.340477291
+16:32:54.775 recorder: audio: Inserting 0.043 seconds of silence at 50.257
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+16:32:54.837 buffered-audio: Adjust PTS forward in time. Calculated is 716.367093458 and clock is 716.4028885
+16:32:54.868 recorder: audio: Inserting 0.021 seconds of silence at 50.364
+16:32:54.934 buffered-audio: Adjust PTS forward in time. Calculated is 716.452426792 and clock is 716.500143333
+16:32:54.959 video-unit: Adjust PTS forward in time. Calculated is 716.491129125 and clock is 716.525047375
+16:32:54.959 recorder: audio: Inserting 0.021 seconds of silence at 50.449
+16:32:55.085 buffered-audio: Adjust PTS forward in time. Calculated is 716.601760125 and clock is 716.650678833
+16:32:55.085 recorder: audio: Inserting 0.043 seconds of silence at 50.577
+16:32:55.197 buffered-audio: Adjust PTS forward in time. Calculated is 716.729760125 and clock is 716.762759625
+16:32:55.197 recorder: audio: Inserting 0.021 seconds of silence at 50.705
+16:32:55.608 video-unit: Adjust PTS forward in time. Calculated is 716.991129125 and clock is 717.174546208
+16:32:55.624 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=50 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=20 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.078
+16:32:55.650 buffered-audio: Adjust PTS forward in time. Calculated is 716.985760125 and clock is 717.215862666
+16:32:55.651 video-unit: Adjust PTS forward in time. Calculated is 717.057795792 and clock is 717.217154083
+16:32:55.652 recorder: audio: Inserting 0.192 seconds of silence at 50.983
+16:32:55.678 video-unit: Adjust PTS forward in time. Calculated is 717.124462458 and clock is 717.244530708
+16:32:55.688 buffered-audio: Adjust PTS forward in time. Calculated is 717.220426792 and clock is 717.25368675
+16:32:55.689 recorder: audio: Inserting 0.235 seconds of silence at 50.983
+16:32:55.886 video-unit: Adjust PTS forward in time. Calculated is 717.191129125 and clock is 717.452405041
+16:32:55.898 buffered-audio: Adjust PTS forward in time. Calculated is 717.263093458 and clock is 717.463946208
+16:32:55.899 recorder: audio: Inserting 0.171 seconds of silence at 51.260
+16:32:56.037 video-unit: Adjust PTS forward in time. Calculated is 717.291129125 and clock is 717.603218458
+16:32:56.051 buffered-audio: Adjust PTS forward in time. Calculated is 717.476426792 and clock is 717.617537583
+16:32:56.052 recorder: audio: Inserting 0.192 seconds of silence at 51.260
+16:32:56.052 recorder: audio: Inserting 0.107 seconds of silence at 51.473
+16:32:56.169 buffered-audio: Adjust PTS forward in time. Calculated is 717.625760125 and clock is 717.735549375
+16:32:56.170 recorder: audio: Inserting 0.128 seconds of silence at 51.473
+16:32:56.170 recorder: audio: Inserting 0.085 seconds of silence at 51.623
+16:32:56.171 video-unit: Adjust PTS forward in time. Calculated is 717.391129125 and clock is 717.737127625
+16:32:56.372 video-unit: Adjust PTS forward in time. Calculated is 717.491129125 and clock is 717.93780375
+16:32:56.384 buffered-audio: Adjust PTS forward in time. Calculated is 717.753760125 and clock is 717.949690666
+16:32:56.387 recorder: audio: Inserting 0.107 seconds of silence at 51.623
+16:32:56.390 recorder: audio: Inserting 0.171 seconds of silence at 51.751
+16:32:56.575 buffered-audio: Adjust PTS forward in time. Calculated is 717.967093458 and clock is 718.141114541
+16:32:56.578 video-unit: Adjust PTS forward in time. Calculated is 717.591129125 and clock is 718.144048458
+16:32:56.582 recorder: audio: Inserting 0.192 seconds of silence at 51.751
+16:32:56.583 recorder: audio: Inserting 0.149 seconds of silence at 51.964
+16:32:56.717 buffered-audio: Adjust PTS forward in time. Calculated is 718.159093458 and clock is 718.283409166
+16:32:56.733 recorder: audio: Inserting 0.171 seconds of silence at 51.964
+16:32:56.734 recorder: audio: Inserting 0.085 seconds of silence at 52.156
+16:32:56.743 video-unit: Adjust PTS forward in time. Calculated is 717.724462458 and clock is 718.30880975
+16:32:56.798 video-unit: Adjust PTS forward in time. Calculated is 717.857795792 and clock is 718.3641995
+16:32:56.807 buffered-audio: Adjust PTS forward in time. Calculated is 718.287093458 and clock is 718.373159708
+16:32:56.811 recorder: audio: Inserting 0.192 seconds of silence at 52.156
+16:32:56.972 buffered-audio: Adjust PTS forward in time. Calculated is 718.393760125 and clock is 718.538629333
+16:32:56.975 video-unit: Adjust PTS forward in time. Calculated is 717.991129125 and clock is 718.541174708
+16:32:56.976 recorder: audio: Inserting 0.107 seconds of silence at 52.391
+16:32:57.189 buffered-audio: Adjust PTS forward in time. Calculated is 718.543093458 and clock is 718.754832166
+16:32:57.190 video-unit: Adjust PTS forward in time. Calculated is 718.124462458 and clock is 718.756401166
+16:32:57.191 recorder: audio: Inserting 0.171 seconds of silence at 52.540
+16:32:57.375 video-unit: Adjust PTS forward in time. Calculated is 718.257795792 and clock is 718.941296875
+16:32:57.395 buffered-audio: Adjust PTS forward in time. Calculated is 718.756426792 and clock is 718.960801916
+16:32:57.399 recorder: audio: Inserting 0.192 seconds of silence at 52.540
+16:32:57.399 recorder: audio: Inserting 0.171 seconds of silence at 52.753
+16:32:57.570 buffered-audio: Adjust PTS forward in time. Calculated is 718.969760125 and clock is 719.136121125
+16:32:57.573 recorder: audio: Inserting 0.192 seconds of silence at 52.753
+16:32:57.574 recorder: audio: Inserting 0.128 seconds of silence at 52.967
+16:32:57.577 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=51 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=20 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=2.074
+16:32:57.579 video-unit: Adjust PTS forward in time. Calculated is 718.391129125 and clock is 719.14557225
+16:32:57.704 buffered-audio: Adjust PTS forward in time. Calculated is 719.140426792 and clock is 719.269846166
+16:32:57.706 recorder: audio: Inserting 0.149 seconds of silence at 52.967
+16:32:57.707 recorder: audio: Inserting 0.107 seconds of silence at 53.137
+16:32:57.708 video-unit: Adjust PTS forward in time. Calculated is 718.557795792 and clock is 719.274208666
+16:32:57.790 video-unit: Adjust PTS forward in time. Calculated is 718.691129125 and clock is 719.356351625
+16:32:57.802 buffered-audio: Adjust PTS forward in time. Calculated is 719.289760125 and clock is 719.368441083
+16:32:57.803 recorder: audio: Inserting 0.128 seconds of silence at 53.137
+16:32:57.803 recorder: audio: Inserting 0.043 seconds of silence at 53.287
+16:32:57.996 buffered-audio: Adjust PTS forward in time. Calculated is 719.375093458 and clock is 719.5626455
+16:32:57.998 recorder: audio: Inserting 0.064 seconds of silence at 53.287
+16:32:57.999 video-unit: Adjust PTS forward in time. Calculated is 718.824462458 and clock is 719.565082041
+16:32:58.002 recorder: audio: Inserting 0.149 seconds of silence at 53.372
+16:32:58.108 buffered-audio: Adjust PTS forward in time. Calculated is 719.567093458 and clock is 719.6741355
+16:32:58.109 video-unit: Adjust PTS forward in time. Calculated is 718.957795792 and clock is 719.675599625
+16:32:58.110 recorder: audio: Inserting 0.085 seconds of silence at 53.564
+16:32:58.205 buffered-audio: Adjust PTS forward in time. Calculated is 719.695093458 and clock is 719.770803166
+16:32:58.205 video-unit: Adjust PTS forward in time. Calculated is 719.091129125 and clock is 719.771246708
+16:32:58.207 recorder: audio: Inserting 0.043 seconds of silence at 53.692
+16:32:58.243 video-unit: Adjust PTS forward in time. Calculated is 719.224462458 and clock is 719.80886175
+16:32:58.244 recorder: audio: Inserting 0.064 seconds of silence at 53.692
+16:32:58.439 video-unit: Adjust PTS forward in time. Calculated is 719.357795792 and clock is 720.00505725
+16:32:58.452 buffered-audio: Adjust PTS forward in time. Calculated is 719.801760125 and clock is 720.018123291
+16:32:58.456 recorder: audio: Inserting 0.192 seconds of silence at 53.799
+16:32:58.642 buffered-audio: Adjust PTS forward in time. Calculated is 720.036426792 and clock is 720.208588375
+16:32:58.645 video-unit: Adjust PTS forward in time. Calculated is 719.491129125 and clock is 720.210999
+16:32:58.649 recorder: audio: Inserting 0.149 seconds of silence at 54.033
+16:32:58.652 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=52 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=10 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=2.076
+16:32:58.837 buffered-audio: Adjust PTS forward in time. Calculated is 720.228426792 and clock is 720.402793875
+16:32:58.839 recorder: audio: Inserting 0.171 seconds of silence at 54.033
+16:32:58.839 recorder: audio: Inserting 0.149 seconds of silence at 54.225
+16:32:58.841 video-unit: Adjust PTS forward in time. Calculated is 719.624462458 and clock is 720.406847958
+16:32:59.038 video-unit: Adjust PTS forward in time. Calculated is 719.791129125 and clock is 720.603818916
+16:32:59.049 buffered-audio: Adjust PTS forward in time. Calculated is 720.420426792 and clock is 720.614891208
+16:32:59.050 recorder: audio: Inserting 0.171 seconds of silence at 54.225
+16:32:59.050 recorder: audio: Inserting 0.171 seconds of silence at 54.417
+16:32:59.171 buffered-audio: Adjust PTS forward in time. Calculated is 720.633760125 and clock is 720.736908125
+16:32:59.171 video-unit: Adjust PTS forward in time. Calculated is 719.957795792 and clock is 720.737372
+16:32:59.172 recorder: audio: Inserting 0.192 seconds of silence at 54.417
+16:32:59.172 recorder: audio: Inserting 0.064 seconds of silence at 54.631
+16:32:59.370 buffered-audio: Adjust PTS forward in time. Calculated is 720.740426792 and clock is 720.935804
+16:32:59.372 recorder: audio: Inserting 0.085 seconds of silence at 54.631
+16:32:59.373 recorder: audio: Inserting 0.171 seconds of silence at 54.737
+16:32:59.378 video-unit: Adjust PTS forward in time. Calculated is 720.124462458 and clock is 720.944182041
+16:32:59.571 video-unit: Adjust PTS forward in time. Calculated is 720.291129125 and clock is 721.13708175
+16:32:59.581 buffered-audio: Adjust PTS forward in time. Calculated is 720.953760125 and clock is 721.147664
+16:32:59.582 recorder: audio: Inserting 0.192 seconds of silence at 54.737
+16:32:59.583 recorder: audio: Inserting 0.171 seconds of silence at 54.951
+16:32:59.773 buffered-audio: Adjust PTS forward in time. Calculated is 721.167093458 and clock is 721.339420458
+16:32:59.775 recorder: audio: Inserting 0.192 seconds of silence at 54.951
+16:32:59.775 video-unit: Adjust PTS forward in time. Calculated is 720.457795792 and clock is 721.341608375
+16:32:59.776 recorder: audio: Inserting 0.149 seconds of silence at 55.164
+16:32:59.903 buffered-audio: Adjust PTS forward in time. Calculated is 721.359093458 and clock is 721.469547875
+16:32:59.957 recorder: audio: Inserting 0.171 seconds of silence at 55.164
+16:32:59.962 recorder: audio: Inserting 0.085 seconds of silence at 55.356
+16:32:59.963 video-unit: Adjust PTS forward in time. Calculated is 720.624462458 and clock is 721.529581916
+16:33:00.079 video-unit: Adjust PTS forward in time. Calculated is 720.791129125 and clock is 721.64546225
+16:33:00.132 buffered-audio: Adjust PTS forward in time. Calculated is 721.487093458 and clock is 721.698265041
+16:33:00.144 recorder: audio: Inserting 0.107 seconds of silence at 55.356
+16:33:00.145 recorder: audio: Inserting 0.171 seconds of silence at 55.484
+16:33:00.214 buffered-audio: Adjust PTS forward in time. Calculated is 721.700426792 and clock is 721.780314333
+16:33:00.217 video-unit: Adjust PTS forward in time. Calculated is 720.957795792 and clock is 721.783083583
+16:33:00.232 recorder: audio: Inserting 0.256 seconds of silence at 55.484
+16:33:00.257 buffered-audio: Adjust PTS forward in time. Calculated is 721.785760125 and clock is 721.82267525
+16:33:00.262 video-unit: Adjust PTS forward in time. Calculated is 721.124462458 and clock is 721.827771708
+16:33:00.294 buffered-audio: Adjust PTS forward in time. Calculated is 721.828426792 and clock is 721.860461083
+16:33:00.295 video-unit: Adjust PTS forward in time. Calculated is 721.257795792 and clock is 721.861112208
+16:33:00.414 recorder: audio: Inserting 0.021 seconds of silence at 55.783
+16:33:00.453 buffered-audio: Adjust PTS forward in time. Calculated is 721.871093458 and clock is 722.018736541
+16:33:00.453 video-unit: Adjust PTS forward in time. Calculated is 721.391129125 and clock is 722.01927875
+16:33:00.478 recorder: audio: Inserting 0.149 seconds of silence at 55.825
+16:33:00.626 buffered-audio: Adjust PTS forward in time. Calculated is 722.020426792 and clock is 722.192095958
+16:33:00.628 recorder: audio: Inserting 0.171 seconds of silence at 55.996
+16:33:00.629 video-unit: Adjust PTS forward in time. Calculated is 721.524462458 and clock is 722.195274041
+16:33:00.760 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=53 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=7 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=3.223
+16:33:00.771 buffered-audio: Adjust PTS forward in time. Calculated is 722.212426792 and clock is 722.337277708
+16:33:00.773 video-unit: Adjust PTS forward in time. Calculated is 721.657795792 and clock is 722.339204333
+16:33:00.788 recorder: audio: Inserting 0.085 seconds of silence at 56.209
+16:33:00.828 buffered-audio: Adjust PTS forward in time. Calculated is 722.340426792 and clock is 722.393861708
+16:33:00.830 video-unit: Adjust PTS forward in time. Calculated is 721.791129125 and clock is 722.3959725
+16:33:00.839 recorder: audio: Inserting 0.107 seconds of silence at 56.209
+16:33:00.862 recorder: audio: Inserting 0.021 seconds of silence at 56.337
+16:33:00.869 buffered-audio: Adjust PTS forward in time. Calculated is 722.404426792 and clock is 722.4355335
+16:33:00.871 video-unit: Adjust PTS forward in time. Calculated is 721.924462458 and clock is 722.437129875
+16:33:00.889 recorder: audio: Inserting 0.021 seconds of silence at 56.380
+16:33:01.109 buffered-audio: Adjust PTS forward in time. Calculated is 722.447093458 and clock is 722.675570791
+16:33:01.110 video-unit: Adjust PTS forward in time. Calculated is 722.057795792 and clock is 722.67617175
+16:33:01.114 recorder: audio: Inserting 0.213 seconds of silence at 56.423
+16:33:01.150 buffered-audio: Adjust PTS forward in time. Calculated is 722.681760125 and clock is 722.716584916
+16:33:01.152 video-unit: Adjust PTS forward in time. Calculated is 722.191129125 and clock is 722.71769975
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+Cannot get endpoint for mach service com.apple.sessionservices
+16:33:01.200 buffered-audio: Adjust PTS forward in time. Calculated is 722.724426792 and clock is 722.766534166
+16:33:01.201 video-unit: Adjust PTS forward in time. Calculated is 722.324462458 and clock is 722.7670035
+16:33:01.239 buffered-audio: Adjust PTS forward in time. Calculated is 722.767093458 and clock is 722.80503675
+16:33:01.242 video-unit: Adjust PTS forward in time. Calculated is 722.424462458 and clock is 722.808434458
+16:33:01.247 recorder: audio: Inserting 0.021 seconds of silence at 56.657
+16:33:01.249 recorder: audio: Inserting 0.021 seconds of silence at 56.700
+16:33:01.271 video-unit: Adjust PTS forward in time. Calculated is 722.524462458 and clock is 722.836863916
+16:33:01.295 recorder: audio: Inserting 0.021 seconds of silence at 56.764
+16:33:01.314 buffered-audio: Adjust PTS forward in time. Calculated is 722.831093458 and clock is 722.880149666
+16:33:01.315 video-unit: Adjust PTS forward in time. Calculated is 722.624462458 and clock is 722.8809025
+16:33:01.325 recorder: audio: Inserting 0.085 seconds of silence at 56.764
+16:33:01.349 video-unit: Adjust PTS forward in time. Calculated is 722.724462458 and clock is 722.915236208
+16:33:01.392 buffered-audio: Adjust PTS forward in time. Calculated is 722.916426792 and clock is 722.95811325
+16:33:01.395 video-unit: Adjust PTS forward in time. Calculated is 722.791129125 and clock is 722.9607265
+16:33:01.468 buffered-audio: Adjust PTS forward in time. Calculated is 722.959093458 and clock is 723.034384583
+16:33:01.471 video-unit: Adjust PTS forward in time. Calculated is 722.857795792 and clock is 723.03675125
+16:33:01.482 recorder: audio: Inserting 0.021 seconds of silence at 56.913
+16:33:01.484 recorder: audio: Inserting 0.043 seconds of silence at 56.956
+16:33:01.525 buffered-audio: Adjust PTS forward in time. Calculated is 723.044426792 and clock is 723.091628666
+16:33:01.527 video-unit: Adjust PTS forward in time. Calculated is 722.924462458 and clock is 723.092965208
+16:33:01.534 recorder: audio: Inserting 0.021 seconds of silence at 57.041
+16:33:01.548 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=55 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=7 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.979
+16:33:01.624 buffered-audio: Adjust PTS forward in time. Calculated is 723.108426792 and clock is 723.190428041
+16:33:01.628 video-unit: Adjust PTS forward in time. Calculated is 722.991129125 and clock is 723.193951166
+16:33:01.638 recorder: audio: Inserting 0.043 seconds of silence at 57.041
+16:33:01.643 recorder: audio: Inserting 0.043 seconds of silence at 57.105
+16:33:01.710 buffered-audio: Adjust PTS forward in time. Calculated is 723.193760125 and clock is 723.2757415
+16:33:01.713 video-unit: Adjust PTS forward in time. Calculated is 723.057795792 and clock is 723.279369833
+16:33:01.722 recorder: audio: Inserting 0.064 seconds of silence at 57.105
+16:33:01.732 recorder: audio: Inserting 0.043 seconds of silence at 57.191
+16:33:01.776 buffered-audio: Adjust PTS forward in time. Calculated is 723.279093458 and clock is 723.342432708
+16:33:01.778 video-unit: Adjust PTS forward in time. Calculated is 723.124462458 and clock is 723.343957958
+16:33:01.795 recorder: audio: Inserting 0.064 seconds of silence at 57.191
+16:33:01.798 recorder: audio: Inserting 0.021 seconds of silence at 57.276
+16:33:01.816 buffered-audio: Adjust PTS forward in time. Calculated is 723.343093458 and clock is 723.382524416
+16:33:01.818 video-unit: Adjust PTS forward in time. Calculated is 723.191129125 and clock is 723.384127125
+16:33:01.820 recorder: audio: Inserting 0.064 seconds of silence at 57.276
+16:33:01.881 buffered-audio: Adjust PTS forward in time. Calculated is 723.385760125 and clock is 723.446780166
+16:33:01.883 video-unit: Adjust PTS forward in time. Calculated is 723.257795792 and clock is 723.449009458
+16:33:01.892 recorder: audio: Inserting 0.043 seconds of silence at 57.361
+16:33:01.926 buffered-audio: Adjust PTS forward in time. Calculated is 723.449760125 and clock is 723.491983208
+16:33:01.929 video-unit: Adjust PTS forward in time. Calculated is 723.324462458 and clock is 723.495364416
+16:33:01.955 video-unit: Adjust PTS forward in time. Calculated is 723.391129125 and clock is 723.521072
+16:33:01.986 video-unit: Adjust PTS forward in time. Calculated is 723.457795792 and clock is 723.552375708
+16:33:02.000 buffered-audio: Adjust PTS forward in time. Calculated is 723.535093458 and clock is 723.566302875
+16:33:02.001 recorder: audio: Inserting 0.021 seconds of silence at 57.511
+16:33:02.019 video-unit: Adjust PTS forward in time. Calculated is 723.524462458 and clock is 723.585510958
+16:33:02.319 buffered-audio: Adjust PTS forward in time. Calculated is 723.855093458 and clock is 723.885591083
+16:33:02.339 recorder: audio: Inserting 0.021 seconds of silence at 57.852
+16:33:02.545 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=57 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=10 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.043
+16:33:03.545 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=58 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=10 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.043
+16:33:04.546 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=59 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=27 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.044
+16:33:05.548 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1999/live/gopro
+16:33:05.555 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=60 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=27 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.051
+16:33:05.691 rtmp-server: client: Stopping with reason: Connection closed
+16:33:05.692 rtmp-server: client: State change connected -> idle
+16:33:05.692 rtmp-server: Number of clients: 0
+16:33:05.696 buffered-audio: GoPro (RTMP): Stopping output.
+16:33:05.718 audio-unit: Discarded 1 old buffers before 727.2600833333333
+16:33:05.892 video-unit: Adjust PTS forward in time. Calculated is 727.291129125 and clock is 727.458388583
+16:33:05.898 recorder: audio: Inserting 0.021 seconds of silence at 61.278
+16:33:05.898 recorder: audio: Inserting 0.043 seconds of silence at 61.278
+16:33:05.898 recorder: audio: Inserting 0.021 seconds of silence at 61.342
+16:33:05.898 recorder: audio: Inserting 0.043 seconds of silence at 61.342
+16:33:05.898 recorder: audio: Inserting 0.064 seconds of silence at 61.342
+16:33:05.915 recorder: audio: Inserting 0.085 seconds of silence at 61.342
+16:33:05.919 video-unit: Adjust PTS forward in time. Calculated is 727.357795792 and clock is 727.485464541
+16:33:05.953 video-unit: Adjust PTS forward in time. Calculated is 727.424462458 and clock is 727.518943833
+16:33:05.986 video-unit: Adjust PTS forward in time. Calculated is 727.491129125 and clock is 727.552445166
+16:33:06.491 video-unit: Adjust PTS forward in time. Calculated is 728.024462458 and clock is 728.056973083
+16:33:06.548 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=61 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.045
+16:33:06.619 recorder: audio: Inserting 0.021 seconds of silence at 62.089
+16:33:06.642 recorder: audio: Inserting 0.021 seconds of silence at 62.132
+16:33:07.546 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=62 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.010
+16:33:07.607 recorder: audio: Inserting 0.021 seconds of silence at 63.092
+16:33:08.548 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=63 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.046
+16:33:09.549 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=64 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.047
+16:33:10.554 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=65 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.051
+16:33:10.698 impact: GoPro discovering
+16:33:10.698 impact: GoPro connecting
+16:33:11.405 impact: GoPro pairing
+16:33:11.506 gopro: Still live from before. Stopping that first.
+16:33:11.549 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=66 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.047
+16:33:12.548 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=67 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.045
+16:33:13.508 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1999/live/gopro
+16:33:13.550 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.047
+16:33:14.401 recorder: audio: Inserting 0.021 seconds of silence at 69.897
+16:33:14.553 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=69 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.051
+16:33:14.561 impact: GoPro settingUpWifi
+16:33:15.547 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=70 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.044
+16:33:16.201 recorder: audio: Inserting 0.021 seconds of silence at 71.689
+16:33:16.548 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=71 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.044
+16:33:17.223 impact: GoPro configuring
+16:33:17.552 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=72 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.050
+16:33:18.279 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+16:33:18.334 impact: GoPro startingStream
+16:33:18.551 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=73 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.048
+16:33:19.549 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=74 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.047
+16:33:20.552 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=75 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.049
+16:33:20.566 recorder: audio: Inserting 0.021 seconds of silence at 76.062
+16:33:21.338 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+16:33:21.391 impact: GoPro streaming
+16:33:21.548 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.046
+16:33:21.835 rtmp-server: Client TCP connected
+16:33:21.835 rtmp-server: client: State change idle -> connecting
+16:33:21.846 rtmp-server: client: Chunk size from client: 1024
+16:33:21.846 rtmp-server: client: Unsupported command releaseStream
+16:33:21.846 rtmp-server: client: State change connecting -> connected
+16:33:21.846 rtmp-server: Number of clients: 1
+16:33:21.851 rtmp-server: client: Ignoring AMF-0 data
+16:33:21.852 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:33:21.854 rtmp-server: client: <AVAudioFormat 0x60000216b750:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:33:21.875 rtmp-server: Client TCP connected
+16:33:21.876 rtmp-server: client: State change idle -> connecting
+16:33:21.876 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:33:21.878 recorder: audio: Inserting 0.012 seconds of silence at 77.406
+16:33:21.926 rtmp-server: client: Chunk size from client: 1024
+16:33:21.926 rtmp-server: client: Unsupported command releaseStream
+16:33:21.926 rtmp-server: client: State change connecting -> connected
+16:33:21.926 rtmp-server: client: Stopping with reason: Same stream key
+16:33:21.928 rtmp-server: client: State change connected -> idle
+16:33:21.929 rtmp-server: Number of clients: 1
+16:33:21.937 buffered-audio: GoPro (RTMP): Stopping output.
+16:33:21.942 rtmp-server: client: Ignoring AMF-0 data
+16:33:21.942 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:33:21.942 rtmp-server: client: <AVAudioFormat 0x600002170500:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:33:21.945 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:33:22.549 impact-test: live=true connected=true net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.046
+16:33:24.552 impact-test: live=true connected=true net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=3 viewers=-1 replayTag= recordingAge=1.048
+16:33:24.624 buffered-audio: Adjust PTS forward in time. Calculated is 746.156664374 and clock is 746.189705666
+16:33:24.654 recorder: audio: Inserting 0.021 seconds of silence at 80.154
+16:33:25.634 buffered-audio: Adjust PTS forward in time. Calculated is 747.159331041 and clock is 747.200546333
+16:33:25.667 buffered-audio: Adjust PTS forward in time. Calculated is 747.201997708 and clock is 747.233359541
+16:33:25.678 recorder: audio: Inserting 0.021 seconds of silence at 81.156
+16:33:25.683 recorder: audio: Inserting 0.021 seconds of silence at 81.199
+16:33:26.473 recorder: audio: Inserting 0.021 seconds of silence at 81.988
+16:33:26.613 buffered-audio: Adjust PTS forward in time. Calculated is 748.140664374 and clock is 748.179575291
+16:33:26.627 recorder: audio: Inserting 0.021 seconds of silence at 82.138
+16:33:26.773 recorder: audio: Inserting 0.021 seconds of silence at 82.287
+16:33:32.110 stream: Stop
+16:33:32.110 rtmp: Main: Stream state publishing -> initialized
+16:33:32.110 processor: Stopping encoding
+16:33:32.110 processor: Stopping encoding
+16:33:32.110 rtmp: Main: Setting socket state handshakeDone -> closed
+16:33:32.111 stream: State connected -> disconnected
+16:33:32.160 buffered-audio: Adjust PTS forward in time. Calculated is 753.687331041 and clock is 753.725752
+16:33:32.188 recorder: audio: Inserting 0.021 seconds of silence at 87.684
+16:33:32.430 buffered-audio: Adjust PTS forward in time. Calculated is 753.964664374 and clock is 753.996492666
+16:33:32.443 recorder: audio: Inserting 0.021 seconds of silence at 87.962
+16:33:32.832 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=3 title= events=4 viewers=-1 replayTag= recordingAge=1.327
+16:33:32.871 recorder: audio: Inserting 0.021 seconds of silence at 88.388
+16:33:33.498 buffered-audio: Adjust PTS forward in time. Calculated is 755.031331041 and clock is 755.063730416
+16:33:34.940 buffered-audio: Adjust PTS forward in time. Calculated is 756.460664374 and clock is 756.50655225
+16:33:34.941 recorder: audio: Inserting 0.021 seconds of silence at 90.458
+16:33:34.964 recorder: audio: Inserting 0.043 seconds of silence at 90.458
+16:33:35.048 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1999/live/gopro
+16:33:35.133 rtmp-server: client: Stopping with reason: Connection closed
+16:33:35.135 rtmp-server: client: State change connected -> idle
+16:33:35.135 rtmp-server: Number of clients: 0
+16:33:35.156 buffered-audio: GoPro (RTMP): Stopping output.
+16:33:35.500 recorder: audio: Inserting 0.021 seconds of silence at 90.996

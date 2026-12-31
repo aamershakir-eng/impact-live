@@ -1,0 +1,1005 @@
+16:33:41.854 twitch: auth: Failed to query item to keychain
+16:33:41.856 kick: auth: Failed to query item to keychain
+16:33:41.856 doink: auth: Failed to query item to keychain
+16:33:41.857 youtube: auth: Failed to query item to keychain
+16:33:43.119 keychain: Failed to query items of server www.twitch.tv with status -34018
+16:33:43.119 keychain: Failed to query items of server kick.com with status -34018
+16:33:43.119 keychain: Failed to query items of server doink.tv with status -34018
+16:33:43.119 keychain: Failed to query items of server www.youtube.com with status -34018
+16:33:43.164 rtmp-server: State change to ready
+16:33:43.164 rtmp-server: Listening on port 1935
+16:33:43.194 audio: Preferred sample rate: 48000.0
+16:33:43.237 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+16:33:43.311 Thermal state: nominal
+16:33:43.341 watch: Not supported
+16:33:43.348 impact: GoPro discovering
+16:33:43.348 impact: GoPro connecting
+16:33:43.348 rtmp-server: State change to ready
+16:33:43.349 rtmp-server: Listening on port 1935
+16:33:43.398 impact: 47016 MB free
+16:33:43.398 impact-test: Started
+16:33:44.061 impact: GoPro pairing
+16:33:44.112 impact: GoPro settingUpWifi
+16:33:44.195 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+16:33:44.198 store: Icon product AppIconKing not found
+16:33:44.198 store: Icon product AppIconQueen not found
+16:33:44.198 store: Icon product AppIconLooking not found
+16:33:44.198 store: Icon product AppIconPixels not found
+16:33:44.198 store: Icon product AppIconHeart not found
+16:33:44.198 store: Icon product AppIconPink not found
+16:33:44.198 store: Icon product AppIconHappy not found
+16:33:44.198 store: Icon product AppIconMillionaire not found
+16:33:44.199 store: Icon product AppIconBillionaire not found
+16:33:44.199 store: Icon product AppIconTrillionaire not found
+16:33:44.199 store: Icon product AppIconTetris not found
+16:33:44.199 store: Icon product AppIconTub not found
+16:33:44.199 store: Icon product AppIconGoblin not found
+16:33:44.199 store: Icon product AppIconGoblina not found
+16:33:44.199 store: Icon product AppIconIreland not found
+16:33:44.199 store: Icon product AppIconPeru not found
+16:33:44.436 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+16:33:45.076 remote-control-relay: Control connected.
+16:33:46.785 impact: GoPro configuring
+16:33:46.846 impact: GoPro streaming
+16:33:48.804 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1999/live/gopro
+16:33:51.314 impact-replay: No recording for 8 seconds. Restarting the recorder.
+16:33:51.314 recorder: Failed to finish writing 
+16:33:52.295 video-unit: Adjust PTS forward in time. Calculated is 773.813208625 and clock is 773.86079975
+16:33:57.699 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+16:33:58.825 rtmp-server: Client TCP connected
+16:33:58.838 rtmp-server: client: State change idle -> connecting
+16:33:58.841 rtmp-server: client: Chunk size from client: 1024
+16:33:58.845 rtmp-server: client: Unsupported command releaseStream
+16:33:58.848 rtmp-server: client: State change connecting -> connected
+16:33:58.849 rtmp-server: Number of clients: 1
+16:33:58.851 rtmp-server: client: Ignoring AMF-0 data
+16:33:58.861 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:33:58.861 rtmp-server: client: <AVAudioFormat 0x600002154e10:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:33:58.864 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:33:59.402 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+16:34:01.235 Device not ready to zoom
+16:34:01.300 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+16:34:01.389 buffered-audio: Adjust PTS forward in time. Calculated is 782.861822375 and clock is 782.95511825
+16:34:01.390 video-unit: Adjust PTS forward in time. Calculated is 782.91373725 and clock is 782.955728791
+16:34:01.412 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+16:34:01.480 recorder: audio: Inserting 0.021 seconds of silence at 0.024
+16:34:01.484 recorder: audio: Inserting 0.021 seconds of silence at 0.067
+16:34:01.486 recorder: audio: Inserting 0.043 seconds of silence at 0.067
+16:34:01.506 buffered-audio: Adjust PTS forward in time. Calculated is 783.011155708 and clock is 783.071799416
+16:34:01.507 recorder: audio: Inserting 0.064 seconds of silence at 0.067
+16:34:01.508 recorder: audio: Inserting 0.021 seconds of silence at 0.152
+16:34:01.627 rtmp-server: client: Stopping with reason: Connection closed
+16:34:01.628 rtmp-server: client: State change connected -> idle
+16:34:01.628 rtmp-server: Number of clients: 0
+16:34:01.638 buffered-audio: GoPro (RTMP): Stopping output.
+16:34:01.730 video-unit: Adjust PTS forward in time. Calculated is 783.21373725 and clock is 783.295845375
+16:34:02.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=none
+16:34:02.831 rtmp-server: Client TCP connected
+16:34:02.832 rtmp-server: client: State change idle -> connecting
+16:34:02.837 rtmp-server: client: Chunk size from client: 1024
+16:34:02.838 rtmp-server: client: Unsupported command releaseStream
+16:34:02.838 rtmp-server: client: State change connecting -> connected
+16:34:02.838 rtmp-server: Number of clients: 1
+16:34:02.841 rtmp-server: client: Ignoring AMF-0 data
+16:34:02.841 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+16:34:02.841 rtmp-server: client: <AVAudioFormat 0x600002161310:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+16:34:02.845 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+16:34:03.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:04.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.044
+16:34:05.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:06.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:07.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:08.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:08.863 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:08.863 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:08.863 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:08.863 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:08.863 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:08.909 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.032 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:09.033 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.033 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.033 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.033 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.096 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.096 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.182 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.183 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.183 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.183 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.352 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:09.352 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:09.352 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.352 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.352 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.352 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.376 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:09.459 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:09.459 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.459 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.460 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.460 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.630 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:09.630 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:09.630 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.630 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.630 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.630 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.715 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.715 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.715 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.743 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.865 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:09.865 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:09.865 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.865 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.866 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.866 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:09.974 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:09.974 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:09.974 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:09.974 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.041 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.041 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.077 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.098 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.209 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:10.209 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:10.209 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:10.209 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.209 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.227 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.227 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.355 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:10.355 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:10.355 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:10.355 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:10.355 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.355 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:10.527 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:10.527 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:10.528 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:10.528 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:10.528 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:10.528 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.528 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.678 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:10.679 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:10.679 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:10.679 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.679 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.697 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.744 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.744 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.761 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.761 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.888 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:10.888 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:10.888 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:10.888 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:10.889 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.889 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:10.995 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:10.995 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:10.995 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.124 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:11.125 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:11.125 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:11.125 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.125 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.125 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.293 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:11.293 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:11.293 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:11.293 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:11.294 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.294 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.294 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:11.466 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:11.466 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:11.466 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:11.466 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.466 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.466 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.593 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:11.593 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:11.593 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:11.593 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.593 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.593 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.721 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:11.721 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:11.721 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.721 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.721 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.827 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.828 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.828 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.849 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.955 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:11.955 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:11.958 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.958 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:11.976 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:11.976 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.019 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.019 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.042 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.127 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:12.127 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:12.127 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:12.127 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.127 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.212 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:12.212 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.212 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.342 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:12.342 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:12.342 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.342 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.361 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.361 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:12.531 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:12.531 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:12.531 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:12.531 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:12.531 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:12.532 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.532 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.641 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:12.641 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:12.642 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.642 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.710 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.710 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.724 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.724 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:12.893 buffered-audio: GoPro (RTMP): Over 300 buffers (308) buffered. Dropping oldest buffer.
+16:34:12.893 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:12.893 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:12.893 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:12.894 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:12.894 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:12.894 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:12.894 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.044 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:13.044 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:13.044 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:13.044 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.044 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.109 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.109 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.128 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.213 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:13.213 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:13.213 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:13.213 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.213 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.344 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:13.344 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:13.344 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.344 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.364 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:13.409 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.409 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.448 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.479 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.555 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:13.555 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:13.555 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:13.555 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.555 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.708 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:13.709 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:13.709 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:13.709 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.709 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.776 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.776 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.790 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.790 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:13.961 buffered-audio: GoPro (RTMP): Over 300 buffers (308) buffered. Dropping oldest buffer.
+16:34:13.961 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:13.961 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:13.961 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:13.961 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:13.962 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:13.962 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:13.962 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.131 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:14.132 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:14.132 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:14.132 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:14.132 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.132 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.178 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.243 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.243 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.346 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:14.346 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:14.346 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.346 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.402 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.044
+16:34:14.408 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.409 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.451 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.476 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.579 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:14.579 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:14.580 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:14.580 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.580 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.644 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.644 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.686 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.687 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:14.856 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.027 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.198 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:15.198 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:15.198 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.198 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.198 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.198 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.328 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:15.328 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:15.328 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.328 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.328 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.328 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:15.453 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.453 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.453 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.454 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.476 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.608 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:15.608 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:15.608 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.608 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.608 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.608 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.628 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.628 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.667 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.752 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.753 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.753 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.753 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:15.908 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:15.908 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:15.908 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:15.908 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:15.908 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.030 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:16.030 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:16.030 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:16.030 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.030 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.079 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.093 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.093 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.267 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.312 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.329 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:16.456 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:16.456 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:16.456 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:16.456 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:16.456 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.456 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.477 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (308) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.629 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.798 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:16.798 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:16.798 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:16.798 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:16.798 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.798 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.843 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.908 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:16.908 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.947 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:16.975 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.077 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:17.077 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:17.077 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:17.077 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.077 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.118 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.118 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.183 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.209 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.267 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.268 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.288 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.333 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:17.333 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.333 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.352 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.353 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:17.524 buffered-audio: GoPro (RTMP): Over 300 buffers (308) buffered. Dropping oldest buffer.
+16:34:17.524 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:17.524 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:17.524 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:17.525 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:17.525 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:17.525 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.525 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.609 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.609 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.675 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.675 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.780 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:17.780 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:17.780 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:17.780 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.780 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.928 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:17.928 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:17.928 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:17.928 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:17.928 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:17.974 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.013 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.077 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.078 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.100 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.164 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.184 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.184 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.248 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:18.248 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.248 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.277 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.277 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.397 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.398 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:18.420 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:18.420 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:18.420 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.420 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.508 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:18.508 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:18.508 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:18.509 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.509 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.527 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.527 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.632 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:18.633 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:18.633 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.633 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.675 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.696 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.742 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.742 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.826 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:18.826 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:18.826 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.826 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.977 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:18.977 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:18.977 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:18.977 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:18.977 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:18.995 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.108 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:19.108 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:19.108 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:19.108 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.108 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.146 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.209 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.209 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.229 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.348 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:19.350 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:19.350 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:19.350 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.350 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:19.466 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:19.466 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:19.466 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:19.466 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.466 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.530 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.530 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.681 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.682 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.698 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:19.699 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:19.699 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:19.699 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.699 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.827 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.848 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:19.848 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:19.848 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:19.848 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:19.848 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.848 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.913 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:19.913 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:19.913 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:19.934 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.019 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:20.019 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:20.019 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:20.020 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.020 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.147 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:20.147 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:20.147 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.147 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.180 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.190 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.211 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.345 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:20.345 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:20.345 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:20.345 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:20.346 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.346 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.382 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:20.412 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.511 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:20.511 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:20.511 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:20.511 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.511 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.552 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.578 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.710 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:20.710 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:20.710 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:20.711 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:20.711 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.711 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.723 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.723 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.746 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.875 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.875 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:20.893 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:20.893 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:20.893 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:20.893 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.021 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:21.022 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:21.022 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:21.022 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:21.022 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.022 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.193 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.363 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:21.364 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:21.364 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:21.364 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:21.364 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.364 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:21.533 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:21.534 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:21.534 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:21.534 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:21.534 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:21.534 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.534 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.555 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.576 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.663 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:21.663 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.663 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.790 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:21.790 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:21.790 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:21.790 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:21.790 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.790 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.877 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.877 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.942 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.942 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:21.961 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:21.961 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.132 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.281 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:22.281 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.281 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.281 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.281 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.315 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.315 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:22.430 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:22.430 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.430 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.430 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.430 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.451 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.557 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.558 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.558 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.558 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.581 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.581 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.581 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.710 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:22.711 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:22.711 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.711 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.711 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.711 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.728 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.813 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:22.813 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.813 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.813 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.813 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:22.965 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:22.965 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:22.965 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:22.965 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:22.965 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.009 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.076 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.076 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.177 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:23.177 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.177 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.177 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.199 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.284 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:23.284 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:23.284 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.284 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.284 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:23.453 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.453 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.453 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.479 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:23.479 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.479 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.479 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.608 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:23.608 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:23.608 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:23.608 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.608 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.608 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.710 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:23.710 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.710 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.710 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.794 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.795 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.795 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:23.946 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.030 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.031 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.093 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.094 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.094 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.265 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:24.266 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:24.266 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:24.266 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.266 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.266 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.044
+16:34:24.413 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:24.413 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.413 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.413 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.442 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.442 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.442 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.520 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:24.520 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:24.520 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.520 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.520 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.648 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:24.648 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.648 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.648 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.677 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.755 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.755 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.755 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.776 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.777 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.797 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.819 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.819 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (308) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:24.990 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.162 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.331 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:25.331 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:25.331 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:25.331 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:25.331 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.331 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.374 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=23 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.044
+16:34:25.416 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.441 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.546 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:25.546 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:25.546 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:25.546 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.546 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.569 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.676 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:25.676 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:25.676 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:25.676 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.676 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.742 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.742 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.758 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.758 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:25.928 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:25.929 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:25.929 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:25.929 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:25.929 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:25.929 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:25.929 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.056 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:26.057 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:26.057 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:26.057 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.057 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.057 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.143 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.143 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.168 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.209 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.209 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.229 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.230 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.380 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.380 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.380 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.397 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:26.397 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.398 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.398 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=24 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:26.484 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.486 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.486 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.547 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.547 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.577 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.577 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.718 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:26.718 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:26.718 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:26.718 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.718 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.718 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.744 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.744 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.783 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.783 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.783 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:26.952 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.124 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:27.124 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:27.124 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:27.125 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:27.125 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.125 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.125 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.231 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.231 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.231 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.293 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.293 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.293 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.315 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=25 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:27.487 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.487 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.509 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:27.509 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:27.509 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:27.509 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.509 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.509 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.550 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.550 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.550 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.721 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:27.721 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:27.721 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.721 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.721 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.743 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.743 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.784 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.784 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.784 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.913 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:27.913 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.913 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.913 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.935 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:27.998 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:27.998 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:27.998 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.147 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:28.147 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:28.147 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:28.147 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:28.147 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.147 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.190 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.190 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (307) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.362 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=26 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:28.530 buffered-audio: GoPro (RTMP): Over 300 buffers (306) buffered. Dropping oldest buffer.
+16:34:28.531 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:28.531 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:28.531 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:28.531 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.531 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.574 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.659 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:28.659 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:28.659 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.659 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.813 buffered-audio: GoPro (RTMP): Over 300 buffers (305) buffered. Dropping oldest buffer.
+16:34:28.813 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:28.813 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:28.814 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.814 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:28.893 buffered-audio: GoPro (RTMP): Over 300 buffers (304) buffered. Dropping oldest buffer.
+16:34:28.894 buffered-audio: GoPro (RTMP): Over 300 buffers (303) buffered. Dropping oldest buffer.
+16:34:28.894 buffered-audio: GoPro (RTMP): Over 300 buffers (302) buffered. Dropping oldest buffer.
+16:34:28.894 buffered-audio: GoPro (RTMP): Over 300 buffers (301) buffered. Dropping oldest buffer.
+16:34:29.402 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=27 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.044
+16:34:29.528 recorder: audio: Inserting 0.483 seconds of silence at 27.600
+16:34:29.530 buffered-audio: Adjust PTS forward in time. Calculated is 810.480529208 and clock is 811.095758458
+16:34:29.530 audio-unit: Discarded 27 old buffers before 811.056529208
+16:34:29.530 recorder: audio: Inserting 0.021 seconds of silence at 28.105
+16:34:29.531 video-unit: Adjust PTS forward in time. Calculated is 810.480403916 and clock is 811.096948708
+16:34:29.532 recorder: audio: Inserting 0.043 seconds of silence at 28.105
+16:34:29.532 recorder: audio: Inserting 0.064 seconds of silence at 28.105
+16:34:29.532 recorder: audio: Inserting 0.071 seconds of silence at 28.105
+16:34:29.533 recorder: audio: Inserting 0.093 seconds of silence at 28.105
+16:34:29.576 buffered-audio: Adjust PTS forward in time. Calculated is 811.099195875 and clock is 811.142623583
+16:34:29.577 video-unit: Adjust PTS forward in time. Calculated is 810.61373725 and clock is 811.142898333
+16:34:29.584 recorder: audio: Inserting 0.114 seconds of silence at 28.105
+16:34:29.585 recorder: audio: Inserting 0.021 seconds of silence at 28.240
+16:34:29.622 video-unit: Adjust PTS forward in time. Calculated is 810.747070583 and clock is 811.188092
+16:34:29.626 recorder: audio: Inserting 0.043 seconds of silence at 28.240
+16:34:29.658 buffered-audio: Adjust PTS forward in time. Calculated is 811.184529208 and clock is 811.224426875
+16:34:29.659 video-unit: Adjust PTS forward in time. Calculated is 810.847070583 and clock is 811.224736791
+16:34:29.681 video-unit: Adjust PTS forward in time. Calculated is 810.947070583 and clock is 811.247382333
+16:34:29.707 video-unit: Adjust PTS forward in time. Calculated is 811.047070583 and clock is 811.273524958
+16:34:29.768 video-unit: Adjust PTS forward in time. Calculated is 811.11373725 and clock is 811.334555416
+16:34:29.793 buffered-audio: Adjust PTS forward in time. Calculated is 811.291195875 and clock is 811.3589705
+16:34:29.793 recorder: audio: Inserting 0.021 seconds of silence at 28.453
+16:34:29.800 video-unit: Adjust PTS forward in time. Calculated is 811.180403916 and clock is 811.3662285
+16:34:29.833 video-unit: Adjust PTS forward in time. Calculated is 811.247070583 and clock is 811.399280458
+16:34:29.867 video-unit: Adjust PTS forward in time. Calculated is 811.31373725 and clock is 811.432699
+16:34:29.900 video-unit: Adjust PTS forward in time. Calculated is 811.380403916 and clock is 811.466286708
+16:34:29.933 video-unit: Adjust PTS forward in time. Calculated is 811.447070583 and clock is 811.499324541
+16:34:30.399 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=28 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=22 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.009
+16:34:31.400 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=29 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=22 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:31.532 buffered-audio: Adjust PTS forward in time. Calculated is 813.040529208 and clock is 813.098376791
+16:34:31.536 recorder: audio: Inserting 0.021 seconds of silence at 30.181
+16:34:31.536 video-unit: Adjust PTS forward in time. Calculated is 813.047070583 and clock is 813.101974541
+16:34:31.622 rtmp-server: client: Stopping with reason: Connection closed
+16:34:31.623 rtmp-server: client: State change connected -> idle
+16:34:31.623 rtmp-server: Number of clients: 0
+16:34:31.631 buffered-audio: GoPro (RTMP): Stopping output.
+16:34:31.646 audio-unit: Discarded 1 old buffers before 813.1825208333333
+16:34:31.711 video-unit: Adjust PTS forward in time. Calculated is 813.247070583 and clock is 813.277429708
+16:34:31.731 recorder: audio: Inserting 0.021 seconds of silence at 30.366
+16:34:32.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=30 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:33.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=31 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:34.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=32 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:35.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=33 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:36.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=34 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:36.625 impact: GoPro discovering
+16:34:36.626 impact: GoPro connecting
+16:34:37.327 impact: GoPro pairing
+16:34:37.380 impact: GoPro settingUpWifi
+16:34:37.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=35 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:38.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=36 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:39.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=37 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:40.040 impact: GoPro configuring
+16:34:40.092 impact: GoPro streaming
+16:34:40.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=38 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:41.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=39 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:42.044 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1935/live/gopro
+16:34:42.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=40 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:43.401 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=41 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.044
+16:34:44.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=42 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:45.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=43 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:46.399 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=44 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
+16:34:47.400 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=45 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=4 viewers=-1 replayTag= recordingAge=1.043
