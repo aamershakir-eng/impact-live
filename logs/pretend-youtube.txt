@@ -1,0 +1,90 @@
+--- waiting for stream 1
+Input #0, flv, from 'rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.081000
+  Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:2: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:2 -> #0:0 (copy)
+  Stream #0:1 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/youtube-1.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7f9d3af04d40] Error during demuxing: Input/output error
+[out#0/flv @ 0x7f9d3b90a940] video:533KiB audio:3KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.221157%
+frame=  191 fps= 21 q=-1.0 Lsize=     548KiB time=00:00:09.96 bitrate= 450.5kbits/s speed=1.12x elapsed=0:00:08.92    
+--- waiting for stream 2
+Input #0, flv, from 'rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.070000
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:2: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:2 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/youtube-2.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fccf8005bc0] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fccf8008680] video:1355KiB audio:4KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.331391%
+frame=  286 fps= 20 q=-1.0 Lsize=    1377KiB time=00:00:15.53 bitrate= 726.4kbits/s speed=1.08x elapsed=0:00:14.38    
+--- waiting for stream 3
+Input #0, flv, from 'rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd':
+  Duration: N/A, start: 0.000000, bitrate: 1294 kb/s
+  Stream #0:0: Subtitle: text, start 0.001000
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 1228 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:2: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:2 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/youtube-3.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 1228 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fa1bba04600] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fa1bb90c600] video:3475KiB audio:10KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.271150%
+frame=  815 fps= 22 q=-1.0 Lsize=    3529KiB time=00:00:37.11 bitrate= 778.8kbits/s speed=1.01x elapsed=0:00:36.61    
+--- waiting for stream 4
+Input #0, flv, from 'rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.002000
+  Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:2: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:2 -> #0:0 (copy)
+  Stream #0:1 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/youtube-4.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fa729905240] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fa729809d40] video:359KiB audio:2KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.720224%
+frame=  200 fps= 31 q=-1.0 Lsize=     370KiB time=00:00:07.03 bitrate= 430.9kbits/s speed= 1.1x elapsed=0:00:06.41    
+--- waiting for stream 5
+Input #0, flv, from 'rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:0 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/youtube-5.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fe66f104d80] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fe66e706340] video:949KiB audio:3KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.699752%
+frame=  323 fps= 28 q=-1.0 Lsize=     969KiB time=00:00:12.15 bitrate= 652.7kbits/s speed=1.05x elapsed=0:00:11.53    
+Exiting normally, received signal 15.

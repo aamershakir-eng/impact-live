@@ -1,0 +1,22 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:01.8              >> Tap golive: ok   [GoPro clock 0:53.6]
+-0:00.3              >> Tap golive: ok   [GoPro clock 0:55.1]
+0:00.0 to 0:00.2   LIVE, camera clock 0:53.4 to 0:53.5
+0:00.2              >> Tap scr:court: ok   [GoPro clock 0:55.6]
+0:00.4 to 0:01.2   LIVE, camera clock 0:53.8 to 0:54.6
+0:01.3 to 0:08.8   no camera picture that can be read (screen, clip over it, away or zoom)
+0:08.9 to 0:34.8   LIVE, camera clock 1:02.3 to 1:28.2
+0:45.7              >> Tap pt:0:3: ok   [GoPro clock 1:41.1]
+1:23.2              >> === Y3 Twitch alone drops for 12 s and comes back
+1:23.5              >> Tap golive: ok   [GoPro clock 2:18.9]
+1:49.8              >> === Y4 YouTube alone, as on the match day: picked with one tap, a wrong key is refused, it drops for 12 s and comes back by itself
+1:51.5              >> Tap dest:youtube: ok   [GoPro clock 2:46.9]
+1:52.0              >> Tap dest:twitch: ok   [GoPro clock 2:47.4]
+1:52.5              >> Tap dest:youtube: ok   [GoPro clock 2:47.9]
+1:53.4              >> Tap golive: ok   [GoPro clock 2:48.8]
+1:54.7              >> Tap golive: ok   [GoPro clock 2:50.1]
+1:55.2              >> Tap scr:court: ok   [GoPro clock 2:50.6]
+2:23.4              >> Tap scr:thanks: ok   [GoPro clock 3:18.8]
+2:30.0              >> Pretend GoPro off, its clock was at 3:25.4
