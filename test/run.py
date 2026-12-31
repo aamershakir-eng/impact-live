@@ -1740,8 +1740,8 @@ def t_drop():
 def t_youtube_drop():
     """Y4 YouTube alone, as on the match day: picked with one tap, a wrong key is refused, it drops for 12 s and comes back by itself"""
     answer("destination twitch")
-    app.wait_page("the page is on Twitch", lambda p: app.js("N.dest") == "twitch", 5)
-    if app.tap_if_there("dest:youtube"):
+    app.wait_page("the page is on Twitch, before a stream", lambda p: app.js("N.dest") == "twitch" and app.has("golive"), 8)
+    if app.has("golive") and app.tap("dest:youtube"):
         app.wait_page("one tap picks YouTube", lambda p: app.js("N.dest") == "youtube", 5)
         app.tap("dest:twitch")
         app.wait_page("one tap goes back to Twitch", lambda p: app.js("N.dest") == "twitch", 5)
