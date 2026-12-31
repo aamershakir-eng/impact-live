@@ -1,0 +1,38 @@
+--- waiting for stream 1
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 3203 kb/s
+  Stream #0:0: Audio: aac (LC), 48000 Hz, stereo, fltp, 131 kb/s
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 3072 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:0 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-1.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 3072 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 131 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fd4d6708140] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fd4d70069c0] video:16254KiB audio:62KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.565709%
+frame= 1323 fps= 15 q=-1.0 Lsize=   16408KiB time=00:01:30.34 bitrate=1487.8kbits/s speed=1.01x elapsed=0:01:29.51    
+--- waiting for stream 2
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 917 kb/s
+  Stream #0:0: Audio: aac (LC), 48000 Hz, stereo, fltp, 98 kb/s
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 819 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:0 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-2.flv':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 819 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 98 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x7fc954805ac0] Error during demuxing: Input/output error
+[out#0/flv @ 0x7fc954d08840] video:8512KiB audio:46KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.693804%
+frame=  612 fps=6.1 q=-1.0 Lsize=    8617KiB time=00:01:40.75 bitrate= 700.6kbits/s speed=1.01x elapsed=0:01:40.11    
+--- waiting for stream 3
+[rtmp @ 0x7ff25ca04c40] Cannot open connection tcp://127.0.0.1:1936?listen&listen_timeout=-1&tcp_nodelay=0
+Error opening input file rtmp://127.0.0.1:1936/app/testkey.
+Exiting normally, received signal 15.

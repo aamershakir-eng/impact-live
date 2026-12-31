@@ -1,0 +1,112 @@
+{
+ "GoPro": {
+  "wifiSsid": "Dummy test wifi",
+  "wifiPassword": "dummy-test-password",
+  "bluetoothPeripheralName": "GoPro 0000",
+  "bluetoothPeripheralId": "00000000-0000-4000-8000-000000000010",
+  "id": "0D90324D-1ABC-4078-B3CC-E257E7C05D93",
+  "name": "GoPro",
+  "resolution": "1080p",
+  "bitrate": 6000000
+ },
+ "stream": {
+  "id": "5B1D7C10-0005-4A00-8A00-494D50414354",
+  "name": "Twitch",
+  "url": "rtmp://127.0.0.1:1936/app/testkey",
+  "resolution": "1920x1080",
+  "bitrate": 6000000,
+  "twitchChannelName": "dummy_test_channel"
+ },
+ "sound files": {
+  "1.wav": "f2ed233aa15b",
+  "2.wav": "a654a46e2cc8",
+  "3.wav": "219e4bae0b48",
+  "4.wav": "5f5e6a819e2b"
+ },
+ "replay files": [
+  "81766562-14F7-41A2-B568-D40182705429.mp4"
+ ],
+ "replay list": [
+  {
+   "id": "81766562-14F7-41A2-B568-D40182705429",
+   "k": 3,
+   "match": 2,
+   "set": 1,
+   "start": 0.7012777233333054,
+   "duration": 7,
+   "bytes": 710075
+  }
+ ],
+ "impactPicture": "1080",
+ "impactZoom": 1.1,
+ "impactReelEnabled": null,
+ "impactClips": [
+  {
+   "k": 3,
+   "seconds": 32,
+   "team": "الصواري A",
+   "date": 820438004.104389,
+   "session": 820437971.744487
+  },
+  {
+   "k": 1,
+   "seconds": 53,
+   "team": "الروضة B",
+   "date": 820438025.084409,
+   "session": 820437971.744487
+  }
+ ],
+ "impactStore": {
+  "sun": false,
+  "intro": true,
+  "event": "DUMMY EVENT",
+  "duck": true,
+  "flip": true,
+  "gold": true,
+  "introM": "117",
+  "title": "Dummy title",
+  "dot": true,
+  "snames": true,
+  "names": true,
+  "colors": true,
+  "winner": true,
+  "reel": {
+   "auto": true,
+   "to": 45,
+   "on": true
+  },
+  "first": "next",
+  "ending": true,
+  "calm": true,
+  "msg": "",
+  "tag": true,
+  "back": 8,
+  "auto": false,
+  "marks": {
+   "3": {
+    "replay": true,
+    "vol": 95,
+    "len": 7,
+    "sound": "boom-sound"
+   },
+   "1": {
+    "replay": true,
+    "vol": 35,
+    "len": 9,
+    "sound": "ace-sound"
+   },
+   "4": {
+    "replay": true,
+    "vol": 65,
+    "len": 15,
+    "sound": "wow-sound"
+   },
+   "2": {
+    "replay": false,
+    "vol": 55,
+    "len": 8,
+    "sound": "block-sound"
+   }
+  }
+ }
+}

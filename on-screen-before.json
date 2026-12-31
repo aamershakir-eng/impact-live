@@ -1,0 +1,105 @@
+{
+ "app: sounds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "app: picture": "1920x1080",
+ "app: replays of this set": 1,
+ "app: replays of this match": 1,
+ "page: score": [
+  [
+   2,
+   2
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   0
+  ]
+ ],
+ "page: match": 117,
+ "page: sound names": [
+  "ace-sound",
+  "block-sound",
+  "boom-sound",
+  "wow-sound"
+ ],
+ "page: camera delay": 2.5,
+ "page: teams": [
+  {
+   "id": "alsawari-A",
+   "club": "alsawari",
+   "name": "الصواري",
+   "letter": "A",
+   "p1": "يزيد باخريبه",
+   "p2": "محمد باحسن"
+  },
+  {
+   "id": "alrawdah-B",
+   "club": "alrawdah",
+   "name": "الروضة",
+   "letter": "B",
+   "p1": "مصطفى السنان",
+   "p2": "محمد السلطان"
+  }
+ ],
+ "page: zoom": 1.1,
+ "page: settings": {
+  "marks": {
+   "1": {
+    "replay": true,
+    "vol": 35,
+    "len": 9,
+    "sound": "ace-sound"
+   },
+   "2": {
+    "replay": false,
+    "vol": 55,
+    "len": 8,
+    "sound": "block-sound"
+   },
+   "3": {
+    "replay": true,
+    "vol": 95,
+    "len": 7,
+    "sound": "boom-sound"
+   },
+   "4": {
+    "replay": true,
+    "vol": 65,
+    "len": 15,
+    "sound": "wow-sound"
+   }
+  },
+  "auto": false,
+  "title": "Dummy title",
+  "event": "DUMMY EVENT",
+  "first": "next",
+  "reel": {
+   "on": true,
+   "auto": true,
+   "to": 45
+  },
+  "back": 8,
+  "names": true,
+  "ending": true,
+  "intro": true,
+  "calm": true,
+  "winner": true,
+  "colors": true,
+  "gold": true,
+  "flip": true,
+  "tag": true,
+  "snames": true,
+  "dot": true,
+  "duck": true,
+  "sun": false,
+  "msg": "",
+  "introM": "117"
+ }
+}

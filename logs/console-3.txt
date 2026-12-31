@@ -1,0 +1,44 @@
+19:28:18.858 twitch: auth: Failed to query item to keychain
+19:28:18.860 kick: auth: Failed to query item to keychain
+19:28:18.861 doink: auth: Failed to query item to keychain
+19:28:18.861 youtube: auth: Failed to query item to keychain
+19:28:18.885 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+19:28:19.953 impact: Took along the Twitch key that was saved before
+19:28:19.987 keychain: Failed to query items of server www.twitch.tv with status -34018
+19:28:19.988 keychain: Failed to query items of server kick.com with status -34018
+19:28:19.989 keychain: Failed to query items of server doink.tv with status -34018
+19:28:19.991 keychain: Failed to query items of server www.youtube.com with status -34018
+19:28:20.034 rtmp-server: State change to ready
+19:28:20.034 rtmp-server: Listening on port 1935
+19:28:20.161 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+19:28:20.218 audio: Preferred sample rate: 48000.0
+19:28:20.414 Thermal state: nominal
+19:28:20.436 rtmp-server: State change to ready
+19:28:20.437 rtmp-server: Listening on port 1935
+19:28:20.479 watch: Not supported
+19:28:20.614 impact: 138305 MB free
+19:28:20.614 impact-test: Started
+19:28:22.531 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=1 muted=true fps=0 failedEncodings=0 practice=false camRes=1080 again=-1 title= events=7 viewers=-1 replayTag= stage=court stageShown=court stageMic=false recordingAge=none
+19:28:22.557 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+19:28:22.656 store: Icon product AppIconKing not found
+19:28:22.656 store: Icon product AppIconQueen not found
+19:28:22.656 store: Icon product AppIconLooking not found
+19:28:22.656 store: Icon product AppIconPixels not found
+19:28:22.656 store: Icon product AppIconHeart not found
+19:28:22.661 store: Icon product AppIconPink not found
+19:28:22.661 store: Icon product AppIconHappy not found
+19:28:22.661 store: Icon product AppIconMillionaire not found
+19:28:22.661 store: Icon product AppIconBillionaire not found
+19:28:22.661 store: Icon product AppIconTrillionaire not found
+19:28:22.661 store: Icon product AppIconTetris not found
+19:28:22.661 store: Icon product AppIconTub not found
+19:28:22.662 store: Icon product AppIconGoblin not found
+19:28:22.662 store: Icon product AppIconGoblina not found
+19:28:22.662 store: Icon product AppIconIreland not found
+19:28:22.662 store: Icon product AppIconPeru not found
+19:28:23.093 remote-control-relay: Control connected.
+19:28:27.147 video-unit: Adjust PTS forward in time. Calculated is 1676.617102809 and clock is 1676.657676006
+19:28:28.415 impact-replay: No recording for 8 seconds. Restarting the recorder.
+19:28:28.416 recorder: Failed to finish writing 
+19:28:29.371 video-unit: Adjust PTS forward in time. Calculated is 1678.783769475 and clock is 1678.881834599
+19:28:29.383 video-unit: Adjust PTS forward in time. Calculated is 1678.850436142 and clock is 1678.893765309
