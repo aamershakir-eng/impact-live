@@ -144,14 +144,14 @@ def describe(piece):
 
 
 def sound(video):
-    """Level of the whole sound and of three tones, every 0.1 s, in dB."""
+    """Level of the whole sound and of four tones, every 0.1 s, in dB."""
     raw, _ = ffmpeg("-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-")
     samples = np.frombuffer(raw[:len(raw) // 3200 * 3200], dtype=np.int16).reshape(-1, 1600) / 32768
     if len(samples) == 0:
         return {}
     levels = {"all": np.sqrt((samples ** 2).mean(axis=1))}
     time = np.arange(1600) / 16000
-    for tone in (1000, 300, 600):
+    for tone in (1000, 300, 600, 1700):
         levels[tone] = np.abs(samples @ np.exp(-2j * np.pi * tone * time)) * 2 / 1600 / np.sqrt(2)
     return {key: 20 * np.log10(np.maximum(value, 1e-5)) for key, value in levels.items()}
 
@@ -282,6 +282,7 @@ def look_at(video, number):
             levels = sound(video)
             for tone, title, limit in ((1000, "BOOM tone (1000 Hz)", -40),
                                        (300, "iPad microphone (300 Hz, must never be there)", -55),
+                                       (1700, "sound of the fans' phone (1700 Hz, must never be there)", -50),
                                        (600, "GoPro sound (600 Hz, only while court sound is on)", -50)):
                 found = times_above(levels.get(tone, []), limit)
                 lines.append(f"{title}: " + ("; ".join(f"{clock(a)} to {clock(b)} at {db:.0f} dB" for a, b, db in found) or "never"))

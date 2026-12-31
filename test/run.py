@@ -4,6 +4,7 @@ keeps pictures, times and logs. Only the Python that is on every Mac is needed.
 Usage: run.py <Moblin.app> <results folder> <ffmpeg> <arm64|x86_64>
 """
 import array
+import base64
 import bisect
 import json
 import math
@@ -21,6 +22,7 @@ import threading
 import time
 import traceback
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -28,6 +30,7 @@ APP, OUT, FFMPEG, MACHINE = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], s
 HERE = Path(__file__).resolve().parent
 BUNDLE = "sa.impactsport.live"
 CAMERA_URL = "rtmp://127.0.0.1:1935/live/gopro"
+PHONE_URL = "rtmp://127.0.0.1:1935/live/phone"  # the second camera, for the fans. The same port as the GoPro
 TWITCH_URL = "rtmp://127.0.0.1:1936/app/testkey"
 HEIGHT = os.environ.get("IMPACT_TEST_HEIGHT") or "app"
 PART = os.environ.get("IMPACT_PART", "").strip()  # empty or full = the whole match in one go
@@ -112,6 +115,137 @@ class Camera:
             return "-"
         seconds = time.time() - self.zero
         return f"{int(seconds) // 60}:{seconds % 60:04.1f}"
+
+
+class Phone:
+    """The pretend phone for the fans' picture: strong pink, a white bar that goes from right to left, black squares, and a bar
+    code with its clock. It sends as Moblin on an iPhone does: 1280x720, 30 pictures and 2.5 Mbit a second, a key picture
+    every second, and a loud tone of its own that viewers must never hear. The film is made here, so nobody has to keep it."""
+    WIDTH, HEIGHT, RATE, SECONDS, TONE = 1280, 720, 30, 102.4, 1700
+    # The bar code: white, black, 10 bits of 0.1 s, parity, not parity. In the middle, so it can be read side by side too
+    CODE_LEFT, CODE_TOP, CODE_CELL, CODE_HIGH, CODE_CELLS = 392, 216, 40, 56, 14
+    MARKS = [(60, 60), (1220, 60), (60, 660), (1220, 660), (384, 144), (896, 144), (384, 576), (896, 576)]
+    PINK, WHITE, BLACK = (78, 214, 214), (235, 128, 128), (16, 128, 128)  # light, blue, red
+
+    def __init__(self):
+        self.zero, self.process, self.wanted, self.restarts, self.hung = None, None, False, 0, []
+        self.url, self.film, self.made, self.limit = PHONE_URL, WORK / "phone.film", threading.Event(), 30  # not .mp4, those belong to the pretend Twitch
+        self.failed = ""
+        threading.Thread(target=self._keep_on, daemon=True).start()
+
+    def _keep_on(self):
+        while True:
+            time.sleep(1)
+            process = self.process
+            if self.wanted and process and process.poll() is not None and self.restarts < self.limit:
+                self.restarts += 1
+                say(f"The pretend phone lost its connection (code {process.returncode}), trying again", "problem")
+                self.start()
+
+    def picture(self, number):
+        """One picture of the film, as yuv420p. All rows of a kind are the same, so this is quick."""
+        def row(width, scale, plane, marks=(), code=None):
+            line = bytearray([self.PINK[plane]]) * width
+            span = self.WIDTH - 32
+            left = (span - int(number % 120 / 120 * span)) // 2 * 2 // scale
+            line[left:left + 32 // scale] = bytes([self.WHITE[plane]]) * (32 // scale)
+            for x in marks:
+                line[(x - 20) // scale:(x + 20) // scale] = bytes([self.BLACK[plane]]) * (40 // scale)
+            if code:
+                for index, bit in enumerate(code):
+                    a, b = (self.CODE_LEFT + index * self.CODE_CELL) // scale, (self.CODE_LEFT + (index + 1) * self.CODE_CELL) // scale
+                    line[a:b] = bytes([(self.WHITE if bit else self.BLACK)[plane]]) * (b - a)
+            return bytes(line)
+        value = number // 3 % 1024
+        bits = [value >> place & 1 for place in range(9, -1, -1)]
+        code = [1, 0] + bits + [sum(bits) & 1, 1 - (sum(bits) & 1)]
+        # What every row shows, from the top. "noise" is a strip that costs bits, as real people do
+        plan, tops = [], sorted({y for _, y in self.MARKS})
+        borders = [(y - 20, y + 20, [x for x, line in self.MARKS if line == y], None) for y in tops]
+        borders += [(self.CODE_TOP, self.CODE_TOP + self.CODE_HIGH, (), code), (600, 636, "noise", None)]
+        at = 0
+        for top, bottom, marks, bars in sorted(borders, key=lambda b: b[0]):
+            plan += [(at, top, (), None), (top, bottom, marks, bars)]
+            at = bottom
+        plan.append((at, self.HEIGHT, (), None))
+        planes = []
+        for plane, scale in ((0, 1), (1, 2), (2, 2)):
+            for top, bottom, marks, bars in plan:
+                high = (bottom - top) // scale
+                if marks == "noise":
+                    base = row(self.WIDTH // scale, scale, plane) * high
+                    if plane == 0:
+                        base = bytes(map(operator.add, base, os.urandom(len(base)).translate(self.GRAIN)))
+                    planes.append(base)
+                else:
+                    planes.append(row(self.WIDTH // scale, scale, plane, marks, bars) * high)
+        return b"".join(planes)
+
+    GRAIN = bytes(value % 20 for value in range(256))
+
+    def make_film(self):
+        started, numbers = time.time(), range(int(self.SECONDS * self.RATE))
+        try:
+            with open(LOGS / "pretend-phone.txt", "a") as log:
+                maker = subprocess.Popen(
+                    [FFMPEG, "-hide_banner", "-loglevel", "warning", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{self.WIDTH}x{self.HEIGHT}",
+                     "-r", str(self.RATE), "-colorspace", "bt709", "-color_range", "tv", "-i", "-",
+                     "-f", "lavfi", "-t", str(self.SECONDS), "-i", f"sine=frequency={self.TONE}:sample_rate=48000,volume=14dB",
+                     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "ultrafast", "-profile:v", "main", "-pix_fmt", "yuv420p",
+                     "-x264-params", "cabac=1:keyint=30:min-keyint=30:scenecut=0:bframes=0:nal-hrd=cbr:force-cfr=1",
+                     "-b:v", "2500k", "-minrate", "2500k", "-maxrate", "2500k", "-bufsize", "2500k",
+                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                     "-c:a", "aac", "-ac", "2", "-b:a", "128k", "-f", "mp4", self.film], stdin=subprocess.PIPE, stdout=log, stderr=log)
+                for number in numbers:
+                    maker.stdin.write(self.picture(number))
+                maker.stdin.close()
+                code = maker.wait(120)
+            if code or not self.film.exists():
+                raise RuntimeError(f"ffmpeg ended with {code}, see pretend-phone.txt")
+            say(f"The film of the pretend phone is ready: {self.film.stat().st_size / 1e6:.0f} MB for {self.SECONDS:.0f} s, after {time.time() - started:.0f} s")
+        except Exception as error:
+            self.failed = str(error)
+            say(f"The film of the pretend phone could not be made: {error}", "problem")
+        self.made.set()
+
+    def start(self):
+        """Go live on the phone. Every connection starts with the first picture of the film, so its clock starts at 0. (To go on
+        in the middle of the film and to repeat it does not work together in ffmpeg: the times jump back at the end.)"""
+        if not self.made.wait(240) or self.failed:
+            raise RuntimeError(f"there is no film for the pretend phone: {self.failed or 'not ready in 240 s'}")
+        log = open(LOGS / "pretend-phone.txt", "a")
+        self.zero = time.time()
+        self.process = subprocess.Popen(
+            [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-i", self.film, "-c", "copy", "-f", "flv", self.url],
+            stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        self.wanted = True
+        say("Pretend phone on, its clock starts at 0", "camera")
+
+    def stop(self, quiet=False):
+        """The phone's app is closed: the connection ends at once."""
+        self.wanted = False
+        if self.process:
+            self.process.send_signal(signal.SIGKILL)
+            self.process.wait(10)
+            self.process = None
+            if not quiet:
+                say("Pretend phone off", "camera")
+
+    def hang(self):
+        """The phone is too far from the Wi-Fi: nothing comes any more, but nobody tells the iPad."""
+        self.wanted = False
+        if self.process:
+            self.process.send_signal(signal.SIGSTOP)
+            self.hung.append(self.process)
+            self.process = None
+            say("Pretend phone out of reach: its connection stays open, but nothing comes", "camera")
+
+    def let_go(self):
+        """The old connection of a phone that was out of reach ends at last."""
+        for process in self.hung:
+            process.send_signal(signal.SIGKILL)
+            process.wait(10)
+        self.hung = []
 
 
 class Follower:
@@ -215,7 +349,7 @@ class Twitch:
                     process.kill()
 
 
-camera, twitch = Camera(), Twitch()
+camera, twitch, phone = Camera(), Twitch(), Phone()
 youtube = Twitch("rtmp://127.0.0.1:1937/live2/aaaa-bbbbcccc-dddd", "youtube")
 
 
@@ -1980,13 +2114,16 @@ NEAR = 0.03
 COLOR_PART = 573 / 720  # the upper part of the pretend GoPro picture has a color, below it is dark
 # The black squares in the picture of the pretend iPad camera (1280x720), see ImpactPretendIpadCamera.swift
 MARKERS = [(60, 60), (1220, 60), (60, 660), (1220, 660), (384, 144), (896, 144), (384, 576), (896, 576)]
-MIC, COURT_SOUND, BOOM_TONE = 300, 600, 1000
-BUTTONS = {name: f'.cams [data-a="stage:{name}"]' for name in ("court", "ipad", "both")}
+MIC, COURT_SOUND, BOOM_TONE, FANS_SOUND = 300, 600, 1000, Phone.TONE
+BUTTONS = {name: f'.cams [data-a="stage:{name}"]' for name in ("court", "ipad", "both", "phone")}
 
 
 def kind(pixel):
-    """g = the green of the pretend iPad camera, w = white, d = dark, c = any other color (the pretend GoPro's)."""
+    """g = the green of the pretend iPad camera, m = the strong pink of the pretend phone, w = white, d = dark, c = any other
+    color (the pretend GoPro's, which has a weaker pink)."""
     r, g, b = pixel
+    if r > 150 and b > 150 and g < 120 and r + b > 2 * g + 180:
+        return "m"
     if g > 150 and b < 110 and r < 90:
         return "g"
     if r > 190 and g > 190 and b > 190:
@@ -2073,6 +2210,64 @@ class Shot:
                     return int("".join(map(str, bits[2:18])), 2) / 30
         return None
 
+    def fans_code(self, area=WHOLE):
+        """The time in the bar code of a pretend phone picture that fills this place (its sides may be cut off), from 0 to
+        102.3 s, or None."""
+        x, y, w, h = area
+        if self.share("m", area, 4) < 0.35:
+            return None
+        size = max(w * WIDE / Phone.WIDTH, h * HIGH / Phone.HEIGHT)
+        left = (x + w / 2) * WIDE + (Phone.CODE_LEFT - Phone.WIDTH / 2) * size
+        center = (y + h / 2) * HIGH + (Phone.CODE_TOP + Phone.CODE_HIGH / 2 - Phone.HEIGHT / 2) * size
+        cell, thick = Phone.CODE_CELL * size, max(1, int(Phone.CODE_HIGH * size / 2) - 3)
+        for down in (0, -1, 1, -2, 2):
+            for aside in (0, -1, 1, -2, 2):
+                cells = []
+                for number in range(Phone.CODE_CELLS):
+                    a, b = round(left + aside + (number + 0.25) * cell), round(left + aside + (number + 0.75) * cell)
+                    values = [self.data[(line * WIDE + spot) * 3 + 1] for line in range(round(center + down) - thick, round(center + down) + thick + 1)
+                              if 0 <= line < HIGH for spot in range(max(a, 0), min(max(b, a + 1), WIDE))]
+                    cells.append(sum(values) / max(len(values), 1))
+                white, black = cells[0], cells[1]
+                if white - black < 60:
+                    continue
+                level = [(v - black) / (white - black) for v in cells]
+                bits = [int(v > 0.5) for v in level]
+                if all(abs(v - 0.5) > 0.2 for v in level) and bits[12] == sum(bits[2:12]) & 1 and bits[13] == 1 - bits[12]:
+                    return int("".join(map(str, bits[2:12])), 2) / 10
+        return None
+
+    def digit(self, number, area=WHOLE):
+        """One of the big digits of the pretend GoPro's clock as 10 x 14 values from 0 (background) to 1 (white)."""
+        x, y, w, h = area
+        middle_x, wide, top, high = (505 + 181.4 * number) / 1920, 160 / 1920, 280 / 1080, 240 / 1080
+        values = []
+        for row in range(14):
+            for column in range(10):
+                a, b = (x + w * (middle_x + wide * (column / 10 - 0.5))) * WIDE, (x + w * (middle_x + wide * ((column + 1) / 10 - 0.5))) * WIDE
+                c, d = (y + h * (top + high * row / 14)) * HIGH, (y + h * (top + high * (row + 1) / 14)) * HIGH
+                spots = [min(self.data[(line * WIDE + spot) * 3:(line * WIDE + spot) * 3 + 3])
+                         for line in range(round(c), max(round(d), round(c) + 1)) for spot in range(round(a), max(round(b), round(a) + 1))]
+                values.append(sum(spots) / len(spots))
+        low, up = sorted(values)[len(values) // 10], max(values)
+        return None if up - low < 60 else [(v - low) / (up - low) for v in values]
+
+    def clock(self, area=WHOLE, before=None):
+        """The time on the big clock of a pretend GoPro picture, for when something hides its bar code. In seconds, exact to
+        0.1 s, or to 0.5 s when only the last digit is hidden. When the minute is hidden too, it is the last such time before
+        the given one. None if it can't be read."""
+        found = []
+        for name, number in (("minute", 0), ("ten", 2), ("one", 3), ("tenth", 5)):
+            seen, known = self.digit(number, area), clock_digits().get(name, [])
+            rank = sorted((sum(abs(a - b) for a, b in zip(seen, like)) / len(like), value) for value, like in enumerate(known)) if seen else []
+            found.append(rank[0][1] if rank and rank[0][0] < 0.2 and rank[1][0] - rank[0][0] > 0.03 else None)
+        minute, ten, one, tenth = found
+        if None in (ten, one) or (minute is None and before is None):
+            return None
+        if minute is None:
+            minute = math.floor((before + 1 - 10 * ten - one) / 60)
+        return 60 * minute + 10 * ten + one + (0.5 if tenth is None else tenth / 10)
+
     def bar(self, area=WHOLE):
         """Where the white bar of the pretend iPad camera is, from 0 to 1 of this place. It needs 4 s for its way."""
         x, y, w, h = area
@@ -2109,6 +2304,31 @@ class Shot:
 
     def small(self, area, amount=2):
         return [sum(p) // 3 for row in self.rows(area, amount) for p in row]
+
+
+known_digits = {}
+
+
+def clock_digits():
+    """How the digits of the pretend GoPro's clock look, cut from its own film."""
+    if not known_digits:
+        wanted = {"minute": (0, [60 * m for m in range(8)]), "ten": (2, [10 * t for t in range(6)]),
+                  "one": (3, list(range(10))), "tenth": (5, [t / 10 for t in range(10)])}
+        found = {}
+        for name, (number, times) in wanted.items():
+            looks = []
+            for at in times:
+                try:
+                    done = subprocess.run([FFMPEG, "-v", "error", "-nostdin", "-ss", f"{at + 0.034:.3f}", "-i", HERE / "gopro.mp4", "-frames:v", "1", "-an",
+                                           "-vf", f"scale={WIDE}:{HIGH}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, timeout=60).stdout
+                except subprocess.TimeoutExpired:
+                    done = b""
+                looks.append(Shot(0, done).digit(number) if len(done) == WIDE * HIGH * 3 else None)
+            found[name] = looks if None not in looks else []
+        known_digits.update(found)
+        if not all(found.values()):
+            say(f"The big clock can't be read, only the bar code: {[name for name, looks in found.items() if not looks]}", "problem")
+    return known_digits
 
 
 class Air:
@@ -2201,7 +2421,7 @@ class Air:
         return (self.shots(now, now) or [None])[-1]
 
     def sound(self, start, end):
-        """For every 0.1 s: stream time, and the level of the three tones in dB."""
+        """For every 0.1 s: stream time, and the level of the four tones in dB."""
         self.update()
         tags = [t for t in self.tags if t["kind"] == 8 and not t["head"] and start - 200 <= t["time"] <= end]
         if len(tags) < 12:
@@ -2233,7 +2453,7 @@ class Air:
 
 
 WAVES = {tone: ([math.sin(2 * math.pi * tone * i / 8000) for i in range(800)], [math.cos(2 * math.pi * tone * i / 8000) for i in range(800)])
-         for tone in (MIC, COURT_SOUND, BOOM_TONE)}
+         for tone in (MIC, COURT_SOUND, BOOM_TONE, FANS_SOUND)}
 air = Air()
 
 
@@ -2396,7 +2616,7 @@ missing_buttons = set()
 
 
 def view(name, note=True):
-    """One tap on the buttons page: court, ipad or both. Gives the stream time of the tap."""
+    """One tap on the buttons page: court, ipad, both or phone. Gives the stream time of the tap."""
     since = air.now()
     ok, value = app.ask("control", """(()=>{const b=document.querySelector(%s);if(!b)return 'NOT THERE';
         if(b.disabled)return 'DISABLED';const seen=b.getClientRects().length;b.click();return seen?'ok':'ok, but hidden'})()""" % json.dumps(BUTTONS[name]))
@@ -2407,7 +2627,10 @@ def view(name, note=True):
             missing_buttons.add(name)
             problem(f"the button #{BUTTONS[name]} on the page: {value}")
     if not good:
-        say(f"Without the button: {json.dumps(stage(name))}")
+        now = stage(name)
+        if now.get("v") != name:  # an older test copy does not know this word, the page's own message always works
+            now = app.ask("control", f"send({{t:'stage',v:{json.dumps(name)}}});'sent'")[1]
+        say(f"Without the button: {json.dumps(now)}")
     if note:
         wait_stage(f"the app is on {name}", lambda s: s.get("v") == name)
     return since
@@ -3131,6 +3354,1156 @@ def desktop(name):
     run("screencapture", "-x", "-t", "jpg", PICTURES / f"mac-desktop-{name}.jpg", timeout=15)
 
 
+# ---- the part phone: a phone on the same Wi-Fi is a second camera, for the fans
+LIVE3, FANS3 = (0.031, 0.648, 0.297, 0.297), (0.672, 0.648, 0.297, 0.297)  # a replay with three pictures: the match at the left, the fans at the right
+LIVE3_HIGH, FANS3_HIGH = (0.031, 0.215, 0.297, 0.297), (0.672, 0.215, 0.297, 0.297)  # when cards fill the bottom
+BIG_LABEL, SIDE_LABEL = (0.031, 0.89, 0.064), (0.529, 0.89, 0.064)  # left, top and height of the label of the second camera
+UNDER_LABEL = ((0.02, 0.87, 0.25, 0.1),)  # what the label covers of the picture below it
+GONE_LIMIT = 2.5  # seconds from the phone's last new picture until viewers do not have it any more: it is still for about 1 s, then it fades
+MOVES = {"liveBox": "box", "threeBox": "three", "stageSide": "side", "camBoard": "board"}  # button and its word in the stage status
+heard = {"path": None, "time": 0}
+
+
+def phone_full(shot):
+    """The phone's picture alone: no scoreboard, no logo, no box."""
+    return shot.share("m", WHOLE, 6) > 0.8 and shot.share("m", BOARD) > 0.8 and shot.share("m", LOGO) > 0.75
+
+
+def inner(area):
+    return area[0] + 0.03, area[1] + 0.03, area[2] - 0.06, area[3] - 0.06
+
+
+def upper(area):
+    """The upper part of a small box, between its label and its bar code. No dark part of the GoPro's picture is there."""
+    return area[0] + 0.45 * area[2], area[1] + 0.04 * area[3], 0.5 * area[2], 0.24 * area[3]
+
+
+def phone_and_box(shot):
+    return shot.share("m", (0, 0.25, 0.64, 0.6), 4) > 0.7 and shot.share("m", inner(SMALL)) < 0.15
+
+
+def phone_side(shot):
+    return shot.share("m", (0.53, 0.42, 0.45, 0.34)) > 0.75 and shot.share("m", (0.02, 0.3, 0.45, 0.4)) < 0.1
+
+
+def all_black(shot):
+    return shot.share("d", WHOLE, 6) > 0.85
+
+
+labels = {}
+
+
+def label_picture(name, height):
+    """A label of the app as it is on the stream: its size and the light of every pixel, None where it is not solid."""
+    if (name, height) not in labels:
+        path, high = APP / "ImpactWeb.bundle" / name, round(height * HIGH)
+        found = None
+        try:
+            head = path.read_bytes()[16:24]
+            wide = round(int.from_bytes(head[:4], "big") * high / int.from_bytes(head[4:], "big"))
+            data = subprocess.run([FFMPEG, "-v", "error", "-nostdin", "-i", path, "-vf", f"scale={wide}:{high}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
+                                  capture_output=True, timeout=60).stdout
+            if len(data) == wide * high * 4:
+                found = wide, high, [sum(data[i:i + 3]) / 3 if data[i + 3] > 230 else None for i in range(0, len(data), 4)]
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        if found is None:
+            say(f"The label {name} is not in the app or can't be read", "problem")
+        labels[name, height] = found
+    return labels[name, height]
+
+
+def label_score(shot, name, place):
+    """How well the picture shows this label there: 1 is exactly, about 0 is something else."""
+    left, top, height = place
+    label = label_picture(name, height)
+    if not label or not shot:
+        return 0.0
+    wide, high, wanted = label
+    spots = [(i % wide, i // wide, v) for i, v in enumerate(wanted) if v is not None]
+    mean = sum(v for _, _, v in spots) / len(spots)
+    power, best = sum((v - mean) ** 2 for _, _, v in spots), 0.0
+    for down in range(-2, 3):
+        for aside in range(-2, 3):
+            x0, y0 = round(left * WIDE) + aside, round(top * HIGH) + down
+            seen = [sum(pixel_at(shot, x0 + x, y0 + y)) / 3 for x, y, _ in spots]
+            usual = sum(seen) / len(seen)
+            other = sum((v - usual) ** 2 for v in seen)
+            if other > 1:
+                best = max(best, sum((a - usual) * (v - mean) for a, (_, _, v) in zip(seen, spots)) / math.sqrt(other * power))
+    return best
+
+
+def pixel_at(shot, x, y):
+    if not (0 <= x < WIDE and 0 <= y < HIGH):
+        return 0, 0, 0
+    return shot.data[(y * WIDE + x) * 3:(y * WIDE + x) * 3 + 3]
+
+
+def in_box(area):
+    """Where the small label of a box is."""
+    return area[0] + 0.0085, area[1] + 0.015, 0.041
+
+
+def check_label(what, shots, name, place, other=None):
+    """At least one of up to 4 looks must show the label, and better than the other one."""
+    shots = [s for s in shots if s][-4:]
+    score = max([label_score(s, name, place) for s in shots], default=0)
+    wrong = max([label_score(s, other, place) for s in shots], default=0) if other else 0
+    text = f"{what} ({score:.2f}{f', {other} would be {wrong:.2f}' if other else ''})"
+    if score > 0.6 and score > wrong:
+        say(f"OK {text}")
+    elif shots:
+        problem(f"{text}: the label is not there")
+        keep(shots[-1], "PROBLEM-" + re.sub(r"[^\w]+", "-", what)[:50])
+    else:
+        problem(f"{what}: there is no picture to look at")
+
+
+def fans_behind(match, fans):
+    """How many seconds the phone's picture is older than the GoPro's picture beside it."""
+    if match is None or fans is None or phone.zero is None:
+        return None
+    return (camera.zero + match - phone.zero - fans + Phone.SECONDS / 2) % Phone.SECONDS - Phone.SECONDS / 2
+
+
+def longest_still(rows):
+    """rows = (time in ms, value). The longest time in s with the same value, looks without a value do not count."""
+    best, first, last = 0.0, None, None
+    for stamp, value in rows:
+        if value is None:
+            continue
+        if value != last:
+            first, last = stamp, value
+        best = max(best, (stamp - first) / 1000)
+    return best
+
+
+def longest_run(rows):
+    """rows = (time in ms, True or False). The longest time in s that it was true."""
+    best, first = 0.0, None
+    for stamp, value in rows:
+        if not value:
+            first = None
+            continue
+        first = stamp if first is None else first
+        best = max(best, (stamp - first) / 1000)
+    return best
+
+
+def quiet(microphone=True):
+    """Everything that viewers heard since the last look: never the phone's own tone, and not the iPad's microphone either."""
+    now = air.now()
+    if air.path != heard["path"]:
+        heard.update(path=air.path, time=0)
+    rows = air.sound(heard["time"], now)
+    heard["time"] = now
+    for title, tone, wanted in (("the phone's own sound", FANS_SOUND, True), ("the iPad's microphone", MIC, microphone)):
+        # A beep that starts suddenly has a little of every tone in it. A real tone is there for longer.
+        loud = [(row["time"], row[tone] > -50 and row[BOOM_TONE] < -40 and row[COURT_SOUND] < -50) for row in rows]
+        long_enough = longest_run(loud)
+        if wanted and long_enough >= 0.3:
+            problem(f"viewers hear {title} for {long_enough:.1f} s, at {[t for t, there in loud if there][:5]} ms")
+        elif wanted and rows:
+            say(f"OK {title} is not heard in {(rows[-1]['time'] - rows[0]['time']) / 1000:.0f} s, at most {max(row[tone] for row in rows):.0f} dB")
+    if not rows:
+        say("There is no sound to listen to")
+
+
+def phone_link():
+    """The phone's connection as the pretend phone feels it."""
+    return {"phone": phone.process.pid if phone.process else None, "again": phone.restarts}
+
+
+def page_knows(word, value, seconds=5):
+    """The app tells the page a moment later, and a tap before that would mean something else."""
+    end = time.time() + seconds
+    while time.time() < end:
+        if app.js(f"N.stage.{word}") == value:
+            return True
+        time.sleep(0.2)
+    problem(f"the page does not know after {seconds} s that '{word}' is {value}: {app.js('N.stage')}")
+    return False
+
+
+def phone_on():
+    """The phone sends, and the app and its page say so."""
+    if phone.process is None:  # if the app hung up, the pretend phone is already trying again by itself
+        phone.start()
+    now = wait_stage("the phone's pictures arrive", lambda s: s.get("phone") is True, 12)
+    page_knows("phone", True)
+    return now
+
+
+def set_switch(key, on):
+    """A switch the short way, only to get ready for a step. The buttons on the page are tested by p_moves and used by move()."""
+    if stage().get(MOVES[key]) is not on:
+        stage(f"switch {key} {'on' if on else 'off'}")
+        wait_stage(f"{key} is {'on' if on else 'off'}", lambda s: s.get(MOVES[key]) is on, 4)
+
+
+def move(key, on):
+    """One tap on a Moves button on the live page. He must not have to open anything for it."""
+    if app.page().get("sheet"):
+        app.tap("close")
+        time.sleep(0.4)
+    if stage().get(MOVES[key]) is on:
+        say(f"{key} is already {'on' if on else 'off'}")
+        return
+    page_knows(MOVES[key], not on)
+    ok, value = app.ask("control", """(()=>{const all=[...document.querySelectorAll('[data-a="set:%s"]')],b=all.find(e=>{const r=e.getBoundingClientRect();
+        return r.width>40&&r.height>30&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth});if(!b)return all.length?'hidden':'NOT THERE';
+        if(b.disabled)return 'DISABLED';b.click();return 'ok'})()""" % key)
+    good = ok and value == "ok"
+    say(f"Tap Moves {key}: {value}   [GoPro clock {camera.clock()}]", "tap" if good else "problem")
+    if not good:
+        problem(f"the Moves button {key} on the live page: {value}")
+        stage(f"switch {key} {'on' if on else 'off'}")
+    wait_stage(f"{key} is {'on' if on else 'off'}", lambda s: s.get(MOVES[key]) is on, 4)
+
+
+def ready(three=False, box=True, side=False, board=False, high=False, wants_phone=True):
+    """How a step begins: on the court, with these switches, the GoPro on, and the phone too."""
+    stage(f"high {'on' if high else 'off'}")
+    phone.let_go()
+    if app.page().get("sheet"):
+        app.tap("close")
+    if camera.process is None:
+        camera.start()
+    go_home()
+    for key, on in (("threeBox", three), ("liveBox", box), ("stageSide", side), ("camBoard", board)):
+        set_switch(key, on)
+    app.wait_page("viewers see the court", lambda p: p["screen"] == "court" and p["gopro"] == "on", 40)
+    if wants_phone:
+        phone_on()
+
+
+def enough_recorded():
+    app.wait("the recorder has enough", lambda s: s["recordingSegments"] >= 4 and s["recordingAge"] != "none" and float(s["recordingAge"]) < 5, 60)
+
+
+def gopro_time(shot, area=WHOLE):
+    """The time in a pretend GoPro picture, from its bar code, or from its big clock when something hides the code."""
+    code = shot.code(area)
+    return shot.clock(area) if code is None else code
+
+
+def three_looks(start, end, high=False, every=250):
+    """Every picture between two stream times: the big one, the live match at the left and the fans at the right."""
+    live_at, fans_at = (LIVE3_HIGH, FANS3_HIGH) if high else (LIVE3, FANS3)
+    result = []
+    for shot in air.shots(start, end, every):
+        live, fans = gopro_time(shot, live_at), shot.fans_code(fans_at)
+        big = shot.clock(before=live)  # not its bar code: the tag in the middle stands on that and can turn it into another time
+        around, late = air.behind(shot, big), air.behind(shot, live)
+        if late is not None and not -4 < late < 6:
+            live = late = None  # that was a part of the big picture
+        result.append({"shot": shot, "big": big, "around": around, "live": live, "late": late, "fans": fans,
+                       "pink": shot.share("m", upper(fans_at)), "replay": around is not None and around >= 2})
+    return result
+
+
+def edges(shot, area, test):
+    """Where a box is, looked for only around the place where it should be."""
+    x, y, w, h = area
+    if board_low(shot):  # only the part above the scoreboard
+        place = shot.place(test, (max(0, x - 0.03), y - 0.03, w + 0.05, 0.16))
+        return place and (place[0], place[1], place[2], h)
+    left, top = max(0, x - 0.03), max(0.2, y - 0.03)
+    return shot.place(test, (left, top, min(1, x + w + 0.03) - left, min(1, y + h + 0.03) - top))
+
+
+def board_low(shot):
+    """In a time-out the scoreboard stands at the bottom, in front of the boxes. Its two white plates are there then."""
+    return shot.share("w", (0.42, 0.8, 0.16, 0.12)) > 0.35
+
+
+def live_edges(shot, area):
+    """The color of the match in the box differs from the color of the replay around it most of the time."""
+    x, y, w, h = area
+    color, other = shot.color((x + 0.55 * w, y + 0.05 * h, 0.4 * w, 0.12 * h)), shot.color((0.36, 0.53, 0.28, 0.05))
+    if not color or not other or max(abs(a - b) for a, b in zip(color, other)) < 40:
+        return None
+
+    def mine(pixel):
+        near, far = (max(abs(a - b) for a, b in zip(pixel, c)) for c in (color, other))
+        return near < 45 and near < far
+    if board_low(shot):
+        place = shot.place(mine, (max(0, x - 0.03), y - 0.03, w + 0.06, 0.16))
+        return place and (place[0], place[1], place[2], h)
+    place = shot.place(mine, (max(0, x - 0.03), max(0.2, y - 0.03), w + 0.06, h + 0.05))
+    return place and (place[0], place[1], place[2], place[3] / COLOR_PART)
+
+
+def usual_place(places):
+    places = [p for p in places if p]
+    return tuple(middle([p[i] for p in places]) for i in range(4)) if places else None
+
+
+def judge_three(what, looks, high, name):
+    """The replay is big, the match goes on at the left and the fans at the right, and all three move."""
+    live_at, fans_at = (LIVE3_HIGH, FANS3_HIGH) if high else (LIVE3, FANS3)
+    seen = [l for l in looks if l["replay"]]
+    full = [l for l in seen if l["live"] is not None and l["fans"] is not None]
+    ages = [l["around"] for l in seen]
+    say(f"{what}: {len(looks)} looks, {len(seen)} with a replay ({min(ages, default=0):.0f} to {max(ages, default=0):.0f} s old), {len(full)} with all three pictures, "
+        f"the match in the box is {[round(l['late'], 1) for l in full][:6]} s old, the phone's clock {[l['fans'] for l in full][:6]}")
+    if full:
+        keep(full[len(full) // 2]["shot"], name)
+    elif looks:
+        keep(looks[len(looks) // 2]["shot"], f"PROBLEM-{name}")
+    if not seen:
+        (say if os.getloadavg()[0] > 25 and len(looks) < 5 else problem)(f"{what}: viewers see no replay")
+        return full
+    if len(full) < 0.5 * len(seen):
+        problem(f"{what}: not all three pictures are there ({len(full)} of {len(seen)} looks, the match in {sum(l['live'] is not None for l in seen)}, "
+                f"the fans in {sum(l['fans'] is not None for l in seen)})")
+    if not full:
+        return full
+    for title, values in (("the replay", [l["big"] for l in full]), ("the live match at the left", [l["live"] for l in full]), ("the fans at the right", [l["fans"] for l in full])):
+        if len(set(values)) > 1:
+            say(f"OK {what}: {title} moves: {[round(v, 1) for v in values[:8]]}")
+        elif len(values) < 3 or os.getloadavg()[0] > 40:
+            say(f"{what}: can't see well if {title} moves: {values}")
+        else:
+            problem(f"{what}: {title} stands still: {values}")
+    for title, key in (("the live match", "live"), ("the fans' picture", "fans")):
+        still = longest_still([(l["shot"].time, l[key]) for l in full])
+        if still > 1.5:
+            (say if os.getloadavg()[0] > 25 else problem)(f"{what}: {title} stood still for {still:.1f} s")
+    late = middle([l["late"] for l in full])
+    if late > 4:
+        problem(f"{what}: the match in the box is {late:.1f} s late")
+    lag = middle([fans_behind(l["live"], l["fans"]) for l in full])
+    say(f"{what}: the phone's picture is {lag:+.1f} s older than the match beside it")
+    if abs(lag) > 4:
+        problem(f"{what}: the phone's picture and the match are {abs(lag):.1f} s apart")
+    some = full[::max(1, len(full) // 8)]
+    for title, wanted, place in (("the live match", live_at, usual_place([live_edges(l["shot"], live_at) for l in some])),
+                                 ("the fans", fans_at, usual_place([edges(l["shot"], fans_at, lambda p: kind(p) in "mw") for l in some]))):
+        if place is None:
+            say(f"{what}: {title}: the right place by the bar code, the edges could not be measured")
+        elif is_near(place, wanted, 0.04 if title == "the live match" else NEAR):
+            say(f"OK {what}: {title} at {in_words(place)}")
+        else:
+            problem(f"{what}: {title} at {in_words(place)}, should be at {in_words(wanted)}")
+    shots = [l["shot"] for l in full]
+    check_label(f"{what}: LIVE on the match", shots, "label-live.png", in_box(live_at), "label-fans.png")
+    check_label(f"{what}: FANS on the phone's picture", shots, "label-fans.png", in_box(fans_at), "label-live.png")
+    return full
+
+
+def words_on_stream():
+    """Every word of the scoreboard page that viewers see, with its place in parts of the picture, and if it belongs to the replay tag."""
+    ok, value = app.ask("overlay", """(()=>{const d=sb.contentDocument,w=sb.contentWindow,g=d.getElementById('tag'),out=[];
+        const seen=e=>{for(;e&&e.nodeType===1;e=e.parentElement){const c=w.getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.2)return false}return true};
+        const box=r=>[r.left/1920,r.top/1080,r.width/1920,r.height/1080].map(v=>+v.toFixed(4));
+        const walk=d.createTreeWalker(d.body,4);while(walk.nextNode()){const t=walk.currentNode,p=t.parentElement;if(!t.data.trim()||/^(SCRIPT|STYLE)$/.test(p.tagName)||!seen(p))continue;
+          const k=d.createRange();k.selectNodeContents(t);const r=k.getBoundingClientRect();if(r.width>1&&r.right>0&&r.left<1920&&r.bottom>0&&r.top<1080)out.push([t.data.trim().slice(0,30),!!(g&&g.contains(p)),box(r)])}
+        const all=g?[g,...g.querySelectorAll('*')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>1&&r.height>1):[];
+        return JSON.stringify({words:out,on:!!g&&seen(g),tag:all.length?box({left:Math.min(...all.map(r=>r.left)),top:Math.min(...all.map(r=>r.top)),
+          width:Math.max(...all.map(r=>r.right))-Math.min(...all.map(r=>r.left)),height:Math.max(...all.map(r=>r.bottom))-Math.min(...all.map(r=>r.top))}):null})})()""")
+    try:
+        return json.loads(value) if ok else {}
+    except (TypeError, ValueError):
+        return {}
+
+
+def overlap(a, b, spare=0.002):
+    return min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]) > spare and min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]) > spare
+
+
+def check_tag(what, high):
+    """The replay tag and the name above it stand between the two boxes, and nothing covers them."""
+    now = {}
+    for _ in range(8):  # it slides in
+        now = words_on_stream()
+        if now.get("on") and now.get("tag"):
+            time.sleep(0.6)
+            now = words_on_stream()
+            break
+        time.sleep(0.3)
+    tag, words = now.get("tag"), now.get("words") or []
+    if not tag or not now.get("on"):
+        problem(f"{what}: the replay tag is not there: {json.dumps(now, ensure_ascii=False)[:300]}")
+        return
+    say(f"{what}: the tag {[w[0] for w in words if w[1]]} is at {in_words(tag)}")
+    if tag[0] < 0.33 or tag[0] + tag[2] > 0.67 or tag[1] + tag[3] > 1:
+        problem(f"{what}: the tag is not in the middle between the boxes: {in_words(tag)}")
+    for title, box in zip(("live match", "fans"), (LIVE3_HIGH, FANS3_HIGH) if high else (LIVE3, FANS3)):
+        if overlap(tag, box):
+            problem(f"{what}: the box of the {title} and the replay tag are at the same place: {in_words(tag)}")
+    on_it = [w[0] for w in words if not w[1] and overlap(tag, w[2])]
+    if on_it:
+        problem(f"{what}: the replay tag stands on these words: {on_it}")
+
+
+def replay_plays(what, button="pt:0:3"):
+    """Taps a point with a replay and waits until it is on stream. Gives the stream time, or None."""
+    shot = air.newest()
+    if shot and court_full(shot):
+        learn_live(shot)
+    if air.live is None:
+        court_again(air.now(), limit=10)
+    enough_recorded()
+    app.tap(button)
+    if not app.wait(f"{what}: the replay is on stream", lambda s: "playing" in s["replay"] or "missed" in s["replay"], 20):
+        return None
+    if "missed" in app.latest["replay"]:
+        problem(f"{what}: the replay was missed")
+        return None
+    return air.now()
+
+
+def three_boom(what, high, name, button="pt:0:3"):
+    """A point with a replay, and all three pictures in it."""
+    start = replay_plays(what, button)
+    if start is None:
+        return
+    time.sleep(1)
+    check_tag(what, high)
+    app.look(name)
+    app.wait(f"{what}: the replay is over", lambda s: s["replay"] == "idle", 26)
+    end = air.now()
+    time.sleep(2)
+    judge_three(what, three_looks(start, end + 1000, high), high, name)
+    court_again(end)
+    now = air.now()
+    left = [s for s in air.shots(now - 1200, now, 300) if s.share("m", WHOLE, 6) > 0.03 or not court_full(s)]
+    if left:
+        problem(f"{what}: something is still there after the replay")
+        keep(left[-1], f"PROBLEM-{name}-after")
+
+
+def phone_gone(what, since, read, there, name, until=None):
+    """The phone's pictures stopped. Viewers may have the last one for about 1 s, and never a black one."""
+    until = until or air.now()
+    rows = [(s.time, read(s), there(s), all_black(s), s) for s in air.shots(since - 1500, until, 100)]
+    codes = [(stamp, code) for stamp, code, *_ in rows if code is not None]
+    if not codes:
+        problem(f"{what}: the phone's picture could not be read before it stopped")
+        return
+    newest = codes[-1][1]
+    last = next(stamp for stamp, code in codes if code == newest)
+    end = next((stamp for number, (stamp, *_) in enumerate(rows) if stamp > last and not any(r[2] for r in rows[number:number + 5])), None)
+    black = longest_run([(stamp, dark) for stamp, _, _, dark, _ in rows])
+    if end is None:
+        problem(f"{what}: the phone's last picture is still there after {(until - last) / 1000:.1f} s")
+        keep(rows[-1][4], f"PROBLEM-{name}")
+    else:
+        took = (end - last) / 1000
+        say(f"OK {what}: the phone's last picture is gone after {took:.1f} s")
+        too_late(f"{what}: the phone's last picture is gone", took, GONE_LIMIT)
+        keep(next(r[4] for r in rows if r[0] == end), name)
+    if black > 0.5:
+        problem(f"{what}: the picture is black for {black:.1f} s")
+
+
+def gopro_stays(what, seconds):
+    """The phone comes or goes, and the app must not think for a moment that it is the GoPro."""
+    end, rows = time.time() + seconds, []
+    while time.time() < end:
+        status, page = app.status(), app.page()
+        if status and page.get("gopro"):
+            rows.append((time.time() * 1000, not (status.get("cameraActive") and status.get("cameraFramesArriving")) or page["gopro"] != "on" or page.get("screen") == "away"))
+        time.sleep(0.2)
+    lost = longest_run(rows)
+    if sum(bad for _, bad in rows) and (lost > 1 or os.getloadavg()[0] < 25):
+        problem(f"{what}: the app lost the GoPro for {lost:.1f} s, in {sum(bad for _, bad in rows)} of {len(rows)} looks: {app.latest.get('cameraFramesArriving')} {app.page()}")
+    else:
+        say(f"OK {what}: the GoPro stays on in all {len(rows)} looks")
+
+
+def no_other_picture(what, since, until, good):
+    """Between two cameras viewers see neither the court nor black."""
+    shots = air.shots(since, until, 100)
+    court = [round(s.time / 1000, 1) for s in shots if s.code() is not None or s.code(SMALL) is not None or board_there(s) or (s.clock() is not None)]
+    black = [round(s.time / 1000, 1) for s in shots if s.share("d", WHOLE, 6) > 0.5]
+    check(f"{what}: no court in between ({len(shots)} looks)", not court, court[:10])
+    check(f"{what}: no black in between", not black, black[:10])
+
+
+def picture_delay(read, film_start, length):
+    """From the camera to the viewer. The smallest of some looks, because the looking itself takes time."""
+    found = []
+    for _ in range(4):
+        shot = air.newest()
+        code = shot and read(shot)
+        now = time.time()
+        air.update()
+        came = next((t["time"] for t in reversed(air.tags) if t["kind"] == 9 and not t["head"]), 0)
+        if code is not None:
+            found.append((now - (came - shot.time) / 1000 - film_start - code + length / 2) % length - length / 2)
+        time.sleep(0.5)
+    return min(found) if found else None
+
+
+# ---- the steps
+def p_open():
+    """3 Open the app with the small picture, the phone's switch is off"""
+    v_open()
+    now = stage()
+    check("three pictures are off in a new app", now.get("three") is False, now)
+    check("no phone is there yet", now.get("phone") is False, now)
+
+
+def p_no_phone():
+    """P1 Three pictures are on but there is no phone: the replay is as before, and the button Phone changes nothing for viewers"""
+    ready(three=True, high=True, wants_phone=False)
+    before = lines()
+    play_boom("BOOM with three pictures on, but no phone", True, "p01-three-without-phone")
+    stage("high off")
+    since = air.now()
+    ok, value = app.ask("control", "(()=>{const b=document.querySelector(%s);if(!b)return 'NOT THERE';b.click();return 'ok'})()" % json.dumps(BUTTONS["phone"]))
+    say(f"Tap #{BUTTONS['phone']} without a phone: {value}", "tap")
+    check("there is a button for the phone", ok and value == "ok", value)
+    time.sleep(3)
+    app.picture("p01-set-up-the-phone")
+    page, link = app.page(), app.js("({url:N.phoneLink&&N.phoneLink.url,err:N.phoneLink&&N.phoneLink.err,qr:((N.phoneLink&&N.phoneLink.qr)||'').length})") or {}
+    say(f"The page is on '{page.get('sheet')}', the phone's address: {link}")
+    check("the button opens the page that says how to set up the phone", page.get("sheet") == "phone", page.get("sheet"))
+    if not link.get("url"):
+        app.ask("control", "send({t:'phone'});'sent'")
+        time.sleep(2)
+        link = app.js("({url:N.phoneLink&&N.phoneLink.url,err:N.phoneLink&&N.phoneLink.err,qr:((N.phoneLink&&N.phoneLink.qr)||'').length})") or {}
+    check("the address for the phone has the GoPro's port and the word phone",
+          bool(re.fullmatch(r"rtmp://(?!127\.|localhost)[^/:]+:1935/live/phone", link.get("url") or "")) or link.get("err") == "wifi", link)
+    if link.get("err") != "wifi":
+        read_square(link.get("url") or "")
+    if app.page().get("sheet"):
+        app.tap("close")
+    time.sleep(5)
+    wrong = [round(s.time / 1000, 1) for s in air.shots(since, air.now(), 400) if not court_full(s)]
+    check("viewers see only the court when there is no phone", not wrong, wrong[:10])
+    now = stage()
+    check("the app stays on the court without a phone", now.get("v") == "court" and not now.get("mic"), now)
+    since = air.now()
+    say("Both without a phone uses the iPad camera, as before")
+    view("both")
+    wait_air("the iPad camera with the GoPro in a box", ipad_and_box, 6, since)
+    check("the second camera is the iPad's", stage().get("src") == "ipad", stage())
+    since = view("court")
+    court_again(since)
+    check_lines(before, "Without a phone")
+    quiet(microphone=False)  # it was on with the iPad camera, as it should
+
+
+SQUARE = """import CoreImage
+import Foundation
+let small = CIImage(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))!
+let size = max(1, (900 / small.extent.width).rounded(.up))
+let image = small.samplingNearest().transformed(by: CGAffineTransform(scaleX: size, y: size))
+let paper = CIImage(color: .white).cropped(to: image.extent.insetBy(dx: -120, dy: -120))
+let detector = CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])!
+for found in detector.features(in: image.composited(over: paper)) {
+    if let square = found as? CIQRCodeFeature, let text = square.messageString { print(text) }
+}
+"""
+
+
+def read_square(url):
+    """What the iPhone's camera reads in the square on the page. The Mac reads it with its own tool."""
+    data = app.js("(N.phoneLink&&N.phoneLink.qr)||''") or ""
+    match = re.fullmatch(r"data:image/png;base64,([A-Za-z0-9+/=]+)", data)
+    check("there is a square (QR code) for the phone", bool(match), data[:60])
+    if not match:
+        return
+    (PICTURES / "p01-square.png").write_bytes(base64.b64decode(match[1]))
+    (WORK / "square.swift").write_text(SQUARE)
+    text = run("xcrun", "--sdk", "macosx", "swift", WORK / "square.swift", PICTURES / "p01-square.png", timeout=120).strip()
+    if not text:
+        say("The Mac could not read the square, so what is in it is not checked here. The picture is p01-square.png")
+        return
+    say(f"In the square: {urllib.parse.unquote(text)}")
+    try:
+        settings = json.loads(urllib.parse.unquote(text.split("?", 1)[1]))
+        stream = settings["streams"][0]
+    except (IndexError, KeyError, ValueError, TypeError) as error:
+        problem(f"Moblin on the phone can't read the square ({error}): {text[:200]}")
+        return
+    video = stream.get("video") or {}
+    check("the square opens Moblin", text.startswith("moblin://"), text[:40])
+    check("the square has the right address", stream.get("url") == url, (stream.get("url"), url))
+    check("the square has a name and is chosen in Moblin", stream.get("name") == "Impact Live fans" and stream.get("selected") is True, stream)
+    check("the square has the small picture for the phone", (video.get("resolution"), video.get("fps"), video.get("bitrate"), video.get("codec"), video.get("maxKeyFrameInterval"))
+          == ("1280x720", 30, 2500000, "H.264/AVC", 1), video)
+
+
+def p_connects():
+    """P2 The phone connects while the GoPro runs: nothing changes for viewers"""
+    ready(wants_phone=False)
+    shot, _ = court_again(air.now(), limit=10)
+    before, since = lines(), air.now()
+    configurations = app.status()
+    phone_on()
+    gopro_stays("While the phone connects", 6)
+    shots = air.shots(since, air.now(), 250)
+    wrong = [round(s.time / 1000, 1) for s in shots if not court_full(s) or s.share("m", WHOLE, 6) > 0.02]
+    check(f"viewers see only the court while the phone connects ({len(shots)} looks)", not wrong, wrong[:10])
+    if shot and shots:
+        check("the score is the same", same_score(shots[-1], shot))
+    late = [air.behind(s, s.code()) for s in shots]
+    late = [round(v, 1) for v in late if v is not None]
+    check("the GoPro's picture does not jump", bool(late) and max(late) - min(late) < 1.5, late)
+    app.wait("the recorder goes on", lambda s: s["recordingSegments"] >= min(4, configurations.get("recordingSegments", 0)) and float(s["recordingAge"]) < 5, 30)
+    now = stage()
+    check("the phone does not take the picture by itself", now.get("v") == "court" and now.get("shown") == "court" and not now.get("mic"), now)
+    app.picture("p02-phone-connected-buttons")
+    check_lines(before, "With the phone")
+    quiet()
+
+
+def p_full():
+    """P3 One tap: the phone full screen with its label, no scoreboard, no microphone. One tap back"""
+    ready()
+    wanted, _ = court_again(air.now(), limit=10)
+    score, before, link = app.page().get("shown"), lines(), phone_link()
+    gopro_delay = picture_delay(lambda s: s.code(), camera.zero, 480)
+    since = view("phone")
+    shot, _ = wait_air("the phone full screen, no scoreboard", phone_full, 6, since, "p03-phone")
+    app.look("phone")
+    app.picture("p03-phone-buttons")
+    time.sleep(2)
+    now = air.now()
+    shots = [s for s in air.shots(now - 1500, now, 400) if phone_full(s)]
+    if shot:
+        check_label("the label FANS on the phone's picture", shots, "label-fans-big.png", BIG_LABEL, "label-interview.png")
+        found, worst = shot.markers(covered=UNDER_LABEL)
+        check("the phone's picture fills the screen and keeps its form", found >= len(MARKERS) - 1 and worst < 0.02, (found, worst))
+    moves("the phone's picture", lambda s: s.fans_code())
+    delay = picture_delay(lambda s: s.fans_code(), phone.zero, Phone.SECONDS)
+    say(f"From the camera to the viewer: the GoPro {gopro_delay if gopro_delay is None else round(gopro_delay, 1)} s, the phone {delay if delay is None else round(delay, 1)} s")
+    if delay is not None and gopro_delay is not None and delay - gopro_delay > 3:
+        (say if os.getloadavg()[0] > 40 else problem)(f"the phone's picture is {delay - gopro_delay:.1f} s later than the GoPro's")
+    now = stage()
+    check("the app says that viewers see the phone, and the microphone is off", now.get("shown") == "phone" and now.get("mic") is False and now.get("attached") is not True, now)
+    wait_sound("the iPad's microphone is silent on the phone", MIC, False, 6, since)
+    wait_sound("the court stays silent", COURT_SOUND, False, 6, air.now() - 1000)
+    say("The court sound works as always while the phone shows")
+    since = air.now()
+    app.tap("mute")
+    wait_sound("viewers hear the court under the phone's picture", COURT_SOUND, True, 6, since)
+    check("the mute button is the court's, not the microphone's", app.status().get("muted") is False and not stage().get("micMuted") and not stage().get("mic"), stage())
+    app.tap("mute")
+    app.wait("the court is muted again", lambda s: s["muted"], 6)
+    check_lines(before, "On the phone")
+    say("The scoreboard over the phone's picture, if he wants it")
+    since = air.now()
+    move("camBoard", True)
+    wait_air("the scoreboard over the phone's picture", lambda s: board_there(s) and s.share("m", (0, 0.4, 1, 0.45), 6) > 0.85, 6, since, "p03-phone-with-board")
+    since = air.now()
+    move("camBoard", False)
+    wait_air("the scoreboard is gone again", phone_full, 6, since)
+    since = view("court")
+    _, first = court_again(since, "p03-back", 3)
+    if wanted and first:
+        wait_air("the scoreboard shows the right score", lambda s: court_full(s) and same_score(s, wanted), 3, first - 1)
+    check("the score is as before", app.page().get("shown") == score, (score, app.page().get("shown")))
+    check("the phone kept its connection", phone_link() == link, (link, phone_link()))
+    check_lines(before, "Back from the phone")
+    quiet()
+
+
+def p_both():
+    """P4 Both with the phone: the GoPro in a small box, then side by side"""
+    ready()
+    before, link = lines(), phone_link()
+    since = view("both")
+    shot = panels("the phone with the GoPro in a box", phone_and_box, 6, since,
+                  [("the GoPro's box", SMALL, lambda s: court_place(s, (0.5, 0.5, 0.5, 0.48)))], "p04-both")
+    app.look("both-phone")
+    app.picture("p04-both-buttons")
+    now = stage()
+    check("Both from the court uses the phone, without the microphone", now.get("src") == "phone" and now.get("mic") is False, now)
+    if shot:
+        found, worst = shot.markers(hidden=SMALL, covered=COVERED + UNDER_LABEL)
+        check("the phone's picture behind the box fills the screen", found >= 2 and worst < 0.02, (found, worst))
+        check("the scoreboard is there on Both", board_there(shot))
+        check_label("the label FANS on Both", [shot], "label-fans-big.png", BIG_LABEL, "label-interview.png")
+        check_label("the label LIVE on the GoPro's box", [shot], "label-live.png", in_box(SMALL), "label-fans.png")
+        lag = fans_behind(gopro_time(shot, SMALL), shot.fans_code())
+        say(f"On Both the phone's picture is {'?' if lag is None else f'{lag:+.1f}'} s older than the GoPro's")
+    moves("the GoPro in the box", lambda s: gopro_time(s, SMALL))
+    moves("the phone behind it", lambda s: s.fans_code())
+    since = air.now()
+    move("stageSide", True)
+    shot = panels("the GoPro and the phone side by side", phone_side, 6, since,
+                  [("the GoPro on the left", SIDE_COURT, lambda s: wide(s.place(lambda p: kind(p) == "c", (0, 0.25, 1, 0.4)))),
+                   ("the phone on the right", SIDE_IPAD, lambda s: wide(s.place(lambda p: kind(p) in "mw", (0.35, 0.42, 0.65, 0.4))))], "p04-side-by-side")
+    app.look("side-by-side-phone")
+    if shot:
+        check("the scoreboard is in the middle", board_there(shot, MIDDLE_BOARD))
+        found, worst = shot.markers(SIDE_IPAD, covered=COVERED_SIDE + ((0.52, 0.87, 0.25, 0.1),))
+        check("the phone's picture is cut, not squeezed", found >= 2 and worst < 0.02, (found, worst))
+        check_label("the label FANS side by side", [shot], "label-fans-big.png", SIDE_LABEL, "label-interview.png")
+    moves("the phone side by side", lambda s: s.fans_code(SIDE_IPAD))
+    since = air.now()
+    move("stageSide", False)
+    wait_air("the box again", phone_and_box, 6, since)
+    check_lines(before, "On Both with the phone")
+    check("the phone kept its connection", phone_link() == link, (link, phone_link()))
+    since = view("court")
+    court_again(since)
+    quiet()
+
+
+def p_ipad_and_back():
+    """P5 From the phone to the iPad camera and back: no court and no black picture in between"""
+    ready()
+    before = lines()
+    since = view("phone")
+    wait_air("the phone full screen", phone_full, 6, since)
+    time.sleep(1)
+    quiet()
+    since = view("ipad")
+    _, first = wait_air("the iPad camera after the phone", ipad_full, 6, since, "p05-ipad-after-phone")
+    wait_sound("viewers hear the iPad's microphone", MIC, True, 6, since)
+    time.sleep(1)
+    if first:
+        no_other_picture("From the phone to the iPad camera", since, first + 500, ipad_full)
+    since = view("both")
+    wait_air("Both after the iPad camera keeps the iPad camera", ipad_and_box, 6, since)
+    check("the second camera is still the iPad's", stage().get("src") == "ipad" and stage().get("mic") is True, stage())
+    since = view("phone")
+    _, first = wait_air("the phone after the iPad camera", phone_full, 6, since, "p05-phone-after-ipad")
+    wait_sound("the iPad's microphone is off again on the phone", MIC, False, 4, since)
+    since = view("ipad")
+    wait_air("the iPad camera again", ipad_full, 6, since)
+    time.sleep(1)
+    since = view("phone")
+    _, first = wait_air("the phone again", phone_full, 6, since)
+    time.sleep(1)
+    if first:
+        no_other_picture("From the iPad camera to the phone", since, first + 500, phone_full)
+    wait_sound("the iPad's microphone is off on the phone", MIC, False, 4, since)
+    now = stage()
+    check("the app is on the phone, the microphone is off", now.get("v") == "phone" and now.get("mic") is False, now)
+    quiet(microphone=False)
+    check_lines(before, "Between the two cameras")
+    since = view("court")
+    court_again(since)
+    time.sleep(2)
+    quiet()
+
+
+def p_three():
+    """P6 BOOM with three pictures: the replay big, the match at the bottom left, the fans at the bottom right. Then with the boxes high"""
+    ready()
+    before, link, score = lines(), phone_link(), app.page()["shown"]["pts"]
+    check("the switch for three pictures is off before", stage().get("three") is False, stage())
+    move("threeBox", True)
+    three_boom("BOOM with three pictures", False, "p06-three")
+    pts = app.page()["shown"]["pts"]
+    check("the point counts", pts == [score[0] + 1, score[1]], (score, pts))
+    stage("high on")
+    three_boom("BOOM with the boxes high", True, "p06-three-high")
+    stage("high off")
+    check_lines(before, "After the replays with three pictures")
+    check("the phone kept its connection", phone_link() == link, (link, phone_link()))
+    quiet()
+
+
+def time_out_plays(what):
+    """Tap Time-out and wait for its replays. Gives the stream time, or None."""
+    app.wait("a replay is saved", lambda s: s["reelSet"] >= 1, 20)
+    app.tap("brk")
+    time.sleep(0.4)
+    app.tap_if_there("tm:0")
+    return air.now() if app.wait(f"{what}: the replays are on stream", lambda s: s["reelOnStream"], 20) else None
+
+
+def p_time_out():
+    """P7 A time-out with three pictures, until STOP"""
+    ready(three=True)
+    before = lines()
+    start = time_out_plays("The time-out")
+    if start is None:
+        app.tap_if_there("rstop")
+        return
+    time.sleep(3)
+    check_tag("The time-out", False)
+    app.look("time-out-three")
+    app.picture("p07-time-out-buttons")
+    time.sleep(12)
+    end = air.now()
+    full = judge_three("The time-out", three_looks(start, end, every=300), False, "p07-time-out-three")
+    if full:
+        shot = full[len(full) // 2]["shot"]
+        pink = shot.share("m", (0.672, 0.81, 0.08, 0.13))
+        check("the scoreboard at the bottom stands in front of the boxes", board_low(shot) and pink < 0.15, (board_low(shot), round(pink, 2)))
+        words = [w for w in words_on_stream().get("words") or [] if "TIME-OUT" in w[0]]
+        say(f"The words TIME-OUT: {words}")
+        check("the words TIME-OUT are on", bool(words))
+    check("the time-out goes on until STOP", app.status().get("reel") != "idle", app.latest.get("reel"))
+    since = air.now()
+    app.tap("rstop")
+    reel_must_stop("with STOP")
+    court_again(since, "p07-after-stop", 8)
+    time.sleep(1.5)
+    now = air.now()
+    left = [s for s in air.shots(now - 1200, now, 300) if s.share("m", WHOLE, 6) > 0.03]
+    check("no box is left after STOP", not left, len(left))
+    check_lines(before, "After the time-out")
+    quiet()
+
+
+def p_drop_in_replay():
+    """P8 The phone drops in the middle of a replay with three pictures, and comes back by itself"""
+    ready(three=True)
+    before, start = lines(), replay_plays("WOW before the phone drops", "pt:1:4")
+    if start is None:
+        return
+    if not wait_air("all three pictures", lambda s: s.fans_code(FANS3) is not None and gopro_time(s, LIVE3) is not None, 6, start)[0]:
+        return
+    since = air.now()
+    phone.stop()
+    gopro_stays("The phone drops in a replay", 4)
+    playing = "playing" in str(app.status().get("replay"))
+    looks = three_looks(since, air.now())
+    phone_gone("The phone drops in a replay", since, lambda s: s.fans_code(FANS3), lambda s: s.share("m", upper(FANS3)) > 0.2, "p08-dropped-in-replay")
+    black = longest_run([(l["shot"].time, l["shot"].share("d", upper(FANS3)) > 0.8) for l in looks])
+    check("no black box where the fans were", black < 1, round(black, 1))
+    seen = [l for l in looks if l["replay"]]
+    if playing and seen:
+        with_match = [l["live"] for l in seen if l["live"] is not None]
+        check(f"the replay and the match go on without the phone ({len(with_match)} of {len(seen)} looks)", len(set(with_match)) > 1 or len(seen) < 3, with_match[:8])
+    else:
+        say("The replay was over too soon to see how it goes on")
+    app.wait("the replay is over", lambda s: s["replay"] == "idle", 26)
+    court_again(air.now())
+    wait_stage("the app says that there is no phone", lambda s: s.get("phone") is False, 5)
+    check_lines(before, "After the phone dropped in a replay")
+    say("The phone goes live again. Nothing is tapped on the iPad")
+    phone_on()
+    three_boom("BOOM after the phone is back", False, "p08-phone-is-back")
+    quiet()
+
+
+def back_to_court_alone(what, since, name, limit=5):
+    """The phone dropped while it showed: the GoPro with the scoreboard comes back, and nobody had to tap."""
+    wait_air(f"{what}: the GoPro with the scoreboard comes back by itself", court_full, limit, since, name)
+    now = wait_stage(f"{what}: the app is on the court", lambda s: s.get("v") == "court" and not s.get("mic"), 5)
+    check(f"{what}: the microphone stays off", now.get("mic") is False, now)
+
+
+def phone_returns(what):
+    """The phone sends again. Viewers keep a good picture, whatever the app shows."""
+    since = air.now()
+    phone_on()
+    time.sleep(4)
+    now = stage()
+    say(f"{what}, the phone is back: {json.dumps(now)}")
+    good = {"court": court_full, "phone": phone_full, "both": phone_and_box}.get(now.get("v"), court_full)
+    wrong = [round(s.time / 1000, 1) for s in air.shots(since, air.now(), 300) if not (good(s) or court_full(s) or s.share("m", WHOLE, 6) > 0.1)]
+    check(f"{what}: viewers always have a picture while the phone comes back", not wrong, wrong[:10])
+    since = air.now()
+    if now.get("v") != "phone":
+        view("phone")
+    wait_air(f"{what}: the phone can be shown again", phone_full, 6, since)
+    since = view("court")
+    court_again(since)
+
+
+def p_drop_in_both():
+    """P9 The phone drops during Both, then while it is full screen because it is too far from the Wi-Fi"""
+    ready()
+    before = lines()
+    since = view("both")
+    wait_air("the phone with the GoPro in a box", phone_and_box, 6, since)
+    time.sleep(2)
+    since = air.now()
+    phone.stop()
+    gopro_stays("The phone drops on Both", 3)
+    back_to_court_alone("The phone drops on Both", since, "p09-dropped-on-both")
+    phone_gone("The phone drops on Both", since, lambda s: s.fans_code(), lambda s: s.share("m", (0.03, 0.42, 0.6, 0.3), 4) > 0.2, "p09-both-gone")
+    app.picture("p09-dropped-buttons")
+    check_lines(before, "After the phone dropped on Both")
+    phone_returns("After Both")
+    before = lines()
+    since = view("phone")
+    wait_air("the phone full screen", phone_full, 6, since)
+    time.sleep(2)
+    since = air.now()
+    phone.hang()
+    gopro_stays("The phone is out of reach", 3)
+    back_to_court_alone("The phone is out of reach", since, "p09-out-of-reach", 7)  # its pictures wait for about 2 s in the app
+    phone_gone("The phone is out of reach", since, lambda s: s.fans_code(), lambda s: s.share("m", (0.03, 0.42, 0.9, 0.3), 4) > 0.2, "p09-full-gone")
+    check_lines(before, "After the phone was out of reach")
+    say("The phone connects again, but its old connection is still open")
+    phone_returns("After it was out of reach")
+    phone.let_go()
+    say("The old connection of the phone ends at last. The new one must stay")
+    link = phone_link()
+    time.sleep(4)
+    now = stage()
+    check("the phone still sends when its old connection ends", now.get("phone") is True and phone_link() == link, (now, link, phone_link()))
+    quiet()
+
+
+def p_gopro_lost():
+    """P10 The GoPro drops while the phone shows, and the phone does not hide a lost GoPro"""
+    ready()
+    link = phone_link()
+    since = view("phone")
+    wait_air("the phone full screen", phone_full, 6, since)
+    since = air.now()
+    camera.stop()
+    time.sleep(6)
+    wrong = [round(s.time / 1000, 1) for s in air.shots(since, air.now(), 400) if not phone_full(s)]
+    check("viewers keep the phone's picture when the GoPro is lost", not wrong, wrong[:10])
+    moves("the phone's picture without a GoPro", lambda s: s.fans_code())
+    status = app.status()
+    check("the app knows that the GoPro is lost although the phone sends", not status.get("cameraFramesArriving") and app.page().get("gopro") != "on",
+          (status.get("cameraFramesArriving"), app.page().get("gopro")))
+    since = view("both")
+    time.sleep(3)
+    now = air.now()
+    box = [s for s in air.shots(now - 1500, now, 300) if s.share("m", inner(SMALL)) < 0.6]
+    check("Both without a GoPro has no empty box", not box, len(box))
+    if box:
+        keep(box[-1], "PROBLEM-p10-empty-box")
+    since = view("court")
+    app.wait_page("the court says 'back in a moment'", lambda p: p["screen"] == "away", 12)
+    wait_air("viewers see 'back in a moment'", away_there, 8, since, "p10-away")
+    check("the phone still sends", stage().get("phone") is True and phone_link() == link, (stage(), link, phone_link()))
+    wait_sound("the iPad's microphone is off", MIC, False, 6, air.now() - 1000)
+    since = view("phone")
+    wait_air("the phone can be shown with no GoPro at all", phone_full, 8, since, "p10-phone-without-gopro")
+    camera.start()
+    app.wait_page("the GoPro is back", lambda p: p["gopro"] == "on", 40)
+    check("still on the phone when the GoPro is back", stage().get("v") == "phone", stage())
+    since = view("court")
+    court_again(since, "p10-gopro-back", 15)
+    say("The GoPro drops on the court while the phone goes on sending")
+    since, started = air.now(), time.time()
+    camera.stop()
+    app.wait("the app notices that the GoPro's pictures stopped", lambda s: not s["cameraFramesArriving"], 12)
+    too_late("the app notices the lost GoPro", time.time() - started, 8)
+    app.wait_page("the page says so", lambda p: p["screen"] == "away" and p["gopro"] != "on", 15)
+    wait_air("viewers see 'back in a moment', not the phone", away_there, 12, since)
+    check("the phone went on all the time", stage().get("phone") is True and phone_link() == link, (stage(), link, phone_link()))
+    camera.start()
+    app.wait_page("the court is back", lambda p: p["screen"] == "court" and p["gopro"] == "on", 40)
+    court_again(air.now(), limit=20)
+    quiet()
+
+
+def p_moves():
+    """P11 The four Moves buttons on the live page change the next replay or view"""
+    ready()
+    page = app.js("""Object.fromEntries(['liveBox','threeBox','stageSide','camBoard'].map(k=>{const b=document.querySelector('.mvs [data-a="set:'+k+'"]'),r=b&&b.getBoundingClientRect();
+        return [k,b?{text:b.innerText.trim(),on:b.classList.contains('on'),size:[Math.round(r.width),Math.round(r.height)],seen:r.bottom<=innerHeight&&r.right<=innerWidth&&r.top>=0}:null]}))""") or {}
+    say(f"The Moves buttons: {json.dumps(page, ensure_ascii=False)}")
+    check("all four Moves buttons are on the live page", len(page) == 4 and all(b and b["seen"] and min(b["size"]) >= 40 for b in page.values()), page)
+    now = stage()
+    check("the buttons say what is on", all(page.get(k) and page[k]["on"] == bool(now.get(word)) for k, word in MOVES.items()), (page, now))
+    app.picture("p11-moves")
+    stage("high on")
+    move("liveBox", False)
+    play_boom("BOOM with the small box off", False, "p11-box-off")
+    move("liveBox", True)
+    play_boom("BOOM with the small box on", True, "p11-box-on")
+    move("threeBox", True)
+    three_boom("BOOM with Three on", True, "p11-three-on")
+    move("threeBox", False)
+    stage("high off")
+    say("Side by side and the scoreboard, set on the court, count for the next view")
+    move("stageSide", True)
+    move("camBoard", True)
+    since = view("both")
+    wait_air("Both begins side by side", phone_side, 6, since)
+    since = view("phone")
+    wait_air("the phone begins with the scoreboard", lambda s: board_there(s) and s.share("m", (0, 0.4, 1, 0.45), 6) > 0.85, 6, since)
+    move("stageSide", False)
+    since = air.now()
+    move("camBoard", False)
+    wait_air("the phone without the scoreboard", phone_full, 6, since)
+    app.picture("p11-moves-on-the-phone")
+    since = view("court")
+    court_again(since)
+    app.wait("the score and the stream are right", lambda s: s["live"] and s["connected"], 5)
+    quiet()
+
+
+PHONE_LOAD = [("", None, 0), ("seconds", "seconds", 0), ("pics/s", "fps", 1), ("longest gap s", "gap", 2), ("app fps", "app", 1), ("repeated/s", "repeated", 1), ("left out", "dropped", 0),
+              ("kbps", "kbps", 0), ("memory MB", "memory", 0), ("web MB", "web", 0), ("cpu %", "cpu", 0), ("threads", "threads", 0), ("Mac load", "load", 0)]
+phone_load = {}
+
+
+def measure(what, seconds=25):
+    """Pictures that viewers get in every second, memory and processor of the app, in this situation."""
+    time.sleep(3)
+    start, began, first, rows = air.now(), time.time(), app.status(), []
+    _, _, busy, _ = long.process(app.pid)
+    while time.time() - began < seconds:
+        memory, _, _, threads = long.process(app.pid)
+        rows.append({"memory": memory, "threads": threads, "web": long.web_memory(), "load": os.getloadavg()[0], "app": app.status().get("fps")})
+        time.sleep(3)
+    end, spent, last = air.now(), time.time() - began, app.status()
+    _, _, later, _ = long.process(app.pid)
+    pictures = sorted(t["time"] for t in air.tags if t["kind"] == 9 and not t["head"] and start < t["time"] <= end)
+    seconds = max((end - start) / 1000, 0.1)
+
+    def usual(key):
+        return middle([r[key] for r in rows if r.get(key) is not None])
+
+    def more(key):
+        return max(0, (last.get(key) or 0) - (first.get(key) or 0))
+    phone_load[what] = {"seconds": seconds, "fps": len(pictures) / seconds, "gap": max([b - a for a, b in zip([start] + pictures, pictures + [end])], default=0) / 1000,
+                        "app": usual("app"), "repeated": more("repeatedPictures") / spent, "dropped": more("droppedVideo"),
+                        "kbps": sum(t["size"] for t in air.tags if start < t["time"] <= end) * 8 / 1000 / seconds,
+                        "memory": usual("memory"), "web": usual("web"), "threads": usual("threads"),
+                        "cpu": 100 * (later - busy) / spent if busy is not None and later is not None else None,
+                        "load": sum(r["load"] for r in rows) / len(rows) if rows else None}
+    say(f"Measured, {what}: " + ", ".join(f"{title} {phone_load[what][key]:.{digits}f}" for title, key, digits in PHONE_LOAD[1:] if phone_load[what][key] is not None))
+
+
+def load_table(rows):
+    lines = [[t[0] for t in PHONE_LOAD]] + [[name] + ["-" if row.get(key) is None else f"{row[key]:.{digits}f}" for _, key, digits in PHONE_LOAD[1:]] for name, row in rows.items()]
+    widths = [max(len(line[i]) for line in lines) for i in range(len(PHONE_LOAD))]
+    return ["  ".join(cell.ljust(w) if i == 0 else cell.rjust(w) for i, (cell, w) in enumerate(zip(line, widths))) for line in lines]
+
+
+def load_verdict(rows):
+    """The same with and without a phone. Gives (is it a problem, text)."""
+    found = []
+    for title, names, others in (("plain court", ["court, with the phone"], ["court, no phone", "court, no phone again"]),
+                                 ("Both", ["Both, with the phone"], ["Both, iPad camera"]),
+                                 ("replays", ["replays, three pictures"], ["replays, small box"])):
+        with_phone, without = [rows[n] for n in names if n in rows], [rows[n] for n in others if n in rows]
+        if not with_phone or not without:
+            found.append((False, f"{title}: not measured with and without the phone"))
+            continue
+        a, b = sum(r["fps"] for r in without) / len(without), with_phone[0]["fps"]
+        if min(a, b) < 1:
+            found.append((True, f"{title}: there are no pictures to count ({a:.1f} and {b:.1f} per second)"))
+            continue
+        load_a, load_b = sum(r["load"] or 0 for r in without) / len(without), with_phone[0]["load"] or 0
+        text = f"{title}: {a:.1f} pictures per second without the phone, {b:.1f} with it (load of this Mac {load_a:.0f} and {load_b:.0f})"
+        slower = b < 0.8 * a
+        slow_mac = slower and (load_b > 25 or load_b > 1.6 * load_a + 4)
+        found.append((slower and not slow_mac, f"SLOW MACHINE, {text}" if slow_mac else text))
+        a, b = max((r["memory"] or 0 for r in without), default=0), with_phone[0]["memory"] or 0
+        if a and b:
+            found.append((b > 1.3 * a and b - a > 150, f"{title}: the app has {a:.0f} MB without the phone, {b:.0f} MB with it"))
+    return found
+
+
+def p_load():
+    """P12 What the phone costs: pictures per second and memory, the same with and without it"""
+    ready(three=False, wants_phone=False)
+    long.read = long_libproc()
+    phone.stop()
+    wait_stage("the phone is off for the first numbers", lambda s: s.get("phone") is False, 8)
+    court_again(air.now(), limit=10)
+
+    def replays(what):
+        if time_out_plays(what) is not None:
+            measure(what)
+        since = air.now()
+        app.tap("rstop")
+        reel_must_stop("with STOP")
+        court_again(since, limit=8)
+
+    def both(what, test):
+        since = view("both")
+        wait_air(what, test, 6, since)
+        measure(what)
+        since = view("court")
+        court_again(since)
+        time.sleep(2)  # the iPad's camera goes off a moment later
+    measure("court, no phone")
+    both("Both, iPad camera", ipad_and_box)
+    replays("replays, small box")
+    quiet(microphone=False)
+    phone_on()
+    set_switch("threeBox", True)
+    measure("court, with the phone")
+    both("Both, with the phone", phone_and_box)
+    since = view("phone")
+    wait_air("the phone full screen", phone_full, 6, since)
+    measure("phone full screen")
+    since = view("court")
+    court_again(since)
+    replays("replays, three pictures")
+    phone.stop()
+    wait_stage("the phone is off again", lambda s: s.get("phone") is False, 8)
+    measure("court, no phone again")
+    text = load_table(phone_load)
+    say("\n" + "\n".join(text))
+    (OUT / "phone-load.txt").write_text("\n".join(text) + "\n")
+    for bad, line in load_verdict(phone_load):
+        problem(line) if bad else say(line if line.startswith("SLOW") else f"OK {line}")
+    quiet()
+
+
+def p_end():
+    """P13 End while the phone shows, then live again on the court"""
+    ready()
+    link = phone_link()
+    since = view("phone")
+    wait_air("the phone full screen", phone_full, 6, since)
+    quiet()
+    hold_to_end()
+    app.wait("the stream is ended", lambda s: not s["live"], 10)
+    wait_stage("after End the app is on the court with the microphone off", lambda s: s.get("v") == "court" and not s.get("mic"), 8)
+    app.picture("p13-ended")
+    app.wait("the GoPro stays on after End", lambda s: s["cameraActive"] and s["cameraFramesArriving"], 5)
+    time.sleep(2)
+    air.update()
+    old = air.path
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("live again", lambda s: s["live"] and s["connected"], 30)
+    app.tap("scr:court")
+    end = time.time() + 40
+    while air.path == old and time.time() < end:
+        time.sleep(0.5)
+        air.update()
+    now = stage()
+    check("the new stream starts on the court", now.get("v") == "court" and not now.get("mic"), now)
+    court_again(0, "p13-live-again", 40)
+    pink = [round(s.time / 1000, 1) for s in air.shots(0, air.now(), 400) if s.share("m", WHOLE, 6) > 0.02]
+    check("the new stream never shows the phone by itself", not pink, pink[:10])
+    say(f"The phone's connection before and after End: {link}, {phone_link()}")
+    phone_on()
+    since = view("phone")
+    wait_air("the phone in the new stream", phone_full, 6, since)
+    since = view("court")
+    court_again(since)
+    quiet()
+
+
+def g_phone():
+    """10d A phone sends its pictures too, and the GoPro has the fault of Dec 31: the phone must not hide it"""
+    app.wait("the GoPro's picture is there", lambda s: s["cameraActive"] and s["cameraFramesArriving"], 40)
+    phone.url = re.sub(r"/live/.*", "/live/phone", camera.url)
+    before = gopro()
+    phone.start()
+    wait_stage("the phone's pictures arrive", lambda s: s.get("phone") is True, 15)
+    time.sleep(4)
+    now = gopro()
+    check("the GoPro goes on when the phone connects", now.get("configurations") == before.get("configurations") and now.get("text") == "Streaming", now)
+    say("From now on the GoPro sends to an old address. The phone goes on")
+    before, started = gopro("live " + OLD_PLACE), time.time()
+    noticed = app.wait("the app notices that the GoPro's pictures stopped, although the phone's keep coming", lambda s: not s["cameraFramesArriving"], 15)
+    if noticed:
+        too_late("the app notices the GoPro's fault", time.time() - started, 8)
+    check("the phone's pictures keep coming", stage().get("phone") is True and phone.process and phone.process.poll() is None, (stage(), phone_link()))
+    app.wait_page("the page says that the GoPro is not there", lambda p: p["gopro"] != "on", 12)
+    app.picture("06c-fault-with-a-phone")
+    picture_back("picture after an old stream with a phone connected", 60, before)
+    if gopro().get("stopsWhileLive", 0) <= before.get("stopsWhileLive", 0):
+        problem("with a phone connected the old stream was not stopped first")
+    say(f"The phone after the GoPro started again: {phone_link()}, {json.dumps(stage())}")
+    wait_stage("the phone's pictures arrive after the GoPro started again", lambda s: s.get("phone") is True, 20)
+    before = gopro()
+    phone.stop()
+    gopro_stays("The phone goes away", 8)
+    now = gopro()
+    check("the GoPro is not started again when the phone goes away", now.get("configurations") == before.get("configurations"), (before, now))
+
+
 START_LIVE = [s_open, s_camera, s_sound, s_switches, s_live, s_court]
 # Every part starts from its own clean iPad, so the parts can run at the same time on several Macs.
 PARTS = {
@@ -3144,13 +4517,16 @@ PARTS = {
     "technical": START_LIVE + [s_technical, s_set_end, s_end],
     "extras": START_LIVE + [s_ace, s_bracket, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
-    "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],
+    "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_phone, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],
     "both": [s_open, s_camera, t_youtube, t_both, t_drop, t_youtube_drop],
     "more": [s_open, s_camera, t_feed, t_check, t_copy, t_copy_killed],
     "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
     "stage": [v_open, s_camera, s_live, v_court, v_ipad, v_both, v_back, v_sound_on, v_quick, v_boom, v_camera_fails, v_replay_box, v_time_out,
               v_gopro_lost, v_end, s_end],
+    "phone": [p_open, s_camera, s_live, v_court, p_no_phone, p_connects, p_full, p_both, p_ipad_and_back, p_three, p_time_out, p_drop_in_replay, p_drop_in_both,
+              p_gopro_lost, p_moves, p_load, p_end, s_end],
 }
+PHONE_STEPS = (p_connects, g_phone)  # a part with one of these needs the film of the pretend phone
 
 
 # ---- the part long: about 24 minutes live in one go, everything mixed, faults on purpose, measured all the time
@@ -4169,6 +5545,8 @@ def l_table():
 
 
 PARTS["long"] = [l_open, s_camera, s_sound, l_live, l_play, l_table, s_end]
+if PART == "phone":  # many steps, and every one waits for what viewers see
+    DEADLINE = START + 41 * 60
 if PART == "long":
     twitch.url = f"rtmp://127.0.0.1:{LONG_PORT}/app/testkey"
     long.link.start()
@@ -4181,12 +5559,14 @@ def main():
         problem(f"there is no part called {PART}")
         return
     say(f"Machine {MACHINE}, stream height {HEIGHT}, part {PART or 'full'}")
+    steps = PARTS[PART]
+    if any(one in steps for one in PHONE_STEPS):  # it takes a while, and the simulator needs one for itself now anyway
+        threading.Thread(target=phone.make_film, daemon=True).start()
     step(s_boot)
     step(s_install)
     if app.documents is None:
         return
     twitch.start()
-    steps = PARTS[PART]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:
@@ -4207,6 +5587,8 @@ finally:
     for thread in app.cameras:
         thread.join(30)
     camera.stop()
+    phone.stop(quiet=True)
+    phone.let_go()
     twitch.stop()
     youtube.stop()
     app.keep_logs()
