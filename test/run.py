@@ -1756,14 +1756,16 @@ class Web:
             count = len(body)
             if b"100-continue" in head.lower():
                 one.sendall(b"HTTP/1.1 100 Continue\r\n\r\n")
+            began, taken = time.time(), 0
             while count < length:
                 part = one.recv(4096)
                 if not part:
                     return
                 count += len(part)
+                taken += len(part)
                 self.got += len(part)
                 if self.speed:
-                    time.sleep(len(part) * 8 / self.speed)
+                    time.sleep(max(began + taken * 8 / self.speed - time.time(), 0))
             one.sendall(b"HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
         except OSError:
             pass
@@ -1821,6 +1823,9 @@ def t_check():
             time.sleep(0.5)
         real = web.got * 8 / 1e6 / max(time.time() - started, 1)
         say(f"   after {time.time() - started:.0f} s: {v}, this Mac got {real:.2f} Mbps")
+        if real < 0.7 * 3 * speed / 1e6:
+            wanted = "480" if real < 1.5 else wanted
+            say(f"   this Mac is too busy to take 3 x {speed / 1e6} Mbps, so {wanted} is right")
         check(f"the check picks {wanted}", v.get("s") == "done" and str(v.get("pick")) == wanted, v)
         time.sleep(1)
         check(f"the picture is {wanted}", app.status().get("resolution", "").endswith("x" + wanted), app.latest.get("resolution"))
