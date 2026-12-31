@@ -2219,15 +2219,17 @@ index 0000000000000000000000000000000000000000..400bc2766443342da01e7f9ec8704d17
 +}
 diff --git a/Moblin/Impact/ImpactReelEffect.swift b/Moblin/Impact/ImpactReelEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..1b2b1dfc2640dcde320da9d33cf892d308a225d8
+index 0000000000000000000000000000000000000000..096e3b3b0d2dd2f3698b4324acf45141a5ac27b5
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReelEffect.swift
-@@ -0,0 +1,453 @@
+@@ -0,0 +1,456 @@
 +import AVFoundation
 +import CoreImage
 +import MetalPetal
 +
 +private let clipPictureTimeout = 4.0
++/// With one clip there is nothing to go on to, so wait longer for it before the first picture.
++private let onlyClipPictureTimeout = 9.0
 +private let stingersTimeout = 2.0
 +private let minimumClipTime = 1.5
 +private let prepareNextTime = 2.0
@@ -2603,7 +2605,8 @@ index 0000000000000000000000000000000000000000..1b2b1dfc2640dcde320da9d33cf892d3
 +            return .failed
 +        }
 +        let state = player.getState()
-+        if case .waiting = state, now - max(player.createdTime, waitingSince) > clipPictureTimeout {
++        let timeout = phase == .preparing && items.count == 1 ? onlyClipPictureTimeout : clipPictureTimeout
++        if case .waiting = state, now - max(player.createdTime, waitingSince) > timeout {
 +            return .failed
 +        }
 +        return state
