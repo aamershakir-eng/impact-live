@@ -1,0 +1,48 @@
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 18.633 with rate 1.050 after a lag of 0.316s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 33.984 with rate 1.050 after a lag of 0.346s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 34.347 with rate 1.050 after a lag of 0.769s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 40.661 with rate 1.050 after a lag of 1.388s
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 54.867 with rate 1.050 after a lag of 1.770s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 54.955 with rate 1.050 after a lag of 2.284s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 94.379 with rate 1.050 after a lag of 2.793s
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 94.567 with rate 1.050 after a lag of 3.144s
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 94.600 with rate 1.050 after a lag of 3.499s
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 94.800 with rate 1.050 after a lag of 3.863s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 95.019 with rate 1.050 after a lag of 4.204s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 97.920 with rate 1.050 after a lag of 4.774s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 98.091 with rate 1.050 after a lag of 5.125s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 98.112 with rate 1.050 after a lag of 5.634s
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 98.133 with rate 1.050 after a lag of 6.199s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 103.552 with rate 1.050 after a lag of 6.727s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 137.131 with rate 1.050 after a lag of 7.097s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 137.685 with rate 1.050 after a lag of 7.517s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 154.496 with rate 1.050 after a lag of 8.606s
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 154.833 with rate 1.050 after a lag of 8.944s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 156.032 with rate 1.050 after a lag of 9.658s
+[aist#0:1/aac @ 0x156005970] Resumed reading at pts 156.416 with rate 1.050 after a lag of 10.060s
+[aost#0:1/aac @ 0x1560066e0] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x60000355c600] Error muxing a packet
+[out#0/flv @ 0x60000355c600] Task finished with error: Broken pipe
+[out#0/flv @ 0x60000355c600] Terminating thread with error: Broken pipe
+[vist#0:0/h264 @ 0x1560057f0] Resumed reading at pts 159.467 with rate 1.050 after a lag of 10.426s
+[flv @ 0x156005af0] Failed to update header with correct duration.
+[flv @ 0x156005af0] Failed to update header with correct filesize.
+[out#0/flv @ 0x60000355c600] Error writing trailer: Broken pipe
+[out#0/flv @ 0x60000355c600] Error closing file: Broken pipe
+[tcp @ 0x6000006ec1e0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x6000006ec140] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x6000002ec3c0] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x6000008e40a0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x6000008e80a0] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x600000ce4300] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x600003418640] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x60000341c780] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x60000301c480] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[aist#0:1/aac @ 0x1336046c0] Resumed reading at pts 0.515 with rate 1.050 after a lag of 0.456s
