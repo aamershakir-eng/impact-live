@@ -65,6 +65,7 @@ class Camera:
 
     def __init__(self):
         self.zero, self.process, self.wanted, self.restarts, self.url, self.limit = None, None, False, 0, CAMERA_URL, 30
+        self.ahead = 0  # seconds that its clock is ahead, as after a reconnection
         threading.Thread(target=self._keep_on, daemon=True).start()
 
     def _keep_on(self):
@@ -87,7 +88,8 @@ class Camera:
         log = open(LOGS / "pretend-gopro.txt", "a")
         self.process = subprocess.Popen(
             [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-ss", str(offset % 480), "-i", str(HERE / "gopro.mp4"),
-             "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", "-f", "flv", self.url], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+             "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", *(["-output_ts_offset", str(self.ahead)] if self.ahead else []),
+             "-f", "flv", self.url], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         self.wanted = True
         say(f"Pretend GoPro on, its clock shows {offset // 60}:{offset % 60:02d}", "camera")
 
@@ -111,7 +113,7 @@ class Follower:
     picture is really sent there. An address where the iPad is not gets the picture too, and it arrives nowhere."""
 
     def __init__(self):
-        self.url, self.gone = "", None  # gone = an address that does not reach the iPad any more
+        self.url, self.ahead, self.gone = "", 0, None  # gone = an address that does not reach the iPad any more
 
     def start(self):
         camera.limit = 10000
@@ -127,11 +129,12 @@ class Follower:
             url = state["url"] if state["status"] in (3, 6) else ""
             if url and url == self.gone:
                 url = ""
-            if url != self.url:
-                self.url = url
+            ahead = state.get("ahead", 0)
+            if (url, ahead) != (self.url, self.ahead):
+                self.url, self.ahead = url, ahead
                 camera.stop()
                 if url:
-                    camera.url = url
+                    camera.url, camera.ahead = url, ahead
                     camera.start()
 
 
@@ -1410,6 +1413,27 @@ def g_no_picture():
     app.wait_page("the help is gone", lambda p: p["help"] == "" and p["gopro"] == "on", 8)
 
 
+def g_ahead():
+    """10b The GoPro reconnects by itself, and its clock goes on from two minutes"""
+    before = gopro("ahead 120")
+    say("The clock of the pretend GoPro is 120 s ahead")
+    time.sleep(1.5)
+    app.wait("the picture is shown", lambda s: s["cameraActive"] and s["cameraFramesArriving"], 25)
+    app.wait_page("the page says that the camera is on", lambda p: p["gopro"] == "on", 5)
+    time.sleep(3)
+    app.picture("06b-clock-ahead")
+    now = gopro()
+    if now.get("configurations") != before.get("configurations"):
+        problem("the camera was started again although its picture was there")
+
+
+def g_decoder():
+    """10c The iPad's video decoder can't start at first"""
+    gopro("nodecoder 3")
+    app.tap("gopro")
+    picture_back("picture although the decoder failed three times", 50, gopro())
+
+
 def g_off():
     """11 The GoPro is off, then on"""
     gopro("off")
@@ -1476,6 +1500,28 @@ def g_old_way():
         say("OK the old way is stuck: the app thinks it streams, the GoPro got no address")
     else:
         problem("the old way did not get stuck, so this test does not show the fault")
+
+
+def g_old_clock():
+    """15 Proof: with the old way a picture with a clock ahead arrives, but is never shown"""
+    good = gopro().get("url", "")
+    gopro("live " + CAMERA_URL)
+    app.wait("the picture is there with a normal clock", lambda s: s["cameraActive"] and s["cameraFramesArriving"], 40)
+    say(f"GoPro before: {json.dumps(gopro())} {good}")
+    gopro("ahead 120")
+    time.sleep(4)
+    seen = []
+    for _ in range(12):
+        time.sleep(1.5)
+        state = app.status()
+        seen.append((bool(state.get("cameraFramesArriving")), bool(state.get("cameraActive")), app.page().get("gopro")))
+    say(f"Pictures arrive, shown, page: {seen}")
+    app.picture("10-old-way-hidden-picture")
+    time.sleep(2)
+    if all(one == (True, False, "try") for one in seen[-6:]):
+        say("OK the old way hides a picture that arrives, and does not start again")
+    else:
+        problem("the old way did not hide the picture, so this test does not show the fault")
 
 
 def keep_clips():
@@ -1639,7 +1685,7 @@ PARTS = {
     "looks": START_LIVE + [s_ace, s_side_by_side, s_dot, s_note, s_set_end, s_set_2, s_set_3, s_end],
     "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
-    "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_off, g_closed, g_480, s_end, g_old_way],
+    "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],
     "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
 }
 
