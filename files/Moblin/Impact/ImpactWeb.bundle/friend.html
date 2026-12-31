@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;border:0;outline:0;-webkit-appearance:none;app
 .cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
 .t{display:flex;flex-direction:column;gap:var(--g);min-height:0;min-width:0}
 .who{flex:none;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);padding:8px;display:grid;grid-template-columns:42px 1fr;align-items:center;gap:2px 8px}
-.who img{width:42px;height:42px;object-fit:contain}.who .nm{direction:rtl;text-align:center;font-weight:900;font-size:min(19px,4.6vw);line-height:1.2;overflow:hidden}.who .nm b{color:var(--slate);font-weight:900;unicode-bidi:isolate}
+.who img{width:42px;height:42px;object-fit:contain}.who .nm{direction:rtl;text-align:center;font-weight:900;font-size:min(19px,4.6vw);line-height:1.2;overflow:hidden}.who .nm:first-child{grid-column:span 2}.who .nm .n{white-space:normal}.who .nm b{color:var(--slate);font-weight:900;unicode-bidi:isolate}
 .pt{grid-column:1/3;height:min(72px,11vh);border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(62px,9.5vh);line-height:1;font-variant-numeric:tabular-nums;position:relative}.pt.on{background:var(--red)}
 .pt{gap:8px}.pt small{font-size:14px;font-weight:800;line-height:1.05;text-align:center}
 .pt u{position:absolute;left:10px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--sun)}
@@ -55,7 +55,7 @@ async function run(){if(busy)return;busy=true;
   busy=false;draw()}
 /* ---- the page ---- */
 function side(i){const T=team(i),w=a=>queue.some(q=>q.a===a)?'sent':'',b=(a,c,t,d='')=>`<button class="${c} ${w(a)}" data-a="${a}" ${d}>${n(t)}</button>`,off=S.over?'disabled':'';
-  return`<div class=t><div class=who><img alt="" src="${base}/logo/${encodeURIComponent(T.club)}"><div class=nm>${n(T.name)} <b>${esc(T.letter)}</b></div><div class="pt ${!S.over&&S.serve===i?'on':''}">${n(S.pts[i])}<small>${S.won[i]}<br>${S.won[i]===1?'set':'sets'}</small>${S.dots?.[i]?'<u></u>':''}</div></div>
+  return`<div class=t><div class=who>${T.club?`<img alt="" src="${base}/logo/${encodeURIComponent(T.club)}">`:""}<div class=nm>${n(T.name)} <b>${esc(T.letter)}</b></div><div class="pt ${!S.over&&S.serve===i?'on':''}">${n(S.pts[i])}<small>${S.won[i]}<br>${S.won[i]===1?'set':'sets'}</small>${S.dots?.[i]?'<u></u>':''}</div></div>
   ${b(`pt:${i}:0`,'one','+1',off)}<div class=mks>${[1,2,3,4].map(k=>b(`pt:${i}:${k}`,'mk k'+k,W[k],off)).join('')}</div>${b(`timeout:${i}`,'to','Time-out',S.over||S.timeout?'disabled':'')}</div>`}
 function view(){const on=fresh();
   if(gone)return`<div class=big>${LOGO}<b>This link is switched off</b>Ask for the new link from the iPad.</div>`;
