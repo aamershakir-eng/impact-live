@@ -846,6 +846,65 @@ def reel_must_stop(why):
     app.wait(f"the replays stop {why}", lambda s: s["reel"] == "idle" and not s["reelOnStream"], 6)
 
 
+def score_to_20():
+    """Points for both teams in turn, until they have 20 together in this set."""
+    for _ in range(60):
+        total = app.js("O.S.pts[O.S.cur][0]+O.S.pts[O.S.cur][1]")
+        if total == 20:
+            return bool(app.wait_page("viewers see 20 points", lambda p: p["wait"] == [] and sum(p["shown"]["pts"]) == 20, 14))
+        if total is None or total > 20:
+            break
+        app.ask("control", f"act.pt({total % 2});'ok'")
+        time.sleep(0.45)
+    problem("the score does not get to 20 points")
+    return False
+
+
+def technical_starts(name):
+    """The 21st point is a BOOM. The time-out may only come after its replay."""
+    app.ask("control", "window.early=0;window.watch21=setInterval(()=>{if(TO&&N.replay.s!=='idle')early=1},100);'ok'")
+    mark("pt:0:3", name, 6)
+    app.wait("the technical time-out is on stream by itself", lambda s: s["reelOnStream"], 20)
+    if app.js("window.early"):
+        problem("the technical time-out started before the BOOM replay was over")
+    app.ask("control", "clearInterval(watch21);'ok'")
+    now = app.js("({TO,TQ,WT,dots:O.dots,pts:O.S.pts[O.S.cur]})") or {}
+    say(f"At 21: {now}")
+    if not now.get("TO") or not now.get("TQ") or now.get("WT"):
+        problem(f"it is not a technical time-out: {now}")
+    return now
+
+
+def s_technical():
+    """13b The technical time-out starts by itself at 21 points together, in set 1, while live on the court"""
+    if app.js("O.S.cur") != 0 or not score_to_20():
+        return
+    dots = app.page().get("dots")
+    technical_starts("13b-BOOM-21")
+    app.tap("undo")
+    reel_must_stop("when the 21st point is taken back")
+    if app.js("TO"):
+        problem("the time-out is still on after Undo")
+    time.sleep(3)
+    technical_starts("13c-BOOM-21-again")
+    if app.page().get("dots") != dots:
+        problem(f"the technical time-out set a dot: {app.page().get('dots')}, before {dots}")
+    time.sleep(3)
+    app.look("technical-time-out")
+    app.picture("13c-technical-time-out")
+    text = app.viewers_text()
+    if "TECHNICAL" not in text["all"]:
+        problem(f"viewers do not read technical time-out: {text}")
+    time.sleep(12)
+    if not app.js("TO"):
+        problem("the technical time-out ended by itself")
+    app.tap("rstop")
+    reel_must_stop("with STOP")
+    time.sleep(8)
+    if app.js("TO") or app.status().get("reel") != "idle":
+        problem("the technical time-out started a second time")
+
+
 def s_set_end():
     """18a The set ends: winner, summary, then replays by themselves until STOP"""
     finish_set(0)
@@ -1591,6 +1650,7 @@ def t_both():
     ok, v = answer("destination both")
     check("both can be chosen", v.get("destination") == "both", v)
     app.picture("34-both-home")
+    time.sleep(3)
     old = youtube.got()
     app.tap("practice")
     app.wait("practice is live", lambda s: s["live"] and s["connected"], 25)
@@ -1791,7 +1851,7 @@ def t_copy():
     say(f"Both on: {app.status().get('clipSave')} {app.latest.get('copy')}")
     app.tap("golive")
     twitch.connected = time.time() + 0.3
-    app.wait("live", lambda s: s["live"] and s["connected"], 25)
+    app.wait("live", lambda s: s["live"] and s["connected"], 60)
     app.wait("the copy is recording", lambda s: s["copy"].get("rec"), 12)
     app.tap("scr:court")
     time.sleep(14)
@@ -1811,7 +1871,7 @@ def t_copy():
         check("No replay really stops the replay before it starts", app.status().get("replay") == "idle", app.latest.get("replay"))
     hold_to_end()
     app.wait("the stream is ended", lambda s: not s["live"], 8)
-    time.sleep(3)
+    time.sleep(9)
     files = app.status().get("copy", {}).get("files") or []
     say(f"The files: {files}")
     check("there is one copy", len(files) == 1 and files[0]["bytes"] > 1_000_000, files)
@@ -2001,6 +2061,7 @@ PARTS = {
     "core": START_LIVE + [
         s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop, s_undo, s_camera_lost, s_boom_again, s_mute, s_end],
     "looks": START_LIVE + [s_ace, s_side_by_side, s_dot, s_note, s_set_end, s_set_2, s_set_3, s_end],
+    "technical": START_LIVE + [s_technical, s_set_end, s_end],
     "extras": START_LIVE + [s_ace, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
     "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],

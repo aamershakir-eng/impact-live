@@ -1,0 +1,179 @@
+diff --git a/Moblin.xcodeproj/project.pbxproj b/Moblin.xcodeproj/project.pbxproj
+index f685234..40f256c 100644
+--- a/Moblin.xcodeproj/project.pbxproj
++++ b/Moblin.xcodeproj/project.pbxproj
+@@ -463,17 +463,10 @@
+ 				035E9E2F2A9A02D6009D4F5A /* Sources */,
+ 				035E9E302A9A02D6009D4F5A /* Frameworks */,
+ 				035E9E312A9A02D6009D4F5A /* Resources */,
+-				03ECDF572B8E4E6000BD920E /* Embed Watch Content */,
+-				0312E4382C00F24E00C6F878 /* Embed Foundation Extensions */,
+-				03BB0010000000000000BB00 /* Embed PlugIns */,
+ 			);
+ 			buildRules = (
+ 			);
+ 			dependencies = (
+-				03ECDF522B8E4E6000BD920E /* PBXTargetDependency */,
+-				0312E4362C00F24E00C6F878 /* PBXTargetDependency */,
+-				03AA0009000000000000AA02 /* PBXTargetDependency */,
+-				03BB0008000000000000BB00 /* PBXTargetDependency */,
+ 			);
+ 			fileSystemSynchronizedGroups = (
+ 				030AC5AF2F4988A000496F6F /* Config */,
+diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
+index 81a879e..6ded9ea 100644
+--- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
++++ b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
+@@ -323,9 +323,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+                 self.builtinDelay = params.builtinDelay
+             }
+         }
++        #if !targetEnvironment(simulator)
+         if let device = params.device {
+             try attachDevice(device)
+         }
++        #endif
+         measurement.reset()
+     }
+ 
+diff --git a/Moblin/MoblinSimulatorTest.swift b/Moblin/MoblinSimulatorTest.swift
+new file mode 100644
+index 0000000..b5b82fe
+--- /dev/null
++++ b/Moblin/MoblinSimulatorTest.swift
+@@ -0,0 +1,107 @@
++#if targetEnvironment(simulator)
++import Foundation
++
++// Only for the comparison in the iPad simulator (test/smooth.py). The whole file is left out of every other build.
++
++/// Comes as JSON in the environment variable MOBLIN_TEST. What is not given stays as Moblin has it.
++private struct MoblinTestConfig: Decodable {
++    let url: String
++    let name: String?
++    let resolution: String?
++    let fps: Int?
++    let bitrate: UInt32?
++    let codec: String?
++    let adaptiveBitrate: Bool?
++    let cameraKey: String?
++    /// Seconds from the first camera picture until it goes live.
++    let startAfter: Int?
++}
++
++@MainActor
++final class MoblinSimulatorTest {
++    static let shared = MoblinSimulatorTest()
++    private let timer = MainTimer()
++    private let statusUrl = URL.documentsDirectory.appending(component: "moblin-test-status.json")
++    private var cameraSeconds = 0
++    private var isStarted = false
++
++    /// Before Moblin sets itself up, as if the user had done these settings earlier.
++    func start(model: Model) {
++        guard let text = ProcessInfo.processInfo.environment["MOBLIN_TEST"] else {
++            return
++        }
++        guard let config = try? JSONDecoder().decode(MoblinTestConfig.self, from: Data(text.utf8)) else {
++            logger.info("moblin-test: MOBLIN_TEST can't be read")
++            return
++        }
++        let camera = SettingsRtmpServerStream()
++        camera.name = "GoPro"
++        camera.streamKey = config.cameraKey ?? "gopro"
++        model.database.rtmpServer.streams = [camera]
++        model.database.rtmpServer.enabled = true
++        let scene = SettingsScene(name: "GoPro")
++        scene.videoSource.cameraPosition = .rtmp
++        scene.videoSource.rtmpCameraId = camera.id
++        model.database.scenes = [scene]
++        let stream = makeStream(config: config)
++        model.database.streams = [stream]
++        model.setCurrentStream(stream: stream)
++        let cameraId = camera.id
++        let startAfter = config.startAfter ?? 8
++        timer.startPeriodic(interval: 1) { [weak self, weak model] in
++            guard let model else {
++                return
++            }
++            self?.tick(model: model, cameraId: cameraId, startAfter: startAfter)
++        }
++    }
++
++    private func makeStream(config: MoblinTestConfig) -> SettingsStream {
++        let stream = SettingsStream(name: config.name ?? "Test")
++        stream.url = config.url
++        if let resolution = config.resolution.flatMap({ SettingsStreamResolution(rawValue: $0) }) {
++            stream.resolution = resolution
++        }
++        if let fps = config.fps {
++            stream.fps = fps
++        }
++        if let bitrate = config.bitrate {
++            stream.bitrate = bitrate
++        }
++        if let codec = config.codec.flatMap({ SettingsStreamCodec(rawValue: $0) }) {
++            stream.codec = codec
++        }
++        if let adaptiveBitrate = config.adaptiveBitrate {
++            stream.rtmp.adaptiveBitrateEnabled = adaptiveBitrate
++        }
++        return stream
++    }
++
++    private func tick(model: Model, cameraId: UUID, startAfter: Int) {
++        let isCameraOn = model.activeBufferedVideoIds.contains(cameraId)
++        if isCameraOn {
++            cameraSeconds += 1
++        }
++        if !isStarted, cameraSeconds > startAfter {
++            isStarted = true
++            model.startStream()
++        }
++        let values: [String: Any] = [
++            "live": model.isLive,
++            "connected": model.isStreamConnected(),
++            "camera": isCameraOn,
++            "videoBitrate": Int(model.media.getVideoStreamBitrate(bitrate: model.stream.bitrate)),
++            "sentBytes": model.isLive ? Int(model.media.streamTotal()) : 0,
++            "fps": model.currentFps ?? 0,
++            "failedEncodings": numberOfFailedEncodings,
++            "resolution": model.stream.resolution.rawValue,
++            "codec": model.stream.codec.rawValue,
++            "rateControl": model.stream.rateControl.rawValue,
++            "streamFps": model.stream.fps,
++            "mic": model.mic.current.name,
++        ]
++        let data = try? JSONSerialization.data(withJSONObject: values)
++        try? data?.write(to: statusUrl, options: .atomic)
++    }
++}
++#endif
+diff --git a/Moblin/Various/Logger.swift b/Moblin/Various/Logger.swift
+index 4488eb5..b66d548 100644
+--- a/Moblin/Various/Logger.swift
++++ b/Moblin/Various/Logger.swift
+@@ -29,6 +29,9 @@ class EasyLogger {
+         #if DEBUG
+         print(message)
+         #endif
++        #if targetEnvironment(simulator)
++        try? FileHandle.standardOutput.write(contentsOf: Data("\(message)\n".utf8))
++        #endif
+         handler?(message)
+     }
+ }
+diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
+index 099d3f9..60c656d 100644
+--- a/Moblin/Various/Model/Model.swift
++++ b/Moblin/Various/Model/Model.swift
+@@ -1165,6 +1165,9 @@ final class Model: NSObject, ObservableObject {
+     }
+ 
+     func setup() {
++        #if targetEnvironment(simulator)
++        MoblinSimulatorTest.shared.start(model: self)
++        #endif
+         battery.level = Double(UIDevice.current.batteryLevel)
+         bluetoothCentralManger = CBCentralManager(delegate: self, queue: .main)
+         deleteTrash()

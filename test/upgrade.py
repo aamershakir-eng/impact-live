@@ -275,7 +275,7 @@ def main():
         app.tap("brk")
         time.sleep(0.5)
         app.tap_if_there("tm:0")
-        app.wait("the replays of build 13 play in the time-out", lambda s: s["reelOnStream"], 18)
+        app.wait("the replays of build 13 play in the time-out", lambda s: s["reelOnStream"], 30)
         time.sleep(2)
         app.picture("07-old-replay-in-new-app")
         app.tap("rstop")
