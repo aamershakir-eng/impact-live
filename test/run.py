@@ -1609,6 +1609,17 @@ def check(what, good, got=""):
         problem(f"{what}: {json.dumps(got, ensure_ascii=False)[:400]}")
 
 
+def go_live():
+    """The red button. On YouTube, far from the time of a match, it wants a second tap."""
+    app.tap("golive")
+    time.sleep(0.6)
+    if app.js("document.querySelector('.golive')?.innerText.includes('Tap again')"):
+        check("one tap far from a match does not start YouTube", not app.status().get("live"), app.latest.get("live"))
+        app.tap("golive")
+        return 2
+    return 1
+
+
 def hold_to_end():
     app.ask("control", """(()=>{const b=document.querySelector('.end');
         b&&b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 'ok'})()""")
@@ -1637,7 +1648,7 @@ def t_youtube():
     app.ask("control", "webkit.messageHandlers.impact.postMessage(JSON.stringify({t:'go',title:'x',practice:true}));'ok'")
     time.sleep(2)
     check("a practice never goes to YouTube", not app.status().get("live"), app.latest)
-    app.tap("golive")
+    go_live()
     app.wait("live on YouTube", lambda s: s["live"] and s["connected"] and not s["practice"], 25)
     ok, v = answer("destination twitch")
     check("no change while live", v.get("destination") == "youtube", v)
@@ -1665,7 +1676,7 @@ def t_both():
     hold_to_end()
     app.wait("practice is ended", lambda s: not s["live"], 8)
     time.sleep(2)
-    app.tap("golive")
+    go_live()
     twitch.connected = time.time() + 0.3
     app.wait("live on both", lambda s: s["live"] and s["net"] not in ("lost", "key") and s["second"] == "ok", 30)
     app.tap("scr:court")
@@ -1714,7 +1725,7 @@ def t_both():
 def t_drop():
     """Y3 Twitch alone drops for 12 s and comes back"""
     answer("destination twitch")
-    app.tap("golive")
+    go_live()
     app.wait("live on Twitch", lambda s: s["live"] and s["connected"], 25)
     time.sleep(3)
     answer("connection twitch off")
@@ -1741,7 +1752,7 @@ def t_youtube_drop():
     for wrong in ("live_12345_abcdefghijklmnop", "ImpactSport", "https://www.youtube.com/@someone"):
         ok, v = answer(f"key youtube {wrong}")
         check(f"this is not taken as a YouTube key: {wrong}", not ok and v.get("url") == YOUTUBE_URL + "aaaa-bbbbcccc-dddd", v)
-    app.tap("golive")
+    go_live()
     app.wait("live on YouTube", lambda s: s["live"] and s["connected"], 25)
     app.tap("scr:court")
     time.sleep(6)
