@@ -571,13 +571,19 @@ index 0000000000000000000000000000000000000000..64c674c6eb0f9f1bce72f6b861f021a0
 +}
 diff --git a/Moblin/Impact/ImpactFrameClock.swift b/Moblin/Impact/ImpactFrameClock.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..1290e1d4b0fa74b11b24c35d95fba1fa75f60d8b
+index 0000000000000000000000000000000000000000..6b7fae8f19e2d19bca2e953dcb74860643a37712
 --- /dev/null
 +++ b/Moblin/Impact/ImpactFrameClock.swift
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,62 @@
 +import Foundation
 +
 +let impactCameraFrames = ImpactFrameClock()
++#if targetEnvironment(simulator)
++/// Only to show in the automatic test that the old way got stuck.
++let impactIsOldStart = ProcessInfo.processInfo.environment["IMPACT_TEST_OLD_START"] == "1"
++#else
++let impactIsOldStart = false
++#endif
 +
 +final class ImpactFrameClock: @unchecked Sendable {
 +    private let lock = NSLock()
@@ -3209,7 +3215,7 @@ index 0000000000000000000000000000000000000000..cc511d0cc9b9924bb2af8aa5da9a1095
 +}
 diff --git a/Moblin/Impact/ImpactSetupView.swift b/Moblin/Impact/ImpactSetupView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..66a6d9cfc740bc79d6c83bea44a4b7b8e036a7db
+index 0000000000000000000000000000000000000000..de42b939c950c5ec5dbd5bff1dfaa85595843452
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSetupView.swift
 @@ -0,0 +1,290 @@
@@ -3325,7 +3331,7 @@ index 0000000000000000000000000000000000000000..66a6d9cfc740bc79d6c83bea44a4b7b8
 +                    .foregroundStyle(.red)
 +            }
 +            Button(device.isStarted ? "Restart camera" : "Start camera") {
-+                shell.startCamera()
++                shell.startCameraByHand()
 +            }
 +            .disabled(device.bluetoothPeripheralId == nil || device.wifiSsid.isEmpty)
 +            if device.isStarted {
@@ -3505,10 +3511,10 @@ index 0000000000000000000000000000000000000000..66a6d9cfc740bc79d6c83bea44a4b7b8
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb111d66af
+index 0000000000000000000000000000000000000000..4b2e2dbabc6a27ea030fcce3f41743d59a97a778
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1248 @@
+@@ -0,0 +1,1285 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -3601,6 +3607,8 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +    private(set) var isCameraStopped = false
 +    private var cameraStoppedTime = ContinuousClock.now
 +    private var cameraStartedTime: ContinuousClock.Instant?
++    private var cameraStartedWifi = ""
++    private var pictureNotShownSince: ContinuousClock.Instant?
 +    private var latestCameraProblem: ImpactCameraProblem?
 +    private var latestCameraStep: GoProDeviceState?
 +    private var cameraStepTime = ContinuousClock.now
@@ -3776,16 +3784,33 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +
 +    /// A second tap would only start the same thing from the beginning.
 +    private func isCameraStarting(model: Model) -> Bool {
-+        guard let cameraStartedTime, !isCameraStopped, cameraProblemNow(model: model) == nil,
-+              cameraStartedTime.duration(to: .now) < .seconds(45), !impactCameraFrames.isArriving()
++        guard let cameraStartedTime, let device = model.impactCamera(), !isCameraStopped,
++              cameraProblemNow(model: model) == nil, cameraStartedTime.duration(to: .now) < .seconds(60),
++              cameraStartedWifi == device.wifiSsid + device.wifiPassword, !impactCameraFrames.isArriving()
 +        else {
 +            return false
 +        }
-+        switch model.impactCamera()?.state {
-+        case .discovering, .connecting, .pairing, .settingUpWifi, .configuring, .startingStream, .streaming:
-+            return true
-+        default:
++        return device.state == .streaming || model.isGoProStarting(device: device)
++    }
++
++    func cameraStarting(device: SettingsGoProDevice) {
++        cameraStartedTime = .now
++        cameraStartedWifi = device.wifiSsid + device.wifiPassword
++    }
++
++    /// False when it was already on its way.
++    @discardableResult
++    func startCameraByHand() -> Bool {
++        if let model, isCameraStarting(model: model) {
 +            return false
++        }
++        startCamera()
++        return true
++    }
++
++    func cameraProblemSolved(_ problem: ImpactCameraProblem) {
++        if latestCameraProblem == problem {
++            latestCameraProblem = nil
 +        }
 +    }
 +
@@ -3845,6 +3870,7 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +        if impactCameraFrames.isArriving() {
 +            latestCameraProblem = nil
 +        }
++        updatePictureNotShown(model: model, device: device)
 +        if device.state != latestCameraStep || !device.isStarted || impactCameraFrames.isArriving() {
 +            latestCameraStep = device.state
 +            cameraStepTime = .now
@@ -3856,12 +3882,32 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +        }
 +    }
 +
++    /// Pictures arrive, but the stream never shows them. Then only a new start helps.
++    private func updatePictureNotShown(model: Model, device: SettingsGoProDevice) {
++        guard !impactIsOldStart, device.isStarted, !isCameraRestarting, impactCameraFrames.isArriving(),
++              !model.activeBufferedVideoIds.contains(impactCameraStreamId)
++        else {
++            pictureNotShownSince = nil
++            return
++        }
++        guard let pictureNotShownSince else {
++            pictureNotShownSince = .now
++            return
++        }
++        if pictureNotShownSince.duration(to: .now) > .seconds(15) {
++            logger.info("impact: Pictures arrive, but none is shown. Starting the GoPro again.")
++            self.pictureNotShownSince = nil
++            startCameraNow(device: device)
++        }
++    }
++
 +    private func updateWifi(model: Model) {
 +        guard let address = model.impactWifiAddress() else {
 +            isWifiAway = true
 +            return
 +        }
-+        let isChanged = address != wifiAddress || isWifiAway
++        let isSameAddress = address == wifiAddress
++        let isChanged = !isSameAddress || isWifiAway
 +        let isFirst = wifiAddress == nil
 +        wifiAddress = address
 +        isWifiAway = false
@@ -3869,7 +3915,7 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +            return
 +        }
 +        logger.info("impact: The iPad has a new place on the Wi-Fi")
-+        model.impactWifiChanged()
++        model.impactWifiChanged(isSameAddress: isSameAddress)
 +    }
 +
 +    func sendStatus() {
@@ -3923,7 +3969,6 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +
 +    private func startCameraNow(device: SettingsGoProDevice) {
 +        isCameraRestarting = false
-+        cameraStartedTime = .now
 +        cameraStepTime = .now
 +        model?.startGoProDeviceLiveStream(device: device)
 +        model?.storeSettings()
@@ -4596,10 +4641,8 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +        case "title":
 +            setTitle(message["v"] as? String ?? "")
 +        case "gopro":
-+            if let model, isCameraStarting(model: model) {
++            if !startCameraByHand() {
 +                showNotice("The camera is already starting. Stay on this page and give it a moment.")
-+            } else {
-+                startCamera()
 +            }
 +        case "camStop":
 +            stopCamera()
@@ -4759,10 +4802,10 @@ index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b05788fb43
+index 0000000000000000000000000000000000000000..878a5fbedb480faa34dc30d6692bf9759c35b061
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,593 @@
+@@ -0,0 +1,602 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import CoreBluetooth
@@ -4880,6 +4923,8 @@ index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b0
 +
 +    /// The GoPro says that it is live, but nothing is sent.
 +    var isMute = false
++    /// Its clock goes on after it connected again by itself: so many seconds ahead.
++    private var ahead = 0
 +    private weak var device: GoProDevice?
 +    /// The iPad waits until the GoPro is near, as Bluetooth does.
 +    private var onWaiting: (@MainActor () -> Void)?
@@ -4895,6 +4940,7 @@ index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b0
 +    private struct State: Codable {
 +        let url: String
 +        let status: Int
++        let ahead: Int
 +    }
 +
 +    init() {
@@ -4941,7 +4987,8 @@ index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b0
 +    }
 +
 +    /// What someone at the court does with the camera itself.
-+    func setLive(_ isLive: Bool, url: String? = nil) {
++    func setLive(_ isLive: Bool, url: String? = nil, ahead: Int = 0) {
++        self.ahead = ahead
 +        if let url {
 +            self.url = url
 +        }
@@ -5030,6 +5077,7 @@ index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b0
 +            response.result = .resultSuccess
 +            url = (try? OpenGopro_RequestSetLiveStreamMode(serializedBytes: payload))?.url ?? ""
 +            numberOfConfigurations += 1
++            ahead = 0
 +            after(1) {
 +                self.change(to: .liveStreamStateReady)
 +            }
@@ -5055,7 +5103,7 @@ index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b0
 +    private func change(to status: OpenGopro_EnumLiveStreamStatus) {
 +        self.status = status
 +        logger.info("pretend-gopro: \(status) \(url)")
-+        let data = try? JSONEncoder().encode(State(url: isMute ? "" : url, status: status.rawValue))
++        let data = try? JSONEncoder().encode(State(url: isMute ? "" : url, status: status.rawValue, ahead: ahead))
 +        try? data?.write(to: stateUrl, options: .atomic)
 +        if isRegistered {
 +            sendStatus(goProLiveStreamStatusNotificationId)
@@ -5134,6 +5182,10 @@ index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b0
 +        switch arguments.first ?? "" {
 +        case "live":
 +            gopro.setLive(true, url: arguments.count > 1 ? arguments[1] : nil)
++        case "ahead":
++            gopro.setLive(true, ahead: arguments.count > 1 ? Int(arguments[1]) ?? 0 : 0)
++        case "nodecoder":
++            impactTestFailingDecoders = arguments.count > 1 ? Int(arguments[1]) ?? 0 : 0
 +        case "stop":
 +            gopro.setLive(false)
 +        case "off", "on":
@@ -5914,26 +5966,20 @@ index 0000000000000000000000000000000000000000..9b30bbfc5c7cd2e48c8f9fd42b784f46
 +    }
 +}
 diff --git a/Moblin/Integrations/GoPro/GoProDevice.swift b/Moblin/Integrations/GoPro/GoProDevice.swift
-index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f352b7ae5 100644
+index bbfba0a3b414a9982371b40f4c91808123f1a5fd..b904cbffb57ccaf4f91d047475a4473b1ea36e21 100644
 --- a/Moblin/Integrations/GoPro/GoProDevice.swift
 +++ b/Moblin/Integrations/GoPro/GoProDevice.swift
-@@ -25,6 +25,15 @@ private let wifiProvisioningTimeoutMargin = 5.0
+@@ -25,6 +25,9 @@ private let wifiProvisioningTimeoutMargin = 5.0
  private let statusPollInterval = 1.0
  private let startShutterDelay = 2.0
  private let batteryPollKeepAlives = 10
 +private let oldStreamAnswerTimeout = 3.0
 +private let oldStreamStopTimeout = 12.0
 +private let oldStreamRestTime = 1.0
-+#if targetEnvironment(simulator)
-+/// Only to show in the automatic test that the old way of starting got stuck.
-+private let isOldStart = ProcessInfo.processInfo.environment["IMPACT_TEST_OLD_START"] == "1"
-+#else
-+private let isOldStart = false
-+#endif
  
  @MainActor
  protocol GoProDeviceDelegate: AnyObject {
-@@ -53,6 +62,10 @@ final class GoProDevice: NSObject {
+@@ -53,6 +56,11 @@ final class GoProDevice: NSObject {
      private var didBeginSetup = false
      private var didScheduleShutterStart = false
      private var waitingForShutterOffBeforeConfigure = false
@@ -5941,10 +5987,11 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
 +    private var isStoppingOldStream = false
 +    private var isConfigurationSent = false
 +    private var isConfigurationAccepted = false
++    private var isAutomatic = false
      private var keepAliveCount = 0
      private var batteryPercentage: Int?
      private var scanId: Int32?
-@@ -65,6 +78,7 @@ final class GoProDevice: NSObject {
+@@ -65,6 +73,7 @@ final class GoProDevice: NSObject {
      private let wifiTimeoutTimer = MainTimer()
      private let pairingFallbackTimer = MainTimer()
      private let statusPollTimer = MainTimer()
@@ -5952,7 +5999,19 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
      private let startShutterTimer = MainTimer()
      private let stopTimer = MainTimer()
      private let keepAliveTimer = MainTimer()
-@@ -90,6 +104,12 @@ final class GoProDevice: NSObject {
+@@ -76,8 +85,10 @@ final class GoProDevice: NSObject {
+         resolution: SettingsGoProLaunchLiveStreamResolution,
+         bitrate: UInt32,
+         lens: SettingsGoProLens,
+-        deviceId: UUID
++        deviceId: UUID,
++        isAutomatic: Bool
+     ) {
++        self.isAutomatic = isAutomatic
+         self.wifiSsid = wifiSsid
+         self.wifiPassword = wifiPassword
+         self.rtmpUrl = rtmpUrl
+@@ -90,6 +101,12 @@ final class GoProDevice: NSObject {
          operationTimeoutTimer.startSingleShot(timeout: startLiveStreamTimeout) { [weak self] in
              self?.fail()
          }
@@ -5965,21 +6024,21 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          centralManager = CBCentralManager(delegate: self, queue: .main)
      }
  
-@@ -99,10 +119,11 @@ final class GoProDevice: NSObject {
+@@ -99,10 +116,11 @@ final class GoProDevice: NSObject {
          }
          operationTimeoutTimer.stop()
          statusPollTimer.stop()
 +        oldStreamTimer.stop()
          startShutterTimer.stop()
 -        let wasStreaming = state == .startingStream || state == .streaming
-+        let wasStreaming = state == .startingStream || state == .streaming || isStoppingOldStream
          setState(state: .stoppingStream)
 -        if wasStreaming, characteristics[goProCommandId] != nil {
-+        if wasStreaming, isConnected(to: goProCommandId) {
++        // It can also be live from an earlier start.
++        if isConnected(to: goProCommandId) {
              send(goProSetShutterMessage(on: false), to: goProCommandId)
              stopTimer.startSingleShot(timeout: stopLiveStreamTimeout) { [weak self] in
                  self?.reset()
-@@ -117,12 +138,16 @@ final class GoProDevice: NSObject {
+@@ -117,12 +135,16 @@ final class GoProDevice: NSObject {
          wifiTimeoutTimer.stop()
          pairingFallbackTimer.stop()
          statusPollTimer.stop()
@@ -5996,7 +6055,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          centralManager = nil
          devicePeripheral = nil
          characteristics.removeAll()
-@@ -133,6 +158,10 @@ final class GoProDevice: NSObject {
+@@ -133,6 +155,10 @@ final class GoProDevice: NSObject {
          didBeginSetup = false
          didScheduleShutterStart = false
          waitingForShutterOffBeforeConfigure = false
@@ -6007,7 +6066,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          keepAliveCount = 0
          batteryPercentage = nil
          scanId = nil
-@@ -171,6 +200,56 @@ final class GoProDevice: NSObject {
+@@ -171,6 +197,71 @@ final class GoProDevice: NSObject {
          setState(state: .pairing)
          send(goProPairingCompleteMessage(), to: goProNetworkManagementId)
          pairingFallbackTimer.startSingleShot(timeout: pairingFallbackTimeout) { [weak self] in
@@ -6022,7 +6081,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
 +            return
 +        }
 +        pairingFallbackTimer.stop()
-+        if isOldStart {
++        if impactIsOldStart {
 +            startWifiScan()
 +            return
 +        }
@@ -6036,7 +6095,9 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
 +    private func handleOldStreamStatus(_ liveStreamStatus: OpenGopro_EnumLiveStreamStatus) {
 +        switch liveStreamStatus {
 +        case .liveStreamStateStreaming, .liveStreamStateReconnecting:
-+            stopOldStream()
++            if !keepPictureIfItCameBack() {
++                stopOldStream()
++            }
 +        default:
 +            guard isStoppingOldStream else {
 +                startWifiScan()
@@ -6047,6 +6108,19 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
 +                self?.startWifiScan()
 +            }
 +        }
++    }
++
++    /// The GoPro found the iPad again by itself in the meantime. Never cut that off, only a tap may.
++    private func keepPictureIfItCameBack() -> Bool {
++        guard isAutomatic, impactCameraFrames.isArriving() else {
++            return false
++        }
++        logger.info("gopro: The picture is already back")
++        pairingFallbackTimer.stop()
++        wifiTimeoutTimer.stop()
++        oldStreamTimer.stop()
++        handleStreaming()
++        return true
 +    }
 +
 +    private func stopOldStream() {
@@ -6064,7 +6138,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
              self?.startWifiScan()
          }
      }
-@@ -180,6 +259,9 @@ final class GoProDevice: NSObject {
+@@ -180,6 +271,9 @@ final class GoProDevice: NSObject {
              return
          }
          pairingFallbackTimer.stop()
@@ -6074,7 +6148,17 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          setState(state: .settingUpWifi)
          send(goProStartScanMessage(), to: goProNetworkManagementId)
          wifiTimeoutTimer.startSingleShot(timeout: wifiScanTimeout) { [weak self] in
-@@ -235,6 +317,7 @@ final class GoProDevice: NSObject {
+@@ -227,6 +321,9 @@ final class GoProDevice: NSObject {
+         guard state == .settingUpWifi else {
+             return
+         }
++        if keepPictureIfItCameBack() {
++            return
++        }
+         wifiTimeoutTimer.stop()
+         setState(state: .configuring)
+         send(goProRegisterLiveStreamStatusMessage(), to: goProQueryId)
+@@ -235,6 +332,7 @@ final class GoProDevice: NSObject {
      }
  
      private func sendLiveStreamConfiguration() {
@@ -6082,7 +6166,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          var lens = lens
          if let lensValue = lens.toProtobuf(), let supportedLenses, !supportedLenses.contains(lensValue) {
              lens = .auto
-@@ -255,7 +338,7 @@ final class GoProDevice: NSObject {
+@@ -255,7 +353,7 @@ final class GoProDevice: NSObject {
      }
  
      private func startShutterWhenReady() {
@@ -6091,7 +6175,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
              return
          }
          didScheduleShutterStart = true
-@@ -266,7 +349,7 @@ final class GoProDevice: NSObject {
+@@ -266,7 +364,7 @@ final class GoProDevice: NSObject {
      }
  
      private func sendKeepAlive() {
@@ -6100,7 +6184,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
              return
          }
          send(goProKeepAliveMessage(), to: goProSettingsId)
-@@ -276,7 +359,35 @@ final class GoProDevice: NSObject {
+@@ -276,7 +374,35 @@ final class GoProDevice: NSObject {
          }
      }
  
@@ -6136,7 +6220,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          guard let characteristic = characteristics[characteristicId] else {
              return
          }
-@@ -314,7 +425,7 @@ final class GoProDevice: NSObject {
+@@ -314,7 +440,7 @@ final class GoProDevice: NSObject {
          let payload = Data(message.dropFirst(2))
          switch (message[0], message[1]) {
          case (goProPairingFeatureId, goProPairingFinishResponseId):
@@ -6145,7 +6229,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          case (goProNetworkFeatureId, goProStartScanResponseId):
              processStartScanResponse(payload)
          case (goProNetworkFeatureId, goProScanningNotificationId):
-@@ -450,6 +561,8 @@ final class GoProDevice: NSObject {
+@@ -450,6 +576,8 @@ final class GoProDevice: NSObject {
          }
          if response.result != .resultSuccess {
              fail()
@@ -6154,7 +6238,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
          }
      }
  
-@@ -459,7 +572,7 @@ final class GoProDevice: NSObject {
+@@ -459,7 +587,7 @@ final class GoProDevice: NSObject {
              sendLiveStreamConfiguration()
          } else if state == .stoppingStream {
              reset()
@@ -6163,7 +6247,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
              fail()
          }
      }
-@@ -495,14 +608,28 @@ final class GoProDevice: NSObject {
+@@ -495,14 +623,28 @@ final class GoProDevice: NSObject {
      }
  
      private func handleLiveStreamStatus(_ liveStreamStatus: OpenGopro_EnumLiveStreamStatus) {
@@ -6178,7 +6262,7 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
              startShutterWhenReady()
          case .liveStreamStateStreaming, .liveStreamStateReconnecting:
 +            // Before our own start this is about an old stream.
-+            guard isOldStart || state == .startingStream || state == .streaming else {
++            guard impactIsOldStart || state == .startingStream || state == .streaming else {
 +                return
 +            }
              handleStreaming()
@@ -6186,12 +6270,102 @@ index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f
              handleNotStreaming()
          case .liveStreamStateFailedStayOn, .liveStreamStateUnavailable:
 +            // The same goes for an old failure.
-+            guard isOldStart || isConfigurationAccepted || state == .stoppingStream else {
++            guard impactIsOldStart || isConfigurationAccepted || state == .stoppingStream else {
 +                return
 +            }
              fail()
          default:
              break
+diff --git a/Moblin/Media/HaishinKit/Codec/Video/VideoDecoder.swift b/Moblin/Media/HaishinKit/Codec/Video/VideoDecoder.swift
+index d616f273a50895307a3045e45bc6f22462a5f3ff..703cd0ffafe3bca06c0bf583de2c5f5023327767 100644
+--- a/Moblin/Media/HaishinKit/Codec/Video/VideoDecoder.swift
++++ b/Moblin/Media/HaishinKit/Codec/Video/VideoDecoder.swift
+@@ -5,6 +5,11 @@ protocol VideoDecoderDelegate: AnyObject {
+     func videoDecoderOutputSampleBuffer(_ codec: VideoDecoder, _ sampleBuffer: CMSampleBuffer)
+ }
+ 
++private let maximumFailedFrames = 60
++#if targetEnvironment(simulator)
++nonisolated(unsafe) var impactTestFailingDecoders = 0
++#endif
++
+ class VideoDecoder: @unchecked Sendable {
+     private var isRunning = false
+     private let name: String
+@@ -14,6 +19,7 @@ class VideoDecoder: @unchecked Sendable {
+     private var formatDescription: CMFormatDescription?
+     weak var delegate: (any VideoDecoderDelegate)?
+     private var invalidateSession = true
++    private var latestMakeSessionTime: ContinuousClock.Instant?
+     private var numberOfFailedFrames = 0
+     private var latestFailedFrameStatus: OSStatus = noErr
+     private var session: VTDecompressionSession? {
+@@ -41,6 +47,30 @@ class VideoDecoder: @unchecked Sendable {
+         self.formatDescription = formatDescription
+     }
+ 
++    func changeFormat(_ formatDescription: CMFormatDescription?) {
++        guard let formatDescription, let current = self.formatDescription,
++              !CMFormatDescriptionEqual(formatDescription, otherFormatDescription: current)
++        else {
++            return
++        }
++        logger.info("video-decoder: \(name): New format")
++        self.formatDescription = formatDescription
++        latestMakeSessionTime = nil
++        invalidateSession = true
++    }
++
++    /// Without a session there is never a picture, so try again. Not for every frame.
++    private func makeSessionAgainIfNeeded() {
++        if let latestMakeSessionTime, latestMakeSessionTime.duration(to: .now) < .seconds(0.5) {
++            return
++        }
++        latestMakeSessionTime = .now
++        session = makeSession()
++        if session == nil, !impactIsOldStart {
++            invalidateSession = true
++        }
++    }
++
+     func stopRunning() {
+         session = nil
+         invalidateSession = true
+@@ -53,7 +83,7 @@ class VideoDecoder: @unchecked Sendable {
+             return
+         }
+         if invalidateSession {
+-            session = makeSession()
++            makeSessionAgainIfNeeded()
+         }
+         let err = session?
+             .decodeFrame(sampleBuffer) { [
+@@ -66,6 +96,11 @@ class VideoDecoder: @unchecked Sendable {
+                     lockQueue.async {
+                         self.numberOfFailedFrames += 1
+                         self.latestFailedFrameStatus = status
++                        if self.numberOfFailedFrames == maximumFailedFrames, !impactIsOldStart {
++                            logger.info("video-decoder: \(self.name): Only failures \(status). Resetting session.")
++                            self.numberOfFailedFrames = 0
++                            self.invalidateSession = true
++                        }
+                     }
+                     return
+                 }
+@@ -118,6 +153,13 @@ class VideoDecoder: @unchecked Sendable {
+                 kVTVideoDecoderSpecification_EnableHardwareAcceleratedVideoDecoder: kCFBooleanFalse,
+             ]
+         }
++        #if targetEnvironment(simulator)
++        if name == "rtmp-server", impactTestFailingDecoders > 0 {
++            impactTestFailingDecoders -= 1
++            logger.info("video-decoder: \(name): Pretend failure")
++            return nil
++        }
++        #endif
+         var session: VTDecompressionSession?
+         let status = VTDecompressionSessionCreate(
+             allocator: kCFAllocatorDefault,
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 index 81a879eb15da103c3bf886db70976ee23d0de88d..bf4860daaf5b5698cc48251308efc06ba7064efc 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
@@ -6635,6 +6809,86 @@ index 5066fe4cd24fb60046e6d78b94dc2091c179879b..7645a4abc02150737ecb8ea28f98e310
              }
          }
      }
+diff --git a/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift b/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift
+index 9b6c060471a2b8ee515cb5f6865f58c8393e28e8..36fb0d3f0a6227c2b54187bb26eaadc3757f40d9 100644
+--- a/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift
++++ b/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift
+@@ -511,7 +511,9 @@ class RtmpServerChunkStream: @unchecked Sendable {
+     }
+ 
+     private func setupVideoEncoderIfNeeded(formatDescription: CMFormatDescription?) {
+-        guard videoDecoder == nil else {
++        if let videoDecoder {
++            // The camera changed its picture on the same connection.
++            videoDecoder.changeFormat(formatDescription)
+             return
+         }
+         videoDecoder = VideoDecoder(name: "rtmp-server",
+@@ -585,9 +587,10 @@ class RtmpServerChunkStream: @unchecked Sendable {
+             Int64((mediaTimestamp - mediaTimestampZero) - videoTimestamp)
+         }
+         videoTimestamp = mediaTimestamp - mediaTimestampZero
+-        let presentationTimeStamp = Int64(videoTimestamp + getBasePresentationTimeStamp(client)) +
++        let correctedTimestamp = client.correctTimestamp(videoTimestamp)
++        let presentationTimeStamp = Int64(correctedTimestamp + getBasePresentationTimeStamp(client)) +
+             Int64(compositionTime + client.latency)
+-        let decodeTimeStamp = Int64(videoTimestamp + getBasePresentationTimeStamp(client)) +
++        let decodeTimeStamp = Int64(correctedTimestamp + getBasePresentationTimeStamp(client)) +
+             Int64(client.latency)
+         var timing = CMSampleTimingInfo(
+             duration: CMTimeMake(value: duration, timescale: 1000),
+@@ -626,7 +629,7 @@ class RtmpServerChunkStream: @unchecked Sendable {
+     private func makeAudioSampleBuffer(client: RtmpServerClient,
+                                        audioBuffer: AVAudioPCMBuffer) -> CMSampleBuffer?
+     {
+-        let audioTimestamp = mediaTimestamp - mediaTimestampZero
++        let audioTimestamp = client.correctTimestamp(mediaTimestamp - mediaTimestampZero)
+         let presentationTimeStamp = CMTimeMake(
+             value: Int64(audioTimestamp + getBasePresentationTimeStamp(client)) + Int64(client.latency),
+             timescale: 1000
+diff --git a/Moblin/Media/RtmpServer/RtmpServerClient.swift b/Moblin/Media/RtmpServer/RtmpServerClient.swift
+index e72bb0afe38096cd52245c905f89b4d0b8baef3c..4e21ab76f2bd42fc6c69228617524414a0f5df4c 100644
+--- a/Moblin/Media/RtmpServer/RtmpServerClient.swift
++++ b/Moblin/Media/RtmpServer/RtmpServerClient.swift
+@@ -21,6 +21,8 @@ private enum ChunkState {
+     case data
+ }
+ 
++private let maximumTimestampAhead = 3000.0
++
+ enum RtmpServerClientConnectionState {
+     case idle
+     case connecting
+@@ -50,6 +52,7 @@ class RtmpServerClient: @unchecked Sendable {
+     var latency: Int32 = 2000
+     var cameraId: UUID = .init()
+     private var basePresentationTimeStamp: Double
++    private var timestampCorrection = 0.0
+     private var inputBuffer = Data()
+     private var receiveSize: Int = 0
+     private var receiveMinimumSize: Int = 0
+@@ -387,6 +390,21 @@ class RtmpServerClient: @unchecked Sendable {
+         })
+     }
+ 
++    /// A camera that connects again by itself may go on with its old clock. Its pictures then seem to come from the
++    /// future, and nothing is shown until that time has passed. They are live, so they belong to now.
++    /// The same for sound and picture, so they stay together.
++    func correctTimestamp(_ timestamp: Double) -> Double {
++        guard !impactIsOldStart else {
++            return timestamp
++        }
++        let elapsed = 1000 * currentPresentationTimeStamp().seconds - getBasePresentationTimeStamp()
++        if timestamp + timestampCorrection - elapsed > maximumTimestampAhead {
++            timestampCorrection = elapsed - timestamp
++            logger.info("rtmp-server: client: Its clock is ahead. Correcting with \(Int(timestampCorrection)) ms.")
++        }
++        return timestamp + timestampCorrection
++    }
++
+     func getBasePresentationTimeStamp() -> Double {
+         if basePresentationTimeStamp == -1 {
+             basePresentationTimeStamp = 1000 * currentPresentationTimeStamp().seconds
 diff --git a/Moblin/MoblinApp.swift b/Moblin/MoblinApp.swift
 index 45b61484ed00c6f67d77696482c10315e3ebac70..ecf9c861a52c9c7d07827c1d09c73198a1686801 100644
 --- a/Moblin/MoblinApp.swift
@@ -6869,9 +7123,36 @@ index 8c1999866b198b8800d3b1f1609094bed40ffc27..dc5c509125b078726afa94e3daa3157a
      @Published var sampleRate: Double = 0
  }
 diff --git a/Moblin/Various/Model/ModelGoProDevice.swift b/Moblin/Various/Model/ModelGoProDevice.swift
-index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df11a51946 100644
+index ebb61631b10c26d8c621f48381ed17248b4eff3f..0d60589ebe76321bfc13f2a02591ab72c4f7c363 100644
 --- a/Moblin/Various/Model/ModelGoProDevice.swift
 +++ b/Moblin/Various/Model/ModelGoProDevice.swift
+@@ -1,7 +1,7 @@
+ import Foundation
+ 
+ extension Model {
+-    func startGoProDeviceLiveStream(device: SettingsGoProDevice) {
++    func startGoProDeviceLiveStream(device: SettingsGoProDevice, isAutomatic: Bool = false) {
+         if !goProDevices.keys.contains(device.id) {
+             let goProDevice = GoProDevice()
+             goProDevice.delegate = self
+@@ -11,7 +11,7 @@ extension Model {
+             return
+         }
+         device.isStarted = true
+-        startGoProDeviceLiveStreamInternal(goProDevice: goProDevice, device: device)
++        startGoProDeviceLiveStreamInternal(goProDevice: goProDevice, device: device, isAutomatic: isAutomatic)
+     }
+ 
+     func stopGoProDeviceLiveStream(device: SettingsGoProDevice) {
+@@ -31,7 +31,7 @@ extension Model {
+ 
+     func autoStartGoProDevices() {
+         for device in database.goPro.devices where device.isStarted {
+-            startGoProDeviceLiveStream(device: device)
++            startGoProDeviceLiveStream(device: device, isAutomatic: true)
+         }
+     }
+ 
 @@ -45,8 +45,8 @@ extension Model {
          autoStartGoProDevices()
      }
@@ -6883,7 +7164,7 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df
              guard let device else {
                  return
              }
-@@ -59,18 +59,59 @@ extension Model {
+@@ -59,18 +59,62 @@ extension Model {
              guard device.rtmpUrlType == .server, device.serverRtmpStreamId == rtmpServerStreamId else {
                  continue
              }
@@ -6907,9 +7188,12 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df
 +    }
 +
 +    /// The iPad got another address, so the GoPro sends to the wrong place.
-+    func impactWifiChanged() {
++    func impactWifiChanged(isSameAddress: Bool) {
 +        ingests.rtmp?.listenAgain()
 +        for device in database.goPro.devices where device.isStarted {
++            if isSameAddress, isGoProStarting(device: device) {
++                continue
++            }
 +            restartGoProLiveStreamIfNeededAfterDelay(device: device)
 +        }
 +    }
@@ -6947,7 +7231,29 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df
              port: database.rtmpServer.port,
              streamKey: stream.streamKey
          )
-@@ -110,12 +151,15 @@ extension Model {
+@@ -78,7 +122,8 @@ extension Model {
+ 
+     private func startGoProDeviceLiveStreamInternal(
+         goProDevice: GoProDevice,
+-        device: SettingsGoProDevice
++        device: SettingsGoProDevice,
++        isAutomatic: Bool
+     ) {
+         let rtmpUrl: String? = switch device.rtmpUrlType {
+         case .server:
+@@ -100,8 +145,10 @@ extension Model {
+             resolution: device.resolution,
+             bitrate: device.bitrate,
+             lens: device.lens,
+-            deviceId: deviceId
++            deviceId: deviceId,
++            isAutomatic: isAutomatic
+         )
++        ImpactShell.shared.cameraStarting(device: device)
+         device.autoRestartStreamTimer.startSingleShot(timeout: 95) { [weak self, weak device] in
+             guard let device else {
+                 return
+@@ -110,17 +157,30 @@ extension Model {
                  .makeErrorToast(
                      title: String(localized: "Failed to start live stream from GoPro \(device.name)")
                  )
@@ -6963,7 +7269,23 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df
                let goProDevice = goProDevices[device.id]
          else {
              return
-@@ -133,7 +177,9 @@ extension Model: GoProDeviceDelegate {
+         }
+-        startGoProDeviceLiveStreamInternal(goProDevice: goProDevice, device: device)
++        startGoProDeviceLiveStreamInternal(goProDevice: goProDevice, device: device, isAutomatic: true)
++    }
++
++    /// On its way, before the GoPro is live. A new start would only begin from the beginning.
++    func isGoProStarting(device: SettingsGoProDevice) -> Bool {
++        switch device.state {
++        case .discovering, .connecting, .pairing, .settingUpWifi, .configuring, .startingStream:
++            true
++        default:
++            false
++        }
+     }
+ 
+     private func getGoProDeviceSettings(_ goProDevice: GoProDevice) -> SettingsGoProDevice? {
+@@ -133,22 +193,38 @@ extension Model: GoProDeviceDelegate {
          guard let device = getGoProDeviceSettings(goProDevice) else {
              return
          }
@@ -6973,7 +7295,11 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df
          switch state {
          case .connecting:
              makeToast(title: String(localized: "Connecting to GoPro \(device.name)"))
-@@ -141,14 +187,22 @@ extension Model: GoProDeviceDelegate {
++        case .pairing:
++            ImpactShell.shared.cameraProblemSolved(.notFound)
++        case .configuring:
++            ImpactShell.shared.cameraProblemSolved(.wifi)
+         case .streaming:
              if device.rtmpUrlType == .custom {
                  device.autoRestartStreamTimer.stop()
                  makeToast(title: String(localized: "GoPro \(device.name) streaming to custom URL"))
@@ -6992,6 +7318,8 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df
              makeErrorToast(title: String(localized: "GoPro \(device.name) failed to start streaming"))
 +            if previousState == .discovering || previousState == .connecting {
 +                ImpactShell.shared.cameraProblem(.notFound)
++            } else {
++                ImpactShell.shared.cameraProblem(.noPicture)
 +            }
              restartGoProLiveStreamIfNeededAfterDelay(device: device)
          default:
@@ -7018,7 +7346,7 @@ index d5c35c2034f67ebfecfef8746ab47acbdbc94f88..3808272dfb3034231333fb314fabe184
              let elapsed = uptimeFormatter.string(from: now.timeIntervalSince(currentRecording.startTime))!
              let size = currentRecording.url()?.fileSize.formatBytes() ?? "-"
 diff --git a/Moblin/Various/Model/ModelRtmpServer.swift b/Moblin/Various/Model/ModelRtmpServer.swift
-index 5e8bc649acf6baa852e69646a7fc17f494f08586..f6ff40ed14d8598d2ff86bf371258eb45f34f967 100644
+index 5e8bc649acf6baa852e69646a7fc17f494f08586..f8d66ab5687491424fe1eff5e1f14e3992b611be 100644
 --- a/Moblin/Various/Model/ModelRtmpServer.swift
 +++ b/Moblin/Various/Model/ModelRtmpServer.swift
 @@ -52,6 +52,8 @@ extension Model {
@@ -7030,7 +7358,18 @@ index 5e8bc649acf6baa852e69646a7fc17f494f08586..f6ff40ed14d8598d2ff86bf371258eb4
          switchMicIfNeededAfterNetworkCameraChange()
      }
  
-@@ -115,6 +117,7 @@ extension Model: RtmpServerDelegate {
+@@ -72,7 +74,9 @@ extension Model {
+             restartDjiLiveStreamIfNeededAfterDelay(device: device)
+         }
+         for device in database.goPro.devices {
+-            guard device.rtmpUrlType == .server, device.serverRtmpStreamId == stream.id else {
++            guard device.rtmpUrlType == .server, device.serverRtmpStreamId == stream.id,
++                  !isGoProStarting(device: device)
++            else {
+                 continue
+             }
+             restartGoProLiveStreamIfNeededAfterDelay(device: device)
+@@ -115,6 +119,7 @@ extension Model: RtmpServerDelegate {
      }
  
      nonisolated func rtmpServerOnVideoBuffer(cameraId: UUID, _ sampleBuffer: CMSampleBuffer) {
