@@ -623,7 +623,7 @@ def plain_status():
         return {}
 
 
-def launch_plain(height, start_after=8):
+def launch_plain(height, start_after=8, again=True):
     plain_documents.mkdir(parents=True, exist_ok=True)
     (plain_documents / "moblin-test-status.json").unlink(missing_ok=True)
     # As Moblin's own guide for Twitch sets it: H.264, adaptive bitrate on, 2 s for the camera. The rest is Moblin's own.
@@ -636,7 +636,16 @@ def launch_plain(height, start_after=8):
     match = re.search(r": (\d+)", done.stdout)
     app.pid = int(match[1]) if match else None
     say(f"Moblin opened, process {app.pid} {done.stderr.strip()[-300:]}")
-    until("Moblin answers", lambda: plain_status(), 60)
+    try:
+        until("Moblin answers", lambda: plain_status(), 15 if again else 60)
+    except RuntimeError:
+        if not again:
+            raise
+        # The simulator sometimes opens the second app without starting it. It always starts the next time.
+        say("Moblin was opened but not started by the simulator. Once more.")
+        run("xcrun", "simctl", "terminate", app.device, PLAIN_BUNDLE, timeout=30)
+        time.sleep(1.5)
+        launch_plain(height, start_after, False)
 
 
 def until(what, test, timeout):
@@ -680,7 +689,9 @@ def play(which, height, speed, name):
             launch_ours(height)
             camera_on()
             until("camera pictures arrive", lambda: (s := app.status()).get("cameraActive") and s.get("cameraFramesArriving"), 45)
-            time.sleep(8)
+            # The simulator needs up to 40 s for its microphone after each start. Going live waits for that in both apps.
+            until("the simulator is ready for the microphone", lambda: app.status().get("recordingSegments", 0) >= 4, 90)
+            time.sleep(3)
             if not app.tap("golive"):
                 raise RuntimeError("Go live could not be tapped")
         else:
@@ -739,7 +750,7 @@ def main():
     finally:
         close_app(PLAIN_BUNDLE)
     app.wait_for_calm("before the first run", 120)
-    longest = 125
+    longest = 140
     for index, (which, height, speed) in enumerate(plan, 1):
         if time.time() + longest > DEADLINE - 15:
             say(f"No time left for {len(plan) - index + 1} more runs")
