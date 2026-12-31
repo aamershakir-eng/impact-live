@@ -1,0 +1,790 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-31 19:03:32.461 E  Moblin[22807:10e64] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c08270 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-31 19:03:32.738 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 19:03:32.746 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 19:03:32.753 E  Moblin[22807:10d5a] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-31 19:03:32.755 E  Moblin[22807:10d5a] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-31 19:03:32.757 E  Moblin[22807:10d5a] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-31 19:03:32.760 E  Moblin[22807:10d5a] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-31 19:03:32.772 E  Moblin[22807:10d5a] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-31 19:03:32.773 E  Moblin[22807:10d5a] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-31 19:03:32.777 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 19:03:32.779 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 19:03:35.478 F  Moblin[22807:10d5a] [com.apple.runtime-issues:UIKit App Config] Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
+2026-12-31 19:03:35.509 E  Moblin[22807:10e66] [com.apple.UIIntelligenceSupport:xpc] unable to create XPCSession for service "com.apple.uiintelligencesupport.agent": The operation couldn’t be completed. (XPC.XPCRichError error 1.); underlying error: Underlying connection was invalidated. Reason: Connection init failed at lookup with error 3 - No such process
+2026-12-31 19:03:36.108 E  Moblin[22807:10e6b] [com.apple.bluetooth:CoreBluetooth] XPC connection invalid
+2026-12-31 19:03:36.153 E  Moblin[22807:10d5a] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-31 19:03:36.171 E  Moblin[22807:10e88] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 19:03:36.173 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2026-12-31 19:03:36.177 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2026-12-31 19:03:36.247 E  Moblin[22807:10e6b] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x60000028e440> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-31 19:03:36.257 E  Moblin[22807:10d5a] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 19:03:36.371 E  Moblin[22807:10e66] [com.apple.network:connection] nw_endpoint_flow_failed_with_error [C1 Hostname#13b64c19:443 waiting parent-flow (unsatisfied (Interface type cellular is required by parameters), interface: en0)] already failing, returning
+2026-12-31 19:03:36.374 E  Moblin[22807:10e66] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 19:03:36.374 E  Moblin[22807:10e66] [com.apple.network:] nw_listener_socket_inbox_create_socket bind(16, ::.1935) tcp, local: 0.0.0.0:1935, definite, attribution: developer, server failed [48: Address already in use]
+2026-12-31 19:03:36.375 E  Moblin[22807:10e66] [com.apple.network:listener] nw_listener_reconcile_inboxes_on_queue [L2] Error Address already in use starting inbox socket: 0, endpoint: <NULL>, interface: <NULL>. Parameters: tcp, local: 0.0.0.0:1935, definite, attribution: developer, server
+2026-12-31 19:03:36.508 E  Moblin[22807:10e65] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: error = 2→(98) NOT_CODESIGNED;
+2026-12-31 19:03:36.508 E  Moblin[22807:10e65] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-31 19:03:36.508 E  Moblin[22807:10e65] [com.apple.ManagedConfiguration:MC] Error getting system group container for systemgroup.com.apple.configurationprofiles: 98
+2026-12-31 19:03:36.511 F  Moblin[22807:10e65] [com.apple.ManagedConfiguration:MC] Failed to get profile system group container path. Overriding with expected path: /Users/runner/Library/Developer/CoreSimulator/Devices/C6D2997E-6F07-43FC-B9AC-832B7AC6F06B/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-31 19:03:36.540 E  Moblin[22807:10e88] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: DA95C716-7174-4494-BD9A-4530CEA14551])
+2026-12-31 19:03:36.922 E  Moblin[22807:10ec9] [com.apple.WebPrivacy:XPC] Handled error from server: Connection invalid
+2026-12-31 19:03:37.098 E  Moblin[22807:10eca] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 19:03:37.327 E  Moblin[22807:10ee4] [com.apple.appintents:General] Failed to connect to linkd to request update AppShortcut parameters, error: Couldn’t communicate with a helper application.
+2026-12-31 19:03:38.245 E  Moblin[22807:10eca] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-31 19:03:38.350 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-31 19:03:38.350 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-31 19:03:38.352 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1 "DecodingFailure" UserInfo={NSLocalizedFailureReason=DecodingFailure}
+2026-12-31 19:03:38.805 E  Moblin[22807:10f02] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:38.821 E  Moblin[22807:10f02] [com.apple.storekit:Default] Error in products service call: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:39.535 F  Moblin[22807:10d5a] [com.apple.WebKit:Process] Networking process (0x131050190) took 3.036668 seconds to launch
+2026-12-31 19:03:39.550 E  Moblin[22807:10e66] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:39.571 E  Moblin[22807:10e66] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:39.571 E  Moblin[22807:10e66] [com.apple.storekit:Default] Error checking for transaction updates: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:39.578 E  Moblin[22807:10e66] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:39.586 F  Moblin[22807:10d5a] [com.apple.WebKit:Process] WebContent process (0x1310ec0c0) took 2.640330 seconds to launch
+2026-12-31 19:03:39.858 E  Moblin[22807:10e86] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-31 19:03:39.918 F  Moblin[22807:10d5a] [com.apple.WebKit:Process] GPU process (0x1311201e0) took 2.892028 seconds to launch
+2026-12-31 19:03:40.661 E  Moblin[22807:10e66] [com.apple.Safari.SafeBrowsing:XPC] Handle connection with error: Connection invalid
+2026-12-31 19:03:40.662 E  Moblin[22807:10e66] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 19:03:40.698 E  Moblin[22807:10e66] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 19:03:40.700 E  Moblin[22807:10e66] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 19:03:40.717 E  Moblin[22807:10e66] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:40.718 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 19:03:40.725 F  Moblin[22807:10d5a] [com.apple.WebKit:Process] WebContent process (0x1310ec680) took 3.304720 seconds to launch
+2026-12-31 19:03:40.733 E  Moblin[22807:10eca] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:40.733 E  Moblin[22807:10e88] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 19:03:40.736 E  Moblin[22807:10e88] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 19:03:40.737 E  Moblin[22807:10e88] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 19:03:40.738 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 19:03:40.939 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 19:03:40.939 E  Moblin[22807:10e86] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:40.940 E  Moblin[22807:10e88] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 19:03:40.941 E  Moblin[22807:10e88] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 19:03:40.942 E  Moblin[22807:10e88] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 19:03:41.434 E  Moblin[22807:10f58] [com.apple.WebKit:Process] WebContent[22942] 0x10a810608 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 19:03:41.836 E  Moblin[22807:10f58] [com.apple.WebKit:Process] WebContent[22942] 0x10a810608 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 19:03:42.925 E  Moblin[22807:10f58] [com.apple.WebKit:Process] WebContent[22942] 0x10a810608 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 19:03:43.227 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22942] Unable to filter tracking query parameters (missing data)
+2026-12-31 19:03:43.228 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22939] Unable to filter tracking query parameters (missing data)
+2026-12-31 19:03:43.278 E  Moblin[22807:10f58] [com.apple.WebKit:Process] WebContent[22942] 0x10a810608 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 19:03:43.288 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22942] Unable to hide query parameters from script (missing data)
+2026-12-31 19:03:43.291 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22939] Unable to hide query parameters from script (missing data)
+2026-12-31 19:03:43.302 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-31 19:03:43.331 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22939] Unable to hide query parameters from script (missing data)
+2026-12-31 19:03:43.336 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22939] Unable to hide query parameters from script (missing data)
+2026-12-31 19:03:43.344 E  Moblin[22807:10f13] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 19:03:43.344 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 19:03:43.345 E  Moblin[22807:10e86] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:43.349 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 19:03:43.349 E  Moblin[22807:10e86] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 19:03:43.352 E  Moblin[22807:10f13] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 19:03:43.354 E  Moblin[22807:10f13] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 19:03:43.354 E  Moblin[22807:10f13] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 19:03:43.357 E  Moblin[22807:10f13] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 19:03:43.358 E  Moblin[22807:10f13] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 19:03:43.411 E  Moblin[22807:10d5a] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-31 19:03:43.420 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22939] Unable to hide query parameters from script (missing data)
+2026-12-31 19:03:44.487 E  Moblin[22807:10f58] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22939] Unable to hide query parameters from script (missing data)
+2026-12-31 19:03:44.857 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:44.858 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:44.859 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:44.868 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:45.730 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:45.730 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:45.731 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:45.731 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:03:46.147 E  Moblin[22807:10e6b] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2026-12-31 19:03:47.648 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:03:47.650 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:03:55.196 E  Moblin[22807:10ee1] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 19:03:55.882 E  Moblin[22807:10ee1] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 19:03:56.257 E  Moblin[22807:113c7] [com.apple.coremedia:] <<<< AudioFormatDescription >>>> signalled err=-12710 at <>:1134
+2026-12-31 19:03:56.300 E  Moblin[22807:113c7] [com.apple.coremedia:] (Fig) signalled err=0 at <>:85
+2026-12-31 19:03:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:03:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:04:04.932 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:04:04.933 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:04:07.216 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:04:07.216 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:04:17.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:04:17.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:04:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:04:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:04:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:04:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:04:47.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:04:47.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:04:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:04:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:07.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:05:07.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:16.599 E  Moblin[22807:11d17] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:05:17.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:05:17.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:27.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:05:27.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:37.102 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:05:37.102 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:47.113 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:05:47.113 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:57.121 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:05:57.122 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:05:58.811 E  Moblin[22807:11765] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:06:07.102 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:06:07.102 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:06:09.193 E  Moblin[22807:10e65] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:06:17.382 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:06:17.382 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:06:21.445 E  Moblin[22807:10e65] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:06:27.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:06:27.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:06:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:06:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:06:47.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:06:47.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:06:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:06:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:07:07.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:07:07.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:07:12.180 E  Moblin[22807:116ba] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:07:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:07:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:07:27.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:07:27.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:07:37.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:07:37.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:07:47.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:07:47.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:07:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:07:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:07.135 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:08:07.135 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:07.337 E  Moblin[22807:115a6] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:08:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:08:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:17.519 E  Moblin[22807:113c7] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:08:22.820 E  Moblin[22807:1372d] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:08:27.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:08:27.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:37.126 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:08:37.126 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:08:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:57.135 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-31 19:08:57.136 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-31 19:08:57.137 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:08:57.137 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x114e7a600: couldn't apply loudness info, no ionode.
+2026-12-31 19:08:57.328 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:08:57.328 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:08:57.801 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:08:57.801 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:08:58.060 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:09:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:09:17.102 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:09:17.102 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:09:27.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:09:27.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:09:32.705 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:33.695 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:33.898 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:34.218 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:09:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:09:47.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:09:47.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:09:52.789 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:53.287 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:09:57.122 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:09:57.122 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:10:00.344 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:00.349 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:00.349 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:01.059 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:01.059 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:01.746 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:01.749 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:01.752 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:03.123 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:05.654 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:05.654 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:06.048 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:07.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:10:07.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:10:07.835 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:08.161 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:08.345 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:10.742 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:10.767 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:10:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:10:20.272 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:20.666 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:21.931 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:22.244 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:10:27.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:10:27.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:10:37.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:10:37.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:10:47.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:10:47.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:10:47.764 E  Moblin[22807:15785] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:10:57.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:10:57.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:11:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:11:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:11:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:11:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:11:27.096 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:11:27.096 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:11:33.179 E  Moblin[22807:15785] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:11:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:11:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:11:47.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:11:47.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:11:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:11:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:12:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:12:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:12:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:12:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:12:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:12:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:12:37.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:12:37.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:12:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:12:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:12:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:12:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:07.108 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:13:07.108 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:13:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:27.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:13:27.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:37.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:13:37.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:13:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:13:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:13:57.507 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:13:57.516 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:13:57.836 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:01.829 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:03.342 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:03.456 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:03.714 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:06.221 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:06.349 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:06.755 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:07.123 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:14:07.124 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x110cba200: couldn't apply loudness info, no ionode.
+2026-12-31 19:14:07.171 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:14:07.171 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:14:07.198 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:14:07.198 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:14:07.369 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:07.720 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:07.860 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:08.235 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:11.543 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:11.543 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:17.106 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:14:17.106 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:14:27.103 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:14:27.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:14:34.235 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:14:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:14:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:14:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:14:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:14:57.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:14:57.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:07.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:15:07.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:15.370 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:15:15.371 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:15:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:15:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:15:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:37.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:15:37.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:15:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:53.628 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:15:57.160 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:15:57.160 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:15:57.644 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:00.521 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:01.594 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:03.640 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:05.108 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:05.109 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:05.844 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.001 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.128 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.248 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.248 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.285 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.529 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.595 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:06.869 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:16:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:16:07.357 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:07.709 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:07.806 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:07.926 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:08.045 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:08.143 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:08.170 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:08.295 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:09.567 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:09.932 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:10.013 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:10.162 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:10.355 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:10.755 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:12.083 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:12.297 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:13.673 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:13.907 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:13.931 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:15.911 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:15.911 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:15.957 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:16.169 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:16.565 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:16.566 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:16.892 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:17.101 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:17.147 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:16:17.153 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:16:17.179 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:17.711 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:17.817 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:17.930 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:18.094 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:18.095 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:18.269 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:18.269 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:18.269 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:19.494 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:20.889 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:20.889 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:21.187 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:21.331 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:21.891 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:22.288 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:23.341 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:23.432 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:23.432 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:23.714 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:23.714 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:23.949 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:27.146 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:16:27.146 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:16:27.663 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:27.940 E  Moblin[22807:16f73] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:16:29.950 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:31.143 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:31.643 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:31.645 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:31.911 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:32.265 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:32.467 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:32.843 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:33.292 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:34.594 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:34.620 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:34.787 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:34.973 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:35.746 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:36.049 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:37.257 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:16:37.257 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:16:37.842 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:37.892 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:38.223 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:39.231 E  Moblin[22807:19861] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:16:39.881 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:44.931 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:44.936 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:44.938 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:44.938 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:44.996 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:45.117 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:45.217 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:45.243 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:45.664 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:45.665 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:46.885 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:47.113 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:16:47.113 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:16:47.117 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:47.904 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:47.914 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:47.916 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:50.001 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:51.586 E  Moblin[22807:166ec] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:16:52.380 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:52.892 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:54.343 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:55.516 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:55.973 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:55.978 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:16:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:16:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:16:58.652 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.653 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.654 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.654 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.655 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.655 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.656 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.656 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.660 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.660 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.661 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.661 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.662 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.662 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.663 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:16:58.663 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22942] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:17:01.404 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:02.377 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:17:02.379 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:17:04.381 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:17:04.381 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:17:07.146 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:17:07.146 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:17:08.030 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.374 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.375 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.376 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.377 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.378 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.378 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:09.379 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:10.659 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:10.660 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:11.352 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:12.797 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:12.801 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:12.801 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:12.802 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:12.802 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:13.956 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:13.958 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:13.958 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:13.958 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:13.959 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:16.644 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:17.111 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:17:17.112 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:17:19.619 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:20.785 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:20.858 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:22.924 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:22.924 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:22.924 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:24.886 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:24.888 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:24.973 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:27.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:17:27.098 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:17:27.204 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:27.204 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:27.584 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:29.397 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:29.592 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:30.604 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:30.884 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:31.305 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:31.418 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:31.735 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:36.969 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:36.969 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:37.106 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:17:37.106 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:17:37.805 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:37.805 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:40.823 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:40.823 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:40.823 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:41.424 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:41.957 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:41.957 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:42.236 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:42.236 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:42.763 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:42.949 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:43.220 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:44.878 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:44.905 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:45.169 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:46.182 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:46.183 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:47.153 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:17:47.153 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:17:47.227 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:48.096 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:48.101 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:49.184 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:49.753 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:49.753 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:50.071 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:50.071 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:50.232 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:55.989 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:55.989 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:57.116 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:17:57.116 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:17:57.381 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:57.601 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:17:57.949 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:00.695 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:18:07.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:18:10.788 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:10.922 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:11.090 E  Moblin[22807:198b1] [com.apple.network:connection] nw_socket_handle_socket_event [C4:1] Socket SO_ERROR [54: Connection reset by peer]
+2026-12-31 19:18:11.097 E  Moblin[22807:198b1] [com.apple.network:connection] nw_write_request_report [C4] Send failed with error "Broken pipe"
+2026-12-31 19:18:11.097 E  Moblin[22807:198b1] [com.apple.network:connection] nw_write_request_report [C4] Send failed with error "Broken pipe"
+2026-12-31 19:18:11.100 E  Moblin[22807:198b1] [com.apple.network:connection] nw_protocol_socket_reset_linger [C4:1] setsockopt SO_LINGER failed [22: Invalid argument]
+2026-12-31 19:18:13.905 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:13.968 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:14.259 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:16.161 E  Moblin[22807:19aeb] [com.apple.network:connection] nw_socket_handle_socket_event [C8:1] Socket SO_ERROR [61: Connection refused]
+2026-12-31 19:18:16.163 E  Moblin[22807:19aeb] [com.apple.network:connection] nw_read_request_report [C8] Receive failed with error "Connection refused"
+2026-12-31 19:18:16.170 E  Moblin[22807:19aeb] [com.apple.network:connection] nw_endpoint_flow_failed_with_error [C8 IPv4#44f7f0aa:1936 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-31 19:18:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:18:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:18:21.228 E  Moblin[22807:198b1] [com.apple.network:connection] nw_socket_handle_socket_event [C9:1] Socket SO_ERROR [61: Connection refused]
+2026-12-31 19:18:21.228 E  Moblin[22807:198b1] [com.apple.network:connection] nw_read_request_report [C9] Receive failed with error "Connection refused"
+2026-12-31 19:18:21.229 E  Moblin[22807:198b1] [com.apple.network:connection] nw_endpoint_flow_failed_with_error [C9 IPv4#44f7f0aa:1936 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-31 19:18:27.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:18:27.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:18:27.326 E  Moblin[22807:13318] [com.apple.coremedia:] <<<< AudioFormatDescription >>>> signalled err=-12710 at <>:1134
+2026-12-31 19:18:30.993 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:34.240 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:35.933 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:18:35.935 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:18:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:18:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:18:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:18:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:18:49.643 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:18:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:18:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:19:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:19:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:19:17.095 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:19:17.095 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x21e020e00: couldn't apply loudness info, no ionode.
+2026-12-31 19:19:17.110 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:19:17.110 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:19:17.130 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:19:17.130 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:19:27.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:19:27.104 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:19:37.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:19:37.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:19:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:19:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:19:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:19:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:20:07.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:20:07.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:20:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:20:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:20:27.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:20:27.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:20:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:20:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:20:46.629 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:47.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:20:47.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:20:47.163 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:51.624 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:52.787 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:53.675 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:55.355 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:55.355 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:55.735 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:20:57.132 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:20:57.132 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:21:07.135 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:21:07.135 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:21:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:21:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:21:27.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:21:27.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:21:37.099 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:21:37.099 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:21:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:21:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:21:57.093 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:21:57.093 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:22:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:22:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:27.099 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:22:27.099 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:37.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:22:37.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:41.656 E  Moblin[22807:1ab6a] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:22:44.381 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:22:45.579 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:22:46.760 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:22:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:22:47.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:54.859 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:22:57.114 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:22:57.114 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:22:57.909 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:02.367 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:02.627 E  Moblin[22807:1c0e4] [com.apple.coremedia:] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4345
+2026-12-31 19:23:04.373 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:04.983 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:05.172 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:06.773 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:07.137 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:23:07.137 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:23:11.982 E  Moblin[22807:1cd96] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:23:16.723 E  Moblin[22807:1ab6a] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:23:17.097 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:23:17.097 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:23:22.392 E  Moblin[22807:1d960] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:23:27.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:23:27.091 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:23:29.880 E  Moblin[22807:1d960] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:23:36.084 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:36.694 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:23:37.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:23:37.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:23:47.096 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:23:47.096 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:23:49.390 E  Moblin[22807:1dd7d] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:23:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:23:57.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:24:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:24:07.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:24:12.595 E  Moblin[22807:1d0e8] [com.apple.coremedia:] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4345
+2026-12-31 19:24:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:24:17.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:24:27.093 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:24:27.093 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x11093f600: couldn't apply loudness info, no ionode.
+2026-12-31 19:24:27.105 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:24:27.105 E  Moblin[22807:10d5a] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 19:24:27.139 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:24:27.139 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:24:29.741 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:24:37.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:24:37.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:24:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:24:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:24:57.112 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:24:57.112 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:25:05.841 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:06.235 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:07.111 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:25:07.111 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:25:12.973 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:13.928 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:13.987 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:14.514 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:14.514 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:17.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:25:17.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:25:17.501 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:17.799 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:17.799 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:20.843 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:20.914 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:25.379 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:27.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:25:27.095 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:25:27.350 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:37.161 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:25:37.161 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:25:37.185 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:37.185 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:37.820 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:37.820 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:25:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:25:47.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:25:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:25:57.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:07.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:26:07.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:26:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:27.101 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:26:27.101 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:26:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:43.405 E  Moblin[22807:1e0d8] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:26:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:26:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:53.398 E  Moblin[22807:1e0d8] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 19:26:54.218 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:26:57.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:26:57.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:26:59.517 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:26:59.931 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:05.885 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:27:05.886 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:27:05.887 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:27:05.887 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:27:07.107 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:27:07.107 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:27:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:27:17.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:27:27.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:27:27.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:27:32.209 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:27:32.209 E  Moblin[22807:10f58] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[22939] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 19:27:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:27:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:27:47.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:27:47.092 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:27:48.643 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:50.318 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:50.522 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:50.874 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:51.078 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:51.081 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:51.824 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:51.829 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:51.829 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:55.439 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:55.900 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:27:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:27:57.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:28:05.884 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:07.113 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:28:07.113 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:28:17.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:28:17.094 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:28:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:28:27.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:28:37.089 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:28:37.090 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:28:41.341 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:41.468 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:41.498 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:28:47.088 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:28:47.314 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:47.457 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:48.310 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:54.580 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:55.168 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 19:28:57.136 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 19:28:57.136 E  Moblin[22807:10d5a] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 19:29:05.043 E  Moblin[22807:10e9d] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
