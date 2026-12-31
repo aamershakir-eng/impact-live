@@ -52,7 +52,7 @@ jobs:
         variant: ${{ fromJSON(inputs.what == 'ours and base' && '["ours","base"]' || inputs.what == 'ours and original' && '["ours","original"]' || format('["{0}"]', inputs.what)) }}
         machine: ${{ fromJSON(inputs.machine == 'arm' && '["macos-26"]' || inputs.machine == 'intel' && '["macos-26-intel"]' || '["macos-26","macos-26-intel"]') }}
     concurrency:
-      group: ${{ github.workflow }}-${{ matrix.variant }}-${{ matrix.machine }}
+      group: ${{ github.workflow }}-${{ matrix.variant }}-${{ matrix.machine }}-${{ github.run_number }}
       cancel-in-progress: true
     defaults:
       run:
