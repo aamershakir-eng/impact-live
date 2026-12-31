@@ -2291,7 +2291,8 @@ def tone_on(rows, tone):
 
 
 def tone_off(rows, tone):
-    rows = [row for row in rows if row[BOOM_TONE] < -40]
+    # The beep of the court starts so suddenly that a little of it is in every tone. That is not the microphone.
+    rows = [row for row in rows if row[BOOM_TONE] < -40 and (tone != MIC or row[COURT_SOUND] < -50)]
     return len(rows) >= 5 and all(row[tone] < -53 for row in rows)
 
 
@@ -2307,7 +2308,8 @@ def wait_sound(what, tone, on, limit, since):
             rows = air.sound(now - long, now)
             if (tone_on if on else tone_off)(rows, tone):
                 all_rows = air.sound(since, now)
-                loud = [row["time"] for row in all_rows if row[tone] > -50 and row[BOOM_TONE] < -40]
+                loud = [row["time"] for row in all_rows if row[tone] > -50 and row[BOOM_TONE] < -40
+                        and (tone != MIC or on or row[COURT_SOUND] < -50)]
                 began = (loud[0] if on else loud[-1] + 100) if loud else since
                 say(f"OK {what}, after {(began - since) / 1000:.1f} s of the stream")
                 too_late(what, (began - since) / 1000, limit)
@@ -2346,7 +2348,7 @@ def view(name, note=True):
     """One tap on the buttons page: court, ipad or both. Gives the stream time of the tap."""
     since = air.now()
     ok, value = app.ask("control", """(()=>{const b=document.querySelector(%s);if(!b)return 'NOT THERE';
-        if(b.disabled)return 'DISABLED';b.click();return b.offsetParent||b.getClientRects().length?'ok':'ok, but hidden'})()""" % json.dumps(BUTTONS[name]))
+        if(b.disabled)return 'DISABLED';const seen=b.getClientRects().length;b.click();return seen?'ok':'ok, but hidden'})()""" % json.dumps(BUTTONS[name]))
     good = ok and str(value).startswith("ok")
     say(f"Tap #{BUTTONS[name]}: {value}   [GoPro clock {camera.clock()}]", "tap" if good else "problem")
     if not good or value != "ok":
