@@ -1,0 +1,54 @@
+[aist#0:1/aac @ 0x12c804f60] Resumed reading at pts 13.632 with rate 1.050 after a lag of 0.318s
+[aist#0:1/aac @ 0x12c804f60] Resumed reading at pts 45.461 with rate 1.050 after a lag of 0.463s
+[aost#0:1/aac @ 0x12b606210] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x600002d54600] Error muxing a packet
+[out#0/flv @ 0x600002d54600] Task finished with error: Broken pipe
+[out#0/flv @ 0x600002d54600] Terminating thread with error: Broken pipe
+[flv @ 0x12b605620] Failed to update header with correct duration.
+[flv @ 0x12b605620] Failed to update header with correct filesize.
+[out#0/flv @ 0x600002d54600] Error writing trailer: Broken pipe
+[out#0/flv @ 0x600002d54600] Error closing file: Broken pipe
+[tcp @ 0x600001528d20] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x600001528c80] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x60000112c300] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[vist#0:0/h264 @ 0x110604760] Resumed reading at pts 82.867 with rate 1.050 after a lag of 0.312s
+[aist#0:1/aac @ 0x1106048e0] Resumed reading at pts 82.883 with rate 1.050 after a lag of 0.726s
+[aist#0:1/aac @ 0x1106048e0] Resumed reading at pts 87.896 with rate 1.050 after a lag of 1.323s
+[aist#0:1/aac @ 0x1106048e0] Resumed reading at pts 99.117 with rate 1.050 after a lag of 1.835s
+[aost#0:1/aac @ 0x110605880] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x600001338180] Error muxing a packet
+[out#0/flv @ 0x600001338180] Task finished with error: Broken pipe
+[out#0/flv @ 0x600001338180] Terminating thread with error: Broken pipe
+[flv @ 0x110604a60] Failed to update header with correct duration.
+[flv @ 0x110604a60] Failed to update header with correct filesize.
+[out#0/flv @ 0x600001338180] Error writing trailer: Broken pipe
+[out#0/flv @ 0x600001338180] Error closing file: Broken pipe
+[tcp @ 0x6000027640a0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x600002760d20] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x600002364540] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x600003ffc1e0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x600003ffc140] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x600003bfc180] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x6000034c8000] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x6000034c0dc0] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x6000030c0240] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x600001b8c1e0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x600001b8c140] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x600001f8c240] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x600000ab41e0] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x600000ab4140] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x600000eb43c0] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused

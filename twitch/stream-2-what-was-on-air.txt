@@ -1,0 +1,20 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:02.3              >> === M4 The app is closed while live: the copy can be played, and the app says what happened
+-0:02.0              >> Tap golive: ok   [GoPro clock 3:17.1]
+0:00.0 to 0:15.9   LIVE, camera clock 3:14.0 to 3:29.9
+0:16.0 to 0:27.1   REPLAY from -0.9 s before live, camera clock 3:30.9 to 3:42.1
+0:26.3              >> The pretend GoPro lost its connection (code 224), trying again
+0:27.0              >> Pretend GoPro on, its clock shows 3:46
+0:28.1              >> The pretend GoPro lost its connection (code 195), trying again
+0:29.1              >> Pretend GoPro on, its clock shows 3:48
+0:30.1              >> The pretend GoPro lost its connection (code 195), trying again
+0:31.0              >> Pretend GoPro on, its clock shows 3:50
+0:32.1              >> The pretend GoPro lost its connection (code 195), trying again
+0:33.1              >> Pretend GoPro on, its clock shows 3:52
+0:34.2              >> The pretend GoPro lost its connection (code 195), trying again
+0:35.1              >> Pretend GoPro on, its clock shows 3:54
+0:36.5              >> The pretend GoPro lost its connection (code 195), trying again
+0:38.0              >> Pretend GoPro on, its clock shows 3:56
+0:43.3              >> Pretend GoPro off, its clock was at 4:02.3
