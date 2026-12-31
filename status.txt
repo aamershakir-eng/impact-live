@@ -1,0 +1,22 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 15.8.3, run 72, commit a9f1de9
+finished:      2026-12-31 19:39 UTC
+job:           failure
+test reached:  the test did not start
+
+Steps of the job (success, failure, skipped):
+  success    plan
+  success    ready
+  success    app
+  success    code
+  success    metal
+  success    packages
+  success    download
+  failure    build
+
+Exit codes:
+
+Build ended with 65 after 2 min
+
+Problems the test saw:
+(no list)
