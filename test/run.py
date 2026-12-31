@@ -1726,6 +1726,46 @@ def t_drop():
     app.wait("the stream is ended", lambda s: not s["live"], 8)
 
 
+def t_youtube_drop():
+    """Y4 YouTube alone, as on the match day: picked with one tap, a wrong key is refused, it drops for 12 s and comes back by itself"""
+    answer("destination twitch")
+    app.wait_page("the page is on Twitch", lambda p: app.js("N.dest") == "twitch", 5)
+    if app.tap_if_there("dest:youtube"):
+        app.wait_page("one tap picks YouTube", lambda p: app.js("N.dest") == "youtube", 5)
+        app.tap("dest:twitch")
+        app.wait_page("one tap goes back to Twitch", lambda p: app.js("N.dest") == "twitch", 5)
+        app.tap("dest:youtube")
+        app.wait_page("and to YouTube again", lambda p: app.js("N.dest") == "youtube", 5)
+    else:
+        answer("destination youtube")
+    for wrong in ("live_12345_abcdefghijklmnop", "ImpactSport", "https://www.youtube.com/@someone"):
+        ok, v = answer(f"key youtube {wrong}")
+        check(f"this is not taken as a YouTube key: {wrong}", not ok and v.get("url") == YOUTUBE_URL + "aaaa-bbbbcccc-dddd", v)
+    app.tap("golive")
+    app.wait("live on YouTube", lambda s: s["live"] and s["connected"], 25)
+    app.tap("scr:court")
+    time.sleep(6)
+    check("no Twitch words on the page", "TWITCH" not in str(app.js("document.querySelector('#app').innerText")).upper(), app.js("document.querySelector('#app').innerText"))
+    old = twitch.got()
+    answer("connection youtube off")
+    app.wait("the app says that the internet dropped", lambda s: s["net"] == "lost", 15)
+    app.picture("39-youtube-lost")
+    time.sleep(12)
+    before = youtube.got()
+    answer("connection youtube on")
+    app.wait("YouTube comes back by itself", lambda s: s["net"] not in ("lost", "key") and s["connected"], 25)
+    time.sleep(6)
+    check("YouTube gets pictures again", youtube.got() - before > 100000, youtube.got() - before)
+    check("still nothing on Twitch", twitch.got() == old, twitch.got() - old)
+    app.tap("scr:thanks")
+    time.sleep(2)
+    say(f"Thank you: {app.ask('overlay', 'sc.contentDocument.body.innerText')[1]}")
+    app.look("thanks-youtube")
+    time.sleep(2)
+    hold_to_end()
+    app.wait("the stream is ended", lambda s: not s["live"], 8)
+
+
 # ---- the part more: new matches, the internet check, the clear copy and the ready clips
 class Web:
     """What the app loads and sends to, on this Mac."""
@@ -3094,7 +3134,7 @@ PARTS = {
     "extras": START_LIVE + [s_ace, s_bracket, s_camera_stop, s_end, s_practice, s_picture, s_reopen],
     "link": START_LIVE + [s_boom, s_two_sets, s_share_live, s_schedule, s_link, s_end],
     "gopro": [g_open, g_first, g_restart, g_old_by_itself, g_old_tap, g_leave, g_wifi, g_no_picture, g_ahead, g_decoder, g_off, g_closed, g_480, s_end, g_old_way, g_old_clock],
-    "both": [s_open, s_camera, t_youtube, t_both, t_drop],
+    "both": [s_open, s_camera, t_youtube, t_both, t_drop, t_youtube_drop],
     "more": [s_open, s_camera, t_feed, t_check, t_copy, t_copy_killed],
     "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
     "stage": [v_open, s_camera, s_live, v_court, v_ipad, v_both, v_back, v_sound_on, v_quick, v_boom, v_camera_fails, v_replay_box, v_time_out,
