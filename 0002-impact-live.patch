@@ -106,10 +106,10 @@ index 0000000000000000000000000000000000000000..064c1e472ec57e6bfcb78b70b6fb3c6d
 +}
 diff --git a/Moblin/Impact/ImpactConfigure.swift b/Moblin/Impact/ImpactConfigure.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..2301409ca703c662231ffe44274a80528ced8ba8
+index 0000000000000000000000000000000000000000..336875e770665e8a62d8026e91fd60bd1b56362e
 --- /dev/null
 +++ b/Moblin/Impact/ImpactConfigure.swift
-@@ -0,0 +1,154 @@
+@@ -0,0 +1,156 @@
 +import Foundation
 +
 +let impactTwitchClientId = "y6fux9ks4kxon4zlm17voil4acyour"
@@ -199,6 +199,9 @@ index 0000000000000000000000000000000000000000..2301409ca703c662231ffe44274a8052
 +        impactApplyPicture(ImpactPicture.loadCamera(), device: device)
 +        device.lens = .linear
 +        device.autoRestartStream = true
++        #if targetEnvironment(simulator)
++        ImpactSimulatorTest.shared.configure(camera: device)
++        #endif
 +        database.goPro.devices = [device]
 +    }
 +
@@ -237,7 +240,6 @@ index 0000000000000000000000000000000000000000..2301409ca703c662231ffe44274a8052
 +        stream.rtmp.adaptiveBitrateEnabled = true
 +        stream.maxKeyFrameInterval = 2
 +        stream.audioCodec = .aac
-+        stream.audioBitrate = 128_000
 +        stream.portrait = false
 +        stream.backgroundStreaming = true
 +        stream.backgroundStreamingPiP = false
@@ -1568,10 +1570,10 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +}
 diff --git a/Moblin/Impact/ImpactPicture.swift b/Moblin/Impact/ImpactPicture.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c946b1f86
+index 0000000000000000000000000000000000000000..63b154fabe63705b83df927d932b41778ed89558
 --- /dev/null
 +++ b/Moblin/Impact/ImpactPicture.swift
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,115 @@
 +import Foundation
 +
 +private let pictureKey = "impactPicture"
@@ -1580,8 +1582,12 @@ index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c
 +/// How big the picture is, to Twitch and from the GoPro. The GoPro follows Twitch until its own size is chosen.
 +/// Everything on the picture keeps its size and place.
 +enum ImpactPicture: String, CaseIterable, Identifiable {
++    case r480 = "480"
 +    case r720 = "720"
 +    case r1080 = "1080"
++
++    /// The GoPro's picture only goes over his own Wi-Fi, so it needs no 480.
++    static let cameraCases: [ImpactPicture] = [.r720, .r1080]
 +
 +    var id: String {
 +        rawValue
@@ -1589,6 +1595,8 @@ index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c
 +
 +    func title() -> String {
 +        switch self {
++        case .r480:
++            "480p, very weak internet"
 +        case .r720:
 +            "720p, weak internet"
 +        case .r1080:
@@ -1597,23 +1605,41 @@ index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c
 +    }
 +
 +    func cameraTitle() -> String {
-+        self == .r720 ? "720p" : "1080p, sharper zoom"
++        self == .r1080 ? "1080p, sharper zoom" : "720p"
 +    }
 +
 +    func streamResolution() -> SettingsStreamResolution {
-+        self == .r720 ? .r1280x720 : .r1920x1080
++        switch self {
++        case .r480:
++            .r854x480
++        case .r720:
++            .r1280x720
++        case .r1080:
++            .r1920x1080
++        }
 +    }
 +
 +    func streamBitrate() -> UInt32 {
-+        self == .r720 ? 3_000_000 : 6_000_000
++        switch self {
++        case .r480:
++            900_000
++        case .r720:
++            3_000_000
++        case .r1080:
++            6_000_000
++        }
++    }
++
++    func audioBitrate() -> Int {
++        self == .r480 ? 64000 : 128_000
 +    }
 +
 +    func cameraResolution() -> SettingsGoProLaunchLiveStreamResolution {
-+        self == .r720 ? .r720p : .r1080p
++        self == .r1080 ? .r1080p : .r720p
 +    }
 +
 +    func cameraBitrate() -> UInt32 {
-+        self == .r720 ? 4_000_000 : 6_000_000
++        self == .r1080 ? 6_000_000 : 4_000_000
 +    }
 +
 +    static func load() -> ImpactPicture {
@@ -1625,7 +1651,8 @@ index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c
 +    }
 +
 +    static func loadCamera() -> ImpactPicture {
-+        UserDefaults.standard.string(forKey: cameraKey).flatMap { ImpactPicture(rawValue: $0) } ?? load()
++        UserDefaults.standard.string(forKey: cameraKey).flatMap { ImpactPicture(rawValue: $0) }
++            ?? (load() == .r1080 ? .r1080 : .r720)
 +    }
 +
 +    func storeCamera() {
@@ -1637,6 +1664,7 @@ index 0000000000000000000000000000000000000000..aacc0ec1706db61dc98a415680ed5e6c
 +    func impactApplyPicture(_ picture: ImpactPicture, stream: SettingsStream) {
 +        stream.resolution = picture.streamResolution()
 +        stream.bitrate = picture.streamBitrate()
++        stream.audioBitrate = picture.audioBitrate()
 +    }
 +
 +    func impactApplyPicture(_ picture: ImpactPicture, device: SettingsGoProDevice) {
@@ -3181,10 +3209,10 @@ index 0000000000000000000000000000000000000000..cc511d0cc9b9924bb2af8aa5da9a1095
 +}
 diff --git a/Moblin/Impact/ImpactSetupView.swift b/Moblin/Impact/ImpactSetupView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6dab7b265
+index 0000000000000000000000000000000000000000..66a6d9cfc740bc79d6c83bea44a4b7b8e036a7db
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSetupView.swift
-@@ -0,0 +1,285 @@
+@@ -0,0 +1,290 @@
 +import SwiftUI
 +
 +private struct ImpactCameraSection: View {
@@ -3286,8 +3314,11 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +            HStack {
 +                Text("Status")
 +                Spacer()
-+                Text(formatGoProDeviceState(device.state))
-+                    .foregroundStyle(.secondary)
++                // Pictures come and go without a change here, so look every second.
++                TimelineView(.periodic(from: .now, by: 1)) { _ in
++                    Text(shell.cameraStatusText())
++                        .foregroundStyle(.secondary)
++                }
 +            }
 +            if !status.isConnectedToIpv4WiFi() {
 +                Text("The iPad is not on Wi-Fi.")
@@ -3305,7 +3336,9 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +        } header: {
 +            Text("3. Start")
 +        } footer: {
-+            Text("It can take up to a minute and a half. After that the app reconnects by itself.")
++            Text(
++                "It can take up to a minute and a half. Stay in this app until the picture comes, tap only once. After that the app reconnects by itself."
++            )
 +        }
 +    }
 +}
@@ -3419,7 +3452,7 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +            }, set: { picture in
 +                shell.changeCamera(picture)
 +            })) {
-+                ForEach(ImpactPicture.allCases) { picture in
++                ForEach(ImpactPicture.cameraCases) { picture in
 +                    Text(picture.cameraTitle())
 +                        .tag(picture)
 +                }
@@ -3472,10 +3505,10 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a86120cdd
+index 0000000000000000000000000000000000000000..51c7804c442647ae66a48128486162cb111d66af
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1123 @@
+@@ -0,0 +1,1248 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -3535,6 +3568,14 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +    }
 +}
 +
++/// Why there is no picture from the GoPro. The buttons page says in plain words what to do.
++enum ImpactCameraProblem: String {
++    case noWifi = "nowifi"
++    case wifi
++    case notFound = "find"
++    case noPicture = "nopic"
++}
++
 +@MainActor
 +final class ImpactShell: NSObject, ObservableObject {
 +    static let shared = ImpactShell()
@@ -3559,6 +3600,12 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +    /// He stopped it himself, also while live. Nothing starts it again but he.
 +    private(set) var isCameraStopped = false
 +    private var cameraStoppedTime = ContinuousClock.now
++    private var cameraStartedTime: ContinuousClock.Instant?
++    private var latestCameraProblem: ImpactCameraProblem?
++    private var latestCameraStep: GoProDeviceState?
++    private var cameraStepTime = ContinuousClock.now
++    private var wifiAddress: String?
++    private var isWifiAway = false
 +    private var replay: [String: Any] = ["s": "idle"]
 +    private var isReplayPlaying = false
 +    private var isReelPlaying = false
@@ -3654,7 +3701,7 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +    func startCamera() {
 +        #if targetEnvironment(simulator)
 +        // There is no Bluetooth here. The pretend GoPro comes back by itself.
-+        if isCameraStopped {
++        if isCameraStopped, !ImpactPretendGoPro.isOn {
 +            isCameraStopped = false
 +            sendStatus()
 +            return
@@ -3668,6 +3715,7 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +            return
 +        }
 +        isCameraStopped = false
++        latestCameraProblem = nil
 +        if model.activeBufferedVideoIds.contains(impactCameraStreamId) {
 +            isCameraRestarting = true
 +            model.stopGoProDeviceLiveStream(device: device)
@@ -3715,6 +3763,8 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +        }
 +        cameraRestartTimer.stop()
 +        isCameraRestarting = false
++        latestCameraProblem = nil
++        cameraStartedTime = nil
 +        isCameraStopped = true
 +        cameraStoppedTime = .now
 +        model.stopGoProDeviceLiveStream(device: device)
@@ -3722,6 +3772,104 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +        logger.info("impact: Camera stopped by hand")
 +        updateAway()
 +        sendStatus()
++    }
++
++    /// A second tap would only start the same thing from the beginning.
++    private func isCameraStarting(model: Model) -> Bool {
++        guard let cameraStartedTime, !isCameraStopped, cameraProblemNow(model: model) == nil,
++              cameraStartedTime.duration(to: .now) < .seconds(45), !impactCameraFrames.isArriving()
++        else {
++            return false
++        }
++        switch model.impactCamera()?.state {
++        case .discovering, .connecting, .pairing, .settingUpWifi, .configuring, .startingStream, .streaming:
++            return true
++        default:
++            return false
++        }
++    }
++
++    func cameraProblem(_ problem: ImpactCameraProblem) {
++        latestCameraProblem = problem
++        sendStatus()
++    }
++
++    func cameraProblemNow(model: Model) -> ImpactCameraProblem? {
++        guard let device = model.impactCamera(), device.isStarted, !impactCameraFrames.isArriving() else {
++            return nil
++        }
++        if model.impactWifiAddress() == nil {
++            return .noWifi
++        }
++        if device.state == .discovering || device.state == .connecting,
++           cameraStepTime.duration(to: .now) > .seconds(20)
++        {
++            return .notFound
++        }
++        return latestCameraProblem
++    }
++
++    func cameraStatusText() -> String {
++        guard let model, let device = model.impactCamera() else {
++            return ""
++        }
++        if impactCameraFrames.isArriving() {
++            return "Streaming"
++        }
++        switch cameraProblemNow(model: model) {
++        case .noWifi:
++            return "The iPad is not on Wi-Fi"
++        case .wifi:
++            return "The GoPro can't join this Wi-Fi"
++        case .notFound:
++            return "Can't find the GoPro"
++        case .noPicture:
++            return "No picture yet, starting again"
++        case nil:
++            break
++        }
++        if device.state == .streaming {
++            return "GoPro is on, waiting for the picture"
++        }
++        return formatGoProDeviceState(device.state)
++    }
++
++    private func updateCamera() {
++        guard let model else {
++            return
++        }
++        updateWifi(model: model)
++        guard let device = model.impactCamera() else {
++            return
++        }
++        if impactCameraFrames.isArriving() {
++            latestCameraProblem = nil
++        }
++        if device.state != latestCameraStep || !device.isStarted || impactCameraFrames.isArriving() {
++            latestCameraStep = device.state
++            cameraStepTime = .now
++        } else if cameraStepTime.duration(to: .now) > .seconds(120) {
++            // Nothing happens any more. Never leave it like that.
++            logger.info("impact: The GoPro is stuck. Starting it again.")
++            cameraStepTime = .now
++            model.impactRestartCameraWithoutPicture()
++        }
++    }
++
++    private func updateWifi(model: Model) {
++        guard let address = model.impactWifiAddress() else {
++            isWifiAway = true
++            return
++        }
++        let isChanged = address != wifiAddress || isWifiAway
++        let isFirst = wifiAddress == nil
++        wifiAddress = address
++        isWifiAway = false
++        guard isChanged, !isFirst else {
++            return
++        }
++        logger.info("impact: The iPad has a new place on the Wi-Fi")
++        model.impactWifiChanged()
 +    }
 +
 +    func sendStatus() {
@@ -3738,6 +3886,7 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +                "goal": Double(model.stream.bitrate) / 1_000_000,
 +                "net": networkState(model: model),
 +                "gopro": cameraState(model: model),
++                "goproHelp": cameraProblemNow(model: model)?.rawValue ?? "",
 +                "camStopped": isCameraOff(model: model),
 +                "camStillOn": isStoppedCameraFilming(),
 +                "goproName": model.impactCamera()?.bluetoothPeripheralName ?? "GoPro",
@@ -3747,6 +3896,7 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +                "title": titleState,
 +                "practice": model.isLive && ImpactPractice.isOn,
 +                "camRes": cameraPicture.rawValue,
++                "res": ImpactPicture.load().rawValue,
 +                "events": events.numberOfEvents(),
 +                "reel": reelStatus(model: model),
 +                "zoom": zoom,
@@ -3773,6 +3923,8 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +
 +    private func startCameraNow(device: SettingsGoProDevice) {
 +        isCameraRestarting = false
++        cameraStartedTime = .now
++        cameraStepTime = .now
 +        model?.startGoProDeviceLiveStream(device: device)
 +        model?.storeSettings()
 +        sendStatus()
@@ -3987,6 +4139,7 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +
 +    private func tick() {
 +        updateUploadSpeed()
++        updateCamera()
 +        updateAway()
 +        updateViewers()
 +        if model?.isLive != true {
@@ -4027,11 +4180,12 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +    /// Also after the app was opened again with the camera stopped, or never started. Then nothing is reconnecting.
 +    private func isCameraOff(model: Model) -> Bool {
 +        #if targetEnvironment(simulator)
-+        return isCameraStopped
-+        #else
++        if !ImpactPretendGoPro.isOn {
++            return isCameraStopped
++        }
++        #endif
 +        return isCameraStopped || (model.impactCamera()?.isStarted != true && !isCameraRestarting
 +            && !impactCameraFrames.isArriving())
-+        #endif
 +    }
 +
 +    /// Without Bluetooth the GoPro does not hear the stop.
@@ -4442,7 +4596,11 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +        case "title":
 +            setTitle(message["v"] as? String ?? "")
 +        case "gopro":
-+            startCamera()
++            if let model, isCameraStarting(model: model) {
++                showNotice("The camera is already starting. Stay on this page and give it a moment.")
++            } else {
++                startCamera()
++            }
 +        case "camStop":
 +            stopCamera()
 +        case "camRes":
@@ -4601,12 +4759,14 @@ index 0000000000000000000000000000000000000000..6bfe473042bdf2e91d431f4ef1e0791a
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..84549d3e7d4a1e2fdf961f12b08e13b93fb2f201
+index 0000000000000000000000000000000000000000..9074ec8839b4b31f82a96b05798c75b05788fb43
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,320 @@
+@@ -0,0 +1,593 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
++import CoreBluetooth
++import SwiftProtobuf
 +import SwiftUI
 +import WebKit
 +
@@ -4700,6 +4860,235 @@ index 0000000000000000000000000000000000000000..84549d3e7d4a1e2fdf961f12b08e13b9
 +    }
 +}
 +
++/// Stands in for the GoPro's Bluetooth side, on only with IMPACT_TEST_GOPRO=1. It keeps its own state when the app
++/// starts over, leaves or is closed by mistake, as the real one does. Where it sends its picture stands in
++/// Documents/impact-gopro.json, and the test script sends the picture there.
++@MainActor
++final class ImpactPretendGoPro {
++    static let shared = ImpactPretendGoPro()
++    static let isOn = ProcessInfo.processInfo.environment["IMPACT_TEST_GOPRO"] == "1"
++    /// nil = the iPad is not on Wi-Fi.
++    var wifiAddress: String? = "127.0.0.1"
++    var isSwitchedOn = true {
++        didSet {
++            if isSwitchedOn, let onWaiting {
++                self.onWaiting = nil
++                after(1, onWaiting)
++            }
++        }
++    }
++
++    /// The GoPro says that it is live, but nothing is sent.
++    var isMute = false
++    private weak var device: GoProDevice?
++    /// The iPad waits until the GoPro is near, as Bluetooth does.
++    private var onWaiting: (@MainActor () -> Void)?
++    private var isRegistered = false
++    private var url = ""
++    private var status = OpenGopro_EnumLiveStreamStatus.liveStreamStateIdle
++    private var numberOfStarts = 0
++    private var numberOfConfigurations = 0
++    private var stopsWhileLive = 0
++    private var connection = 0
++    private let stateUrl = URL.documentsDirectory.appending(component: "impact-gopro.json")
++
++    private struct State: Codable {
++        let url: String
++        let status: Int
++    }
++
++    init() {
++        // The app was closed, the GoPro was not.
++        if let data = try? Data(contentsOf: stateUrl), let state = try? JSONDecoder().decode(State.self, from: data) {
++            url = state.url
++            status = OpenGopro_EnumLiveStreamStatus(rawValue: state.status) ?? .liveStreamStateIdle
++        }
++    }
++
++    func values() -> [String: Any] {
++        [
++            "status": status.rawValue, "url": url, "starts": numberOfStarts, "configurations": numberOfConfigurations,
++            "stopsWhileLive": stopsWhileLive, "wifi": wifiAddress ?? "", "on": isSwitchedOn,
++        ]
++    }
++
++    func isConnected(_ device: GoProDevice) -> Bool {
++        self.device === device
++    }
++
++    func connect(_ device: GoProDevice, onConnected: @escaping @MainActor () -> Void) {
++        connection += 1
++        let connection = self.connection
++        isRegistered = false
++        let onNear: @MainActor () -> Void = {
++            guard connection == self.connection else {
++                return
++            }
++            self.device = device
++            onConnected()
++        }
++        onWaiting = nil
++        if isSwitchedOn {
++            after(0.7, onNear)
++        } else {
++            onWaiting = onNear
++        }
++    }
++
++    func disconnect() {
++        connection += 1
++        self.device = nil
++    }
++
++    /// What someone at the court does with the camera itself.
++    func setLive(_ isLive: Bool, url: String? = nil) {
++        if let url {
++            self.url = url
++        }
++        change(to: isLive ? .liveStreamStateStreaming : .liveStreamStateCompleteStayOn)
++    }
++
++    func receive(_ message: Data, from device: GoProDevice) {
++        guard self.device === device, message.count >= 2 else {
++            return
++        }
++        let payload = Data(message.dropFirst(2))
++        switch (message[0], message[1]) {
++        case (goProPairingFeatureId, 0x01):
++            answer([goProPairingFeatureId, goProPairingFinishResponseId], from: goProNetworkManagementResponseId)
++        case (goProNetworkFeatureId, 0x02):
++            startScan()
++        case (goProNetworkFeatureId, 0x03):
++            sendNetworks()
++        case (goProNetworkFeatureId, 0x04), (goProNetworkFeatureId, 0x05):
++            joinWifi(isNew: message[1] == 0x05)
++        case (goProLiveStreamQueryFeatureId, 0x74):
++            if let request = try? OpenGopro_RequestGetLiveStreamStatus(serializedBytes: payload),
++               !request.registerLiveStreamStatus.isEmpty
++            {
++                isRegistered = true
++            }
++            sendStatus(goProGetLiveStreamStatusResponseId)
++        case (goProLiveStreamCommandFeatureId, 0x79):
++            configure(payload)
++        case (goProShutterCommandId, _):
++            setShutter(isOn: message.count > 2 && message[2] == 1)
++        default:
++            break
++        }
++    }
++
++    private func startScan() {
++        var response = OpenGopro_ResponseStartScanning()
++        response.result = .resultSuccess
++        response.scanningState = .scanningStarted
++        answer([goProNetworkFeatureId, goProStartScanResponseId], response, from: goProNetworkManagementResponseId)
++        after(1) {
++            var notification = OpenGopro_NotifStartScanning()
++            notification.scanningState = .scanningSuccess
++            notification.scanID = 1
++            notification.totalEntries = 1
++            notification.totalConfiguredSsid = 1
++            self.answer([goProNetworkFeatureId, goProScanningNotificationId], notification,
++                        from: goProNetworkManagementResponseId)
++        }
++    }
++
++    private func sendNetworks() {
++        var entry = OpenGopro_ResponseGetApEntries.ScanEntry()
++        entry.ssid = "Court"
++        entry.signalStrengthBars = 3
++        entry.signalFrequencyMhz = 2412
++        entry.scanEntryFlags = 3
++        var response = OpenGopro_ResponseGetApEntries()
++        response.result = .resultSuccess
++        response.scanID = 1
++        response.entries = [entry]
++        answer([goProNetworkFeatureId, goProGetApEntriesResponseId], response, from: goProNetworkManagementResponseId)
++    }
++
++    private func joinWifi(isNew: Bool) {
++        var response = OpenGopro_ResponseConnect()
++        response.result = .resultSuccess
++        response.provisioningState = .provisioningStarted
++        response.timeoutSeconds = 20
++        answer([goProNetworkFeatureId, isNew ? goProConnectNewResponseId : goProConnectResponseId], response,
++               from: goProNetworkManagementResponseId)
++        after(1.5) {
++            var notification = OpenGopro_NotifProvisioningState()
++            notification.provisioningState = .provisioningSuccessOldAp
++            self.answer([goProNetworkFeatureId, goProProvisioningNotificationId], notification,
++                        from: goProNetworkManagementResponseId)
++        }
++    }
++
++    private func configure(_ payload: Data) {
++        var response = OpenGopro_ResponseGeneric()
++        if status == .liveStreamStateStreaming {
++            response.result = .resultArgumentInvalid
++        } else {
++            response.result = .resultSuccess
++            url = (try? OpenGopro_RequestSetLiveStreamMode(serializedBytes: payload))?.url ?? ""
++            numberOfConfigurations += 1
++            after(1) {
++                self.change(to: .liveStreamStateReady)
++            }
++        }
++        answer([goProLiveStreamCommandFeatureId, goProSetLiveStreamModeResponseId], response, from: goProCommandResponseId)
++    }
++
++    private func setShutter(isOn: Bool) {
++        answer([goProShutterCommandId, goProResponseSuccessStatus], from: goProCommandResponseId)
++        if isOn, status == .liveStreamStateReady {
++            numberOfStarts += 1
++            after(1) {
++                self.change(to: .liveStreamStateStreaming)
++            }
++        } else if !isOn, status == .liveStreamStateStreaming {
++            stopsWhileLive += 1
++            after(2) {
++                self.change(to: .liveStreamStateCompleteStayOn)
++            }
++        }
++    }
++
++    private func change(to status: OpenGopro_EnumLiveStreamStatus) {
++        self.status = status
++        logger.info("pretend-gopro: \(status) \(url)")
++        let data = try? JSONEncoder().encode(State(url: isMute ? "" : url, status: status.rawValue))
++        try? data?.write(to: stateUrl, options: .atomic)
++        if isRegistered {
++            sendStatus(goProLiveStreamStatusNotificationId)
++        }
++    }
++
++    private func sendStatus(_ action: UInt8) {
++        var notification = OpenGopro_NotifyLiveStreamStatus()
++        notification.liveStreamStatus = status
++        answer([goProLiveStreamQueryFeatureId, action], notification, from: goProQueryResponseId)
++    }
++
++    private func answer(_ header: [UInt8], _ message: (any SwiftProtobuf.Message)? = nil, from characteristic: CBUUID) {
++        var data = Data(header)
++        if let message {
++            data.append((try? message.serializedData()) ?? Data())
++        }
++        let connection = self.connection
++        after(0.05) {
++            guard connection == self.connection else {
++                return
++            }
++            self.device?.receiveFromPretendGoPro(data, from: characteristic)
++        }
++    }
++
++    private func after(_ seconds: Double, _ action: @escaping @MainActor () -> Void) {
++        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
++            MainActor.assumeIsolated(action)
++        }
++    }
++}
++
 +/// Runs what the test puts in Documents/impact-test.js and answers in Documents/impact-test-out.txt (JSON).
 +/// The first line says who gets the rest:
 +/// //impact <id> <control|overlay|status|sound|picture|camera|events|orient|link> [arguments]
@@ -4727,6 +5116,41 @@ index 0000000000000000000000000000000000000000..84549d3e7d4a1e2fdf961f12b08e13b9
 +            stream.resolution = .r854x480
 +            stream.bitrate = 2_000_000
 +        }
++    }
++
++    /// Before the app is set up, as if he had chosen the GoPro and typed the Wi-Fi earlier.
++    func configure(camera: SettingsGoProDevice) {
++        guard ImpactPretendGoPro.isOn else {
++            return
++        }
++        camera.bluetoothPeripheralId = UUID(uuidString: "5B1D7C10-0009-4A00-8A00-494D50414354")
++        camera.bluetoothPeripheralName = "GoPro 1234"
++        camera.wifiSsid = "Court"
++        camera.wifiPassword = "not a real one"
++    }
++
++    private func gopro(arguments: [String]) -> [String: Any] {
++        let gopro = ImpactPretendGoPro.shared
++        switch arguments.first ?? "" {
++        case "live":
++            gopro.setLive(true, url: arguments.count > 1 ? arguments[1] : nil)
++        case "stop":
++            gopro.setLive(false)
++        case "off", "on":
++            gopro.isSwitchedOn = arguments[0] == "on"
++            gopro.setLive(false)
++        case "mute", "unmute":
++            gopro.isMute = arguments[0] == "mute"
++        case "wifi":
++            gopro.wifiAddress = arguments.count > 1 ? arguments[1] : nil
++        default:
++            break
++        }
++        var values = gopro.values()
++        values["state"] = model?.impactCamera()?.state.map { "\($0)" } ?? ""
++        values["started"] = model?.impactCamera()?.isStarted ?? false
++        values["text"] = shell?.cameraStatusText() ?? ""
++        return values
 +    }
 +
 +    func start(model: Model, shell: ImpactShell) {
@@ -4798,7 +5222,14 @@ index 0000000000000000000000000000000000000000..84549d3e7d4a1e2fdf961f12b08e13b9
 +                "err": status["err"] as? String ?? "",
 +                "phones": status["phones"] as? Int ?? 0,
 +            ] as [String: Any])
++        case "gopro":
++            // live [url], stop, on, off, mute, unmute, wifi [address]. Always answers how it stands.
++            answer(id: id, isOk: true, value: gopro(arguments: arguments))
++        case "setup":
++            shell?.sheet = .setup
++            answer(id: id, isOk: true, value: "ok")
 +        case "dismiss":
++            shell?.notice = nil
 +            shell?.sheet = nil
 +            answer(id: id, isOk: true, value: "ok")
 +        case "orient":
@@ -5482,6 +5913,285 @@ index 0000000000000000000000000000000000000000..9b30bbfc5c7cd2e48c8f9fd42b784f46
 +        return filter.outputImage ?? image
 +    }
 +}
+diff --git a/Moblin/Integrations/GoPro/GoProDevice.swift b/Moblin/Integrations/GoPro/GoProDevice.swift
+index bbfba0a3b414a9982371b40f4c91808123f1a5fd..5c7c140b65fc8d67afe89923ed69070f352b7ae5 100644
+--- a/Moblin/Integrations/GoPro/GoProDevice.swift
++++ b/Moblin/Integrations/GoPro/GoProDevice.swift
+@@ -25,6 +25,15 @@ private let wifiProvisioningTimeoutMargin = 5.0
+ private let statusPollInterval = 1.0
+ private let startShutterDelay = 2.0
+ private let batteryPollKeepAlives = 10
++private let oldStreamAnswerTimeout = 3.0
++private let oldStreamStopTimeout = 12.0
++private let oldStreamRestTime = 1.0
++#if targetEnvironment(simulator)
++/// Only to show in the automatic test that the old way of starting got stuck.
++private let isOldStart = ProcessInfo.processInfo.environment["IMPACT_TEST_OLD_START"] == "1"
++#else
++private let isOldStart = false
++#endif
+ 
+ @MainActor
+ protocol GoProDeviceDelegate: AnyObject {
+@@ -53,6 +62,10 @@ final class GoProDevice: NSObject {
+     private var didBeginSetup = false
+     private var didScheduleShutterStart = false
+     private var waitingForShutterOffBeforeConfigure = false
++    private var isAskingForOldStream = false
++    private var isStoppingOldStream = false
++    private var isConfigurationSent = false
++    private var isConfigurationAccepted = false
+     private var keepAliveCount = 0
+     private var batteryPercentage: Int?
+     private var scanId: Int32?
+@@ -65,6 +78,7 @@ final class GoProDevice: NSObject {
+     private let wifiTimeoutTimer = MainTimer()
+     private let pairingFallbackTimer = MainTimer()
+     private let statusPollTimer = MainTimer()
++    private let oldStreamTimer = MainTimer()
+     private let startShutterTimer = MainTimer()
+     private let stopTimer = MainTimer()
+     private let keepAliveTimer = MainTimer()
+@@ -90,6 +104,12 @@ final class GoProDevice: NSObject {
+         operationTimeoutTimer.startSingleShot(timeout: startLiveStreamTimeout) { [weak self] in
+             self?.fail()
+         }
++        #if targetEnvironment(simulator)
++        if ImpactPretendGoPro.isOn {
++            connectToPretendGoPro()
++            return
++        }
++        #endif
+         centralManager = CBCentralManager(delegate: self, queue: .main)
+     }
+ 
+@@ -99,10 +119,11 @@ final class GoProDevice: NSObject {
+         }
+         operationTimeoutTimer.stop()
+         statusPollTimer.stop()
++        oldStreamTimer.stop()
+         startShutterTimer.stop()
+-        let wasStreaming = state == .startingStream || state == .streaming
++        let wasStreaming = state == .startingStream || state == .streaming || isStoppingOldStream
+         setState(state: .stoppingStream)
+-        if wasStreaming, characteristics[goProCommandId] != nil {
++        if wasStreaming, isConnected(to: goProCommandId) {
+             send(goProSetShutterMessage(on: false), to: goProCommandId)
+             stopTimer.startSingleShot(timeout: stopLiveStreamTimeout) { [weak self] in
+                 self?.reset()
+@@ -117,12 +138,16 @@ final class GoProDevice: NSObject {
+         wifiTimeoutTimer.stop()
+         pairingFallbackTimer.stop()
+         statusPollTimer.stop()
++        oldStreamTimer.stop()
+         startShutterTimer.stop()
+         stopTimer.stop()
+         keepAliveTimer.stop()
+         if let devicePeripheral {
+             centralManager?.cancelPeripheralConnection(devicePeripheral)
+         }
++        #if targetEnvironment(simulator)
++        ImpactPretendGoPro.shared.disconnect()
++        #endif
+         centralManager = nil
+         devicePeripheral = nil
+         characteristics.removeAll()
+@@ -133,6 +158,10 @@ final class GoProDevice: NSObject {
+         didBeginSetup = false
+         didScheduleShutterStart = false
+         waitingForShutterOffBeforeConfigure = false
++        isAskingForOldStream = false
++        isStoppingOldStream = false
++        isConfigurationSent = false
++        isConfigurationAccepted = false
+         keepAliveCount = 0
+         batteryPercentage = nil
+         scanId = nil
+@@ -171,6 +200,56 @@ final class GoProDevice: NSObject {
+         setState(state: .pairing)
+         send(goProPairingCompleteMessage(), to: goProNetworkManagementId)
+         pairingFallbackTimer.startSingleShot(timeout: pairingFallbackTimeout) { [weak self] in
++            self?.askForOldStream()
++        }
++    }
++
++    /// The GoPro can still be live from the try before, sending to an old address or to nobody. It must stop
++    /// first. Otherwise it never gets the new address, and its answer about the old stream looks like success.
++    private func askForOldStream() {
++        guard state == .pairing, !isAskingForOldStream else {
++            return
++        }
++        pairingFallbackTimer.stop()
++        if isOldStart {
++            startWifiScan()
++            return
++        }
++        isAskingForOldStream = true
++        send(goProRegisterLiveStreamStatusMessage(), to: goProQueryId)
++        oldStreamTimer.startSingleShot(timeout: oldStreamAnswerTimeout) { [weak self] in
++            self?.startWifiScan()
++        }
++    }
++
++    private func handleOldStreamStatus(_ liveStreamStatus: OpenGopro_EnumLiveStreamStatus) {
++        switch liveStreamStatus {
++        case .liveStreamStateStreaming, .liveStreamStateReconnecting:
++            stopOldStream()
++        default:
++            guard isStoppingOldStream else {
++                startWifiScan()
++                return
++            }
++            statusPollTimer.stop()
++            oldStreamTimer.startSingleShot(timeout: oldStreamRestTime) { [weak self] in
++                self?.startWifiScan()
++            }
++        }
++    }
++
++    private func stopOldStream() {
++        guard !isStoppingOldStream else {
++            return
++        }
++        isStoppingOldStream = true
++        logger.info("gopro: Still live from before. Stopping that first.")
++        send(goProSetShutterMessage(on: false), to: goProCommandId)
++        statusPollTimer
++            .startPeriodic(interval: statusPollInterval, initial: statusPollInterval) { [weak self] in
++                self?.send(goProGetLiveStreamStatusMessage(), to: goProQueryId)
++            }
++        oldStreamTimer.startSingleShot(timeout: oldStreamStopTimeout) { [weak self] in
+             self?.startWifiScan()
+         }
+     }
+@@ -180,6 +259,9 @@ final class GoProDevice: NSObject {
+             return
+         }
+         pairingFallbackTimer.stop()
++        statusPollTimer.stop()
++        oldStreamTimer.stop()
++        isStoppingOldStream = false
+         setState(state: .settingUpWifi)
+         send(goProStartScanMessage(), to: goProNetworkManagementId)
+         wifiTimeoutTimer.startSingleShot(timeout: wifiScanTimeout) { [weak self] in
+@@ -235,6 +317,7 @@ final class GoProDevice: NSObject {
+     }
+ 
+     private func sendLiveStreamConfiguration() {
++        isConfigurationSent = true
+         var lens = lens
+         if let lensValue = lens.toProtobuf(), let supportedLenses, !supportedLenses.contains(lensValue) {
+             lens = .auto
+@@ -255,7 +338,7 @@ final class GoProDevice: NSObject {
+     }
+ 
+     private func startShutterWhenReady() {
+-        guard state == .configuring, !didScheduleShutterStart else {
++        guard state == .configuring, isConfigurationSent, !didScheduleShutterStart else {
+             return
+         }
+         didScheduleShutterStart = true
+@@ -266,7 +349,7 @@ final class GoProDevice: NSObject {
+     }
+ 
+     private func sendKeepAlive() {
+-        guard characteristics[goProSettingsId] != nil else {
++        guard isConnected(to: goProSettingsId) else {
+             return
+         }
+         send(goProKeepAliveMessage(), to: goProSettingsId)
+@@ -276,7 +359,35 @@ final class GoProDevice: NSObject {
+         }
+     }
+ 
++    private func isConnected(to characteristicId: CBUUID) -> Bool {
++        #if targetEnvironment(simulator)
++        if ImpactPretendGoPro.isOn {
++            return ImpactPretendGoPro.shared.isConnected(self)
++        }
++        #endif
++        return characteristics[characteristicId] != nil
++    }
++
++    #if targetEnvironment(simulator)
++    private func connectToPretendGoPro() {
++        setState(state: .connecting)
++        ImpactPretendGoPro.shared.connect(self) { [weak self] in
++            self?.beginSetup()
++        }
++    }
++
++    func receiveFromPretendGoPro(_ message: Data, from characteristic: CBUUID) {
++        processMessage(message, from: characteristic)
++    }
++    #endif
++
+     private func send(_ payload: Data, to characteristicId: CBUUID) {
++        #if targetEnvironment(simulator)
++        if ImpactPretendGoPro.isOn {
++            ImpactPretendGoPro.shared.receive(payload, from: self)
++            return
++        }
++        #endif
+         guard let characteristic = characteristics[characteristicId] else {
+             return
+         }
+@@ -314,7 +425,7 @@ final class GoProDevice: NSObject {
+         let payload = Data(message.dropFirst(2))
+         switch (message[0], message[1]) {
+         case (goProPairingFeatureId, goProPairingFinishResponseId):
+-            startWifiScan()
++            askForOldStream()
+         case (goProNetworkFeatureId, goProStartScanResponseId):
+             processStartScanResponse(payload)
+         case (goProNetworkFeatureId, goProScanningNotificationId):
+@@ -450,6 +561,8 @@ final class GoProDevice: NSObject {
+         }
+         if response.result != .resultSuccess {
+             fail()
++        } else {
++            isConfigurationAccepted = true
+         }
+     }
+ 
+@@ -459,7 +572,7 @@ final class GoProDevice: NSObject {
+             sendLiveStreamConfiguration()
+         } else if state == .stoppingStream {
+             reset()
+-        } else if status != goProResponseSuccessStatus {
++        } else if status != goProResponseSuccessStatus, state == .startingStream || state == .streaming {
+             fail()
+         }
+     }
+@@ -495,14 +608,28 @@ final class GoProDevice: NSObject {
+     }
+ 
+     private func handleLiveStreamStatus(_ liveStreamStatus: OpenGopro_EnumLiveStreamStatus) {
++        if state == .pairing {
++            if isAskingForOldStream {
++                handleOldStreamStatus(liveStreamStatus)
++            }
++            return
++        }
+         switch liveStreamStatus {
+         case .liveStreamStateReady:
+             startShutterWhenReady()
+         case .liveStreamStateStreaming, .liveStreamStateReconnecting:
++            // Before our own start this is about an old stream.
++            guard isOldStart || state == .startingStream || state == .streaming else {
++                return
++            }
+             handleStreaming()
+         case .liveStreamStateIdle, .liveStreamStateCompleteStayOn:
+             handleNotStreaming()
+         case .liveStreamStateFailedStayOn, .liveStreamStateUnavailable:
++            // The same goes for an old failure.
++            guard isOldStart || isConfigurationAccepted || state == .stoppingStream else {
++                return
++            }
+             fail()
+         default:
+             break
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 index 81a879eb15da103c3bf886db70976ee23d0de88d..bf4860daaf5b5698cc48251308efc06ba7064efc 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
@@ -5831,6 +6541,100 @@ index 8d656b62c67ee4f28a9e2c859d696383470dfa3f..9ce28a7a92e7e5bcb61e4275efcc0814
              image = scaleImageMetalPetal(image, rotation)
          }
          if isSceneSwitchTransition {
+diff --git a/Moblin/Media/RtmpServer/RtmpServer.swift b/Moblin/Media/RtmpServer/RtmpServer.swift
+index 5066fe4cd24fb60046e6d78b94dc2091c179879b..7645a4abc02150737ecb8ea28f98e310cbc4a573 100644
+--- a/Moblin/Media/RtmpServer/RtmpServer.swift
++++ b/Moblin/Media/RtmpServer/RtmpServer.swift
+@@ -24,6 +24,8 @@ class RtmpServer: @unchecked Sendable {
+     let bitrateStats: Atomic<BitrateStats> = .init(BitrateStats())
+     private var numberOfClients: Atomic<Int> = .init(0)
+     private var connectedStreamKeys: Atomic<[String]> = .init([])
++    private var notReadySince: ContinuousClock.Instant?
++    private var isRunning = false
+ 
+     init(
+         settings: SettingsRtmpServer,
+@@ -40,6 +42,7 @@ class RtmpServer: @unchecked Sendable {
+ 
+     func start() {
+         rtmpServerDispatchQueue.async {
++            self.isRunning = true
+             self.setupPeriodicTimer()
+             self.setupListener()
+         }
+@@ -52,14 +55,29 @@ class RtmpServer: @unchecked Sendable {
+             }
+             self.clients.removeAll()
+             self.clientsChanged()
+-            self.listener?.stateUpdateHandler = nil
+-            self.listener?.newConnectionHandler = nil
+-            self.listener?.cancel()
+-            self.listener = nil
++            self.isRunning = false
++            self.removeListener()
+             self.periodicTimer.stop()
+         }
+     }
+ 
++    /// The iPad is on another Wi-Fi. A camera that is connected stays connected.
++    func listenAgain() {
++        rtmpServerDispatchQueue.async {
++            guard self.isRunning else {
++                return
++            }
++            self.setupListener()
++        }
++    }
++
++    private func removeListener() {
++        listener?.stateUpdateHandler = nil
++        listener?.newConnectionHandler = nil
++        listener?.cancel()
++        listener = nil
++    }
++
+     func isStreamConnected(streamKey: String) -> Bool {
+         connectedStreamKeys.value.contains(streamKey)
+     }
+@@ -73,6 +91,8 @@ class RtmpServer: @unchecked Sendable {
+     }
+ 
+     private func setupListener() {
++        removeListener()
++        notReadySince = .now
+         let options = NWProtocolTCP.Options()
+         let parameters = NWParameters(tls: nil, tcp: options)
+         parameters.requiredLocalEndpoint = .hostPort(
+@@ -94,11 +114,24 @@ class RtmpServer: @unchecked Sendable {
+     private func setupPeriodicTimer() {
+         periodicTimer.startPeriodic(interval: 3) {
+             self.cleanupClients()
+-            switch self.listener?.state {
+-            case .failed:
+-                self.setupListener()
+-            default:
+-                break
++            self.checkListener()
++        }
++    }
++
++    /// It can also stop listening without failing, for example after the Wi-Fi was away.
++    private func checkListener() {
++        switch listener?.state {
++        case .ready:
++            notReadySince = nil
++        case .failed, .cancelled, nil:
++            setupListener()
++        default:
++            if let notReadySince {
++                if notReadySince.duration(to: .now) > .seconds(8) {
++                    setupListener()
++                }
++            } else {
++                notReadySince = .now
+             }
+         }
+     }
 diff --git a/Moblin/MoblinApp.swift b/Moblin/MoblinApp.swift
 index 45b61484ed00c6f67d77696482c10315e3ebac70..ecf9c861a52c9c7d07827c1d09c73198a1686801 100644
 --- a/Moblin/MoblinApp.swift
@@ -6065,10 +6869,91 @@ index 8c1999866b198b8800d3b1f1609094bed40ffc27..dc5c509125b078726afa94e3daa3157a
      @Published var sampleRate: Double = 0
  }
 diff --git a/Moblin/Various/Model/ModelGoProDevice.swift b/Moblin/Various/Model/ModelGoProDevice.swift
-index ebb61631b10c26d8c621f48381ed17248b4eff3f..804909385551110b21dc19679e5c8ce3e61ebe36 100644
+index ebb61631b10c26d8c621f48381ed17248b4eff3f..c9aa7cb47dd63045d2e449e6b02056df11a51946 100644
 --- a/Moblin/Various/Model/ModelGoProDevice.swift
 +++ b/Moblin/Various/Model/ModelGoProDevice.swift
-@@ -115,7 +115,9 @@ extension Model {
+@@ -45,8 +45,8 @@ extension Model {
+         autoStartGoProDevices()
+     }
+ 
+-    func restartGoProLiveStreamIfNeededAfterDelay(device: SettingsGoProDevice) {
+-        device.autoRestartStreamTimer.startSingleShot(timeout: 5) { [weak self, weak device] in
++    func restartGoProLiveStreamIfNeededAfterDelay(device: SettingsGoProDevice, delay: Double = 5) {
++        device.autoRestartStreamTimer.startSingleShot(timeout: delay) { [weak self, weak device] in
+             guard let device else {
+                 return
+             }
+@@ -59,18 +59,59 @@ extension Model {
+             guard device.rtmpUrlType == .server, device.serverRtmpStreamId == rtmpServerStreamId else {
+                 continue
+             }
+-            device.autoRestartStreamTimer.stop()
++            // Connected, but are there pictures too?
++            restartGoProLiveStreamIfNoPicture(device: device, timeout: 15)
+         }
+     }
+ 
+-    func automaticServerRtmpUrl(device: SettingsGoProDevice) -> String? {
+-        guard let stream = getRtmpStream(id: device.serverRtmpStreamId), let status = statusOther.ipStatuses
++    private func restartGoProLiveStreamIfNoPicture(device: SettingsGoProDevice, timeout: Double) {
++        device.autoRestartStreamTimer.startSingleShot(timeout: timeout) { [weak self, weak device] in
++            guard let device, device.isStarted, !impactCameraFrames.isArriving() else {
++                return
++            }
++            logger.info("impact: The GoPro is on, but there is no picture. Starting it again.")
++            ImpactShell.shared.cameraProblem(.noPicture)
++            self?.restartGoProLiveStreamIfNeeded(device: device)
++        }
++    }
++
++    /// The iPad got another address, so the GoPro sends to the wrong place.
++    func impactWifiChanged() {
++        ingests.rtmp?.listenAgain()
++        for device in database.goPro.devices where device.isStarted {
++            restartGoProLiveStreamIfNeededAfterDelay(device: device)
++        }
++    }
++
++    func impactRestartCameraWithoutPicture() {
++        for device in database.goPro.devices where device.isStarted {
++            restartGoProLiveStreamIfNeeded(device: device)
++        }
++    }
++
++    func impactWifiAddress() -> String? {
++        #if targetEnvironment(simulator)
++        if ImpactPretendGoPro.isOn {
++            return ImpactPretendGoPro.shared.wifiAddress
++        }
++        #endif
++        guard let status = statusOther.ipStatuses
+             .first(where: { $0.interfaceType == .wifi && $0.ipType == .ipv4 })
+         else {
+             return nil
+         }
++        // The address of this moment, not the one from the last change of network.
++        return impactLinkNetworks().first(where: { $0.name == status.name })?.text() ?? status.ip
++    }
++
++    func automaticServerRtmpUrl(device: SettingsGoProDevice) -> String? {
++        guard let stream = getRtmpStream(id: device.serverRtmpStreamId),
++              let address = impactWifiAddress()
++        else {
++            return nil
++        }
+         return rtmpServerStreamUrl(
+-            address: status.ipType.formatAddress(status.ip),
++            address: address,
+             port: database.rtmpServer.port,
+             streamKey: stream.streamKey
+         )
+@@ -110,12 +151,15 @@ extension Model {
+                 .makeErrorToast(
+                     title: String(localized: "Failed to start live stream from GoPro \(device.name)")
+                 )
++            ImpactShell.shared.cameraProblem(.noPicture)
+             self?.restartGoProLiveStreamIfNeeded(device: device)
+         }
      }
  
      private func restartGoProLiveStreamIfNeeded(device: SettingsGoProDevice) {
@@ -6078,6 +6963,39 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..804909385551110b21dc19679e5c8ce3
                let goProDevice = goProDevices[device.id]
          else {
              return
+@@ -133,7 +177,9 @@ extension Model: GoProDeviceDelegate {
+         guard let device = getGoProDeviceSettings(goProDevice) else {
+             return
+         }
++        let previousState = device.state
+         device.state = state
++        logger.info("impact: GoPro \(state)")
+         switch state {
+         case .connecting:
+             makeToast(title: String(localized: "Connecting to GoPro \(device.name)"))
+@@ -141,14 +187,22 @@ extension Model: GoProDeviceDelegate {
+             if device.rtmpUrlType == .custom {
+                 device.autoRestartStreamTimer.stop()
+                 makeToast(title: String(localized: "GoPro \(device.name) streaming to custom URL"))
++            } else {
++                // The GoPro only says that it is live. The picture must follow.
++                restartGoProLiveStreamIfNoPicture(device: device, timeout: 20)
+             }
+         case .wifiSetupFailed:
+             makeErrorToast(
+                 title: String(localized: "WiFi setup failed for GoPro \(device.name)"),
+                 subTitle: String(localized: "Please check the WiFi settings")
+             )
++            ImpactShell.shared.cameraProblem(.wifi)
++            restartGoProLiveStreamIfNeededAfterDelay(device: device, delay: 15)
+         case .failed:
+             makeErrorToast(title: String(localized: "GoPro \(device.name) failed to start streaming"))
++            if previousState == .discovering || previousState == .connecting {
++                ImpactShell.shared.cameraProblem(.notFound)
++            }
+             restartGoProLiveStreamIfNeededAfterDelay(device: device)
+         default:
+             break
 diff --git a/Moblin/Various/Model/ModelRecording.swift b/Moblin/Various/Model/ModelRecording.swift
 index d5c35c2034f67ebfecfef8746ab47acbdbc94f88..3808272dfb3034231333fb314fabe184de67a762 100644
 --- a/Moblin/Various/Model/ModelRecording.swift
