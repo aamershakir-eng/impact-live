@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Which parts, with commas (core, looks, extras, link, added, gopro, both, more), or all, or full for the whole match in one go
+        description: Which parts, with commas (core, looks, extras, link, added, gopro, both, more, technical), or all, or full for the whole match in one go
         type: string
         default: all
       machine:
@@ -75,7 +75,7 @@ jobs:
           set -euo pipefail
           python3 - >> "$GITHUB_OUTPUT" <<'EOF'
           import json, os
-          every = ["core", "looks", "extras", "link", "added", "gopro", "both", "more"]
+          every = ["core", "looks", "extras", "link", "added", "gopro", "both", "more", "technical"]
           wanted = [p.strip() for p in os.environ["PARTS"].split(",") if p.strip()]
           parts = []
           for part in wanted:

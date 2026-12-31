@@ -1,0 +1,265 @@
+# Why is the stream smoother with Moblin? Plays Impact Live and Moblin itself, unchanged, in an iPad simulator with the same
+# pretend GoPro and the same slow upload, and measures what a viewer gets.
+# Place in the repo: .github/workflows/smooth.yml. The results land on the branch test-results-smooth.
+#
+# test/moblin-hook.diff only sets up Moblin for the test (GoPro, stream, go live without a tap). It must not be called
+# .patch: every .patch file in this repo goes into our own app.
+name: Compare with Moblin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'test/smooth.py'
+      - 'test/moblin-hook.diff'
+  workflow_dispatch:
+    inputs:
+      machine:
+        description: Which free GitHub Mac (macos-26 is sometimes full)
+        type: choice
+        default: macos-26
+        options:
+          - macos-26
+          - macos-26-intel
+      speeds:
+        description: Which uploads and in which order, with commas (0.8, 0.5, 1.5, dip, unlimited)
+        type: string
+        default: 0.8,0.5,1.5,dip,unlimited
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smooth-${{ inputs.machine || 'macos-26' }}
+  cancel-in-progress: true
+
+env:
+  MOBLIN_REPO: https://github.com/eerimoq/moblin
+  MOBLIN_COMMIT: d98050f8858e8a637bb36ca5066287d9baef6abb
+  XCODE: '26.6'
+
+jobs:
+  smooth:
+    runs-on: ${{ inputs.machine || 'macos-26' }}
+    timeout-minutes: 200
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Get our files
+        uses: actions/checkout@v7
+        with:
+          path: ours
+          persist-credentials: false
+
+      - name: Get ready
+        id: ready
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/results/logs" "$RUNNER_TEMP/work"
+          echo "RESULTS=$RUNNER_TEMP/results" >> "$GITHUB_ENV"
+          app="/Applications/Xcode_$XCODE.app"
+          if [ ! -d "$app" ]; then
+            app=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+            echo "::warning::Xcode $XCODE is not on this machine any more, using $app"
+          fi
+          echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$app/Contents/Developer"
+          {
+            xcodebuild -version
+            sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+            df -h / | tail -1
+            xcrun simctl list runtimes
+            xcrun simctl list devices available | grep -E 'iPad|--' || true
+          } 2>&1 | tee "$RUNNER_TEMP/results/logs/machine.txt"
+
+      - name: Get the built Impact Live of the big test
+        id: ours1
+        uses: actions/cache/restore@v6
+        with:
+          path: simapp
+          key: simapp-${{ runner.arch }}-${{ env.XCODE }}-${{ hashFiles('ours/**/*.patch', 'ours/files/**/*.swift', 'ours/test/build.sh', 'ours/test/simulator_fixes.py') }}
+
+      - name: Put Impact Live aside
+        if: steps.ours1.outputs.cache-hit == 'true'
+        run: mv simapp oursapp
+
+      # ---- Moblin itself
+      - name: Get the built Moblin of an earlier run
+        id: plain
+        uses: actions/cache/restore@v6
+        with:
+          path: plainapp
+          key: plainmoblin-${{ runner.arch }}-${{ env.XCODE }}-${{ hashFiles('ours/test/moblin-hook.diff', 'ours/test/build.sh', 'ours/test/simulator_fixes.py') }}
+
+      - name: Get Moblin at the fixed commit
+        id: code
+        if: steps.plain.outputs.cache-hit != 'true'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          git init -q moblin
+          cd moblin
+          git remote add origin "$MOBLIN_REPO"
+          git fetch -q --depth 1 origin "$MOBLIN_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$MOBLIN_COMMIT"
+          git apply --whitespace=nowarn ../ours/test/moblin-hook.diff
+          test -f Moblin/MoblinSimulatorTest.swift
+          {
+            echo "DEVELOPMENT_TEAM ="
+            echo "BASE_PRODUCT_BUNDLE_IDENTIFIER = test.moblin.plain"
+            echo "CAPABILITIES = free"
+          } > Config/User.xcconfig
+
+      - name: Get saved Swift packages
+        if: steps.plain.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: spm
+          key: spm-${{ env.XCODE }}-${{ hashFiles('moblin/Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+
+      - name: Build Moblin for the simulator
+        id: build
+        if: steps.plain.outputs.cache-hit != 'true'
+        timeout-minutes: 55
+        run: |
+          set +e
+          for i in 1 2 3; do xcrun --sdk iphonesimulator metal --version && break; xcodebuild -downloadComponent MetalToolchain; sleep 10; done
+          for i in 1 2 3; do
+            (cd moblin && xcodebuild -resolvePackageDependencies -project Moblin.xcodeproj -scheme Moblin \
+              -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/spm" > "$RUNNER_TEMP/packages.log" 2>&1) && break
+            tail -20 "$RUNNER_TEMP/packages.log"; sleep 15
+          done
+          # The same script as for our app, but Moblin has none of our web pages to look for.
+          sed 's/for name in control\.html.*; do/for name in ; do/' ours/test/build.sh > "$RUNNER_TEMP/build-moblin.sh"
+          grep -q 'for name in ; do' "$RUNNER_TEMP/build-moblin.sh" || { echo "::error::build.sh looks different now"; exit 1; }
+          bash "$RUNNER_TEMP/build-moblin.sh" "$RESULTS"; code=$?
+          echo "build Moblin $code" >> "$RESULTS/exit-codes.txt"
+          [ $code = 0 ] || exit $code
+          rm -rf plainapp && mv simapp plainapp
+
+      - name: Keep the built Moblin for the next run
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: plainapp
+          key: ${{ steps.plain.outputs.cache-primary-key }}
+
+      # ---- Impact Live, if it was not there at the start
+      - name: Get the built Impact Live, second try
+        id: ours2
+        if: steps.ours1.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: simapp
+          key: simapp-${{ runner.arch }}-${{ env.XCODE }}-${{ hashFiles('ours/**/*.patch', 'ours/files/**/*.swift', 'ours/test/build.sh', 'ours/test/simulator_fixes.py') }}
+
+      - name: Wait, the big test may still be building it
+        if: steps.ours1.outputs.cache-hit != 'true' && steps.ours2.outputs.cache-hit != 'true'
+        run: sleep 420
+
+      - name: Get the built Impact Live, third try
+        id: ours3
+        if: steps.ours1.outputs.cache-hit != 'true' && steps.ours2.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: simapp
+          key: simapp-${{ runner.arch }}-${{ env.XCODE }}-${{ hashFiles('ours/**/*.patch', 'ours/files/**/*.swift', 'ours/test/build.sh', 'ours/test/simulator_fixes.py') }}
+
+      - name: Build Impact Live, only if it is not kept any more
+        id: buildnew
+        if: steps.ours1.outputs.cache-hit != 'true' && steps.ours2.outputs.cache-hit != 'true' && steps.ours3.outputs.cache-hit != 'true'
+        timeout-minutes: 50
+        run: |
+          rm -rf moblin "$RUNNER_TEMP/dd" simapp
+          set -euo pipefail
+          git init -q moblin
+          cd moblin
+          git remote add origin "$MOBLIN_REPO"
+          git fetch -q --depth 1 origin "$MOBLIN_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$MOBLIN_COMMIT"
+          find "$GITHUB_WORKSPACE/ours" -name '*.patch' -not -path '*/.git/*' \
+            | awk -F/ '{print $NF "\t" $0}' | sort | cut -f2- > "$RUNNER_TEMP/patches.txt"
+          while IFS= read -r patch; do
+            echo "Applying $(basename "$patch")"
+            git apply --whitespace=nowarn "$patch" || { echo "::error::$(basename "$patch") does not fit"; exit 1; }
+          done < "$RUNNER_TEMP/patches.txt"
+          [ -d ../ours/files ] && cp -R ../ours/files/. .
+          if [ ! -f Moblin/Impact/ImpactSimulatorTest.swift ]; then
+            echo "::error::Moblin/Impact/ImpactSimulatorTest.swift is missing: upload the new 0002-impact-live.patch"
+            exit 1
+          fi
+          {
+            echo "DEVELOPMENT_TEAM ="
+            echo "BASE_PRODUCT_BUNDLE_IDENTIFIER = sa.impactsport.live"
+            echo "CAPABILITIES = free"
+          } > Config/User.xcconfig
+          cd "$GITHUB_WORKSPACE"
+          for i in 1 2 3; do xcrun --sdk iphonesimulator metal --version && break; xcodebuild -downloadComponent MetalToolchain; sleep 10; done
+          for i in 1 2 3; do
+            (cd moblin && xcodebuild -resolvePackageDependencies -project Moblin.xcodeproj -scheme Moblin \
+              -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/spm" > "$RUNNER_TEMP/packages.log" 2>&1) && break
+            tail -20 "$RUNNER_TEMP/packages.log"; sleep 15
+          done
+          set +e
+          bash ours/test/build.sh "$RESULTS"; code=$?
+          echo "build Impact Live $code" >> "$RESULTS/exit-codes.txt"
+          exit $code
+
+      - name: Look inside both apps
+        id: inside
+        run: |
+          set -euo pipefail
+          [ -d oursapp ] || mv simapp oursapp
+          mkdir -p "$RESULTS/build"
+          cp ours/files/Moblin/Impact/ImpactWeb.bundle/* oursapp/Moblin.app/ImpactWeb.bundle/
+          name() { /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$1/Moblin.app/Info.plist"; }
+          test "$(name oursapp)" = sa.impactsport.live
+          test "$(name plainapp)" = test.moblin.plain
+          echo "Impact Live of commit ${GITHUB_SHA:0:7} against Moblin ${MOBLIN_COMMIT:0:7}" > "$RESULTS/build/result.txt"
+
+      - name: Get ffmpeg
+        id: tools
+        timeout-minutes: 15
+        run: |
+          set -uo pipefail
+          cat ours/test/gopro.part-* > ours/test/gopro.mp4 && rm ours/test/gopro.part-*
+          if [ "$(uname -m)" = arm64 ]; then
+            command -v ffmpeg || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg
+            ffmpeg=$(command -v ffmpeg)
+          else
+            # Homebrew builds ffmpeg from its code on Intel, which takes too long. This package brings a ready one.
+            python3 -m venv "$RUNNER_TEMP/tools"
+            "$RUNNER_TEMP/tools/bin/pip" install -q --only-binary :all: imageio-ffmpeg
+            ffmpeg=$("$RUNNER_TEMP/tools/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          fi
+          "$ffmpeg" -version | head -1 || exit 1
+          echo "FFMPEG=$ffmpeg" >> "$GITHUB_ENV"
+
+      - name: Play both apps with a slow upload
+        id: play
+        timeout-minutes: 45
+        env:
+          SMOOTH_SPEEDS: ${{ inputs.speeds || '' }}
+        run: |
+          set +e
+          python3 ours/test/smooth.py "$GITHUB_WORKSPACE/oursapp/Moblin.app" "$RESULTS" "$FFMPEG" "$(uname -m)" "$GITHUB_WORKSPACE/plainapp/Moblin.app"; code=$?
+          echo "play $code" >> "$RESULTS/exit-codes.txt"
+          cat "$RESULTS/smooth.txt" 2>/dev/null
+          exit $code
+
+      - name: Put the results on their branch
+        if: always() && steps.ready.outcome != 'skipped'
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          { echo '```'; cat "$RUNNER_TEMP/results/smooth.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          bash ours/test/push.sh "$RUNNER_TEMP/results" "test-results-smooth$([ "$(uname -m)" = arm64 ] || echo -intel)"
