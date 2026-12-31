@@ -83,7 +83,7 @@ class Camera:
             time.sleep(max(0, self.zero + offset - time.time()))
         log = open(LOGS / "pretend-gopro.txt", "a")
         self.process = subprocess.Popen(
-            [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-ss", str(offset), "-i", str(HERE / "gopro.mp4"),
+            [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-ss", str(offset % 480), "-i", str(HERE / "gopro.mp4"),
              "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", "-f", "flv", CAMERA_URL], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         self.wanted = True
         say(f"Pretend GoPro on, its clock shows {offset // 60}:{offset % 60:02d}", "camera")
@@ -370,7 +370,7 @@ class App:
             const walk=d.createTreeWalker(d.body,4);while(walk.nextNode()){const t=walk.currentNode,p=t.parentElement;
                 if(!t.data.trim()||/^(SCRIPT|STYLE)$/.test(p.tagName))continue;const r=p.getBoundingClientRect();
                 if(r.width>0&&r.right>0&&r.left<1920&&r.bottom>0&&r.top<1080&&seen(p))out.push(t.data.trim())}
-            return JSON.stringify({all:out.join(' '),tag:g?g.textContent:''})})()""")
+            const m=document.getElementById('nt');if(m&&getComputedStyle(m).visibility!=='hidden')out.push(m.textContent.trim());return JSON.stringify({all:out.join(' '),tag:g?g.textContent:''})})()""")
         try:
             return json.loads(value) if ok else {"all": "", "tag": "", "error": value}
         except (TypeError, ValueError):
@@ -644,6 +644,34 @@ def s_wow():
     mark("pt:1:4", "12-WOW", 12)
 
 
+LOOKS = ("calm", "winner", "ending", "tag", "snames", "dot", "colors", "gold", "flip")
+
+
+def looks(on):
+    app.ask("control", """(()=>{%s.forEach(k=>{if(!!D[k]!==%s)act.opt(k)});draw();return 'ok'})()""" % (json.dumps(LOOKS), "true" if on else "false"))
+
+
+def s_side_by_side():
+    """12a The same points with the new looks off and on, twice, to see if they cost pictures on the stream"""
+    for number, on in enumerate((False, True, False, True)):
+        looks(on)
+        time.sleep(1)
+        say(f"=== Looks {'on' if on else 'off'}, turn {number + 1}", "step")
+        for button in ("pt:0", "pt:1", "pt:0"):
+            app.tap(button)
+            time.sleep(1.5)
+        app.tap("pt:1:3")
+        app.wait("its replay is on stream", lambda s: "playing" in s["replay"], 16)
+        app.wait("its replay is over", lambda s: s["replay"] == "idle", 16)
+        time.sleep(1)
+    say("=== Looks compared", "step")
+    for _ in range(16):
+        app.tap("undo")
+        time.sleep(0.3)
+    looks(True)
+    time.sleep(1)
+
+
 def s_again():
     """12b The slider, and the same point again from further back"""
     clips = app.status().get("reelSet", 0)
@@ -724,7 +752,11 @@ def s_note():
             problem(f"viewers do not see the message: {text}")
         app.picture("14d-message")
         time.sleep(2)
+        if not app.has("hide"):
+            app.tap("open:note")
+            time.sleep(0.5)
         app.tap("hide")
+        app.ask("control", "act.close&&act.close();draw();'ok'")
         app.wait_page("the message is off", lambda p: p["note"] == "", 5)
         time.sleep(1.5)
         if words in app.viewers_text()["all"]:
@@ -782,7 +814,8 @@ def s_set_end():
 def s_set_2():
     """18b Set 2: names, then undo of the last point and Start next set both stop the replays"""
     app.tap("next")
-    time.sleep(2.5)
+    app.wait_page("viewers see set 2", lambda p: p["shown"]["cur"] == 1, 10)
+    time.sleep(1.5)
     app.look("set-2-names")
     app.picture("18c-set-2-names")
     if any(app.page().get("dots") or []):
@@ -821,6 +854,90 @@ def s_set_3():
     app.log_all()
 
 
+def bytes_sent():
+    return app.status().get("sentBytes", 0)
+
+
+def s_share_live():
+    """18c2 Share times while live, right after the match: the stream must not notice"""
+    if not app.has("share"):
+        app.tap("open:matches")
+        time.sleep(0.5)
+    before = bytes_sent()
+    if not app.tap("share"):
+        return
+    time.sleep(3)
+    app.picture("18f2-share-while-live")
+    middle = bytes_sent()
+    time.sleep(3)
+    after = bytes_sent()
+    state = app.status()
+    say(f"Sent while the share page is open: {before} {middle} {after}, live {state.get('live')}, fps {state.get('fps')}")
+    if not (before < middle < after) or not state.get("live") or not state.get("connected"):
+        problem("the stream stops while the times are shared")
+    app.ask("dismiss")
+    time.sleep(1.5)
+    app.tap_if_there("close")
+    ok, text = app.ask("events")
+    head = str(text).splitlines()[:4]
+    say(f"The file: {head}")
+    if "Match" not in head[0]:
+        problem("the file does not say the match")
+
+
+def s_camera_stop():
+    """18d2 Stop camera while live, a wait longer than the app's own 95 s, then start again"""
+    if not app.has("camstop"):
+        say("No Stop camera in this version")
+        return
+    app.tap("scr:court")
+    time.sleep(1)
+    app.tap("camstop")
+    time.sleep(1)
+    if app.status().get("camStopped"):
+        problem("one tap stops the camera")
+    app.picture("18i-stop-camera-one-tap")
+    app.tap("camstop")
+    app.wait("the camera is stopped", lambda s: s["camStopped"], 4)
+    app.wait_page("viewers see 'back in a moment' at once", lambda p: p["screen"] == "away", 3)
+    time.sleep(2)
+    if app.page()["screen"] != "away":
+        problem("the court comes back while the GoPro is still stopping")
+    camera.stop()
+    time.sleep(3)
+    app.look("camera-stopped")
+    app.picture("18j-camera-stopped")
+    app.tap("scr:next")
+    time.sleep(4)
+    if app.page()["screen"] != "next":
+        problem("Next does not stay on while the camera is stopped")
+    app.tap("scr:court")
+    app.wait_page("Court shows 'back in a moment' while the camera is stopped", lambda p: p["screen"] == "away", 4)
+    sent = []
+    for _ in range(10):
+        time.sleep(10)
+        state = app.status()
+        sent.append(state.get("sentBytes", 0))
+        if not state.get("live") or not state.get("connected") or not state.get("camStopped"):
+            problem(f"while the camera is stopped: {state}")
+            break
+    say(f"Sent every 10 s with no camera: {[b - a for a, b in zip(sent, sent[1:])]}")
+    if any(b <= a for a, b in zip(sent, sent[1:])):
+        problem("Twitch gets nothing while the camera is stopped")
+    app.tap("pt:0")
+    app.wait_page("the score still works", lambda p: p["wait"] == [], 10)
+    app.tap("gopro")
+    time.sleep(3)
+    app.picture("18k-camera-starting")
+    if app.page()["screen"] != "away":
+        problem("the court shows before the camera is back")
+    camera.start()
+    app.wait_page("viewers see the court again", lambda p: p["screen"] == "court" and p["gopro"] == "on", 30)
+    time.sleep(8)
+    app.picture("18l-camera-back")
+    mark("pt:0:3", "18m-BOOM-after-camera-stop", 6)
+
+
 def http(method, url, body=None, timeout=6):
     """What a phone would do. Gives the status (0 = nobody answers) and the text."""
     request = urllib.request.Request(url, method=method, data=None if body is None else json.dumps(body).encode())
@@ -843,7 +960,7 @@ def link_address():
 def s_link():
     """18d The friend's link: right code, wrong code, one tap counted once, undo, new code, off"""
     if not app.has("open:link"):
-        app.tap("open:look")
+        app.tap("open:marks")
         time.sleep(0.4)
     if not app.has("open:link"):
         say("No friend's link in this version")
@@ -911,7 +1028,7 @@ def s_link():
     http("GET", base + "/state")
     time.sleep(1.2)
     say(f"Link: {app.page().get('link')}")
-    app.tap("open:link") if app.has("open:link") else (app.tap("open:look"), time.sleep(0.4), app.tap("open:link"))
+    app.tap("open:link") if app.has("open:link") else (app.tap("open:marks"), time.sleep(0.4), app.tap("open:link"))
     time.sleep(0.5)
     if app.tap_if_there("linknew"):
         time.sleep(0.3)
@@ -1147,8 +1264,8 @@ def main():
     if app.documents is None:
         return
     twitch.start()
-    steps = [s_open, s_camera, s_sound, s_switches, s_live, s_court, s_points, s_boom, s_ace, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note,
-             s_undo, s_camera_lost, s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_schedule, s_link, s_end, s_practice, s_picture, s_reopen]
+    steps = [s_open, s_camera, s_sound, s_switches, s_live, s_court, s_points, s_boom, s_ace, s_side_by_side, s_block, s_wow, s_again, s_reel, s_reel_stop, s_note,
+             s_undo, s_camera_lost, s_boom_again, s_mute, s_set_end, s_set_2, s_set_3, s_share_live, s_schedule, s_link, s_camera_stop, s_end, s_practice, s_picture, s_reopen]
     for number, one in enumerate(steps):
         step(one)
         if number == 0:

@@ -115,8 +115,12 @@ def pieces(moments, zero):
         return result, None
     # Live = the piece kind (difference between stream time and camera time) that is on air longest.
     lengths = {}
+    first = running[0]["end"] - running[0]["to"]
     for piece in running:
         piece["late"] = piece["end"] - piece["to"]
+        # The test film is 8 minutes long and starts again.
+        while piece["late"] - first > 400:
+            piece["late"] -= 480
         lengths[round(piece["late"])] = lengths.get(round(piece["late"]), 0) + piece["end"] - piece["start"]
     live = max(lengths, key=lengths.get)
     exact = sorted(p["late"] for p in running if abs(p["late"] - live) <= 1)
