@@ -1,0 +1,110 @@
+# Opens a finished app file from a build and checks what is really inside: the web pages, the version, the matches,
+# the start size, and that no stream key is in it. Nothing is installed. The report is printed in the log and pushed
+# to the branch test-results-file.
+name: Look inside the app file
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the build run (from its address)
+        default: '53027085939'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/inspect.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RUN: ${{ inputs.run || '53027085939' }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Look inside
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/a" "$RUNNER_TEMP/x" "$RUNNER_TEMP/out"
+          sha=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .head_sha)
+          gh run download "$RUN" -D "$RUNNER_TEMP/a" -p '*.ipa'
+          ipa=$(find "$RUNNER_TEMP/a" -name '*.ipa' -type f | head -1)
+          unzip -q "$ipa" -d "$RUNNER_TEMP/x"
+          git worktree add -q "$RUNNER_TEMP/src" "$sha"
+          python3 - "$ipa" "$RUNNER_TEMP/x" "$RUNNER_TEMP/src" "$sha" > "$RUNNER_TEMP/out/report.txt" <<'PY'
+          import sys, os, re, glob, hashlib, plistlib
+          ipa, x, src, sha = sys.argv[1:5]
+          H = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          app = glob.glob(x + '/Payload/*.app')[0]
+          info = plistlib.load(open(app + '/Info.plist', 'rb'))
+          print('file', os.path.basename(ipa), os.path.getsize(ipa), H(ipa))
+          print('made from commit', sha)
+          for k in ('CFBundleIdentifier', 'CFBundleDisplayName', 'CFBundleVersion', 'MinimumOSVersion',
+                    'NSCameraUsageDescription', 'NSMicrophoneUsageDescription', 'NSBluetoothAlwaysUsageDescription',
+                    'NSLocalNetworkUsageDescription'):
+              print(k, '=', info.get(k))
+          print('UIBackgroundModes =', info.get('UIBackgroundModes'))
+          web = [d for d in glob.glob(app + '/**/ImpactWeb.bundle', recursive=True)][0]
+          srcweb = src + '/files/Moblin/Impact/ImpactWeb.bundle'
+          a, b = set(os.listdir(web)), set(os.listdir(srcweb))
+          print('pages only in the app', sorted(a - b), 'only in the code', sorted(b - a))
+          for f in sorted(a & b):
+              print('page', f, 'SAME' if H(web + '/' + f) == H(srcweb + '/' + f) else 'DIFFERENT', H(web + '/' + f)[:16])
+          exe = open(app + '/' + info['CFBundleExecutable'], 'rb').read()
+          for extra in glob.glob(app + '/*.debug.dylib') + glob.glob(app + '/Frameworks/*.dylib'):
+              exe += open(extra, 'rb').read()
+          patch = open(src + '/0002-impact-live.patch', encoding='utf-8').read()
+          name, sim, lits = '', False, {}
+          for line in patch.split('\n'):
+              if line.startswith('+++ '):
+                  name, sim = line[6:], False
+              if not line.startswith('+') or not name.endswith('.swift') or '/Impact/' not in name:
+                  continue
+              if 'SimulatorTest' in name or 'Pretend' in name:
+                  continue
+              t = line[1:].strip()
+              if t.startswith('//'):
+                  continue
+              for s in re.findall(r'"((?:[^"\\]|\\.)*)"', t):
+                  if '\\' in s or len(s.encode()) < 16:
+                      continue
+                  lits.setdefault(s, name)
+          miss = [(s, n) for s, n in lits.items() if s.encode() not in exe]
+          print('words from our code looked for in the app itself:', len(lits), 'not there:', len(miss))
+          for s, n in miss[:60]:
+              print('  not there:', repr(s[:90]), n.split('/')[-1])
+          everything = []
+          for d, _, fs in os.walk(app):
+              everything += [os.path.join(d, f) for f in fs]
+          pats = {'YouTube key': rb'(?<![a-z0-9-])(?:[a-z0-9]{4}-){3,4}[a-z0-9]{4}(?![a-z0-9-])',
+                  'Twitch key': rb'live_[0-9]{5,}_[A-Za-z0-9]{10,}',
+                  'mail address': rb'[A-Za-z0-9._%+]{2,}@[A-Za-z0-9-]+\.(?:com|net|org|sa)\b'}
+          for what, p in pats.items():
+              hits = {}
+              for f in everything:
+                  for m in re.findall(p, open(f, 'rb').read()):
+                      hits.setdefault(os.path.relpath(f, app), set()).add(hashlib.sha256(m).hexdigest()[:8] + ' len ' + str(len(m)))
+              print('looks like a', what + ':', {k: sorted(v)[:12] for k, v in hits.items()} or 'none')
+          print('files in the app', len(everything))
+          PY
+          cat "$RUNNER_TEMP/out/report.txt"
+      - name: Keep the report
+        if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b test-results-file
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "What is inside the file of run $RUN"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            push -q -f "https://github.com/$GH_REPO.git" test-results-file
