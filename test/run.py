@@ -3,7 +3,10 @@ keeps pictures, times and logs. Only the Python that is on every Mac is needed.
 
 Usage: run.py <Moblin.app> <results folder> <ffmpeg> <arm64|x86_64>
 """
+import array
 import json
+import math
+import operator
 import os
 import plistlib
 import re
@@ -1907,6 +1910,980 @@ def t_copy_killed():
     check("the switches stay on", app.latest["copy"].get("on") and app.latest["clipSave"].get("on"))
 
 
+# ---- the part stage: the iPad's own camera on air, and the replay with the match in a small box
+WIDE, HIGH = 854, 480  # the size in which the pictures are looked at
+WHOLE = (0, 0, 1, 1)  # places are parts of the picture: left, top, width, height
+BOARD, LOGO, SCORE = (0.475, 0.035, 0.5, 0.15), (0.02, 0.03, 0.29, 0.16), (0.64, 0.035, 0.17, 0.115)
+# The replay's box is at the bottom right too. The test puts it higher, or it hides the bar code of the replay.
+SMALL, REPLAY_SMALL = (0.672, 0.648, 0.297, 0.297), (0.672, 0.215, 0.297, 0.297)
+SIDE_COURT, SIDE_IPAD = (0, 0, 0.497, 1), (0.503, 0, 0.497, 1)
+NEAR = 0.03
+COLOR_PART = 573 / 720  # the upper part of the pretend GoPro picture has a color, below it is dark
+# The black squares in the picture of the pretend iPad camera (1280x720), see ImpactPretendIpadCamera.swift
+MARKERS = [(60, 60), (1220, 60), (60, 660), (1220, 660), (384, 144), (896, 144), (384, 576), (896, 576)]
+MIC, COURT_SOUND, BOOM_TONE = 300, 600, 1000
+BUTTONS = {name: f'.cams [data-a="stage:{name}"]' for name in ("court", "ipad", "both")}
+
+
+def kind(pixel):
+    """g = the green of the pretend iPad camera, w = white, d = dark, c = any other color (the pretend GoPro's)."""
+    r, g, b = pixel
+    if g > 150 and b < 110 and r < 90:
+        return "g"
+    if r > 190 and g > 190 and b > 190:
+        return "w"
+    if g > 185 and g >= r and g >= b:
+        return "g"  # between white and green
+    if r < 70 and g < 70 and b < 70:
+        return "d"
+    return "g" if r < 60 and b < 0.4 * g else "c"
+
+
+def middle(values):
+    return sorted(values)[len(values) // 2] if values else None
+
+
+class Shot:
+    """One picture that viewers got. time = stream time in ms."""
+
+    def __init__(self, stamp, data):
+        self.time, self.data = stamp, data
+
+    def rows(self, area, step=2):
+        x, y, w, h = area
+        left, right = max(0, round(x * WIDE)), min(WIDE, round((x + w) * WIDE))
+        for line in range(max(0, round(y * HIGH)), min(HIGH, round((y + h) * HIGH)), step):
+            row = self.data[(line * WIDE + left) * 3:(line * WIDE + right) * 3]
+            yield list(zip(row[0::3 * step], row[1::3 * step], row[2::3 * step]))
+
+    def share(self, kinds, area=WHOLE, step=2):
+        found = [kind(p) in kinds for row in self.rows(area, step) for p in row]
+        return sum(found) / max(len(found), 1)
+
+    def color(self, area):
+        """The usual color there, without the white letters."""
+        pixels = [p for row in self.rows(area) for p in row if kind(p) != "w"]
+        return tuple(middle([p[i] for p in pixels]) for i in range(3)) if len(pixels) > 20 else None
+
+    def place(self, test, area=WHOLE):
+        """Where the pixels are that pass the test, as one block: the longest run of columns and of rows."""
+        grid = [[test(p) for p in row] for row in self.rows(area)]
+        if not grid or not grid[0]:
+            return None
+
+        def run(counts):
+            most = sorted(counts)[len(counts) * 9 // 10]
+            if most < 6:
+                return None
+            best, start, last = (0, 0), None, None
+            for index, count in enumerate(counts):
+                if count < 0.4 * most:
+                    continue
+                if start is None or index - last > 3:
+                    start = index
+                last = index
+                if last + 1 - start > best[1] - best[0]:
+                    best = (start, last + 1)
+            return best
+        across = run([sum(column) for column in zip(*grid)])
+        down = across and run([sum(row[across[0]:across[1]]) for row in grid])
+        if not down:
+            return None
+        return (max(0, round(area[0] * WIDE)) + across[0] * 2) / WIDE, (max(0, round(area[1] * HIGH)) + down[0] * 2) / HIGH, \
+            (across[1] - across[0]) * 2 / WIDE, (down[1] - down[0]) * 2 / HIGH
+
+    def code(self, area=WHOLE):
+        """The time in the bar code of a pretend GoPro picture that fills this place, in seconds, or None."""
+        x, y, w, h = area
+        left, cell, top = (x + w / 6) * WIDE, w * WIDE / 30, (y + h * 920 / 1080) * HIGH
+        thick = max(0, int(h * HIGH * 40 / 1080 / 2) - 1)
+        for down in (0, -1, 1, -2, 2, -3, 3):
+            for aside in (0, -1, 1, -2, 2, -3, 3):
+                cells = []
+                for number in range(20):
+                    a, b = round(left + aside + (number + 0.25) * cell), round(left + aside + (number + 0.75) * cell)
+                    values = [self.data[(line * WIDE + spot) * 3 + 1] for line in range(round(top + down) - thick, round(top + down) + thick + 1)
+                              if 0 <= line < HIGH for spot in range(max(a, 0), min(max(b, a + 1), WIDE))]
+                    cells.append(sum(values) / max(len(values), 1))
+                white, black = cells[0], cells[1]
+                if white - black < 60:
+                    continue
+                level = [(v - black) / (white - black) for v in cells]
+                bits = [int(v > 0.5) for v in level]
+                if all(abs(v - 0.5) > 0.2 for v in level) and bits[18] == sum(bits[2:18]) & 1 and bits[19] == 1 - bits[18]:
+                    return int("".join(map(str, bits[2:18])), 2) / 30
+        return None
+
+    def bar(self, area=WHOLE):
+        """Where the white bar of the pretend iPad camera is, from 0 to 1 of this place. It needs 4 s for its way."""
+        x, y, w, h = area
+        columns = list(zip(*self.rows((x, y + 0.42 * h, w, 0.16 * h))))
+        white = [i for i, column in enumerate(columns) if sum(kind(p) == "w" for p in column) > 0.6 * len(column)]
+        return (sum(white) / len(white) + 0.5) / len(columns) if white else None
+
+    def markers(self, area=WHOLE, hidden=None):
+        """How many black squares are where they belong if the iPad's picture fills this place and keeps its form, and how
+        far away the worst one is."""
+        x, y, w, h = area
+        size = max(w * WIDE / 1280, h * HIGH / 720)
+        left, top = (x + w / 2) * WIDE - 640 * size, (y + h / 2) * HIGH - 360 * size
+        found, worst = 0, 0.0
+        for mx, my in MARKERS:
+            px, py, half = left + mx * size, top + my * size, 20 * size
+            if not (x * WIDE + half < px < (x + w) * WIDE - half and y * HIGH + half < py < (y + h) * HIGH - half):
+                continue
+            if hidden and hidden[0] - 0.05 < px / WIDE < hidden[0] + hidden[2] + 0.05 and hidden[1] - 0.05 < py / HIGH < hidden[1] + hidden[3] + 0.05:
+                continue
+            reach = int(half * 2.2)
+            dark = [(spot, line) for line in range(max(0, int(py) - reach), min(HIGH, int(py) + reach + 1))
+                    for spot in range(max(0, int(px) - reach), min(WIDE, int(px) + reach + 1))
+                    if max(self.data[(line * WIDE + spot) * 3:(line * WIDE + spot) * 3 + 3]) < 90]
+            if len(dark) < 0.4 * (2 * half) ** 2:
+                worst = 1.0
+                continue
+            found += 1
+            worst = max(worst, abs(sum(s for s, _ in dark) / len(dark) - px + 0.5) / WIDE, abs(sum(l for _, l in dark) / len(dark) - py + 0.5) / HIGH)
+        return found, round(worst, 3)
+
+    def small(self, area, amount=2):
+        return [sum(p) // 3 for row in self.rows(area, amount) for p in row]
+
+
+class Air:
+    """What viewers get right now. Reads the file that the pretend Twitch writes, while it grows."""
+
+    def __init__(self):
+        self.path, self.position, self.tags, self.live = None, 13, [], None
+
+    def update(self):
+        files = [p for p in twitch.files() if p.suffix == ".flv" and p.stat().st_size > 1000]
+        if not files:
+            return
+        path = max(files, key=lambda p: int(re.search(r"(\d+)\.flv", p.name)[1]))
+        if path != self.path:
+            self.path, self.position, self.tags, self.live = path, 13, [], None
+        with open(path, "rb") as file:
+            file.seek(self.position)
+            data = file.read()
+        place = 0
+        while place + 11 <= len(data):
+            size = int.from_bytes(data[place + 1:place + 4], "big")
+            if place + 11 + size + 4 > len(data):
+                break
+            stamp = int.from_bytes(data[place + 4:place + 7], "big") | data[place + 7] << 24
+            body = data[place + 11:place + 11 + min(size, 5)]
+            tag = {"kind": data[place], "time": stamp, "at": self.position + place, "size": size + 15, "key": False, "head": False}
+            if tag["kind"] == 9 and len(body) == 5:
+                if body[0] & 0x80:  # the newer way, for HEVC
+                    tag["key"], tag["head"] = (body[0] >> 4) & 7 == 1, body[0] & 15 == 0
+                    tag["none"] = body[0] & 15 not in (0, 1, 3)
+                else:
+                    tag["key"], tag["head"], tag["none"] = body[0] >> 4 == 1, body[1] == 0, body[1] > 1
+                    late = int.from_bytes(body[2:5], "big")
+                    tag["time"] += late - (1 << 24) if late >> 23 else late
+            elif tag["kind"] == 8 and len(body) >= 2:
+                tag["head"] = body[0] >> 4 == 10 and body[1] == 0
+            else:
+                tag["none"] = True
+            if not tag.get("none"):
+                self.tags.append(tag)
+            place += tag["size"]
+        self.position += place
+
+    def now(self):
+        """The time of the newest picture that has arrived, in ms."""
+        self.update()
+        return next((t["time"] for t in reversed(self.tags) if t["kind"] == 9 and not t["head"]), 0)
+
+    def _cut(self, tags, name):
+        """These pictures or sounds as an own small file."""
+        head = next((t for t in reversed(self.tags) if t["head"] and t["kind"] == tags[0]["kind"] and t["at"] < tags[0]["at"]), None)
+        path = WORK / f"{name}.cut"  # not .flv, those belong to the pretend Twitch
+        with open(self.path, "rb") as source, open(path, "wb") as target:
+            target.write(b"FLV\x01\x05\x00\x00\x00\x09\x00\x00\x00\x00")
+            for tag in ([head] if head else []) + tags:
+                source.seek(tag["at"])
+                target.write(source.read(tag["size"]))
+        return path
+
+    def shots(self, start, end, every=200):
+        """The pictures between two stream times, one for every so many ms."""
+        self.update()
+        pictures = [t for t in self.tags if t["kind"] == 9 and not t["head"]]
+        keys = [i for i, t in enumerate(pictures) if t["key"]]
+        if not keys or end < start:
+            return []
+        first = max([i for i in keys if pictures[i]["time"] <= start], default=keys[0])
+        pictures = [t for t in pictures[first:] if t["time"] <= end]
+        times, wanted = sorted(t["time"] for t in pictures), []
+        every = max(every, (end - start) / 100)
+        for number, stamp in enumerate(times):
+            if stamp >= start and (not wanted or stamp - times[wanted[-1]] >= every):
+                wanted.append(number)
+        if not wanted:
+            return []
+        select = "+".join(f"eq(n,{number})" for number in wanted)
+        try:
+            done = subprocess.run(
+                [FFMPEG, "-v", "error", "-nostdin", "-f", "flv", "-i", self._cut(pictures, "look"), "-an", "-vf",
+                 f"select='{select}',scale={WIDE}:{HIGH}", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                capture_output=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            say("The pictures could not be read in 90 s")
+            return []
+        size = WIDE * HIGH * 3
+        return [Shot(times[number], done.stdout[i * size:(i + 1) * size]) for i, number in enumerate(wanted) if len(done.stdout) >= (i + 1) * size]
+
+    def newest(self):
+        now = self.now()
+        return (self.shots(now, now) or [None])[-1]
+
+    def sound(self, start, end):
+        """For every 0.1 s: stream time, and the level of the three tones in dB."""
+        self.update()
+        tags = [t for t in self.tags if t["kind"] == 8 and not t["head"] and start - 200 <= t["time"] <= end]
+        if len(tags) < 12:
+            return []
+        try:
+            done = subprocess.run([FFMPEG, "-v", "error", "-nostdin", "-f", "flv", "-i", self._cut(tags, "listen"), "-vn", "-ac", "1", "-ar", "8000",
+                                   "-f", "s16le", "-"], capture_output=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            say("The sound could not be read in 90 s")
+            return []
+        samples = array.array("h", done.stdout[:len(done.stdout) // 1600 * 1600])
+        rows = []
+        for place in range(0, len(samples), 800):
+            stamp = tags[min(place * 6 // 1024, len(tags) - 1)]["time"]
+            if stamp < start:
+                continue
+            part, row = samples[place:place + 800], {"time": stamp}
+            for tone, (sine, cosine) in WAVES.items():
+                a, b = sum(map(operator.mul, part, sine)), sum(map(operator.mul, part, cosine))
+                row[tone] = 20 * math.log10(max(math.hypot(a, b) * 2 / 800 / 32768 / math.sqrt(2), 1e-5))
+            rows.append(row)
+        return rows
+
+    def behind(self, shot, code):
+        """How many seconds older than live a pretend GoPro picture is. The test film is 8 minutes long."""
+        if self.live is None or code is None:
+            return None
+        return (shot.time / 1000 - code - self.live + 240) % 480 - 240
+
+
+WAVES = {tone: ([math.sin(2 * math.pi * tone * i / 8000) for i in range(800)], [math.cos(2 * math.pi * tone * i / 8000) for i in range(800)])
+         for tone in (MIC, COURT_SOUND, BOOM_TONE)}
+air = Air()
+
+
+def ipad_full(shot):
+    """The iPad's picture alone: no scoreboard, no logo, no box."""
+    return shot.share("g", WHOLE, 6) > 0.9 and shot.share("g", BOARD) > 0.8 and shot.share("g", LOGO) > 0.75
+
+
+def ipad_and_box(shot):
+    inside = (SMALL[0] + 0.03, SMALL[1] + 0.03, SMALL[2] - 0.06, SMALL[3] - 0.06)
+    return shot.share("g", (0, 0.25, 0.64, 0.6), 4) > 0.85 and shot.share("g", inside) < 0.15
+
+
+def board_there(shot):
+    return shot.share("w", BOARD) > 0.25
+
+
+def court_full(shot):
+    return shot.code() is not None and board_there(shot)
+
+
+def away_there(shot):
+    """The screen "back in a moment" is white over the whole lower half."""
+    return shot.share("wd", (0.02, 0.52, 0.96, 0.34), 4) > 0.9 and shot.share("w", (0.02, 0.52, 0.96, 0.34), 4) > 0.5
+
+
+def is_near(place, wanted, near=NEAR):
+    return place is not None and all(abs(a - b) <= near for a, b in zip(place, wanted))
+
+
+def in_words(place):
+    return "nowhere" if place is None else "x %.3f y %.3f w %.3f h %.3f" % tuple(place)
+
+
+def court_place(shot, area):
+    """Where a pretend GoPro picture is on another background. Its dark lower part is counted from its color part."""
+    place = shot.place(lambda p: kind(p) == "c", area)
+    return place and (place[0], place[1], place[2], place[3] / COLOR_PART)
+
+
+def keep(shot, name):
+    """The picture that viewers got, as a file."""
+    path = PICTURES / f"{name}.jpg"
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{WIDE}x{HIGH}", "-i", "-", "-q:v", "4", path],
+                   input=shot.data, capture_output=True, timeout=60)
+    say(f"   {name}.jpg is what viewers got at {shot.time / 1000:.1f} s")
+
+
+def too_late(what, took, limit):
+    """Late on a busy Mac is not a fault of the app. Very late is."""
+    if took <= limit:
+        return
+    load = os.getloadavg()[0]
+    text = f"{what}: only after {took:.1f} s, not in {limit} s (load of this Mac {load:.0f})"
+    if load > 25 and took < 3 * limit:
+        say(f"SLOW MACHINE, {text}")
+    else:
+        problem(text)
+
+
+def wait_air(what, test, limit, since, name=""):
+    """Waits until viewers see it. Counts in stream time from the tap on, and looks for the first picture that shows it."""
+    end, seen, shot, path = time.time() + max(4 * limit, 30), since, None, air.path
+    while time.time() < end:
+        shot = air.newest() or shot
+        if air.path != path:  # a new stream begins at 0
+            path, since, seen = air.path, 0, 0
+        if shot and shot.time > seen:
+            if test(shot):
+                first = next((s for s in air.shots(seen, shot.time, 150) if s.time > since and test(s)), shot)
+                took = (first.time - since) / 1000
+                say(f"OK {what}, viewers see it after {took:.1f} s")
+                too_late(what, took, limit)
+                if name:
+                    keep(shot, name)
+                return shot, first.time
+            seen = shot.time
+        if not app.is_alive():
+            break
+        time.sleep(0.3)
+    problem(f"viewers do not see it: {what}, in {max(4 * limit, 30)} s")
+    if shot:
+        keep(shot, "PROBLEM-" + re.sub(r"[^\w]+", "-", what)[:50])
+    else:
+        say("There is no picture from the pretend Twitch at all")
+    return None, None
+
+
+def tone_on(rows, tone):
+    rows = [row for row in rows if tone == BOOM_TONE or row[BOOM_TONE] < -40]
+    if tone == COURT_SOUND:  # a short beep every second
+        return any(row[tone] > -50 for row in rows)
+    return len(rows) >= 5 and sum(row[tone] > -45 for row in rows) >= 0.8 * len(rows)
+
+
+def tone_off(rows, tone):
+    rows = [row for row in rows if row[BOOM_TONE] < -40]
+    return len(rows) >= 5 and all(row[tone] < -53 for row in rows)
+
+
+def wait_sound(what, tone, on, limit, since):
+    """Waits until viewers hear a tone, or do not hear it any more. Gives the stream time when that began."""
+    long = 2600 if tone == COURT_SOUND else 1200
+    end, rows, path = time.time() + max(4 * limit, 30), [], air.path
+    while time.time() < end:
+        now = air.now()
+        if air.path != path:
+            path, since = air.path, 0
+        if now - since >= long:
+            rows = air.sound(now - long, now)
+            if (tone_on if on else tone_off)(rows, tone):
+                all_rows = air.sound(since, now)
+                loud = [row["time"] for row in all_rows if row[tone] > -50 and row[BOOM_TONE] < -40]
+                began = (loud[0] if on else loud[-1] + 100) if loud else since
+                say(f"OK {what}, after {(began - since) / 1000:.1f} s of the stream")
+                too_late(what, (began - since) / 1000, limit)
+                return began
+        if not app.is_alive():
+            break
+        time.sleep(0.4)
+    levels = [round(max(row[tone] for row in rows[i:i + 5])) for i in range(0, len(rows), 5)]
+    problem(f"{what}: not so in {max(4 * limit, 30)} s, the tone of {tone} Hz is at {levels} dB")
+    return None
+
+
+def stage(command=""):
+    ok, value = app.ask(f"stage {command}".strip())
+    return value if ok and isinstance(value, dict) else {}
+
+
+def wait_stage(what, test, seconds=8):
+    end, started, now = time.time() + seconds * 3, time.time(), {}
+    while time.time() < end:
+        now = stage()
+        if now and test(now):
+            took = time.time() - started
+            say(f"OK {what}, after {took:.1f} s")
+            too_late(what, took, seconds)
+            return now
+        time.sleep(0.2)
+    problem(f"{what}: not so in {seconds * 3} s: {json.dumps(now)}")
+    return now
+
+
+missing_buttons = set()
+
+
+def view(name, note=True):
+    """One tap on the buttons page: court, ipad or both. Gives the stream time of the tap."""
+    since = air.now()
+    ok, value = app.ask("control", """(()=>{const b=document.querySelector(%s);if(!b)return 'NOT THERE';
+        if(b.disabled)return 'DISABLED';b.click();return b.offsetParent||b.getClientRects().length?'ok':'ok, but hidden'})()""" % json.dumps(BUTTONS[name]))
+    good = ok and str(value).startswith("ok")
+    say(f"Tap #{BUTTONS[name]}: {value}   [GoPro clock {camera.clock()}]", "tap" if good else "problem")
+    if not good or value != "ok":
+        if name not in missing_buttons:
+            missing_buttons.add(name)
+            problem(f"the button #{BUTTONS[name]} on the page: {value}")
+    if not good:
+        say(f"Without the button: {json.dumps(stage(name))}")
+    if note:
+        wait_stage(f"the app is on {name}", lambda s: s.get("v") == name)
+    return since
+
+
+def go_home():
+    """Every step begins on the court, whatever happened in the step before."""
+    now = stage()
+    if now.get("v") != "court" or now.get("mic"):
+        say(f"Back to the court for the next step: {json.dumps(now)}")
+        stage("court")
+        wait_stage("viewers see the court", lambda s: s.get("shown") == "court" and not s.get("mic"), 10)
+        time.sleep(2)
+    stage("unmute")
+
+
+def lines():
+    """The two connections: the pretend Twitch got one stream, and the pretend GoPro still sends with the same process."""
+    return {"streams": len(twitch.files()), "gopro": camera.process.pid if camera.process else None, "again": camera.restarts}
+
+
+def check_lines(before, when):
+    now = lines()
+    if now["streams"] != before["streams"]:
+        problem(f"{when}: the app connected to Twitch again ({now['streams']} streams, before {before['streams']})")
+    if now["gopro"] != before["gopro"] or now["again"] != before["again"] or (camera.process and camera.process.poll() is not None):
+        problem(f"{when}: the connection of the GoPro was dropped: {before} {now}")
+    first = app.status()
+    time.sleep(2)
+    second = app.status()
+    say(f"{when}: {now}, sent {first.get('sentBytes')} then {second.get('sentBytes')}, fps {second.get('fps')}")
+    if not second.get("live") or not second.get("connected") or not first.get("sentBytes", 0) < second.get("sentBytes", 0):
+        problem(f"{when}: the stream does not go on: {second}")
+    if camera.process and not second.get("cameraActive"):
+        problem(f"{when}: the app lost the GoPro's picture")
+
+
+def court_again(since, name="", limit=6):
+    """The GoPro alone, with the scoreboard. Also learns how old a live GoPro picture is."""
+    shot, first = wait_air("the GoPro full screen with the scoreboard", court_full, limit, since, name)
+    if shot:
+        learn_live(shot)
+    return shot, first
+
+
+def learn_live(shot):
+    code = shot.code()
+    if code is not None and app.status().get("replay") == "idle":
+        air.live = shot.time / 1000 - code
+
+
+def same_score(shot, wanted):
+    a, b = shot.small(SCORE), wanted.small(SCORE)
+    return sum(abs(x - y) for x, y in zip(a, b)) / len(a) < 4
+
+
+def moves(what, read):
+    """The picture runs: the time in it changes."""
+    for _ in range(5):  # a busy Mac can stand still for some seconds
+        now = air.now()
+        values = [v for v in (read(s) for s in air.shots(now - 3000, now, 300)) if v is not None]
+        if len(set(round(v, 2) for v in values)) > 1:
+            say(f"OK {what} moves: {[round(v, 2) for v in values]}")
+            return
+        time.sleep(2)
+    if os.getloadavg()[0] > 25 and len(values) < 3:
+        say(f"SLOW MACHINE, can't see if {what} moves: {values}")
+    else:
+        problem(f"{what} stands still: {values}")
+
+
+def v_open():
+    """3 Open the app with the small picture"""
+    s_open()
+    app.ask("picture 480")
+    app.wait("the picture is 480", lambda s: s["resolution"] == "854x480", 8)
+    say(f"The stage at the start: {json.dumps(stage())}")
+    if stage().get("v") != "court" or stage().get("mic"):
+        problem(f"the app does not start on the court: {stage()}")
+    # No intro here, it only costs time.
+    app.ask("control", "(()=>{if(D.intro)act.opt('intro');draw();return 'ok'})()")
+
+
+def v_court():
+    """7 Court, one point, and what viewers see and hear before anything else"""
+    app.tap("scr:court")
+    since = air.now()
+    if app.js("D.intro"):
+        app.wait_page("the match intro is over", lambda p: not p["intro"], 25)
+    app.wait("the app is muted", lambda s: s["muted"], 4)
+    app.tap("pt:0")
+    app.wait_page("viewers see 1-0", lambda p: p["shown"]["pts"] == [1, 0], 12)
+    time.sleep(2.5)
+    court_again(since, "s01-court", 20)
+    wait_sound("the court is silent", COURT_SOUND, False, 6, air.now() - 1000)
+    wait_sound("the iPad's microphone is silent", MIC, False, 6, air.now() - 1000)
+
+
+def v_ipad():
+    """S1 One tap: the iPad camera full screen, with its microphone, without the scoreboard"""
+    go_home()
+    before = lines()
+    since = view("ipad")
+    wait_air("the iPad camera full screen, no scoreboard", ipad_full, 6, since, "s02-ipad")
+    app.look("ipad")
+    app.picture("s02-ipad-buttons")
+    wait_sound("viewers hear the iPad's microphone", MIC, True, 6, since)
+    now = stage()
+    say(f"The stage: {json.dumps(now)}")
+    check("the app says that the microphone is on air", now.get("mic") is True and not now.get("micMuted"), now)
+    check("the app says that viewers see the iPad camera", now.get("shown") == "ipad" and now.get("attached") is True, now)
+    wait_sound("the court sound stays off", COURT_SOUND, False, 6, air.now() - 1000)
+    shot = air.newest()
+    if shot and ipad_full(shot):
+        found, worst = shot.markers()
+        check("the iPad's picture fills the screen and keeps its form", found == len(MARKERS) and worst < 0.02, (found, worst))
+    moves("the iPad's picture", lambda s: s.bar())
+    check_lines(before, "On the iPad camera")
+    say("The scoreboard over the iPad camera, if he wants it")
+    since = air.now()
+    stage("switch camBoard on")
+    wait_air("the scoreboard over the iPad camera", lambda s: board_there(s) and s.share("g", (0, 0.3, 1, 0.7), 6) > 0.85, 6, since, "s03-ipad-with-board")
+    since = air.now()
+    stage("switch camBoard off")
+    wait_air("the scoreboard is gone again", ipad_full, 6, since)
+
+
+def wide(place):
+    """The scoreboard and the labels stand on both halves, so only the left and right edges are measured."""
+    return place and (place[0], 0, place[2], 1)
+
+
+def panels(what, test, limit, since, places, name):
+    """Waits for a view with two pictures and measures them: the middle of up to 5 looks."""
+    shot, _ = wait_air(what, test, limit, since, name)
+    if not shot:
+        return
+    time.sleep(2.5)
+    now = air.now()
+    shots = [s for s in air.shots(now - 2000, now, 400) if test(s)]
+    if not shots:
+        problem(f"{what}: it does not stay")
+        return
+    for title, wanted, measure in places:
+        found = [p for p in (measure(s) for s in shots) if p]
+        place = tuple(middle([p[i] for p in found]) for i in range(4)) if found else None
+        if is_near(place, wanted):
+            say(f"OK {title}: {in_words(place)}")
+        else:
+            problem(f"{title} is at {in_words(place)}, it should be at {in_words(wanted)}")
+    return shots[-1]
+
+
+def v_both():
+    """S2 Both: the GoPro in a small box, then side by side"""
+    go_home()
+    before = lines()
+    since = view("both")
+    shot = panels("the iPad camera with the GoPro in a box", ipad_and_box, 6, since,
+                  [("the GoPro's box", SMALL, lambda s: court_place(s, (0.5, 0.5, 0.5, 0.48)))], "s04-both")
+    app.look("both")
+    app.picture("s04-both-buttons")
+    if shot:
+        found, worst = shot.markers(hidden=SMALL)
+        check("the iPad's picture behind the box fills the screen", found >= 3 and worst < 0.02, (found, worst))
+        if not board_there(shot):
+            problem("the scoreboard is not there on Both")
+        moves("the GoPro in the box", lambda s: s.code(SMALL))
+        late = [air.behind(s, s.code(SMALL)) for s in air.shots(air.now() - 2500, air.now(), 300)]
+        late = middle([v for v in late if v is not None])
+        if late is None:
+            say("The GoPro's clock in the box can't be read")
+        elif abs(late) > 3:
+            problem(f"the GoPro in the box is {late:.1f} s older than live")
+    wait_sound("viewers hear the iPad's microphone on Both", MIC, True, 6, since)
+    since = air.now()
+    stage("switch stageSide on")
+
+    def side(shot):
+        return shot.share("g", (0.53, 0.3, 0.45, 0.4)) > 0.8 and shot.share("g", (0.02, 0.3, 0.45, 0.4)) < 0.1
+    shot = panels("the two pictures side by side", side, 6, since,
+                  [("the GoPro on the left", SIDE_COURT, lambda s: wide(s.place(lambda p: kind(p) == "c", (0, 0.25, 1, 0.4)))),
+                   ("the iPad camera on the right", SIDE_IPAD, lambda s: wide(s.place(lambda p: kind(p) in "gw", (0.35, 0.3, 0.65, 0.5))))], "s05-side-by-side")
+    app.look("side-by-side")
+    if shot:
+        middle_board = shot.share("w", (0.27, 0.035, 0.46, 0.1))
+        check("the scoreboard is in the middle", middle_board > 0.2 and shot.share("w", (0.8, 0.035, 0.18, 0.1)) < 0.2, middle_board)
+        found, worst = shot.markers(SIDE_IPAD)
+        check("the iPad's picture is cut, not squeezed", found >= 2 and worst < 0.02, (found, worst))
+    since = air.now()
+    stage("switch stageSide off")
+    wait_air("the box again", ipad_and_box, 6, since)
+    check_lines(before, "On Both")
+    since = view("court")
+    court_again(since)
+
+
+def v_back():
+    """S3 One tap back to the court: the scoreboard with the right score at once, the microphone off"""
+    go_home()
+    wanted, _ = court_again(air.now(), limit=10)
+    score = app.page().get("shown")
+    before = lines()
+    since = view("ipad")
+    wait_air("the iPad camera", ipad_full, 6, since)
+    wait_sound("the microphone", MIC, True, 6, since)
+    since = view("court")
+    _, first = court_again(since, "s06-back", 3)
+    app.look("back-on-court")
+    ended = wait_sound("the microphone is off again", MIC, False, 4, since)
+    if first and ended:
+        too_late("the microphone is off after the court is back", max(0, ended - max(first, since)) / 1000, 1)
+    if wanted and first:
+        wait_air("the scoreboard shows the right score", lambda s: court_full(s) and same_score(s, wanted), 3, first - 1)
+    check("the score is as before", app.page().get("shown") == score, (score, app.latest))
+    now = stage()
+    check("the court is still muted", now.get("muted") is True and now.get("mic") is False, now)
+    wait_sound("the court is still silent", COURT_SOUND, False, 4, air.now() - 1000)
+    check_lines(before, "Back on the court")
+
+
+def v_sound_on():
+    """S4 With the court sound on: the interview has only the iPad's microphone, its own mute button, and the court sound comes back"""
+    go_home()
+    since = air.now()
+    app.tap("mute")
+    wait_sound("viewers hear the court", COURT_SOUND, True, 6, since)
+    since = view("ipad")
+    wait_sound("viewers hear the iPad's microphone", MIC, True, 6, since)
+    wait_sound("the court is not heard during the interview", COURT_SOUND, False, 6, since)
+    since = air.now()
+    app.tap("mute")
+    wait_sound("the mute button silences the iPad's microphone", MIC, False, 6, since)
+    now = stage()
+    check("the app says that the microphone is muted", now.get("micMuted") is True, now)
+    since = air.now()
+    app.tap("mute")
+    wait_sound("the iPad's microphone is heard again", MIC, True, 6, since)
+    since = view("court")
+    _, first = court_again(since)
+    ended = wait_sound("the microphone is off", MIC, False, 4, since)
+    if first and ended:
+        too_late("the microphone is off after the court is back", max(0, ended - max(first, since)) / 1000, 1)
+    wait_sound("the court is heard again", COURT_SOUND, True, 6, since)
+    check("the court sound is on as before", app.status().get("muted") is False, app.latest.get("muted"))
+    since = view("ipad")
+    wait_sound("the iPad's microphone once more", MIC, True, 6, since)
+    app.tap("mute")
+    since = view("court")
+    wait_sound("the court is heard although the microphone was muted", COURT_SOUND, True, 6, since)
+    check("the mute of the interview does not mute the court", app.status().get("muted") is False, app.latest.get("muted"))
+    app.tap("mute")
+    app.wait("the court is muted for the rest", lambda s: s["muted"], 6)
+    if stage().get("micMuted"):
+        say("The microphone stays muted from the last interview, so it is switched on again")
+        view("ipad")
+        if stage().get("micMuted"):
+            app.tap("mute")
+        view("court")
+
+
+def v_quick():
+    """S5 Four quick taps end on the court"""
+    go_home()
+    before, since = lines(), air.now()
+    for name in ("ipad", "court", "ipad", "court"):
+        view(name, note=False)
+        time.sleep(0.15)
+    wait_stage("the app is on the court with the microphone off", lambda s: s.get("v") == "court" and s.get("shown") == "court" and not s.get("mic"))
+    court_again(since, limit=10)
+    time.sleep(4)
+    now = air.now()
+    wrong = [s.time for s in air.shots(now - 3000, now, 300) if s.share("g", WHOLE, 6) > 0.1]
+    if wrong:
+        problem(f"after the quick taps the iPad camera shows again at {wrong}")
+    wait_sound("the microphone is off after the quick taps", MIC, False, 6, now - 1500)
+    now = stage()
+    check("it stays on the court", now.get("v") == "court" and now.get("shown") == "court" and not now.get("mic"), now)
+    check_lines(before, "After the quick taps")
+
+
+def v_boom():
+    """S6 BOOM while the iPad camera is on: nothing breaks, the score goes on"""
+    go_home()
+    before, score = lines(), app.page()["shown"]["pts"]
+    since = view("ipad")
+    wait_air("the iPad camera", ipad_full, 6, since)
+    began = air.now()
+    app.tap("pt:0:3")
+    app.wait_page("the point counts", lambda p: p["wait"] == [] and p["shown"]["pts"] == [score[0] + 1, score[1]], 14)
+    time.sleep(4)
+    app.wait("no replay is left over", lambda s: s["replay"] in ("idle", "missed"), 25)
+    now = air.now()
+    other = [round(s.time / 1000, 1) for s in air.shots(began, now, 500) if not ipad_full(s)]
+    say(f"Moments without the iPad camera alone during the BOOM: {other or 'none'}")
+    if other:
+        problem(f"BOOM shows something over the interview at {other[:12]}")
+    check("still on the iPad camera with the microphone", stage().get("v") == "ipad" and stage().get("mic") is True, stage())
+    check_lines(before, "After BOOM on the iPad camera")
+    since = view("court")
+    court_again(since, "s07-after-boom")
+    pts = app.page()["shown"]["pts"]
+    check("the score is right after the interview", pts == [score[0] + 1, score[1]], pts)
+
+
+def v_camera_fails():
+    """S7 The iPad camera gives no pictures any more: back to the GoPro by itself"""
+    go_home()
+    since = view("ipad")
+    wait_air("the iPad camera", ipad_full, 6, since)
+    wait_sound("the microphone", MIC, True, 6, since)
+    first = stage().get("pictures")
+    since = air.now()
+    say("The iPad camera gives no pictures any more")
+    stage("mute")
+    time.sleep(1)
+    if (stage().get("pictures") or 0) - (first or 0) > 150:
+        say("The pretend camera does not stop, so this step proves nothing", "problem")
+    wait_stage("the app goes back to the court by itself", lambda s: s.get("v") == "court" and not s.get("mic"), 8)
+    court_again(since, "s08-camera-failed", 10)
+    wait_sound("the microphone is off", MIC, False, 10, since)
+    app.picture("s08-camera-failed-buttons")
+    stage("unmute")
+    time.sleep(1)
+    since = view("ipad")
+    wait_air("the iPad camera works again afterwards", ipad_full, 6, since)
+    since = view("court")
+    court_again(since)
+
+
+def boxes(start, end, every=250):
+    """Every picture with a replay: how old the replay is, and what is in the place of the small box. The pretend GoPro has
+    another color every second, and the same one again after 8 s."""
+    result = []
+    for shot in air.shots(start, end, every):
+        around = air.behind(shot, shot.code())
+        if around is None or around < 2:
+            continue
+        code = shot.code(REPLAY_SMALL)
+        inside = air.behind(shot, code)
+        if inside is not None and not -4 < inside < around - 1.5:
+            inside, code = None, None  # the replay itself, or no bar code at all
+        color, other = shot.color((0.80, 0.27, 0.15, 0.15)), shot.color((0.72, 0.54, 0.25, 0.06))
+        differs = bool(color and other and max(abs(a - b) for a, b in zip(color, other)) > 35)
+        place = None
+        if differs:
+            def mine(p):
+                near, far = (max(abs(a - b) for a, b in zip(p, c)) for c in (color, other))
+                return near < 45 and near < far
+            place = shot.place(mine, (0.55, 0.195, 0.45, 0.4))
+            place = place and (place[0], place[1], place[2], place[3] / COLOR_PART)
+        result.append({"shot": shot, "around": around, "inside": inside, "code": code, "box": inside is not None or is_near(place, REPLAY_SMALL, 0.05),
+                       "place": place, "unsure": inside is None and not differs and round(around) % 8 == 0})
+    return result
+
+
+def judge_boxes(what, start, end, wanted, name):
+    found = boxes(start, end)
+    sure = [b for b in found if not b["unsure"]]
+    with_box = [b for b in sure if b["box"]]
+    say(f"{what}: {len(found)} looks at the replay, {len(with_box)} with the match in the box, {len(found) - len(sure)} unsure, the replay is "
+        f"{[round(b['around']) for b in found[:3]]} s old, the box {[round(b['inside'], 1) for b in found if b['inside'] is not None][:8]} s")
+    if with_box:
+        keep(with_box[len(with_box) // 2]["shot"], name)
+    elif found:
+        keep(found[len(found) // 2]["shot"], name)
+    if not sure:
+        if found or os.getloadavg()[0] > 25:
+            say(f"{what}: can't tell from the pictures if the match is in a box")
+        else:
+            problem(f"{what}: viewers see no replay")
+        return
+    if not wanted:
+        if len(with_box) > 1:
+            problem(f"{what}: the match is in a box although the switch is off")
+        return
+    if len(with_box) < 0.5 * len(sure):
+        problem(f"{what}: the match is not in the small box ({len(with_box)} of {len(sure)} looks)")
+        return
+    places = [b["place"] for b in with_box if b["place"]]
+    place = tuple(middle([p[i] for p in places]) for i in range(4)) if places else None
+    if place is None:
+        say(f"{what}: the box has the right place by its bar code, its edges could not be measured")
+    elif is_near(place, REPLAY_SMALL):
+        say(f"OK {what}: the box is at {in_words(place)}")
+    else:
+        problem(f"{what}: the box is at {in_words(place)}, it should be at {in_words(REPLAY_SMALL)}")
+    codes = [b["code"] for b in with_box if b["code"] is not None]
+    late = middle([b["inside"] for b in with_box if b["inside"] is not None])
+    if late is not None and late > 4:
+        problem(f"{what}: the match in the box is {late:.1f} s late")
+    if len(set(codes)) > 1:
+        say(f"OK {what}: the match in the box goes on: {[round(c, 1) for c in codes[:10]]}")
+    elif len(codes) < 3 or os.getloadavg()[0] > 25:
+        say(f"{what}: can't see well if the match in the box goes on: {codes}")
+    else:
+        problem(f"{what}: the match in the box stands still: {codes}")
+
+
+def play_boom(what, wanted, name):
+    shot = air.newest()
+    if shot and court_full(shot):
+        learn_live(shot)
+    if air.live is None:
+        court_again(air.now())
+    app.tap("pt:0:3")
+    if not app.wait(f"{what}: the replay is on stream", lambda s: "playing" in s["replay"] or "missed" in s["replay"], 16):
+        return
+    if "missed" in app.latest["replay"]:
+        problem(f"{what}: the replay was missed")
+        return
+    start = air.now()
+    time.sleep(1.5)
+    app.look(name)
+    app.wait(f"{what}: the replay is over", lambda s: s["replay"] == "idle", 24)
+    end = air.now()
+    time.sleep(1.5)
+    judge_boxes(what, start, end, wanted, name)
+    court_again(end)
+    now = air.now()
+    left = [b for b in boxes(now - 1000, now) if b["box"]]
+    if left:
+        problem(f"{what}: the box is still there after the replay")
+
+
+def v_replay_box():
+    """S8 The replay plays big and the match goes on in a small box, then the same without it"""
+    go_home()
+    app.wait("the recorder has enough", lambda s: s["recordingSegments"] >= 4 and float(s["recordingAge"]) < 5, 60)
+    say(f"liveBox on: {json.dumps(stage('switch liveBox on'))}")
+    app.tap("pt:0:3")
+    if app.wait("the replay with the box at the bottom", lambda s: "playing" in s["replay"], 16):
+        time.sleep(3)
+        shot = air.newest()
+        if shot:
+            keep(shot, "s09-replay-box-at-the-bottom")
+            red = shot.share("w", (SMALL[0] - 0.004, SMALL[1] - 0.006, SMALL[2] + 0.008, 0.006), 1)
+            say(f"The white edge over the box at the bottom: {red:.2f}")
+        app.wait("that replay is over", lambda s: s["replay"] == "idle", 24)
+        court_again(air.now(), limit=10)
+    stage("high on")
+    play_boom("BOOM with the box", True, "s09-replay-with-box")
+    time.sleep(2)
+    say(f"liveBox off: {json.dumps(stage('switch liveBox off'))}")
+    play_boom("BOOM without the box", False, "s10-replay-without-box")
+
+
+def v_time_out():
+    """S9 A time-out with the box, until STOP"""
+    go_home()
+    stage("switch liveBox on")
+    app.wait("a replay is saved", lambda s: s["reelSet"] >= 1, 20)
+    app.tap("brk")
+    time.sleep(0.4)
+    app.tap_if_there("tm:0")
+    app.wait("reel on stream", lambda s: s["reelOnStream"], 16)
+    start = air.now()
+    time.sleep(9)
+    app.look("time-out-with-box")
+    app.picture("s11-time-out-buttons")
+    judge_boxes("The time-out", start, air.now(), True, "s11-time-out-with-box")
+    since = air.now()
+    app.tap("rstop")
+    reel_must_stop("with STOP")
+    court_again(since, "s12-after-stop", 8)
+    time.sleep(1.5)
+    now = air.now()
+    if [b for b in boxes(now - 1200, now) if b["box"]]:
+        problem("the box is still there after STOP")
+    stage("switch liveBox off")
+
+
+def v_gopro_lost():
+    """S10 The GoPro goes away during Both, then no GoPro at all"""
+    go_home()
+    since = view("both")
+    wait_air("both", ipad_and_box, 6, since)
+    since = air.now()
+    camera.stop()
+    inside = (SMALL[0] + 0.03, SMALL[1] + 0.03, SMALL[2] - 0.06, SMALL[3] - 0.06)
+    wait_air("the box goes away when the GoPro is lost", lambda s: s.share("g", inside) > 0.7 and s.share("g", (0, 0.25, 0.64, 0.6), 4) > 0.85, 10, since, "s13-gopro-lost-on-both")
+    time.sleep(5)
+    covered = [round(s.time / 1000, 1) for s in air.shots(since, air.now(), 400) if s.share("g", (0, 0.25, 0.64, 0.6), 6) < 0.8]
+    if covered:
+        problem(f"something covers the interview when the GoPro is lost: {covered[:12]}")
+    now = stage()
+    check("still on the iPad camera with its microphone", now.get("v") in ("both", "ipad") and now.get("mic") is True, now)
+    app.picture("s13-gopro-lost-buttons")
+    since = view("court")
+    app.wait_page("the court says 'back in a moment'", lambda p: p["screen"] == "away", 12)
+    wait_air("viewers see 'back in a moment'", away_there, 8, since, "s14-away")
+    wait_sound("the microphone is off", MIC, False, 6, since)
+    if not app.has("camstop"):
+        say("Stop camera is not there without a GoPro, so the GoPro comes back first")
+        camera.start()
+        app.wait_page("viewers see the court again", lambda p: p["screen"] == "court" and p["gopro"] == "on", 40)
+    app.tap("camstop")
+    time.sleep(1)
+    app.tap("camstop")
+    app.wait("the GoPro is stopped by hand", lambda s: s["camStopped"], 8)
+    camera.stop()
+    time.sleep(2)
+    since = view("ipad")
+    wait_air("the iPad camera with no GoPro at all", ipad_full, 8, since, "s15-no-gopro")
+    wait_sound("viewers hear the iPad's microphone with no GoPro", MIC, True, 6, since)
+    moves("the iPad's picture with no GoPro", lambda s: s.bar())
+    before = bytes_sent()
+    time.sleep(3)
+    check("the stream goes on with no GoPro", bytes_sent() > before and app.latest.get("connected"), app.latest)
+    since = view("court")
+    wait_air("viewers see 'back in a moment' again", away_there, 8, since)
+    app.tap("gopro")
+    time.sleep(2)
+    since = air.now()
+    camera.start()
+    app.wait_page("the court is back", lambda p: p["screen"] == "court" and p["gopro"] == "on", 40)
+    court_again(since, "s16-gopro-back", 40)
+
+
+def v_end():
+    """S11 End while the iPad camera is on, then live again on the court"""
+    go_home()
+    since = view("ipad")
+    wait_air("the iPad camera", ipad_full, 6, since)
+    hold_to_end()
+    app.wait("the stream is ended", lambda s: not s["live"], 10)
+    wait_stage("after End the app is on the court, the microphone and the iPad camera are off",
+               lambda s: s.get("v") == "court" and not s.get("mic") and not s.get("attached"), 8)
+    count = stage().get("pictures")
+    time.sleep(1.5)
+    check("the iPad camera really stopped", stage().get("pictures") == count, (count, stage().get("pictures")))
+    app.picture("s17-ended")
+    time.sleep(2)
+    air.update()
+    old = air.path
+    app.tap("golive")
+    twitch.connected = time.time() + 0.3
+    app.wait("live again", lambda s: s["live"] and s["connected"], 30)
+    app.tap("scr:court")
+    end = time.time() + 40
+    while air.path == old and time.time() < end:
+        time.sleep(0.5)
+        air.update()
+    now = stage()
+    check("the new stream starts on the court", now.get("v") == "court" and not now.get("mic"), now)
+    court_again(0, "s18-live-again", 40)
+    wait_sound("no microphone in the new stream", MIC, False, 40, 0)
+    loud = [row["time"] for row in air.sound(0, air.now()) if row[MIC] > -45 and row[BOOM_TONE] < -40]
+    if loud:
+        problem(f"the iPad's microphone is heard in the new stream at {loud[:5]} ms")
+
+
 def keep_clips():
     """The newest saved replay as it is in the app, to look at its colors."""
     clips = sorted((app.documents.parent / "Library").rglob("reel/*.mp4"), key=lambda p: p.stat().st_mtime)
@@ -2073,6 +3050,8 @@ PARTS = {
     "both": [s_open, s_camera, t_youtube, t_both, t_drop],
     "more": [s_open, s_camera, t_feed, t_check, t_copy, t_copy_killed],
     "added": START_LIVE + [s_added, s_link, s_end, s_reopen],
+    "stage": [v_open, s_camera, s_live, v_court, v_ipad, v_both, v_back, v_sound_on, v_quick, v_boom, v_camera_fails, v_replay_box, v_time_out,
+              v_gopro_lost, v_end, s_end],
 }
 
 
