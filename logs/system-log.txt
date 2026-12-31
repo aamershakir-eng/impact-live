@@ -1,0 +1,350 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-31 20:02:57.661 E  Moblin[32338:15a20] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c09050 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-31 20:02:57.819 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 20:02:57.820 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 20:02:57.821 E  Moblin[32338:157e6] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-31 20:02:57.821 E  Moblin[32338:157e6] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-31 20:02:57.823 E  Moblin[32338:157e6] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-31 20:02:57.823 E  Moblin[32338:157e6] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-31 20:02:57.824 E  Moblin[32338:157e6] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-31 20:02:57.824 E  Moblin[32338:157e6] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-31 20:02:57.825 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 20:02:57.825 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 20:03:00.260 F  Moblin[32338:157e6] [com.apple.runtime-issues:UIKit App Config] Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
+2026-12-31 20:03:00.319 E  Moblin[32338:15ac8] [com.apple.UIIntelligenceSupport:xpc] unable to create XPCSession for service "com.apple.uiintelligencesupport.agent": The operation couldn’t be completed. (XPC.XPCRichError error 1.); underlying error: Underlying connection was invalidated. Reason: Connection init failed at lookup with error 3 - No such process
+2026-12-31 20:03:01.338 E  Moblin[32338:15a21] [com.apple.bluetooth:CoreBluetooth] XPC connection invalid
+2026-12-31 20:03:01.409 E  Moblin[32338:157e6] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-31 20:03:01.418 E  Moblin[32338:15a62] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 20:03:01.436 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2026-12-31 20:03:01.443 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2026-12-31 20:03:01.530 E  Moblin[32338:15a21] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000002a1e20> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-31 20:03:01.556 E  Moblin[32338:157e6] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-31 20:03:01.691 E  Moblin[32338:15ac8] [com.apple.network:connection] nw_endpoint_flow_failed_with_error [C1 Hostname#4807e37c:443 waiting parent-flow (unsatisfied (Interface type cellular is required by parameters), interface: en0)] already failing, returning
+2026-12-31 20:03:01.707 E  Moblin[32338:15aa9] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 20:03:01.870 E  Moblin[32338:15bd0] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: A469701E-883D-452F-A6C8-5CC7FF97D63F])
+2026-12-31 20:03:01.906 E  Moblin[32338:15a62] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: error = 2→(98) NOT_CODESIGNED;
+2026-12-31 20:03:01.907 E  Moblin[32338:15a62] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-31 20:03:01.907 E  Moblin[32338:15a62] [com.apple.ManagedConfiguration:MC] Error getting system group container for systemgroup.com.apple.configurationprofiles: 98
+2026-12-31 20:03:01.908 F  Moblin[32338:15a62] [com.apple.ManagedConfiguration:MC] Failed to get profile system group container path. Overriding with expected path: /Users/runner/Library/Developer/CoreSimulator/Devices/C6D2997E-6F07-43FC-B9AC-832B7AC6F06B/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-31 20:03:02.117 E  Moblin[32338:15ce6] [com.apple.WebPrivacy:XPC] Handled error from server: Connection invalid
+2026-12-31 20:03:02.304 E  Moblin[32338:15a62] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 20:03:02.488 E  Moblin[32338:15d00] [com.apple.appintents:General] Failed to connect to linkd to request update AppShortcut parameters, error: Couldn’t communicate with a helper application.
+2026-12-31 20:03:03.444 E  Moblin[32338:15ce6] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-31 20:03:03.697 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-31 20:03:03.698 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-31 20:03:03.701 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1 "DecodingFailure" UserInfo={NSLocalizedFailureReason=DecodingFailure}
+2026-12-31 20:03:03.788 E  Moblin[32338:15ce6] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:03.808 E  Moblin[32338:15ce6] [com.apple.storekit:Default] Error in products service call: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:04.964 E  Moblin[32338:15d00] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:04.968 E  Moblin[32338:15a62] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:04.968 E  Moblin[32338:15a62] [com.apple.storekit:Default] Error checking for transaction updates: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:04.993 E  Moblin[32338:15d00] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:04.996 F  Moblin[32338:157e6] [com.apple.WebKit:Process] Networking process (0x12606c190) took 3.145481 seconds to launch
+2026-12-31 20:03:05.142 F  Moblin[32338:157e6] [com.apple.WebKit:Process] WebContent process (0x1260f80c0) took 3.010245 seconds to launch
+2026-12-31 20:03:05.244 E  Moblin[32338:15a59] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-31 20:03:05.734 F  Moblin[32338:157e6] [com.apple.WebKit:Process] GPU process (0x1261301e0) took 3.519999 seconds to launch
+2026-12-31 20:03:05.858 E  Moblin[32338:15cfd] [com.apple.Safari.SafeBrowsing:XPC] Handle connection with error: Connection invalid
+2026-12-31 20:03:05.860 E  Moblin[32338:15cfd] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 20:03:05.864 E  Moblin[32338:15cfd] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 20:03:05.865 E  Moblin[32338:15cfd] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 20:03:05.866 E  Moblin[32338:15cfd] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:05.866 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 20:03:05.874 E  Moblin[32338:15a59] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 20:03:05.875 E  Moblin[32338:15a62] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:05.878 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 20:03:05.879 E  Moblin[32338:15a59] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 20:03:05.879 E  Moblin[32338:15a59] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 20:03:06.210 F  Moblin[32338:157e6] [com.apple.WebKit:Process] WebContent process (0x1260f8680) took 3.624139 seconds to launch
+2026-12-31 20:03:06.401 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 20:03:06.402 E  Moblin[32338:15cde] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 20:03:06.402 E  Moblin[32338:15cfb] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:06.405 E  Moblin[32338:15cde] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 20:03:06.406 E  Moblin[32338:15cde] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 20:03:06.913 E  Moblin[32338:15d47] [com.apple.WebKit:Process] WebContent[32868] 0x10e00f408 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 20:03:07.530 E  Moblin[32338:15d47] [com.apple.WebKit:Process] WebContent[32868] 0x10e00f408 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 20:03:07.913 E  Moblin[32338:15d47] [com.apple.WebKit:Process] WebContent[32868] 0x10e00f408 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2026-12-31 20:03:08.343 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32865] Unable to filter tracking query parameters (missing data)
+2026-12-31 20:03:08.343 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32868] Unable to filter tracking query parameters (missing data)
+2026-12-31 20:03:08.368 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32865] Unable to hide query parameters from script (missing data)
+2026-12-31 20:03:08.368 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32868] Unable to hide query parameters from script (missing data)
+2026-12-31 20:03:08.380 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-31 20:03:08.411 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32865] Unable to hide query parameters from script (missing data)
+2026-12-31 20:03:08.415 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32865] Unable to hide query parameters from script (missing data)
+2026-12-31 20:03:08.421 E  Moblin[32338:15a62] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 20:03:08.425 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 20:03:08.425 E  Moblin[32338:15a59] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:08.428 E  Moblin[32338:15a62] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 20:03:08.429 E  Moblin[32338:15a62] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 20:03:08.435 E  Moblin[32338:15a62] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2026-12-31 20:03:08.436 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 20:03:08.436 E  Moblin[32338:15a59] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:03:08.459 E  Moblin[32338:15a62] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2026-12-31 20:03:08.460 E  Moblin[32338:15a62] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2026-12-31 20:03:08.515 E  Moblin[32338:157e6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-31 20:03:08.523 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32865] Unable to hide query parameters from script (missing data)
+2026-12-31 20:03:09.058 E  Moblin[32338:15d47] [com.apple.WebKit:ResourceLoadStatistics] WebContent[32865] Unable to hide query parameters from script (missing data)
+2026-12-31 20:03:09.226 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.227 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.228 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.238 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.927 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.928 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.928 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:09.929 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:11.042 E  Moblin[32338:15a21] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2026-12-31 20:03:12.351 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:03:12.352 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:03:20.092 E  Moblin[32338:15d0d] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 20:03:20.871 E  Moblin[32338:15d0d] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 20:03:21.372 E  Moblin[32338:15d0d] [com.apple.coremedia:] <<<< AudioFormatDescription >>>> signalled err=-12710 at <>:1134
+2026-12-31 20:03:21.425 E  Moblin[32338:15d0d] [com.apple.coremedia:] (Fig) signalled err=0 at <>:85
+2026-12-31 20:03:22.304 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:03:22.304 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:03:32.300 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:03:32.300 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:03:33.623 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:33.624 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:03:42.308 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:03:42.308 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:03:52.390 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:03:52.390 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:04:02.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:04:02.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:04:09.101 E  Moblin[32338:15a59] [com.apple.coremedia:] <<<< AudioFormatDescription >>>> signalled err=-12710 at <>:1134
+2026-12-31 20:04:10.164 E  Moblin[32338:15d0d] [com.apple.coremedia:] <<<< AudioFormatDescription >>>> signalled err=-12710 at <>:1134
+2026-12-31 20:04:12.316 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:04:12.316 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:04:18.342 E  Moblin[32338:16453] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 20:04:22.350 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:04:22.351 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:04:32.338 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:04:32.339 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:04:34.361 E  Moblin[32338:15cfb] [com.apple.coremedia:] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4345
+2026-12-31 20:04:42.361 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:04:42.361 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:04:52.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:04:52.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:02.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:05:02.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:12.329 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:05:12.329 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:22.320 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:05:22.320 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:32.337 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:05:32.337 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:42.298 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:05:42.299 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:52.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:05:52.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:05:54.271 E  Moblin[32338:16fd3] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 20:06:02.298 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:06:02.298 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:06:03.456 E  Moblin[32338:157e6] [com.apple.ShareSheet:ShareSheet] Failed to request default share mode for fileURL:file:///Users/runner/Library/Developer/CoreSimulator/Devices/C6D2997E-6F07-43FC-B9AC-832B7AC6F06B/data/Containers/Data/Application/E4CE0F80-7DF4-44FB-88C8-060F369E904E/tmp/Impact%20Live%202026-12-31%2020-03.csv error:Error Domain=NSOSStatusErrorDomain Code=-10814 "(null)" UserInfo={_LSFile=LSBindingEvaluator.mm, _LSLine=1973, _LSFunction=runEvaluator}
+2026-12-31 20:06:03.496 E  Moblin[32338:157e6] [com.apple.ShareSheet:ShareSheet] Only support loading options for CKShare and SWY types.
+2026-12-31 20:06:03.500 E  Moblin[32338:157e6] [com.apple.ShareSheet:ShareSheet] error fetching item for URL:file:///Users/runner/Library/Developer/CoreSimulator/Devices/C6D2997E-6F07-43FC-B9AC-832B7AC6F06B/data/Containers/Data/Application/E4CE0F80-7DF4-44FB-88C8-060F369E904E/tmp/Impact%20Live%202026-12-31%2020-03.csv : (null)
+2026-12-31 20:06:03.500 E  Moblin[32338:157e6] [com.apple.ShareSheet:ShareSheet] error fetching file provider domain for URL:file:///Users/runner/Library/Developer/CoreSimulator/Devices/C6D2997E-6F07-43FC-B9AC-832B7AC6F06B/data/Containers/Data/Application/E4CE0F80-7DF4-44FB-88C8-060F369E904E/tmp/Impact%20Live%202026-12-31%2020-03.csv : (null)
+2026-12-31 20:06:03.505 E  Moblin[32338:164a6] [com.apple.ShareSheet:ShareSheet] error fetching item for URL:file:///Users/runner/Library/Developer/CoreSimulator/Devices/C6D2997E-6F07-43FC-B9AC-832B7AC6F06B/data/Containers/Data/Application/E4CE0F80-7DF4-44FB-88C8-060F369E904E/tmp/Impact%20Live%202026-12-31%2020-03.csv : (null)
+2026-12-31 20:06:05.695 E  Moblin[32338:1652d] [com.apple.clouddocs:default personal] [ERROR] Couldn't get account descriptors from daemon - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.bird was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.bird was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 20:06:10.528 E  Moblin[32338:0] [com.apple.os_debug_log:] assertion failed: 25G342 23F77: libxpc.dylib + 49925 [5C74D94F-A65C-39D3-823C-1F19B994DB3D]: 0x90
+2026-12-31 20:06:12.312 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:06:12.312 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:06:15.483 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.484 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.484 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.485 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.485 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.486 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.486 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.487 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.487 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.488 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.489 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.490 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.490 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.491 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.491 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.492 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32868] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:15.552 E  Moblin[32338:16fd3] [com.apple.FrontBoard:ProcessScene] [0x600003778600:UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Send action timed out.
+2026-12-31 20:06:17.032 E  Moblin[32338:1652e] [com.apple.FrontBoard:ProcessScene] [0x600003778600:UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Send action timed out.
+2026-12-31 20:06:18.261 E  Moblin[32338:1652d] [com.apple.FrontBoard:ProcessScene] [0x600003778600:UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Send action timed out.
+2026-12-31 20:06:20.784 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:20.803 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:20.804 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:20.805 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:22.330 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:06:22.330 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:06:23.254 E  Moblin[32338:15cfd] [com.apple.FrontBoard:Watchdog] [osservice<com.apple.sharinguiservice>:34696] Watchdog <FBProcessWatchdog: 0x60000263cc60; name: scene-update; time: 10.0s> provision violated: <FBSProcessResourceProvision: 0x600003059d40; allowance: <; FBSProcessResourceAllowance; type: realTime; timeValue: 10.0s>>
+2026-12-31 20:06:23.257 E  Moblin[32338:15cfd] [com.apple.FrontBoard:Watchdog] [osservice<com.apple.sharinguiservice>:34696] Watchdog termination request provided: <FBSProcessTerminationRequest: 0x600001826bc0; label: "watchdog provision violated"; exceptionCode: "Watchdog Violation (0x8BADF00D)"; reportType: StackShot; explanation: "scene-update watchdog transgression: osservice<com.apple.sharinguiservice>:34696 exhausted real (wall clock) time allowance of 10.00 seconds">
+2026-12-31 20:06:23.257 E  Moblin[32338:15cfd] [com.apple.FrontBoard:Watchdog] [osservice<com.apple.sharinguiservice>:34696] Provision violated for watchdog scene-update: <FBSProcessResourceProvision: 0x600003059d40; allowance: <; FBSProcessResourceAllowance; type: realTime; timeValue: 10.0s>; violated: YES>
+2026-12-31 20:06:23.262 E  Moblin[32338:15cfd] [com.apple.FrontBoard:Process] [osservice<com.apple.sharinguiservice>:34696] Termination failed with error: <NSError: 0x600000d08fc0; domain: RBSServiceErrorDomain; code: 1; "Client not entitled"> {
+    RBSEntitlement = com.apple.runningboard.terminateprocess;
+    RBSPermanent = 1;
+}
+2026-12-31 20:06:32.308 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:06:32.308 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:06:42.646 E  Moblin[32338:164a6] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2026-12-31 20:06:43.322 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:06:43.323 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:06:46.523 E  Moblin[32338:1760f] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C5] Cannot set state changed handler after cancel
+2026-12-31 20:06:46.921 E  Moblin[32338:17599] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C6] Cannot set state changed handler after cancel
+2026-12-31 20:06:47.214 E  Moblin[32338:16fd3] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C7] Cannot set state changed handler after cancel
+2026-12-31 20:06:47.292 E  Moblin[32338:17599] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C8] Cannot set state changed handler after cancel
+2026-12-31 20:06:47.963 E  Moblin[32338:171cc] [com.apple.BoardServices:XPCErrors] [S:6] Error received: Connection invalidated.
+2026-12-31 20:06:47.965 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf2550; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0f9c0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.965 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf0ab0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0ea60; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.965 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf3b70; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0cf90; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.966 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf0450; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0de00; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.966 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf76f0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cb7000; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.967 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf4a50; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cb6280; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.967 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf0810; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cab240; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.968 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf1440; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0c330; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.968 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf0060; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000c48780; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.969 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf3090; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cabf90; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.969 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf1440; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000c77750; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.970 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf1440; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf41b0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.971 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf0db0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf44b0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.971 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0c7e0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf5ec0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.972 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0c7e0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0edf0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.973 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000c42880; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0d6e0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.975 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf5ec0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf3480; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.975 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf4990; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cabed0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.976 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cd1e00; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000c77750; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.978 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0e0a0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf0720; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.979 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf2730; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf3c90; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.979 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf25e0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf4690; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.981 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf6370; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf1440; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.981 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cd3300; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0c5d0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.982 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cd3300; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cd0630; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.982 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cd3300; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cd3a50; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.983 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0e1f0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf43f0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.983 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0e1f0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0fc90; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.984 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0cdb0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cd3c90; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.984 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0dc50; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cd35d0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.984 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0d0b0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cd2790; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.984 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0ce10; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000d0d470; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.985 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0c7e0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf0db0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.985 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000d0c090; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf0990; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.986 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf0450; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf7930; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.987 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf18c0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf0a50; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.987 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf18c0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf0060; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:47.987 E  Moblin[32338:157e6] [com.apple.FrontBoard:Scene] [UISceneHosting-sa.impactsport.live:UIHostedScene-B4C0BD8D-2410-4F14-BA55-F69ABF59D7E5] Update failed: <NSError: 0x600000cf12c0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x600000cf6fd0; domain: BSServiceConnectionErrorDomain; code: 3 ("OperationFailed"); "XPC error received on message reply handler">;
+}
+2026-12-31 20:06:50.223 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:50.224 E  Moblin[32338:15d47] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[32865] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-31 20:06:50.771 E  Moblin[32338:164a6] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C9] Cannot set state changed handler after cancel
+2026-12-31 20:06:52.299 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:06:52.299 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:06:55.816 E  Moblin[32338:164a6] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C10] Cannot set state changed handler after cancel
+2026-12-31 20:07:00.270 E  Moblin[32338:15cfd] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C11] Cannot set state changed handler after cancel
+2026-12-31 20:07:02.303 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:07:02.303 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:07:05.729 E  Moblin[32338:15cfd] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C12] Cannot set state changed handler after cancel
+2026-12-31 20:07:12.304 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:07:12.304 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:07:15.031 E  Moblin[32338:164a6] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C13] Cannot set state changed handler after cancel
+2026-12-31 20:07:17.804 E  Moblin[32338:164a6] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 20:07:22.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:07:22.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:07:32.331 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:07:32.331 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:07:36.758 E  Moblin[32338:17599] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C14] Cannot set state changed handler after cancel
+2026-12-31 20:07:37.310 E  Moblin[32338:17bab] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-31 20:07:42.321 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:07:42.321 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:07:45.975 E  Moblin[32338:1652e] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C15] Cannot set state changed handler after cancel
+2026-12-31 20:07:47.682 E  Moblin[32338:1652e] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C16] Cannot set state changed handler after cancel
+2026-12-31 20:07:52.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:07:52.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:07:56.232 E  Moblin[32338:16bc9] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C17] Cannot set state changed handler after cancel
+2026-12-31 20:07:56.893 E  Moblin[32338:15cfb] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C18] Cannot set state changed handler after cancel
+2026-12-31 20:08:02.296 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:08:02.297 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:08:12.298 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:08:12.299 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:08:22.346 E  Moblin[32338:157e6] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-31 20:08:22.347 E  Moblin[32338:157e6] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-31 20:08:22.347 E  Moblin[32338:157e6] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 20:08:22.347 E  Moblin[32338:157e6] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x1053b0000: couldn't apply loudness info, no ionode.
+2026-12-31 20:08:22.583 E  Moblin[32338:157e6] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 20:08:22.584 E  Moblin[32338:157e6] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 20:08:23.062 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:08:23.062 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2026-12-31 20:08:23.669 E  Moblin[32338:15cc1] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 20:08:32.306 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2026-12-31 20:08:32.306 E  Moblin[32338:157e6] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
