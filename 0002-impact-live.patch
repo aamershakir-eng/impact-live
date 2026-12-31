@@ -8696,10 +8696,10 @@ index 0000000000000000000000000000000000000000..fa719bc56f185a1badbc70d7723ffd26
 +}
 diff --git a/Moblin/Impact/ImpactStageEffect.swift b/Moblin/Impact/ImpactStageEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..e8431b8d1a5e03651b513569c4c7215dbf30ffb2
+index 0000000000000000000000000000000000000000..6ceffbc1c04ffc61ffca87489514b3753a6c9a8a
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStageEffect.swift
-@@ -0,0 +1,521 @@
+@@ -0,0 +1,524 @@
 +import CoreImage
 +import CoreImage.CIFilterBuiltins
 +import MetalPetal
@@ -9211,8 +9211,11 @@ index 0000000000000000000000000000000000000000..e8431b8d1a5e03651b513569c4c7215d
 +            return
 +        }
 +        if let time = info.videoUnit.impactLatestPictureTime(cameraId: cameraId), time != latestCameraTime {
++            // The first one can be left over from the time before. Only a second one says that the camera runs.
++            if latestCameraTime != nil {
++                latestCameraChange = now
++            }
 +            latestCameraTime = time
-+            latestCameraChange = now
 +        }
 +        let isArriving = now - latestCameraChange < 1
 +        if isArriving {
@@ -10434,10 +10437,10 @@ index 85d29d208bf9148e74e46ceb5964359c06c3ed4a..ec04b5d2f6a49e3be0fe874034c47019
              outputHandler: outputHandler
          )
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed4a8a38aa 100644
+index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7d081e159 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 +++ b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-@@ -154,11 +154,13 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -154,11 +154,14 @@ final class AudioUnit: NSObject, @unchecked Sendable {
      var previewEncoder: AudioEncoder?
      private var input: AVCaptureDeviceInput?
      private var output: AVCaptureAudioDataOutput?
@@ -10449,10 +10452,11 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
      private var selectedBufferedAudioId: UUID?
 +    private var impactBufferedAudioId: UUID?
 +    private var impactIsMicrophoneOn = false
++    private var impactMicrophoneConverter: AVAudioConverter?
      private var bufferedAudios: [UUID: BufferedAudio] = [:]
      let session = AVCaptureSession()
      private var speechToTextEnabled = false
-@@ -170,6 +172,12 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -170,6 +173,12 @@ final class AudioUnit: NSObject, @unchecked Sendable {
      private var measurement = AudioMeasurement()
      private let silenceTimer = SimpleTimer(queue: processorPipelineQueue)
      private var latestBuiltinSampleBuffer: CMSampleBuffer?
@@ -10465,7 +10469,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
      private var latestBuiltinPresentationTimeStamp: CMTime = .invalid
      private var nextBuiltinPresentationTimeStamp: CMTime = .invalid
      private var isOutputtingSilence = false
-@@ -207,6 +215,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -207,6 +216,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              self.isOutputtingSilence = false
              self.isRunning = true
              self.updateMixerTimer()
@@ -10475,7 +10479,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          }
      }
  
-@@ -217,6 +228,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -217,6 +229,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              self.latestBuiltinSampleBuffer = nil
              self.isRunning = false
              self.updateMixerTimer()
@@ -10485,7 +10489,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          }
      }
  
-@@ -264,23 +278,45 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -264,23 +279,45 @@ final class AudioUnit: NSObject, @unchecked Sendable {
      }
  
      private func outputBuiltinSilence(until end: CMTime) {
@@ -10499,7 +10503,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
 -        let builtinFormat = AVAudioFormat(cmAudioFormatDescription: formatDescription)
 -        let sampleRate = builtinFormat.sampleRate
 +        let format: AVAudioFormat
-+        if selectedBufferedAudioId == nil {
++        if selectedBufferedAudioId == nil, !impactIsMicrophoneOn {
 +            format = AVAudioFormat(cmAudioFormatDescription: formatDescription)
 +        } else {
 +            guard isSelectedBufferedAudioMissing(end), let silenceFormat else {
@@ -10537,7 +10541,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          buffer.frameLength = numberOfFrames
          for audioBuffer in UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList) {
              guard let data = audioBuffer.mData else {
-@@ -288,15 +324,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -288,15 +325,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              }
              memset(data, 0, Int(audioBuffer.mDataByteSize))
          }
@@ -10554,7 +10558,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
      }
  
      private func updateBuiltinAudio(_ sampleBuffer: CMSampleBuffer, _ presentationTimeStamp: CMTime) {
-@@ -311,7 +339,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -311,7 +340,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
  
      func attach(params: AudioUnitAttachParams) throws {
          processorPipelineQueue.async {
@@ -10564,7 +10568,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
              self.bufferedBuiltinAudio = BufferedAudio(
                  cameraId: UUID(),
                  name: "builtin",
-@@ -323,9 +352,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -323,9 +353,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
                  self.builtinDelay = params.builtinDelay
              }
          }
@@ -10576,7 +10580,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          measurement.reset()
      }
  
-@@ -368,6 +399,16 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -368,6 +400,16 @@ final class AudioUnit: NSObject, @unchecked Sendable {
          }
      }
  
@@ -10593,7 +10597,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
      func setGain(gain: Float) {
          processorPipelineQueue.async {
              self.gain = gain
-@@ -523,6 +564,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -523,6 +565,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
  
      func removeBufferedAudioInternal(cameraId: UUID) {
          bufferedAudios.removeValue(forKey: cameraId)?.stopOutput()
@@ -10603,7 +10607,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          processor?.removeDriftTracker(cameraId: cameraId)
      }
  
-@@ -562,6 +606,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -562,6 +607,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              numberOfDiscardedSampleBuffers = 0
          }
          latestSampleBufferAppendTime = presentationTimeStamp
@@ -10611,15 +10615,18 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          if let audioLevel = measurement.input(sampleBuffer: sampleBuffer) {
              let numberOfAudioChannels = Int(
                  sampleBuffer.formatDescription?.numberOfAudioChannels() ?? 0
-@@ -647,10 +692,35 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
+@@ -647,9 +693,97 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
              sampleBuffer = bufferedAudio.getSampleBuffer(presentationTimeStamp.seconds) ?? sampleBuffer
          }
          guard selectedBufferedAudioId == nil else {
 +            appendSilenceIfBufferedAudioIsMissing(processor, sampleBuffer, presentationTimeStamp)
              return
          }
-         appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
-     }
+-        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++        appendNewSampleBuffer(processor,
++                              impactMakeStreamAudio(sampleBuffer, presentationTimeStamp),
++                              presentationTimeStamp)
++    }
 +
 +    private func appendSilenceIfBufferedAudioIsMissing(_ processor: Processor,
 +                                                       _ sampleBuffer: CMSampleBuffer,
@@ -10641,13 +10648,73 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
 +        appendNewSampleBuffer(processor, silence, presentationTimeStamp)
 +    }
 +
++    /// The iPad's microphone has one channel, and the GoPro two. The stream's audio format must never change while
++    /// viewers watch, so the microphone gets the format of the GoPro.
++    private func impactMakeStreamAudio(_ sampleBuffer: CMSampleBuffer,
++                                       _ presentationTimeStamp: CMTime) -> CMSampleBuffer
++    {
++        guard impactIsMicrophoneOn,
++              let silenceFormat,
++              var description = sampleBuffer.formatDescription?.audioStreamBasicDescription,
++              description != silenceFormat.streamDescription.pointee,
++              description.mSampleRate > 0
++        else {
++            return sampleBuffer
++        }
++        if impactMicrophoneConverter?.inputFormat.streamDescription.pointee != description
++            || impactMicrophoneConverter?.outputFormat != silenceFormat
++        {
++            guard let inputFormat = AVAudioFormat(streamDescription: &description) else {
++                return sampleBuffer
++            }
++            impactMicrophoneConverter = AVAudioConverter(from: inputFormat, to: silenceFormat)
++            impactMicrophoneConverter?.channelMap = makeChannelMap(
++                numberOfInputChannels: Int(inputFormat.channelCount),
++                numberOfOutputChannels: Int(silenceFormat.channelCount),
++                outputToInputChannelsMap: [:]
++            )
++        }
++        guard let converter = impactMicrophoneConverter,
++              let outputBuffer = AVAudioPCMBuffer(
++                  pcmFormat: silenceFormat,
++                  frameCapacity: AVAudioFrameCount((Double(sampleBuffer.numSamples) * silenceFormat.sampleRate
++                          / description.mSampleRate).rounded(.up))
++              )
++        else {
++            return sampleBuffer
++        }
++        let convertedSampleBuffer = try? sampleBuffer.withAudioBufferList { list, _ -> CMSampleBuffer? in
++            guard let inputBuffer = AVAudioPCMBuffer(
++                pcmFormat: converter.inputFormat,
++                bufferListNoCopy: list.unsafePointer
++            ) else {
++                return nil
++            }
++            nonisolated(unsafe) var inputProvided = false
++            var error: NSError?
++            let status = converter.convert(to: outputBuffer, error: &error) { _, inputStatus in
++                if inputProvided {
++                    inputStatus.pointee = .noDataNow
++                    return nil
++                }
++                inputProvided = true
++                inputStatus.pointee = .haveData
++                return inputBuffer
++            }
++            guard status != .error, outputBuffer.frameLength > 0 else {
++                return nil
++            }
++            return outputBuffer.makeSampleBuffer(presentationTimeStamp)
++        }
++        return convertedSampleBuffer ?? sampleBuffer
++    }
++
 +    private func isSelectedBufferedAudioMissing(_ presentationTimeStamp: CMTime) -> Bool {
 +        (presentationTimeStamp - latestSelectedBufferedAudioTime).seconds > 0.5
-+    }
+     }
  }
  
- func audioFormat(sampleBuffer: CMSampleBuffer) -> AVAudioFormat? {
-@@ -668,6 +738,12 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
+@@ -668,6 +802,12 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
          guard selectedBufferedAudioId == cameraId, let processor else {
              return
          }
@@ -10660,7 +10727,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
          appendNewSampleBuffer(processor, sampleBuffer, sampleBuffer.presentationTimeStamp)
      }
  }
-@@ -697,3 +773,20 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
+@@ -697,3 +837,22 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
      }
      return presentationTimeStamp
  }
@@ -10677,7 +10744,9 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..418bc088ef5aebf016f38fcba576e4ed
 +            appendSilenceIfBufferedAudioIsMissing(processor, sampleBuffer, presentationTimeStamp)
 +            return
 +        }
-+        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++        appendNewSampleBuffer(processor,
++                              impactMakeStreamAudio(sampleBuffer, presentationTimeStamp),
++                              presentationTimeStamp)
 +    }
 +}
 +#endif
@@ -12214,7 +12283,7 @@ index b85206ed4e21d545866419b5b7668df367429278..b018424692ec62b7718872b4f34200a7
              }
          }
 diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
-index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..7ac486b00ce48f43210fe759d34c28d96d0fc28c 100644
+index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..4d8dae97272d672247db8646155896e728ee3eb3 100644
 --- a/Moblin/Various/Model/Model.swift
 +++ b/Moblin/Various/Model/Model.swift
 @@ -514,6 +514,8 @@ final class Model: NSObject, ObservableObject {
@@ -12243,12 +12312,13 @@ index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..7ac486b00ce48f43210fe759d34c28d9
      }
  
      func reloadConnections() {
-@@ -3200,7 +3203,7 @@ final class Model: NSObject, ObservableObject {
+@@ -3200,7 +3203,8 @@ final class Model: NSObject, ObservableObject {
      }
  
      func updateMute() {
 -        media.setMute(on: audio.muted)
-+        media.setMute(on: impactIsMuted())
++        // Also the microphone, as this can be a new processor.
++        impactApplyStageSound()
          if isWatchLocal() {
              sendIsMutedToWatch(isMuteOn: audio.muted)
          }
