@@ -159,8 +159,8 @@ def loudest(start, end):
     """The loudest moment that Twitch got between two times, in dB. The court is muted, so only our sounds are heard."""
     latest = twitch.starts[-1]
     path = next(p for p in twitch.files() if p.name == latest["file"])
-    done = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(path), "-ss", f"{max(0, start - latest['time']):.1f}",
-                           "-t", f"{end - start:.1f}", "-vn", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True, timeout=90)
+    done = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(path), "-vn", "-af",
+                           f"atrim=start={max(0, start - latest['time']):.1f}:end={max(0, end - latest['time']):.1f},volumedetect", "-f", "null", "-"], capture_output=True, text=True, timeout=90)
     match = re.search(r"max_volume: (-?[\d.]+|-?inf) dB", done.stderr)
     return float(match[1]) if match else None
 
