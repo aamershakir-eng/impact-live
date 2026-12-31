@@ -3731,7 +3731,7 @@ index 0000000000000000000000000000000000000000..a2750c7c1da9815079edd805ca0c7823
 +}
 diff --git a/Moblin/Impact/ImpactReelEffect.swift b/Moblin/Impact/ImpactReelEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..4d17ca1384a5cefbf18b474b5c8e9e4ab6e8cc31
+index 0000000000000000000000000000000000000000..88e4ef4619ce075c30b8bb1c0df4804020af8d39
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReelEffect.swift
 @@ -0,0 +1,457 @@
@@ -4172,7 +4172,7 @@ index 0000000000000000000000000000000000000000..4d17ca1384a5cefbf18b474b5c8e9e4a
 +        dropStinger(&outReader)
 +    }
 +
-+    /// The last reference is dropped on the decode queue, so that closing a file never delays a picture.
++    /// The last reference is dropped on its decode queue, so that closing a file never delays a picture.
 +    private func dropPlayer(_ player: ImpactReelPlayer?) {
 +        guard let player else {
 +            return
@@ -4187,17 +4187,17 @@ index 0000000000000000000000000000000000000000..4d17ca1384a5cefbf18b474b5c8e9e4a
 +            return
 +        }
 +        reader = nil
-+        replayEffectQueue.async {
++        replayStingerQueue.async {
 +            withExtendedLifetime(oldReader) {}
 +        }
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactReplay.swift b/Moblin/Impact/ImpactReplay.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..6faf94391915425f64044750a94a2da9b9c53f84
+index 0000000000000000000000000000000000000000..c731a705a5919c03785f72807c7eda3f45a3524a
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReplay.swift
-@@ -0,0 +1,558 @@
+@@ -0,0 +1,559 @@
 +import AVFoundation
 +import SwiftUI
 +
@@ -4719,8 +4719,9 @@ index 0000000000000000000000000000000000000000..6faf94391915425f64044750a94a2da9
 +            return size
 +        }
 +        let scale = height >= 2 * size.height ? 2.0 : 1.5
-+        return CMVideoDimensions(width: Int32(Double(size.width) * scale),
-+                                 height: Int32(Double(size.height) * scale))
++        // Even numbers only.
++        return CMVideoDimensions(width: Int32(Double(size.width) * scale / 2) * 2,
++                                 height: Int32(Double(size.height) * scale / 2) * 2)
 +    }
 +
 +    /// The recording reaches back far enough for a clip of this length that ends at the point.
@@ -11708,9 +11709,18 @@ index 0acae55fcc2ed73f006bf53419e5269938fc0b27..1644da8f16a9b5bea4d6b38142f36063
              }
              snapshotInProgress = false
 diff --git a/Moblin/VideoEffects/Replay/ReplayEffect.swift b/Moblin/VideoEffects/Replay/ReplayEffect.swift
-index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..45fb6d8a8cce380a2b6b3efda38e205d00e91276 100644
+index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..8231d86e9b9b00249201da0ebc60e7448fc61aaf 100644
 --- a/Moblin/VideoEffects/Replay/ReplayEffect.swift
 +++ b/Moblin/VideoEffects/Replay/ReplayEffect.swift
+@@ -4,7 +4,7 @@ import MetalPetal
+ import Vision
+ 
+ private let fadeTransitionLength = 0.5
+-let replayEffectQueue = DispatchQueue(label: "com.eerimoq.replay-effect")
++let replayEffectQueue = DispatchQueue(label: "com.eerimoq.replay-effect", qos: .userInitiated)
+ 
+ enum ReplayEffectTransitionMode: Equatable {
+     case fade
 @@ -19,6 +19,11 @@ protocol ReplayEffectDelegate: AnyObject {
      func replayEffectStatus(timeLeft: Int)
      func replayEffectCompleted()
@@ -11817,7 +11827,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..45fb6d8a8cce380a2b6b3efda38e205d
  
      private func updateCancelled(_ presentationTimeStamp: Double) {
 diff --git a/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift b/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift
-index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93126fbb31 100644
+index b9260867240b106ab19bdfe0891c035846ddbd4b..d8a3c2f2b50df42cb38f48588e7945364826cb51 100644
 --- a/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift
 +++ b/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift
 @@ -1,7 +1,6 @@
@@ -11828,7 +11838,7 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
  
  struct ReplayImage {
      let image: EffectImageCiImage?
-@@ -16,9 +15,9 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+@@ -16,9 +15,14 @@ class ReplayEffectReplayReader: @unchecked Sendable {
      private var reader: AVAssetReader?
      private var trackOutput: AVAssetReaderTrackOutput?
      private var images: Deque<ReplayImage> = []
@@ -11836,10 +11846,15 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
      private let size: CGSize
      private let pixelFormatType: OSType
 +    private var isFilling = true
++    /// No picture was left. The decoder is slower than the clip for a moment, or the clock went on after a stop.
++    private var isDry = true
++    /// The clip goes on where it stood still. Without this every picture that comes late is left out, and a decoder
++    /// that never gets ahead again would show none until the end.
++    private var lateTime = 0.0
  
      init(video: ReplayBufferFile,
           start: Double,
-@@ -30,19 +29,16 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+@@ -30,19 +34,16 @@ class ReplayEffectReplayReader: @unchecked Sendable {
          self.pixelFormatType = pixelFormatType
          self.size = size.toSize()
          startTime = start
@@ -11869,7 +11884,27 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
                  }
              }
          }
-@@ -80,13 +76,17 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+@@ -57,6 +58,11 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+     }
+ 
+     private func findImage(offset: Double) -> ReplayImage {
++        if isDry, let imageOffset = images.first?.offset {
++            isDry = false
++            lateTime = max(lateTime, offset - imageOffset)
++        }
++        let offset = offset - lateTime
+         while let image = images.first {
+             if let imageOffset = image.offset {
+                 if offset < imageOffset {
+@@ -67,6 +73,7 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+             }
+             images.removeFirst()
+         }
++        isDry = true
+         return ReplayImage(image: nil, offset: nil, isLast: false)
+     }
+ 
+@@ -80,13 +87,17 @@ class ReplayEffectReplayReader: @unchecked Sendable {
              kCVPixelBufferIOSurfacePropertiesKey: NSDictionary(),
              kCVPixelBufferMetalCompatibilityKey: true,
          ] as [String: Any]
@@ -11877,21 +11912,21 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
 -        guard let trackOutput else {
 +        let trackOutput = AVAssetReaderTrackOutput(track: track, outputSettings: outputSettings)
 +        guard let reader, reader.canAdd(trackOutput) else {
-+            markCompleted()
-+            return
-+        }
-+        reader.add(trackOutput)
-+        guard reader.startReading() else {
              markCompleted()
              return
          }
 -        reader?.add(trackOutput)
 -        reader?.startReading()
++        reader.add(trackOutput)
++        guard reader.startReading() else {
++            markCompleted()
++            return
++        }
 +        self.trackOutput = trackOutput
          fillInternal()
      }
  
-@@ -97,6 +97,10 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+@@ -97,6 +108,10 @@ class ReplayEffectReplayReader: @unchecked Sendable {
      }
  
      private func fill() {
@@ -11902,7 +11937,7 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
          replayEffectQueue.async {
              self.fillInternal()
          }
-@@ -112,13 +116,10 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+@@ -112,13 +127,10 @@ class ReplayEffectReplayReader: @unchecked Sendable {
              if let sampleBuffer = trackOutput.copyNextSampleBuffer(),
                 let imageBuffer = sampleBuffer.imageBuffer
              {
@@ -11917,7 +11952,7 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
                  newImages.append(ReplayImage(
                      image: image.toEffectImage(isOpaque: true),
                      offset: sampleBuffer.presentationTimeStamp.seconds - startTime,
-@@ -131,32 +132,7 @@ class ReplayEffectReplayReader: @unchecked Sendable {
+@@ -131,32 +143,7 @@ class ReplayEffectReplayReader: @unchecked Sendable {
          }
          processorPipelineQueue.async {
              self.images += newImages
@@ -11952,10 +11987,62 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..96a67d8939519549cac2f0fbd6ceff93
 -    }
  }
 diff --git a/Moblin/VideoEffects/Replay/ReplayEffectStingerReader.swift b/Moblin/VideoEffects/Replay/ReplayEffectStingerReader.swift
-index 69b0e18a1a5c66b950b1b0041dc210407ecff9b4..d724b3446c90213b77c9540ea74bbc476154a2d3 100644
+index 69b0e18a1a5c66b950b1b0041dc210407ecff9b4..cf17226002719bf56b1cc934be94960464f6a2cd 100644
 --- a/Moblin/VideoEffects/Replay/ReplayEffectStingerReader.swift
 +++ b/Moblin/VideoEffects/Replay/ReplayEffectStingerReader.swift
-@@ -100,13 +100,17 @@ class ReplayEffectStingerReader: @unchecked Sendable {
+@@ -2,6 +2,9 @@
+ import Collections
+ import CoreImage
+ 
++/// Not the queue of the replay itself, which must not wait for these big pictures.
++let replayStingerQueue = DispatchQueue(label: "com.eerimoq.replay-stinger", qos: .userInitiated)
++
+ enum ReplayEffectStingerReaderSetupState {
+     case working
+     case ok
+@@ -15,6 +18,7 @@ class ReplayEffectStingerReader: @unchecked Sendable {
+     private(set) var duration: Double = 0
+     private(set) var setupState: ReplayEffectStingerReaderSetupState = .working
+     private let size: CGSize
++    private var isFilling = true
+ 
+     init(path: URL, size: CMVideoDimensions) {
+         self.size = size.toSize()
+@@ -44,7 +48,11 @@ class ReplayEffectStingerReader: @unchecked Sendable {
+     }
+ 
+     private func fill() {
+-        replayEffectQueue.async {
++        guard !isFilling, images.last?.isLast != true else {
++            return
++        }
++        isFilling = true
++        replayStingerQueue.async {
+             self.fillInternal()
+         }
+     }
+@@ -73,17 +81,18 @@ class ReplayEffectStingerReader: @unchecked Sendable {
+         }
+         processorPipelineQueue.async {
+             self.images += newImages
++            self.isFilling = false
+         }
+     }
+ 
+     private func setup(path: URL) {
+-        replayEffectQueue.async { [self] in
++        replayStingerQueue.async { [self] in
+             let asset = AVAsset(url: path)
+             reader = try? AVAssetReader(asset: asset)
+             duration = asset.duration()
+             asset.loadTracks(withMediaType: .video) { [weak self] tracks, error in
+                 let self2 = self
+-                replayEffectQueue.async {
++                replayStingerQueue.async {
+                     self2?.loadVideoTrackCompletion(track: tracks?.first, error: error)
+                 }
+             }
+@@ -100,13 +109,17 @@ class ReplayEffectStingerReader: @unchecked Sendable {
              kCVPixelBufferIOSurfacePropertiesKey: NSDictionary(),
              kCVPixelBufferMetalCompatibilityKey: true,
          ] as [String: Any]
