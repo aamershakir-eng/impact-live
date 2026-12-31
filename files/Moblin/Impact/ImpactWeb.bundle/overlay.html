@@ -9,7 +9,7 @@ iframe{position:absolute;inset:0;width:1920px;height:1080px;background:transpare
 <script>
 /* Everything viewers see on top of the camera, in one page that is always loaded, so a screen shows at once.
    The scoreboard inside holds the score. The app talks to this page with overlay.cmd({...}) and listens to its messages. */
-const sb=document.getElementById('sb'),sc=document.getElementById('sc');let screen='court',B=null,lastJson='',queue=[],note='';
+const sb=document.getElementById('sb'),sc=document.getElementById('sc');let screen='court',boot=true,B=null,lastJson='',queue=[],note='';
 const out=m=>{const s=JSON.stringify(m);if(window.webkit?.messageHandlers?.impact)window.webkit.messageHandlers.impact.postMessage(s);else parent!==window&&parent.fromOverlay?.(m)};
 const clip=G=>({S:G.S,A:G.A,B:G.B,flip:G.flip,match:G.match,delay:G.delay,title:G.title,hide:G.hide,undo:G.hist.length>0});
 function state(){if(!B)return;const now=sb.contentWindow.performance.now(),G=B.G,m={t:'state',screen,...clip(G),shown:{pts:B.V.S.pts[B.V.S.cur],cur:B.V.S.cur},over:G.S.over,matchOver:B.matchOver(G.S),switchDue:B.switchDue(G.S),sumOff:B.sumOff,intro:B.introOn,dots:B.dots||[false,false],note,
@@ -18,10 +18,18 @@ function state(){if(!B)return;const now=sb.contentWindow.performance.now(),G=B.G
 /* the message slides in and out by the clock, like everything else */
 const nt=document.getElementById('nt'),NT={p:0,from:0,at:0,on:false,timer:0};
 function ntGo(){clearTimeout(NT.timer);const w=sb.contentWindow,now=w.performance.now(),t=Math.max(0,Math.min(1,(now-NT.at)/(NT.on?550:300))),e=1-(1-t)**3;NT.p=NT.from+((NT.on?1:0)-NT.from)*e;
-  const c=screen!=='court';nt.className=c?'sc'+(screen==='thanks'?' th':screen==='next'?' nx':''):'';nt.style.visibility=NT.p>0?'visible':'';nt.style.opacity=Math.min(1,NT.p*1.6);nt.style.transform=c?`translate(-50%,${40*(1-NT.p)}px)`:NT.p<1?`translateX(${-70*(1-NT.p)}px)`:'';if(t<1)NT.timer=setTimeout(ntGo,33)}
+  const c=screen!=='court'&&!CAM.board;nt.className=c?'sc'+(screen==='thanks'?' th':screen==='next'?' nx':''):'';nt.style.visibility=NT.p>0?'visible':'';nt.style.opacity=Math.min(1,NT.p*1.6)*CAM.b;nt.style.transform=c?`translate(-50%,${40*(1-NT.p)}px)`:NT.p<1?`translateX(${-70*(1-NT.p)}px)`:'';if(t<1)NT.timer=setTimeout(ntGo,33)}
 function ntShow(text){const s=nt.firstChild,on=!!text;if(on){s.textContent=text;s.style.fontSize='';const k=s.offsetWidth;if(k>1140)s.style.fontSize=Math.max(24,Math.floor(44*1140/k))+'px'}
   if(on===NT.on)return;NT.on=on;NT.from=NT.p;NT.at=sb.contentWindow.performance.now()+250;B.keepMoving?.(1000);ntGo()}
+/* the iPad's own camera is on: all of this fades away by the clock and comes back as it stood. Only the replay tag stays. With board the scoreboard and the message stay too.
+   b = the scoreboard and the message, s = the screens, 1 = seen. Whatever comes in the meantime still happens underneath */
+/* c = the scoreboard in the middle and no logo, for the two pictures side by side */
+const CAM={on:false,board:false,side:false,c:0,fc:0,b:1,s:1,fb:1,fs:1,at:-1e9,timer:0,css:null};
+function camGo(){clearTimeout(CAM.timer);const t=Math.max(0,Math.min(1,(sb.contentWindow.performance.now()-CAM.at)/300)),tb=CAM.on&&!CAM.board?0:1,ts=CAM.on?0:1;CAM.b=t<1?CAM.fb+(tb-CAM.fb)*t:tb;CAM.s=t<1?CAM.fs+(ts-CAM.fs)*t:ts;{const tc=CAM.side?1:0,e=t*t*(3-2*t);CAM.c=t<1?CAM.fc+(tc-CAM.fc)*e:tc}
+  if(!CAM.css)sb.contentDocument.head.append(CAM.css=sb.contentDocument.createElement('style')),CAM.lg=sb.contentWindow.getComputedStyle(sb.contentDocument.getElementById('lg')).filter.replace('none','');const c=CAM.b>=1?'':`body>:not(#tag):not(#tick){${CAM.b>0?`filter:opacity(${CAM.b.toFixed(3)})`:'opacity:0'}!important}`+(CAM.b>0?`body>#lg#lg{filter:${CAM.lg} opacity(${CAM.b.toFixed(3)})!important}`:'');const cc=c+(CAM.c>0?`body>#bd#bd{right:${(40+920*CAM.c).toFixed(1)}px!important;translate:${(50*CAM.c).toFixed(2)}% 0}body>#lg#lg,body>#hs#hs,body>#sp#sp{opacity:${Math.max(0,1-2*CAM.c).toFixed(3)}!important}`:'');if(CAM.css.textContent!==cc)CAM.css.textContent=cc;
+  sc.style.opacity=CAM.s<1?CAM.s:'';ntGo();if(t<1)CAM.timer=setTimeout(camGo,33)}
 const cmds={
+  cam(m){const on=!!m.on,board=on&&!!m.board,side=board&&!!m.side;if(on===CAM.on&&board===CAM.board&&side===CAM.side)return;Object.assign(CAM,{on,board,side,fc:CAM.c,fb:CAM.b,fs:CAM.s,at:boot?-1e9:sb.contentWindow.performance.now()});B.keepMoving?.(1000);camGo()},
   act(m){(m.a===undefined?[]:[].concat(m.a)).forEach(a=>B.act(a))},
   screen(m){screen=m.v;const on=screen!=='court';if(on)sc.contentWindow.setWhich(screen);sc.style.visibility=on?'visible':'hidden';ntGo();lastJson='';state()},
   replay(m){sb.contentDocument.getElementById('tag').className=m.on?'on':'';B.replayTag?.(m.on&&m.k>0?{k:+m.k,team:+(m.team??-1),player:m.player||''}:null);B.replay(m.on)},
@@ -29,5 +37,5 @@ const cmds={
   matches(m){B.setMatches(m.m,m.teams,m.title);sc.contentWindow.setMatches(m.m,m.teams,m.foot,m.title)},dest(m){sc.contentWindow.setDest?.(m.v)},delay(m){B.setDelay(m.v)},team(m){B.setTeam(m.i,m.v)},hello(){lastJson='';out({t:'init',matches:B.MATCHES0,teams:B.TEAMS0,logos:B.LOGOS});state()}};
 window.overlay={cmd(m){B&&sc.contentWindow.setWhich?cmds[m.t]?.(m):queue.push(m)}};
 const ready=()=>{const w=sb.contentWindow;if(!w?.sbTest||!sc.contentWindow?.setWhich){setTimeout(ready,40);return}
-  B=w.sbTest;/* the letters of the scoreboard, for the message */const f=[...sb.contentDocument.styleSheets].flatMap(x=>[...x.cssRules]).filter(r=>r.type===5&&r.style.getPropertyValue('font-weight')==='800').map(r=>r.cssText).join('');document.head.append(Object.assign(document.createElement('style'),{textContent:f}));w.onState=state;w.onPop=(f,name)=>out(f?{t:'pop',k:f.k,team:f.t,p:f.p??-1,player:name||''}:{t:'unpop'});w.onPlayer=(f,name)=>out({t:'player',k:f.k,team:f.t,p:f.p,player:name});cmds.hello();queue.splice(0).forEach(m=>overlay.cmd(m))};ready();
+  B=w.sbTest;/* the letters of the scoreboard, for the message */const f=[...sb.contentDocument.styleSheets].flatMap(x=>[...x.cssRules]).filter(r=>r.type===5&&r.style.getPropertyValue('font-weight')==='800').map(r=>r.cssText).join('');document.head.append(Object.assign(document.createElement('style'),{textContent:f}));w.onState=state;w.onPop=(f,name)=>out(f?{t:'pop',k:f.k,team:f.t,p:f.p??-1,player:name||''}:{t:'unpop'});w.onPlayer=(f,name)=>out({t:'player',k:f.k,team:f.t,p:f.p,player:name});cmds.hello();queue.splice(0).forEach(m=>overlay.cmd(m));setTimeout(()=>boot=false,2000)};ready();
 </script></body></html>
