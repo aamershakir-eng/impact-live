@@ -266,10 +266,10 @@ index 0000000000000000000000000000000000000000..2301409ca703c662231ffe44274a8052
 +}
 diff --git a/Moblin/Impact/ImpactEvents.swift b/Moblin/Impact/ImpactEvents.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f838ddc0262fd233f76cbe3f9a2ba7cf7345142a
+index 0000000000000000000000000000000000000000..64c674c6eb0f9f1bce72f6b861f021a0632beb25
 --- /dev/null
 +++ b/Moblin/Impact/ImpactEvents.swift
-@@ -0,0 +1,292 @@
+@@ -0,0 +1,297 @@
 +import Foundation
 +
 +private let maximumStreams = 5
@@ -284,6 +284,8 @@ index 0000000000000000000000000000000000000000..f838ddc0262fd233f76cbe3f9a2ba7cf
 +    var set: Int
 +    var score: String
 +    var date: Date
++    /// Both teams, so several matches in one stream can be told apart. Missing in files from before.
++    var match: String?
 +}
 +
 +struct ImpactEventStream: Codable {
@@ -454,8 +456,9 @@ index 0000000000000000000000000000000000000000..f838ddc0262fd233f76cbe3f9a2ba7cf
 +        }
 +        let formatter = DateFormatter()
 +        formatter.locale = Locale(identifier: "en_US_POSIX")
-+        formatter.dateFormat = "HH:mm:ss"
-+        var lines = ["Time in stream,What,Team,Player,Set,Score,Clock"]
++        // With the date and the time zone, to line it up with the recording on Twitch. The first line is Go live.
++        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss Z"
++        var lines = ["Time in stream,What,Team,Player,Match,Set,Score,Clock"]
 +        for event in stream.events {
 +            let time = String(format: "%d:%02d:%02d",
 +                              event.seconds / 3600,
@@ -466,6 +469,7 @@ index 0000000000000000000000000000000000000000..f838ddc0262fd233f76cbe3f9a2ba7cf
 +                event.what,
 +                event.team,
 +                event.player,
++                event.match ?? "",
 +                String(event.set),
 +                event.score,
 +                formatter.string(from: event.date),
@@ -533,7 +537,8 @@ index 0000000000000000000000000000000000000000..f838ddc0262fd233f76cbe3f9a2ba7cf
 +            player: player,
 +            set: (score?.set ?? 0) + 1,
 +            score: scoreText(),
-+            date: Date()
++            date: Date(),
++            match: teams.joined(separator: " x ")
 +        ))
 +        store()
 +    }
@@ -3460,10 +3465,10 @@ index 0000000000000000000000000000000000000000..fb2e3e1bf0ac00de5669494bcce68bd6
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94045487e1
+index 0000000000000000000000000000000000000000..9e4bb87975a234f2b2bce68c3c08eaa7ef860d50
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1075 @@
+@@ -0,0 +1,1093 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -3544,6 +3549,8 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +    private var screen = "court"
 +    private var isAway = false
 +    private var isCameraRestarting = false
++    /// He stopped it himself, also while live. Nothing starts it again but he.
++    private(set) var isCameraStopped = false
 +    private var replay: [String: Any] = ["s": "idle"]
 +    private var isReplayPlaying = false
 +    private var isReelPlaying = false
@@ -3637,6 +3644,15 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +    }
 +
 +    func startCamera() {
++        #if targetEnvironment(simulator)
++        // There is no Bluetooth here. The pretend GoPro comes back by itself.
++        if isCameraStopped {
++            isCameraStopped = false
++            sendStatus()
++            return
++        }
++        #endif
++        isCameraStopped = false
 +        guard let model, let device = model.impactCamera() else {
 +            return
 +        }
@@ -3691,8 +3707,11 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +        }
 +        cameraRestartTimer.stop()
 +        isCameraRestarting = false
++        isCameraStopped = true
 +        model.stopGoProDeviceLiveStream(device: device)
 +        model.storeSettings()
++        logger.info("impact: Camera stopped by hand")
++        updateAway()
 +        sendStatus()
 +    }
 +
@@ -3710,6 +3729,7 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +                "goal": Double(model.stream.bitrate) / 1_000_000,
 +                "net": networkState(model: model),
 +                "gopro": cameraState(model: model),
++                "camStopped": isCameraStopped,
 +                "goproName": model.impactCamera()?.bluetoothPeripheralName ?? "GoPro",
 +                "muted": model.audio.muted,
 +                "replay": replay,
@@ -3996,10 +4016,11 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +    private func updateAway() {
 +        if model?.isLive == true, screen == "court" {
 +            // Replays need no camera. Viewers keep watching them.
-+            if !isAway, !impactCameraFrames.isArriving(), !isReplayOnStream {
++            let isGone = isCameraStopped || !impactCameraFrames.isArriving()
++            if !isAway, isGone, !isReplayOnStream {
 +                isAway = true
 +                sendToOverlay(["t": "screen", "v": "away"])
-+            } else if isAway, impactCameraFrames.isSteady() || isReplayOnStream {
++            } else if isAway, (!isCameraStopped && impactCameraFrames.isSteady()) || isReplayOnStream {
 +                setScreen("court")
 +            }
 +        } else if isAway {
@@ -4389,6 +4410,8 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +            setTitle(message["v"] as? String ?? "")
 +        case "gopro":
 +            startCamera()
++        case "camStop":
++            stopCamera()
 +        case "camRes":
 +            if let picture = (message["v"] as? String).flatMap({ ImpactPicture(rawValue: $0) }) {
 +                changeCamera(picture)
@@ -4541,10 +4564,10 @@ index 0000000000000000000000000000000000000000..28b97b3938ccf66ee8f50602b1c4cf94
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..8f2296084a4da2b4822f8897b83e6f0fbdda5ea2
+index 0000000000000000000000000000000000000000..84549d3e7d4a1e2fdf961f12b08e13b93fb2f201
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,320 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import SwiftUI
@@ -4738,6 +4761,9 @@ index 0000000000000000000000000000000000000000..8f2296084a4da2b4822f8897b83e6f0f
 +                "err": status["err"] as? String ?? "",
 +                "phones": status["phones"] as? Int ?? 0,
 +            ] as [String: Any])
++        case "dismiss":
++            shell?.sheet = nil
++            answer(id: id, isOk: true, value: "ok")
 +        case "orient":
 +            turnToLandscape()
 +            answer(id: id, isOk: true, value: "ok")
@@ -4813,6 +4839,7 @@ index 0000000000000000000000000000000000000000..8f2296084a4da2b4822f8897b83e6f0f
 +        values["cameraActive"] = model.activeBufferedVideoIds.contains(impactCameraStreamId)
 +        values["cameraFramesArriving"] = impactCameraFrames.isArriving()
 +        values["cameraFramesSteady"] = impactCameraFrames.isSteady()
++        values["camStopped"] = shell.isCameraStopped
 +        values["recorderRunning"] = model.isRecorderRecording
 +        values["recordingInitSegment"] = replay.initSegment != nil
 +        values["recordingSegments"] = replay.segments.count
