@@ -1,0 +1,42 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 15.8.3, run 43, commit a9758be
+finished:      2026-12-31 06:50 UTC
+job:           failure
+test reached:  all 34 steps were tried
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    app
+  success    inside
+  success    tools
+  failure    play
+  success    look
+
+Exit codes:
+look 0
+
+Part full
+Files in ImpactWeb.bundle inside the built app:
+    149452  control.html
+      5283  overlay.html
+    646036  scoreboard.html
+   2151090  screens.html
+     89645  friend.html
+   1463589  Replay-short-in.mp4
+   1212404  Replay-short-out.mp4
+
+arm64
+
+Tested with these web pages:
+total 11192
+-rw-r--r--  1 runner  staff   149584 Dec 31 06:26 control.html
+-rw-r--r--  1 runner  staff    89645 Dec 31 06:26 friend.html
+-rw-r--r--  1 runner  staff     5283 Dec 31 06:26 overlay.html
+-rw-r--r--  1 runner  staff  1463589 Dec 31 06:26 Replay-short-in.mp4
+-rw-r--r--  1 runner  staff  1212404 Dec 31 06:26 Replay-short-out.mp4
+-rw-r--r--  1 runner  staff   646036 Dec 31 06:26 scoreboard.html
+-rw-r--r--  1 runner  staff  2151090 Dec 31 06:26 screens.html
+
+Problems the test saw:
+18c-ACE-set-2: replay missed
+18c-ACE-set-2: the app does not know the player (محمد الشهري), it says ''

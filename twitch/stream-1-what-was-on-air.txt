@@ -1,0 +1,699 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:04.7              >> === 5 Give BOOM a sound
+-0:04.3              >> Tap open:marks: ok   [GoPro clock 0:16.7]
+-0:02.4              >> Tap close: ok   [GoPro clock 0:18.6]
+-0:02.4              >> === 5b Every new look has its own switch, and all of them are on
+-0:02.2              >> Tap open:look: ok   [GoPro clock 0:18.9]
+-0:01.2              >> Tap opt:calm: ok   [GoPro clock 0:19.8]
+-0:00.7              >> Tap opt:calm: ok   [GoPro clock 0:20.3]
+-0:00.6              >> Tap close: ok   [GoPro clock 0:20.5]
+-0:00.6              >> === 6 Go live, on Soon
+-0:00.3              >> Tap golive: ok   [GoPro clock 0:20.7]
+0:00.0 to 0:06.0   no camera picture that can be read (screen, clip over it, away or zoom)
+0:06.1 to 0:06.9   LIVE, camera clock 0:34.6 to 0:35.4
+0:07.0 to 0:13.8   no camera picture that can be read (screen, clip over it, away or zoom)
+0:13.9 to 0:19.0   LIVE, camera clock 0:42.4 to 0:47.5
+0:14.9              >> === 7 Court, and zoom for a moment
+0:15.0              >> Tap scr:court: ok   [GoPro clock 0:36.0]
+0:19.1 to 0:23.0   no camera picture that can be read (screen, clip over it, away or zoom)
+0:23.1 to 0:44.1   LIVE, camera clock 0:51.6 to 1:12.6
+0:28.5              >> Tap zoom:2: ok   [GoPro clock 0:49.5]
+0:29.3              >> Tap zoom:2: ok   [GoPro clock 0:50.3]
+0:31.7              >> Tap zoom:-2: ok   [GoPro clock 0:52.7]
+0:32.4              >> Tap zoom:-2: ok   [GoPro clock 0:53.4]
+0:34.8              >> Tap open:marks: ok   [GoPro clock 0:55.8]
+0:35.6              >> Tap delay:1: ok   [GoPro clock 0:56.6]
+0:35.7              >> Tap delay:-1: ok   [GoPro clock 0:56.7]
+0:35.8              >> Tap close: ok   [GoPro clock 0:56.8]
+0:36.8              >> === 8 Three plain points
+0:36.9              >> Tap pt:0: ok   [GoPro clock 0:57.9]
+0:38.3              >> Tap pt:1: ok   [GoPro clock 0:59.3]
+0:39.7              >> Tap pt:0: ok   [GoPro clock 1:00.8]
+0:44.2 to 0:44.8   no camera picture that can be read (screen, clip over it, away or zoom)
+0:44.9 to 0:50.9   REPLAY from 10.4 s before live, camera clock 1:03.1 to 1:09.0
+0:45.3              >> === 9 BOOM: pop-up, sound, replay
+0:45.4              >> Tap pt:0:3: ok   [GoPro clock 1:06.4]
+0:51.0 to 0:51.3   no camera picture that can be read (screen, clip over it, away or zoom)
+0:51.4 to 0:58.9   LIVE, camera clock 1:19.9 to 1:27.4
+0:59.0 to 0:59.5   no camera picture that can be read (screen, clip over it, away or zoom)
+0:59.6 to 0:59.8   REPLAY from 9.5 s before live, camera clock 1:18.6 to 1:18.8
+0:59.9 to 1:06.0   no camera picture that can be read (screen, clip over it, away or zoom)
+1:00.8              >> === 10 ACE
+1:01.0              >> Tap pt:1:1: ok   [GoPro clock 1:22.0]
+1:01.2              >> Tap who:1:0: ok   [GoPro clock 1:22.2]
+1:06.1 to 1:20.5   LIVE, camera clock 1:34.6 to 1:49.0
+1:15.7              >> === 12a The same points with the new looks off and on, twice, to see if they cost pictures on the stream
+1:17.0              >> === Looks off, turn 1
+1:17.1              >> Tap pt:0: ok   [GoPro clock 1:38.2]
+1:19.0              >> Tap pt:1: ok   [GoPro clock 1:40.1]
+1:20.6 to 1:21.2   no camera picture that can be read (screen, clip over it, away or zoom)
+1:20.8              >> Tap pt:0: ok   [GoPro clock 1:41.9]
+1:21.3 to 1:27.2   REPLAY from 9.5 s before live, camera clock 1:40.3 to 1:46.2
+1:22.7              >> Tap pt:1:3: ok   [GoPro clock 1:43.7]
+1:27.3 to 1:27.7   no camera picture that can be read (screen, clip over it, away or zoom)
+1:27.8 to 1:42.9   LIVE, camera clock 1:56.3 to 2:11.4
+1:39.5              >> === Looks on, turn 2
+1:39.7              >> Tap pt:0: ok   [GoPro clock 2:00.7]
+1:41.5              >> Tap pt:1: ok   [GoPro clock 2:02.5]
+1:43.0 to 1:43.5   no camera picture that can be read (screen, clip over it, away or zoom)
+1:43.3              >> Tap pt:0: ok   [GoPro clock 2:04.3]
+1:43.6 to 1:49.5   REPLAY from 9.4 s before live, camera clock 2:02.7 to 2:08.6
+1:45.0              >> Tap pt:1:3: ok   [GoPro clock 2:06.0]
+1:49.6 to 1:50.0   no camera picture that can be read (screen, clip over it, away or zoom)
+1:50.1 to 2:04.9   LIVE, camera clock 2:18.6 to 2:33.4
+2:01.5              >> === Looks off, turn 3
+2:01.6              >> Tap pt:0: ok   [GoPro clock 2:22.7]
+2:03.5              >> Tap pt:1: ok   [GoPro clock 2:24.5]
+2:05.0 to 2:05.6   no camera picture that can be read (screen, clip over it, away or zoom)
+2:05.3              >> Tap pt:0: ok   [GoPro clock 2:26.3]
+2:05.7 to 2:11.6   REPLAY from 9.5 s before live, camera clock 2:24.7 to 2:30.6
+2:07.1              >> Tap pt:1:3: ok   [GoPro clock 2:28.2]
+2:11.7 to 2:12.1   no camera picture that can be read (screen, clip over it, away or zoom)
+2:12.2 to 2:27.5   LIVE, camera clock 2:40.7 to 2:56.0
+2:23.9              >> === Looks on, turn 4
+2:24.1              >> Tap pt:0: ok   [GoPro clock 2:45.1]
+2:25.9              >> Tap pt:1: ok   [GoPro clock 2:47.0]
+2:27.6 to 2:28.1   no camera picture that can be read (screen, clip over it, away or zoom)
+2:27.8              >> Tap pt:0: ok   [GoPro clock 2:48.8]
+2:28.2 to 2:28.2   camera clock 2:56.7 to 2:56.7
+2:28.3 to 2:34.2   REPLAY from 9.6 s before live, camera clock 2:47.2 to 2:53.1
+2:29.6              >> Tap pt:1:3: ok   [GoPro clock 2:50.6]
+2:34.3 to 2:34.6   no camera picture that can be read (screen, clip over it, away or zoom)
+2:34.7 to 2:53.9   LIVE, camera clock 3:03.2 to 3:22.4
+2:45.3              >> === Looks compared
+2:45.5              >> Tap undo: ok   [GoPro clock 3:06.5]
+2:46.0              >> Tap undo: ok   [GoPro clock 3:07.1]
+2:46.6              >> Tap undo: ok   [GoPro clock 3:07.6]
+2:47.2              >> Tap undo: ok   [GoPro clock 3:08.3]
+2:47.9              >> Tap undo: ok   [GoPro clock 3:08.9]
+2:48.5              >> Tap undo: ok   [GoPro clock 3:09.5]
+2:49.1              >> Tap undo: ok   [GoPro clock 3:10.1]
+2:49.7              >> Tap undo: ok   [GoPro clock 3:10.7]
+2:50.2              >> Tap undo: ok   [GoPro clock 3:11.3]
+2:50.7              >> Tap undo: ok   [GoPro clock 3:11.8]
+2:51.4              >> Tap undo: ok   [GoPro clock 3:12.4]
+2:52.0              >> Tap undo: ok   [GoPro clock 3:13.0]
+2:52.6              >> Tap undo: ok   [GoPro clock 3:13.6]
+2:53.2              >> Tap undo: ok   [GoPro clock 3:14.3]
+2:53.8              >> Tap undo: ok   [GoPro clock 3:14.8]
+2:54.0 to 2:54.5   no camera picture that can be read (screen, clip over it, away or zoom)
+2:54.3              >> Tap undo: ok   [GoPro clock 3:15.3]
+2:54.6 to 2:54.6   camera clock 3:23.1 to 3:23.1
+2:54.7 to 2:54.8   REPLAY from 8.4 s before live, camera clock 3:14.8 to 3:14.9
+2:54.9 to 3:00.0   no camera picture that can be read (screen, clip over it, away or zoom)
+2:56.0              >> === 11 BLOCK
+2:56.2              >> Tap pt:0:2: ok   [GoPro clock 3:17.2]
+2:56.4              >> Tap who:0:1: ok   [GoPro clock 3:17.4]
+3:00.1 to 3:07.9   LIVE, camera clock 3:28.6 to 3:36.4
+3:08.2 to 3:08.2   camera clock 3:36.7 to 3:36.7
+3:08.3 to 3:08.5   STANDING STILL, camera clock 3:21.5 to 3:21.5
+3:08.6 to 3:08.9   REPLAY from 15.5 s before live, camera clock 3:21.6 to 3:21.9
+3:09.0 to 3:09.3   STANDING STILL, camera clock 3:21.9 to 3:21.9
+3:09.4 to 3:20.5   REPLAY from 15.5 s before live, camera clock 3:22.4 to 3:33.5
+3:09.9              >> === 12 WOW
+3:10.1              >> Tap pt:1:4: ok   [GoPro clock 3:31.1]
+3:20.6 to 3:21.0   no camera picture that can be read (screen, clip over it, away or zoom)
+3:21.1 to 3:22.6   LIVE, camera clock 3:49.6 to 3:51.1
+3:22.7 to 3:23.2   no camera picture that can be read (screen, clip over it, away or zoom)
+3:23.3 to 3:39.3   REPLAY from 34.3 s before live, camera clock 3:17.6 to 3:33.5
+3:30.7              >> === 12b The slider, and the same point again from further back
+3:31.1              >> Tap again: ok   [GoPro clock 3:52.2]
+3:39.4 to 3:39.7   no camera picture that can be read (screen, clip over it, away or zoom)
+3:39.8 to 3:41.2   LIVE, camera clock 4:08.3 to 4:09.7
+3:41.3 to 4:39.8   no camera picture that can be read (screen, clip over it, away or zoom)
+3:49.7              >> === 13 Time-out: all replays again and again, until STOP
+3:50.1              >> Tap brk: ok   [GoPro clock 4:11.2]
+3:51.5              >> Tap tm:0: ok   [GoPro clock 4:12.5]
+4:39.9 to 4:59.7   LIVE, camera clock 5:08.4 to 5:28.2
+4:48.6              >> === 14 STOP, then play on
+4:48.8              >> Tap rstop: ok   [GoPro clock 5:09.8]
+4:52.1              >> Tap open:fix: ok   [GoPro clock 5:13.1]
+4:53.0              >> Tap dot:0: ok   [GoPro clock 5:14.0]
+4:53.3              >> Tap dot:0: ok   [GoPro clock 5:14.3]
+4:53.4              >> Tap close: ok   [GoPro clock 5:14.4]
+4:53.4              >> === 14c His own short message, shown and hidden. Sun mode
+4:54.0              >> Tap open:note: ok   [GoPro clock 5:15.0]
+4:55.0              >> Tap note: ok   [GoPro clock 5:16.0]
+4:59.8 to 5:12.2   no camera picture that can be read (screen, clip over it, away or zoom)
+5:00.0              >> Tap open:note: ok   [GoPro clock 5:21.0]
+5:00.8              >> Tap hide: ok   [GoPro clock 5:21.9]
+5:03.4              >> Tap sun: ok   [GoPro clock 5:24.4]
+5:06.0              >> === 15 Undo: a plain point, then WOW
+5:06.5              >> Tap pt:0: ok   [GoPro clock 5:27.5]
+5:08.0              >> Tap undo: ok   [GoPro clock 5:29.0]
+5:08.6              >> Tap undo: ok   [GoPro clock 5:29.6]
+5:09.2              >> === 16 GoPro off for 8 s and on again
+5:09.2              >> Pretend GoPro off, its clock was at 5:30.2
+5:12.3 to 5:27.4   LIVE, camera clock 5:40.2 to 5:55.3
+5:18.1              >> Pretend GoPro on, its clock shows 5:39
+5:22.3              >> === 17 BOOM after the camera came back
+5:27.5 to 5:28.0   no camera picture that can be read (screen, clip over it, away or zoom)
+5:28.1 to 5:34.1   REPLAY from 11.1 s before live, camera clock 5:45.5 to 5:51.5
+5:28.7              >> Tap pt:0:3: ok   [GoPro clock 5:49.7]
+5:34.2 to 5:34.2   camera clock 5:51.5 to 5:51.5
+5:34.6 to 5:48.8   LIVE, camera clock 6:02.9 to 6:17.1
+5:44.7              >> === 18 Court sound on: BOOM over it, then the GoPro drops and comes back (GoPro 600 Hz, iPad microphone 300 Hz)
+5:44.8              >> Tap mute: ok   [GoPro clock 6:05.8]
+5:48.9 to 5:49.5   no camera picture that can be read (screen, clip over it, away or zoom)
+5:49.2              >> Tap pt:0:3: ok   [GoPro clock 6:10.2]
+5:49.6 to 5:55.5   REPLAY from 11.7 s before live, camera clock 6:06.4 to 6:12.3
+5:55.6 to 5:56.0   no camera picture that can be read (screen, clip over it, away or zoom)
+5:56.1 to 5:58.4   LIVE, camera clock 6:24.4 to 6:26.7
+5:58.5 to 6:11.2   no camera picture that can be read (screen, clip over it, away or zoom)
+6:08.0              >> Pretend GoPro off, its clock was at 6:29.0
+6:11.3 to 6:25.4   LIVE, camera clock 6:39.5 to 6:53.6
+6:17.1              >> Pretend GoPro on, its clock shows 6:38
+6:25.5 to 6:26.1   no camera picture that can be read (screen, clip over it, away or zoom)
+6:26.2 to 6:32.1   REPLAY from 10.3 s before live, camera clock 6:44.4 to 6:50.3
+6:27.2              >> Tap pt:0:3: ok   [GoPro clock 6:48.2]
+6:32.2 to 6:32.5   no camera picture that can be read (screen, clip over it, away or zoom)
+6:32.6 to 6:50.0   LIVE, camera clock 7:00.8 to 7:18.2
+6:44.8              >> Tap mute: ok   [GoPro clock 7:05.8]
+6:46.6              >> === 18a The set ends: winner, summary, then replays by themselves until STOP
+6:50.1 to 6:53.7   LIVE, camera clock 7:18.6 to 7:22.2
+6:53.8 to 7:05.2   no camera picture that can be read (screen, clip over it, away or zoom)
+7:05.3 to 7:08.6   REPLAY from 390.6 s before live, camera clock 1:03.2 to 1:06.5
+7:08.7 to 7:09.0   no camera picture that can be read (screen, clip over it, away or zoom)
+7:09.1 to 7:09.5   LIVE, camera clock 7:37.6 to 7:38.0
+7:09.6 to 7:26.5   no camera picture that can be read (screen, clip over it, away or zoom)
+7:18.3              >> Tap rstop: ok   [GoPro clock 7:39.3]
+7:26.6 to 7:27.5   LIVE, camera clock 7:55.1 to 7:56.0
+7:27.6 to 7:31.7   no camera picture that can be read (screen, clip over it, away or zoom)
+7:30.9              >> === 18b Set 2: names, then undo of the last point and Start next set both stop the replays
+7:31.1              >> Tap next: ok   [GoPro clock 7:52.1]
+7:31.8 to 7:31.8   camera clock 0:43.6 to 0:43.6
+7:31.9 to 7:31.9   camera clock 0:49.2 to 0:49.2
+7:32.0 to 7:32.0   camera clock 0:53.8 to 0:53.8
+7:32.1 to 7:32.1   camera clock 0:55.6 to 0:55.6
+7:32.2 to 7:32.2   camera clock 0:57.1 to 0:57.1
+7:32.3 to 7:32.3   camera clock 0:59.5 to 0:59.5
+7:32.4 to 7:32.4   camera clock 1:01.8 to 1:01.8
+7:32.5 to 7:32.5   camera clock 1:03.0 to 1:03.0
+7:32.6 to 7:32.6   camera clock 1:04.5 to 1:04.5
+7:32.7 to 7:32.7   camera clock 1:05.0 to 1:05.0
+7:32.8 to 7:32.8   camera clock 1:05.8 to 1:05.8
+7:32.9 to 7:32.9   camera clock 1:07.0 to 1:07.0
+7:33.0 to 7:33.3   REPLAY from -66.6 s before live, camera clock 1:07.7 to 1:08.4
+7:33.4 to 7:33.4   camera clock 1:10.0 to 1:10.0
+7:33.5 to 7:33.5   camera clock 1:10.7 to 1:10.7
+7:33.6 to 7:33.8   REPLAY from -69.9 s before live, camera clock 1:12.0 to 1:12.2
+7:33.9 to 7:33.9   camera clock 1:12.7 to 1:12.7
+7:34.0 to 7:34.0   camera clock 1:13.3 to 1:13.3
+7:34.1 to 7:34.1   camera clock 1:13.8 to 1:13.8
+7:34.2 to 7:34.2   camera clock 1:14.6 to 1:14.6
+7:34.3 to 7:34.3   camera clock 1:15.8 to 1:15.8
+7:34.4 to 7:34.4   camera clock 1:17.1 to 1:17.1
+7:34.5 to 7:34.5   camera clock 1:17.6 to 1:17.6
+7:34.6 to 7:34.7   REPLAY from -75.4 s before live, camera clock 1:18.3 to 1:18.6
+7:34.8 to 7:34.8   camera clock 1:19.0 to 1:19.0
+7:34.9 to 7:34.9   camera clock 1:19.6 to 1:19.6
+7:35.0 to 7:35.0   camera clock 1:20.6 to 1:20.6
+7:35.1 to 7:35.1   camera clock 1:21.6 to 1:21.6
+7:35.2 to 7:35.2   camera clock 1:22.7 to 1:22.7
+7:35.3 to 7:35.3   camera clock 1:23.4 to 1:23.4
+7:35.4 to 7:35.5   REPLAY from 400.0 s before live, camera clock 1:23.8 to 1:24.0
+7:35.6 to 7:35.7   REPLAY from 399.4 s before live, camera clock 1:24.5 to 1:24.8
+7:35.8 to 7:35.8   camera clock 1:25.4 to 1:25.4
+7:35.9 to 7:35.9   camera clock 1:27.1 to 1:27.1
+7:36.0 to 7:36.0   camera clock 1:28.8 to 1:28.8
+7:36.1 to 7:36.1   camera clock 1:29.3 to 1:29.3
+7:36.2 to 7:36.3   REPLAY from 394.8 s before live, camera clock 1:29.7 to 1:30.0
+7:36.4 to 7:36.5   STANDING STILL, camera clock 1:30.4 to 1:30.4
+7:36.6 to 7:36.8   STANDING STILL, camera clock 1:31.1 to 1:31.1
+7:36.9 to 7:37.2   REPLAY from 394.0 s before live, camera clock 1:31.3 to 1:31.7
+7:37.3 to 7:37.3   camera clock 1:32.3 to 1:32.3
+7:37.4 to 7:37.4   camera clock 1:33.0 to 1:33.0
+7:37.5 to 7:37.5   camera clock 1:33.4 to 1:33.4
+7:37.6 to 7:37.6   camera clock 1:34.2 to 1:34.2
+7:37.7 to 7:38.9   REPLAY from 391.7 s before live, camera clock 1:34.6 to 1:35.7
+7:39.0 to 7:39.3   REPLAY from 391.6 s before live, camera clock 1:35.7 to 1:36.2
+7:39.4 to 7:39.5   REPLAY from 391.8 s before live, camera clock 1:36.2 to 1:36.2
+7:39.6 to 7:39.9   STANDING STILL, camera clock 1:36.2 to 1:36.2
+7:40.0 to 7:40.0   camera clock 1:37.6 to 1:37.6
+7:40.1 to 7:40.2   REPLAY from 389.5 s before live, camera clock 1:39.0 to 1:39.2
+7:40.3 to 7:40.3   camera clock 1:39.8 to 1:39.8
+7:40.4 to 7:40.4   camera clock 1:40.6 to 1:40.6
+7:40.5 to 7:40.5   camera clock 1:41.4 to 1:41.4
+7:40.6 to 7:40.6   camera clock 1:42.6 to 1:42.6
+7:40.7 to 7:40.7   camera clock 1:43.0 to 1:43.0
+7:40.8 to 7:40.8   camera clock 1:44.4 to 1:44.4
+7:40.9 to 7:40.9   camera clock 1:45.5 to 1:45.5
+7:41.0 to 7:41.0   camera clock 1:47.0 to 1:47.0
+7:41.1 to 7:41.1   camera clock 1:48.2 to 1:48.2
+7:41.2 to 7:41.2   camera clock 1:49.8 to 1:49.8
+7:41.3 to 7:41.3   camera clock 1:50.7 to 1:50.7
+7:41.4 to 7:41.4   camera clock 1:53.2 to 1:53.2
+7:41.5 to 7:41.5   camera clock 1:55.4 to 1:55.4
+7:41.6 to 7:41.6   camera clock 1:56.6 to 1:56.6
+7:41.7 to 7:41.7   camera clock 1:57.9 to 1:57.9
+7:41.8 to 7:41.8   camera clock 1:59.2 to 1:59.2
+7:41.9 to 7:41.9   camera clock 2:00.0 to 2:00.0
+7:42.0 to 7:42.0   camera clock 2:01.4 to 2:01.4
+7:42.1 to 7:42.1   camera clock 2:02.4 to 2:02.4
+7:42.2 to 7:42.2   camera clock 2:03.1 to 2:03.1
+7:42.3 to 7:42.3   camera clock 2:05.1 to 2:05.1
+7:42.4 to 7:42.4   camera clock 2:06.7 to 2:06.7
+7:42.5 to 7:42.5   camera clock 2:09.7 to 2:09.7
+7:42.6 to 7:42.6   camera clock 2:12.8 to 2:12.8
+7:42.7 to 7:42.7   camera clock 2:13.9 to 2:13.9
+7:42.8 to 7:42.8   camera clock 2:16.4 to 2:16.4
+7:42.9              >> Tap pt:0:1: ok   [GoPro clock 8:03.9]
+7:42.9 to 7:42.9   camera clock 2:18.5 to 2:18.5
+7:43.0 to 7:43.0   camera clock 2:20.0 to 2:20.0
+7:43.1 to 7:43.1   camera clock 2:21.2 to 2:21.2
+7:43.2 to 7:43.2   camera clock 2:22.2 to 2:22.2
+7:43.3 to 7:43.3   camera clock 2:23.0 to 2:23.0
+7:43.4 to 7:43.4   camera clock 2:24.1 to 2:24.1
+7:43.5 to 7:43.5   camera clock 2:25.5 to 2:25.5
+7:43.6 to 7:43.6   camera clock 2:27.0 to 2:27.0
+7:43.7 to 7:43.7   camera clock 2:28.5 to 2:28.5
+7:43.8 to 7:43.8   camera clock 2:31.0 to 2:31.0
+7:43.9 to 7:43.9   camera clock 2:33.6 to 2:33.6
+7:44.0 to 7:44.0   camera clock 2:35.6 to 2:35.6
+7:44.1 to 7:44.1   camera clock 2:37.7 to 2:37.7
+7:44.2 to 7:44.2   camera clock 2:38.2 to 2:38.2
+7:44.2              >> Tap who:0:0: ok   [GoPro clock 8:05.2]
+7:44.3 to 7:44.3   camera clock 2:39.5 to 2:39.5
+7:44.4 to 7:44.4   camera clock 2:40.9 to 2:40.9
+7:44.5 to 7:44.5   camera clock 2:41.6 to 2:41.6
+7:44.6 to 7:44.6   camera clock 2:42.9 to 2:42.9
+7:44.7 to 7:44.7   camera clock 2:43.6 to 2:43.6
+7:44.8 to 7:44.8   camera clock 2:44.7 to 2:44.7
+7:44.9 to 7:44.9   camera clock 2:46.3 to 2:46.3
+7:45.0 to 7:45.0   camera clock 2:48.0 to 2:48.0
+7:45.1 to 7:45.1   camera clock 2:49.5 to 2:49.5
+7:45.2 to 7:45.2   camera clock 2:50.5 to 2:50.5
+7:45.3 to 7:45.3   camera clock 2:52.3 to 2:52.3
+7:45.4 to 7:45.4   camera clock 2:53.8 to 2:53.8
+7:45.5 to 7:45.5   camera clock 2:55.0 to 2:55.0
+7:45.6 to 7:45.6   camera clock 2:56.5 to 2:56.5
+7:45.7 to 7:45.7   camera clock 2:57.3 to 2:57.3
+7:45.8 to 7:45.8   camera clock 2:59.0 to 2:59.0
+7:45.9 to 7:45.9   camera clock 3:01.1 to 3:01.1
+7:46.0 to 7:46.0   camera clock 3:04.4 to 3:04.4
+7:46.1 to 7:46.1   camera clock 3:05.8 to 3:05.8
+7:46.2 to 7:46.2   camera clock 3:07.6 to 3:07.6
+7:46.3 to 7:46.3   camera clock 3:08.8 to 3:08.8
+7:46.4 to 7:46.4   camera clock 3:10.2 to 3:10.2
+7:46.5 to 7:46.5   camera clock 3:11.0 to 3:11.0
+7:46.6 to 7:46.6   camera clock 3:11.8 to 3:11.8
+7:46.7 to 7:46.7   camera clock 3:13.5 to 3:13.5
+7:46.8 to 7:46.8   camera clock 3:15.0 to 3:15.0
+7:46.9 to 7:46.9   camera clock 3:18.5 to 3:18.5
+7:47.0 to 7:47.0   camera clock 3:21.0 to 3:21.0
+7:47.1 to 7:47.1   camera clock 3:22.4 to 3:22.4
+7:47.2 to 7:47.2   camera clock 3:23.0 to 3:23.0
+7:47.3 to 7:47.3   camera clock 3:24.5 to 3:24.5
+7:47.4 to 7:47.4   camera clock 3:25.7 to 3:25.7
+7:47.5 to 7:47.5   camera clock 3:27.1 to 3:27.1
+7:47.6 to 7:47.6   camera clock 3:29.5 to 3:29.5
+7:47.7 to 7:47.7   camera clock 3:30.8 to 3:30.8
+7:47.8 to 7:47.8   camera clock 3:33.6 to 3:33.6
+7:47.9 to 7:47.9   camera clock 3:35.6 to 3:35.6
+7:48.0 to 7:48.3   STANDING STILL, camera clock 3:36.1 to 3:36.1
+7:48.4 to 7:48.4   camera clock 3:36.7 to 3:36.7
+7:48.5 to 7:48.5   camera clock 3:38.2 to 3:38.2
+7:48.6 to 7:48.6   camera clock 3:39.5 to 3:39.5
+7:48.7 to 7:48.7   camera clock 3:40.6 to 3:40.6
+7:48.8 to 7:48.9   STANDING STILL, camera clock 3:41.5 to 3:41.5
+7:49.3 to 7:49.3   camera clock 3:47.0 to 3:47.0
+7:49.4 to 7:49.6   no camera picture that can be read (screen, clip over it, away or zoom)
+7:49.7 to 7:49.7   camera clock 3:51.4 to 3:51.4
+7:49.8 to 7:49.8   camera clock 3:52.2 to 3:52.2
+7:49.9 to 7:49.9   camera clock 3:55.8 to 3:55.8
+7:50.0 to 7:50.0   camera clock 3:58.4 to 3:58.4
+7:50.1 to 7:50.1   camera clock 3:59.6 to 3:59.6
+7:50.2 to 7:50.2   camera clock 4:01.0 to 4:01.0
+7:50.3 to 7:50.3   camera clock 4:03.0 to 4:03.0
+7:50.4 to 7:50.4   camera clock 4:04.7 to 4:04.7
+7:50.5 to 7:50.5   camera clock 4:05.3 to 4:05.3
+7:50.6 to 7:50.7   REPLAY from 252.7 s before live, camera clock 4:06.3 to 4:06.5
+7:50.8 to 7:50.8   camera clock 4:07.5 to 4:07.5
+7:50.9 to 7:50.9   camera clock 4:09.6 to 4:09.6
+7:51.0 to 7:51.0   camera clock 4:10.7 to 4:10.7
+7:51.1 to 7:51.1   camera clock 4:12.5 to 4:12.5
+7:51.2 to 7:51.2   camera clock 4:13.3 to 4:13.3
+7:51.3 to 7:51.3   camera clock 4:14.0 to 4:14.0
+7:51.4 to 7:51.4   camera clock 4:16.7 to 4:16.7
+7:51.5 to 7:51.5   camera clock 4:18.0 to 4:18.0
+7:51.6 to 7:51.6   camera clock 4:20.0 to 4:20.0
+7:51.7 to 7:51.7   camera clock 4:20.9 to 4:20.9
+7:51.8 to 7:51.8   camera clock 4:22.0 to 4:22.0
+7:51.9 to 7:51.9   camera clock 4:24.7 to 4:24.7
+7:52.0 to 7:52.0   camera clock 4:26.5 to 4:26.5
+7:52.1 to 7:52.1   camera clock 4:28.0 to 4:28.0
+7:52.2 to 7:52.2   camera clock 4:28.6 to 4:28.6
+7:52.3 to 7:52.3   camera clock 4:30.2 to 4:30.2
+7:52.4 to 7:52.4   camera clock 4:32.1 to 4:32.1
+7:52.5 to 7:52.5   camera clock 4:34.5 to 4:34.5
+7:52.6 to 7:52.6   camera clock 4:37.0 to 4:37.0
+7:52.7 to 7:52.7   camera clock 4:38.0 to 4:38.0
+7:52.8 to 7:52.8   camera clock 4:40.0 to 4:40.0
+7:52.9 to 7:52.9   camera clock 4:41.7 to 4:41.7
+7:53.0 to 7:53.0   camera clock 4:44.0 to 4:44.0
+7:53.1 to 7:53.1   camera clock 4:45.5 to 4:45.5
+7:53.2 to 7:53.2   camera clock 4:46.6 to 4:46.6
+7:53.3 to 7:53.3   camera clock 4:47.7 to 4:47.7
+7:53.4 to 7:53.4   camera clock 4:50.3 to 4:50.3
+7:53.5 to 7:53.5   camera clock 4:51.5 to 4:51.5
+7:53.6 to 7:53.6   camera clock 4:53.2 to 4:53.2
+7:53.7 to 7:53.7   camera clock 4:54.8 to 4:54.8
+7:53.8 to 7:53.8   camera clock 4:57.5 to 4:57.5
+7:53.9 to 7:53.9   camera clock 5:00.0 to 5:00.0
+7:54.0 to 7:54.0   camera clock 5:03.8 to 5:03.8
+7:54.1 to 7:54.1   camera clock 5:05.5 to 5:05.5
+7:54.2 to 7:54.3   REPLAY from 196.2 s before live, camera clock 5:06.3 to 5:06.6
+7:54.4 to 7:54.4   camera clock 5:07.0 to 5:07.0
+7:54.5 to 7:54.5   camera clock 5:08.2 to 5:08.2
+7:54.6 to 7:54.6   camera clock 5:09.5 to 5:09.5
+7:54.7 to 7:54.8   REPLAY from 192.8 s before live, camera clock 5:10.2 to 5:10.5
+7:54.9 to 7:54.9   camera clock 5:11.8 to 5:11.8
+7:55.0 to 7:55.0   camera clock 5:13.2 to 5:13.2
+7:55.1 to 7:55.1   camera clock 5:14.4 to 5:14.4
+7:55.2 to 7:55.2   camera clock 5:14.9 to 5:14.9
+7:55.3 to 7:55.3   camera clock 5:15.5 to 5:15.5
+7:55.4 to 7:55.6   REPLAY from 187.6 s before live, camera clock 5:16.3 to 5:16.5
+7:55.7 to 7:56.2   REPLAY from 187.6 s before live, camera clock 5:16.5 to 5:17.1
+7:56.3 to 7:57.6   REPLAY from 187.5 s before live, camera clock 5:17.1 to 5:18.6
+7:57.7 to 7:58.1   REPLAY from 187.5 s before live, camera clock 5:18.6 to 5:19.1
+7:58.2 to 7:58.6   REPLAY from 187.4 s before live, camera clock 5:19.1 to 5:19.7
+7:58.7 to 7:59.0   REPLAY from 187.5 s before live, camera clock 5:19.7 to 5:20.0
+7:59.0              >> PROBLEM: 18c-ACE-set-2 replay was missed
+7:59.1 to 7:59.2   REPLAY from 187.5 s before live, camera clock 5:20.0 to 5:20.2
+7:59.3 to 8:00.2   REPLAY from 187.4 s before live, camera clock 5:20.2 to 5:21.3
+8:00.3 to 8:00.6   REPLAY from 187.4 s before live, camera clock 5:21.3 to 5:21.7
+8:00.7 to 8:01.0   REPLAY from 187.4 s before live, camera clock 5:21.7 to 5:22.1
+8:01.1 to 8:01.4   REPLAY from 187.4 s before live, camera clock 5:22.1 to 5:22.5
+8:01.3              >> PROBLEM: 18c-ACE-set-2: the app does not know the player (محمد الشهري), it says ''
+8:01.5 to 8:01.6   REPLAY from 187.4 s before live, camera clock 5:22.5 to 5:22.7
+8:01.7 to 8:02.5   REPLAY from 187.3 s before live, camera clock 5:22.7 to 5:23.7
+8:02.6 to 8:02.7   STANDING STILL, camera clock 5:23.7 to 5:23.7
+8:02.8 to 8:03.8   REPLAY from 187.3 s before live, camera clock 5:24.0 to 5:25.0
+8:03.9 to 8:04.1   REPLAY from 187.2 s before live, camera clock 5:25.0 to 5:25.4
+8:04.2 to 8:04.5   REPLAY from 187.1 s before live, camera clock 5:25.4 to 5:25.9
+8:04.6 to 8:05.0   REPLAY from 187.1 s before live, camera clock 5:25.9 to 5:26.4
+8:05.1 to 8:06.1   REPLAY from 187.1 s before live, camera clock 5:26.4 to 5:27.5
+8:06.2 to 8:06.3   REPLAY from 187.1 s before live, camera clock 5:27.5 to 5:27.7
+8:06.4 to 8:06.9   REPLAY from 187.0 s before live, camera clock 5:27.7 to 5:28.4
+8:07.0 to 8:07.1   REPLAY from 187.2 s before live, camera clock 5:28.4 to 5:28.4
+8:07.2 to 8:07.2   camera clock 5:28.4 to 5:28.4
+8:07.3 to 8:07.6   REPLAY from 187.1 s before live, camera clock 5:28.8 to 5:29.0
+8:07.7 to 8:07.8   STANDING STILL, camera clock 5:29.0 to 5:29.0
+8:07.9 to 8:08.0   REPLAY from 186.9 s before live, camera clock 5:29.4 to 5:29.6
+8:08.1 to 8:08.4   REPLAY from 187.0 s before live, camera clock 5:29.6 to 5:29.9
+8:08.5 to 8:08.9   REPLAY from 187.0 s before live, camera clock 5:29.9 to 5:30.4
+8:09.0 to 8:09.1   REPLAY from 187.0 s before live, camera clock 5:30.4 to 5:30.6
+8:09.2 to 8:09.3   REPLAY from 186.9 s before live, camera clock 5:30.6 to 5:30.9
+8:09.4 to 8:11.6   REPLAY from 186.9 s before live, camera clock 5:30.9 to 5:33.2
+8:11.7 to 8:12.2   REPLAY from 186.8 s before live, camera clock 5:33.2 to 5:33.9
+8:12.3 to 8:12.4   REPLAY from 186.7 s before live, camera clock 5:33.9 to 5:34.2
+8:12.5 to 8:12.9   REPLAY from 186.7 s before live, camera clock 5:34.2 to 5:34.7
+8:13.0 to 8:13.4   REPLAY from 186.7 s before live, camera clock 5:34.7 to 5:35.2
+8:13.5 to 8:13.8   REPLAY from 186.8 s before live, camera clock 5:35.2 to 5:35.5
+8:13.9 to 8:14.9   REPLAY from 186.6 s before live, camera clock 5:35.5 to 5:36.8
+8:15.0 to 8:15.4   REPLAY from 186.6 s before live, camera clock 5:36.8 to 5:37.3
+8:15.5 to 8:16.1   REPLAY from 186.6 s before live, camera clock 5:37.3 to 5:38.0
+8:16.2 to 8:16.5   REPLAY from 186.6 s before live, camera clock 5:38.0 to 5:38.4
+8:16.6 to 8:30.0   no camera picture that can be read (screen, clip over it, away or zoom)
+8:30.1 to 8:30.3   REPLAY from 186.0 s before live, camera clock 5:52.6 to 5:52.8
+8:30.4 to 8:30.9   REPLAY from 185.8 s before live, camera clock 5:52.8 to 5:53.6
+8:31.0 to 8:31.1   REPLAY from 186.0 s before live, camera clock 5:53.6 to 5:53.6
+8:31.2 to 8:31.7   REPLAY from 185.9 s before live, camera clock 5:53.6 to 5:54.3
+8:31.8 to 8:32.0   REPLAY from 185.9 s before live, camera clock 5:54.3 to 5:54.6
+8:32.1 to 8:32.3   REPLAY from 185.8 s before live, camera clock 5:54.6 to 5:55.0
+8:32.4 to 8:32.5   REPLAY from 185.8 s before live, camera clock 5:55.0 to 5:55.2
+8:32.6 to 8:32.7   REPLAY from 185.9 s before live, camera clock 5:55.2 to 5:55.3
+8:32.8 to 8:33.1   REPLAY from 185.8 s before live, camera clock 5:55.3 to 5:55.8
+8:33.2 to 8:33.5   REPLAY from 185.7 s before live, camera clock 5:55.8 to 5:56.3
+8:33.6 to 8:33.8   REPLAY from 185.8 s before live, camera clock 5:56.3 to 5:56.5
+8:33.9 to 8:34.0   REPLAY from 185.7 s before live, camera clock 5:56.5 to 5:56.8
+8:34.1 to 8:34.5   REPLAY from 185.7 s before live, camera clock 5:56.8 to 5:57.3
+8:34.6 to 8:36.1   REPLAY from 185.6 s before live, camera clock 5:57.3 to 5:59.0
+8:36.2 to 8:36.3   REPLAY from 185.7 s before live, camera clock 5:59.0 to 5:59.1
+8:36.4 to 8:36.4   camera clock 5:59.1 to 5:59.1
+8:36.5 to 8:36.6   STANDING STILL, camera clock 5:59.4 to 5:59.4
+8:36.7 to 8:36.8   STANDING STILL, camera clock 5:59.5 to 5:59.5
+8:36.9 to 8:37.0   REPLAY from 185.5 s before live, camera clock 5:59.8 to 6:00.0
+8:37.1 to 8:37.2   REPLAY from 185.7 s before live, camera clock 6:00.0 to 6:00.0
+8:37.3 to 8:37.8   REPLAY from 185.6 s before live, camera clock 6:00.0 to 6:00.7
+8:37.9 to 8:38.0   REPLAY from 185.6 s before live, camera clock 6:00.7 to 6:00.9
+8:38.4              >> Tap undo: ok   [GoPro clock 8:59.4]
+8:38.4 to 8:38.4   camera clock 0:00.0 to 0:00.0
+8:38.5 to 8:51.1   no camera picture that can be read (screen, clip over it, away or zoom)
+8:51.2 to 8:51.4   REPLAY from 184.8 s before live, camera clock 6:14.8 to 6:15.1
+8:51.5 to 8:51.5   camera clock 6:15.1 to 6:15.1
+8:51.6 to 8:55.7   no camera picture that can be read (screen, clip over it, away or zoom)
+8:55.8 to 8:56.1   REPLAY from 184.7 s before live, camera clock 6:19.6 to 6:19.9
+8:56.2 to 8:56.6   REPLAY from 184.9 s before live, camera clock 6:19.9 to 6:20.2
+8:57.0 to 8:57.0   camera clock 18:12.2 to 18:12.2
+8:57.1 to 9:02.0   no camera picture that can be read (screen, clip over it, away or zoom)
+9:00.1              >> === 18c The deciding set and the end of the match
+9:00.3              >> Tap next: ok   [GoPro clock 9:21.3]
+9:02.1 to 9:03.1   REPLAY from 184.3 s before live, camera clock 6:26.3 to 6:27.3
+9:03.2 to 9:03.3   REPLAY from 184.3 s before live, camera clock 6:27.3 to 6:27.5
+9:03.4 to 9:03.5   REPLAY from 184.3 s before live, camera clock 6:27.5 to 6:27.7
+9:03.6 to 9:04.6   REPLAY from 184.2 s before live, camera clock 6:27.7 to 6:28.9
+9:04.7 to 9:05.0   REPLAY from 184.1 s before live, camera clock 6:28.9 to 6:29.4
+9:05.1 to 9:05.6   REPLAY from 184.1 s before live, camera clock 6:29.4 to 6:30.0
+9:05.7 to 9:06.6   REPLAY from 184.1 s before live, camera clock 6:30.0 to 6:31.0
+9:06.7 to 9:07.1   REPLAY from 184.1 s before live, camera clock 6:31.0 to 6:31.5
+9:07.2 to 9:07.6   REPLAY from 184.0 s before live, camera clock 6:31.5 to 6:32.1
+9:07.7 to 9:07.8   REPLAY from 184.1 s before live, camera clock 6:32.1 to 6:32.2
+9:07.9 to 9:08.0   REPLAY from 184.1 s before live, camera clock 6:32.2 to 6:32.4
+9:08.1 to 9:08.1   camera clock 6:32.4 to 6:32.4
+9:08.2 to 9:08.6   REPLAY from 184.1 s before live, camera clock 6:32.7 to 6:33.0
+9:08.7 to 9:09.0   REPLAY from 183.9 s before live, camera clock 6:33.0 to 6:33.6
+9:09.1 to 9:09.6   REPLAY from 183.9 s before live, camera clock 6:33.6 to 6:34.2
+9:09.7 to 9:10.6   REPLAY from 183.9 s before live, camera clock 6:34.2 to 6:35.2
+9:10.7 to 9:10.8   REPLAY from 183.8 s before live, camera clock 6:35.2 to 6:35.5
+9:10.9 to 9:11.1   REPLAY from 183.9 s before live, camera clock 6:35.5 to 6:35.7
+9:11.2 to 9:11.3   REPLAY from 183.8 s before live, camera clock 6:35.7 to 6:36.0
+9:11.4 to 9:11.6   REPLAY from 183.8 s before live, camera clock 6:36.0 to 6:36.3
+9:11.7 to 9:12.6   REPLAY from 183.8 s before live, camera clock 6:36.3 to 6:37.3
+9:12.7 to 9:13.2   REPLAY from 183.7 s before live, camera clock 6:37.3 to 6:38.0
+9:13.3 to 9:13.6   REPLAY from 183.8 s before live, camera clock 6:38.0 to 6:38.3
+9:13.7 to 9:14.1   REPLAY from 183.8 s before live, camera clock 6:38.3 to 6:38.8
+9:14.2 to 9:15.0   REPLAY from 183.7 s before live, camera clock 6:38.8 to 6:39.8
+9:15.1 to 9:15.3   REPLAY from 183.7 s before live, camera clock 6:39.8 to 6:40.1
+9:15.4 to 9:15.6   REPLAY from 183.7 s before live, camera clock 6:40.1 to 6:40.4
+9:15.7 to 9:15.9   REPLAY from 183.6 s before live, camera clock 6:40.4 to 6:40.8
+9:16.0 to 9:16.0   camera clock 6:40.8 to 6:40.8
+9:16.1 to 9:30.2   no camera picture that can be read (screen, clip over it, away or zoom)
+9:30.3 to 9:33.5   REPLAY from 55.5 s before live, camera clock 1:03.2 to 1:06.5
+9:33.6 to 9:34.0   no camera picture that can be read (screen, clip over it, away or zoom)
+9:34.1 to 9:34.2   REPLAY from 182.7 s before live, camera clock 6:59.7 to 7:00.0
+9:34.3 to 9:34.5   REPLAY from 182.7 s before live, camera clock 7:00.0 to 7:00.3
+9:34.6 to 10:06.1   no camera picture that can be read (screen, clip over it, away or zoom)
+9:43.4              >> Tap rstop: ok   [GoPro clock 10:04.4]
+9:46.7              >> === 18c2 Share times while live, right after the match: the stream must not notice
+9:47.3              >> Tap share: ok   [GoPro clock 10:08.3]
+9:57.4              >> === 18b Thursday's match list, the Next screen and its countdown
+9:57.9              >> Tap open:matches: ok   [GoPro clock 10:19.0]
+9:58.2              >> Tap day:2026-12-31: ok   [GoPro clock 10:19.2]
+10:01.3              >> Tap match:118: ok   [GoPro clock 10:22.3]
+10:02.2              >> Tap match:118: ok   [GoPro clock 10:23.3]
+10:02.8              >> Tap scr:next: ok   [GoPro clock 10:23.8]
+10:06.2 to 10:24.3   REPLAY from 184.5 s before live, camera clock 7:30.2 to 7:48.3
+10:15.7              >> Tap scr:court: ok   [GoPro clock 10:36.7]
+10:18.1              >> === 18d The friend's link: right code, wrong code, one tap counted once, undo, new code, off
+10:18.4              >> Tap open:marks: ok   [GoPro clock 10:39.4]
+10:19.2              >> Tap open:link: ok   [GoPro clock 10:40.3]
+10:20.6              >> Tap link: ok   [GoPro clock 10:41.6]
+10:22.2              >> Tap close: ok   [GoPro clock 10:43.2]
+10:22.7              >> Phone taps pt:0:0 (id 1): 200
+10:22.9              >> Phone taps pt:0:0 (id 1): 200
+10:24.4 to 10:24.6   no camera picture that can be read (screen, clip over it, away or zoom)
+10:24.7 to 10:24.7   camera clock 7:48.7 to 7:48.7
+10:24.8 to 10:24.9   STANDING STILL, camera clock 7:38.5 to 7:38.5
+10:25.0 to 10:25.4   REPLAY from 195.1 s before live, camera clock 7:38.5 to 7:38.8
+10:25.2              >> Phone taps match:120 (id 2): 400 , 0.04 s
+10:25.3              >> Phone taps undo (id 3): 200
+10:25.5 to 10:25.9   STANDING STILL, camera clock 7:38.8 to 7:38.8
+10:25.6              >> Phone taps pt:1:3 (id 4): 200
+10:26.0 to 10:26.1   REPLAY from 195.1 s before live, camera clock 7:39.5 to 7:39.5
+10:26.2 to 10:26.4   REPLAY from 195.0 s before live, camera clock 7:39.5 to 7:39.9
+10:26.5 to 10:26.9   REPLAY from 195.1 s before live, camera clock 7:39.9 to 7:40.3
+10:27.0 to 10:31.0   REPLAY from 195.1 s before live, camera clock 7:40.3 to 7:44.4
+10:31.1 to 10:31.4   no camera picture that can be read (screen, clip over it, away or zoom)
+10:31.5 to 10:31.9   REPLAY from 184.5 s before live, camera clock 7:55.5 to 7:55.9
+10:32.0 to 10:32.4   REPLAY from 183.1 s before live, camera clock 7:57.4 to 7:57.8
+10:32.5 to 10:39.1   no camera picture that can be read (screen, clip over it, away or zoom)
+10:39.2 to 10:39.5   STANDING STILL, camera clock 0:06.1 to 0:06.1
+10:39.6 to 10:39.7   STANDING STILL, camera clock 0:06.2 to 0:06.2
+10:39.8 to 10:40.0   REPLAY from 182.1 s before live, camera clock 0:06.3 to 0:06.4
+10:40.1 to 10:40.2   STANDING STILL, camera clock 0:06.4 to 0:06.4
+10:40.3 to 10:40.3   camera clock 0:06.5 to 0:06.5
+10:40.4 to 10:40.6   REPLAY from 182.1 s before live, camera clock 0:06.8 to 0:07.0
+10:40.7 to 10:41.6   REPLAY from 182.1 s before live, camera clock 0:07.0 to 0:08.0
+10:41.5              >> Phone taps timeout:1 (id 5): 200
+10:41.7 to 10:43.2   REPLAY from 182.0 s before live, camera clock 0:08.0 to 0:09.7
+10:43.3 to 10:44.3   REPLAY from 181.9 s before live, camera clock 0:09.7 to 0:10.9
+10:44.4 to 10:44.5   REPLAY from 181.9 s before live, camera clock 0:10.9 to 0:11.1
+10:44.6 to 10:44.8   REPLAY from 181.8 s before live, camera clock 0:11.1 to 0:11.5
+10:44.9 to 10:45.4   REPLAY from 181.9 s before live, camera clock 0:11.5 to 0:12.0
+10:45.5 to 10:45.6   REPLAY from 181.9 s before live, camera clock 0:12.0 to 0:12.2
+10:45.7 to 10:47.5   REPLAY from 181.7 s before live, camera clock 0:12.2 to 0:14.3
+10:47.6 to 10:47.7   REPLAY from 181.8 s before live, camera clock 0:14.3 to 0:14.4
+10:47.8 to 10:47.8   camera clock 0:14.4 to 0:14.4
+10:47.9 to 10:49.5   REPLAY from 181.6 s before live, camera clock 0:14.8 to 0:16.4
+10:48.7              >> Phone taps playon (id 6): 200
+10:49.6 to 10:49.7   STANDING STILL, camera clock 0:16.4 to 0:16.4
+10:49.8 to 10:50.5   REPLAY from 181.6 s before live, camera clock 0:16.7 to 0:17.4
+10:50.6 to 10:50.7   REPLAY from 181.6 s before live, camera clock 0:17.4 to 0:17.6
+10:50.8 to 10:51.4   REPLAY from 181.5 s before live, camera clock 0:17.6 to 0:18.4
+10:51.5 to 10:52.7   REPLAY from 181.5 s before live, camera clock 0:18.4 to 0:19.7
+10:51.7              >> Tap open:marks: ok   [GoPro clock 11:12.7]
+10:52.4              >> Tap open:link: ok   [GoPro clock 11:13.4]
+10:52.8 to 10:52.9   REPLAY from 181.5 s before live, camera clock 0:19.7 to 0:19.9
+10:53.0 to 10:53.6   REPLAY from 181.4 s before live, camera clock 0:19.9 to 0:20.7
+10:53.5              >> Tap linknew: ok   [GoPro clock 11:14.5]
+10:53.7 to 10:54.0   REPLAY from 181.4 s before live, camera clock 0:20.7 to 0:21.1
+10:54.1 to 10:54.4   REPLAY from 181.3 s before live, camera clock 0:21.1 to 0:21.6
+10:54.3              >> Tap linknew: ok   [GoPro clock 11:15.3]
+10:54.5 to 10:54.8   REPLAY from 181.4 s before live, camera clock 0:21.6 to 0:21.9
+10:54.9 to 10:55.6   REPLAY from 181.2 s before live, camera clock 0:21.9 to 0:22.9
+10:55.7 to 10:55.8   REPLAY from 181.3 s before live, camera clock 0:22.9 to 0:23.0
+10:55.9              >> Tap link: ok   [GoPro clock 11:16.9]
+10:55.9 to 10:57.0   REPLAY from 181.2 s before live, camera clock 0:23.0 to 0:24.3
+10:57.1 to 10:58.4   REPLAY from 181.1 s before live, camera clock 0:24.3 to 0:25.8
+10:57.3              >> Tap close: ok   [GoPro clock 11:18.4]
+10:57.3              >> === 18e A match he adds himself: two teams, a day, a time, one changed player. Then it must work like the tour's own
+10:57.5              >> Tap open:matches: ok   [GoPro clock 11:18.5]
+10:58.5 to 10:58.7   REPLAY from 181.2 s before live, camera clock 0:25.8 to 0:26.0
+10:58.5              >> Tap add: ok   [GoPro clock 11:19.6]
+10:58.8 to 10:59.4   REPLAY from 181.2 s before live, camera clock 0:26.0 to 0:26.7
+10:59.4              >> Tap save: ok   [GoPro clock 11:20.4]
+10:59.5 to 10:59.6   REPLAY from 181.1 s before live, camera clock 0:26.7 to 0:27.0
+10:59.7 to 11:06.7   no camera picture that can be read (screen, clip over it, away or zoom)
+10:59.8              >> Tap tms:0: ok   [GoPro clock 11:20.8]
+11:02.4              >> Tap team:alnoor-A: ok   [GoPro clock 11:23.5]
+11:02.7              >> Tap team:radwa-A: ok   [GoPro clock 11:23.7]
+11:03.1              >> Tap fday:2027-01-01: ok   [GoPro clock 11:24.1]
+11:03.2              >> Tap fmin:h:1: ok   [GoPro clock 11:24.3]
+11:03.4              >> Tap fmin:m:1: ok   [GoPro clock 11:24.5]
+11:04.6              >> Tap save: ok   [GoPro clock 11:25.6]
+11:06.8 to 11:07.6   REPLAY from 180.8 s before live, camera clock 0:34.5 to 0:35.3
+11:07.7 to 11:08.0   REPLAY from 180.7 s before live, camera clock 0:35.3 to 0:35.8
+11:07.7              >> Tap match:100000: ok   [GoPro clock 11:28.8]
+11:08.1 to 11:10.2   REPLAY from 180.6 s before live, camera clock 0:35.8 to 0:38.1
+11:08.2              >> Tap match:100000: ok   [GoPro clock 11:29.2]
+11:09.0              >> Tap scr:next: ok   [GoPro clock 11:30.0]
+11:10.3 to 11:10.6   REPLAY from 180.6 s before live, camera clock 0:38.1 to 0:38.5
+11:10.7 to 11:11.0   REPLAY from 180.6 s before live, camera clock 0:38.5 to 0:38.9
+11:11.1 to 11:11.7   REPLAY from 180.5 s before live, camera clock 0:38.9 to 0:39.7
+11:11.8 to 11:12.0   REPLAY from 180.5 s before live, camera clock 0:39.7 to 0:40.0
+11:12.1 to 11:12.2   REPLAY from 180.6 s before live, camera clock 0:40.0 to 0:40.1
+11:12.3 to 11:12.8   REPLAY from 180.4 s before live, camera clock 0:40.1 to 0:40.9
+11:12.9 to 11:13.1   REPLAY from 180.5 s before live, camera clock 0:40.9 to 0:41.1
+11:13.2 to 11:13.6   REPLAY from 180.4 s before live, camera clock 0:41.1 to 0:41.7
+11:13.7 to 11:14.1   REPLAY from 180.4 s before live, camera clock 0:41.7 to 0:42.2
+11:14.2 to 11:14.6   REPLAY from 180.4 s before live, camera clock 0:42.2 to 0:42.7
+11:14.6              >> Tap scr:court: ok   [GoPro clock 11:35.6]
+11:14.7 to 11:15.1   REPLAY from 180.4 s before live, camera clock 0:42.7 to 0:43.2
+11:15.2 to 11:15.6   REPLAY from 180.3 s before live, camera clock 0:43.2 to 0:43.8
+11:15.7 to 11:15.8   STANDING STILL, camera clock 0:43.8 to 0:43.8
+11:15.9 to 11:16.1   REPLAY from 180.3 s before live, camera clock 0:44.1 to 0:44.3
+11:16.2 to 11:16.6   REPLAY from 180.3 s before live, camera clock 0:44.3 to 0:44.8
+11:16.7 to 11:18.9   REPLAY from 180.2 s before live, camera clock 0:44.8 to 0:47.2
+11:19.0 to 11:19.1   REPLAY from 180.3 s before live, camera clock 0:47.2 to 0:47.3
+11:19.2 to 11:19.5   REPLAY from 180.1 s before live, camera clock 0:47.3 to 0:47.9
+11:19.6 to 11:20.1   REPLAY from 180.1 s before live, camera clock 0:47.9 to 0:48.5
+11:20.2 to 11:20.4   REPLAY from 180.2 s before live, camera clock 0:48.5 to 0:48.7
+11:20.5 to 11:20.6   REPLAY from 180.1 s before live, camera clock 0:48.7 to 0:49.0
+11:20.7 to 11:21.2   REPLAY from 180.1 s before live, camera clock 0:49.0 to 0:49.6
+11:21.3 to 11:21.6   REPLAY from 180.0 s before live, camera clock 0:49.6 to 0:50.1
+11:21.7 to 11:22.4   REPLAY from 180.1 s before live, camera clock 0:50.1 to 0:50.8
+11:22.5 to 11:22.5   camera clock 0:50.8 to 0:50.8
+11:22.6 to 11:22.7   STANDING STILL, camera clock 0:51.2 to 0:51.2
+11:22.8 to 11:22.9   REPLAY from 180.0 s before live, camera clock 0:51.2 to 0:51.4
+11:23.0 to 11:23.1   REPLAY from 180.1 s before live, camera clock 0:51.4 to 0:51.5
+11:23.2 to 11:23.6   REPLAY from 179.9 s before live, camera clock 0:51.5 to 0:52.2
+11:23.7 to 11:23.8   REPLAY from 180.1 s before live, camera clock 0:52.2 to 0:52.2
+11:23.9 to 11:24.1   REPLAY from 180.0 s before live, camera clock 0:52.2 to 0:52.6
+11:24.2 to 11:25.0   REPLAY from 179.8 s before live, camera clock 0:52.6 to 0:53.7
+11:24.2              >> Tap pt:1: ok   [GoPro clock 11:45.2]
+11:25.1 to 11:25.2   REPLAY from 179.9 s before live, camera clock 0:53.7 to 0:53.8
+11:25.3 to 11:25.4   REPLAY from 179.8 s before live, camera clock 0:53.8 to 0:54.1
+11:25.5 to 11:25.8   REPLAY from 179.9 s before live, camera clock 0:54.1 to 0:54.4
+11:25.9 to 11:26.0   REPLAY from 179.9 s before live, camera clock 0:54.4 to 0:54.6
+11:26.1 to 11:26.2   STANDING STILL, camera clock 0:54.6 to 0:54.6
+11:26.3 to 11:26.5   REPLAY from 179.9 s before live, camera clock 0:54.7 to 0:55.1
+11:26.6 to 11:26.7   STANDING STILL, camera clock 0:55.1 to 0:55.1
+11:26.8 to 11:27.6   REPLAY from 179.8 s before live, camera clock 0:55.2 to 0:56.3
+11:27.7 to 11:28.1   REPLAY from 179.8 s before live, camera clock 0:56.3 to 0:56.8
+11:28.2 to 11:35.3   no camera picture that can be read (screen, clip over it, away or zoom)
+11:29.5              >> Tap pt:0:3: ok   [GoPro clock 11:50.6]
+11:29.7              >> Tap who:0:0: ok   [GoPro clock 11:50.8]
+11:35.4 to 11:35.5   STANDING STILL, camera clock 1:04.6 to 1:04.6
+11:35.6 to 11:35.7   REPLAY from 179.4 s before live, camera clock 1:04.8 to 1:04.8
+11:35.8 to 11:36.6   REPLAY from 179.2 s before live, camera clock 1:04.8 to 1:05.9
+11:36.7 to 11:37.0   REPLAY from 179.3 s before live, camera clock 1:05.9 to 1:06.2
+11:37.1 to 11:37.2   REPLAY from 179.4 s before live, camera clock 1:06.2 to 1:06.3
+11:37.3 to 11:37.6   REPLAY from 179.3 s before live, camera clock 1:06.3 to 1:06.8
+11:37.7 to 11:38.8   REPLAY from 179.2 s before live, camera clock 1:06.8 to 1:08.1
+11:38.9 to 11:39.0   REPLAY from 179.1 s before live, camera clock 1:08.1 to 1:08.4
+11:39.1 to 11:39.6   REPLAY from 179.1 s before live, camera clock 1:08.4 to 1:09.0
+11:39.7 to 11:40.4   REPLAY from 179.0 s before live, camera clock 1:09.0 to 1:09.9
+11:40.5 to 11:40.6   REPLAY from 179.2 s before live, camera clock 1:09.9 to 1:09.9
+11:40.7 to 11:40.8   REPLAY from 179.0 s before live, camera clock 1:09.9 to 1:10.3
+11:40.9 to 11:41.2   REPLAY from 179.1 s before live, camera clock 1:10.3 to 1:10.6
+11:41.3 to 11:41.7   REPLAY from 179.0 s before live, camera clock 1:10.6 to 1:11.2
+11:41.8 to 11:42.2   REPLAY from 179.0 s before live, camera clock 1:11.2 to 1:11.7
+11:42.3 to 11:42.6   REPLAY from 179.0 s before live, camera clock 1:11.7 to 1:12.1
+11:42.7 to 11:43.0   REPLAY from 179.0 s before live, camera clock 1:12.1 to 1:12.5
+11:43.1 to 11:43.5   REPLAY from 178.9 s before live, camera clock 1:12.5 to 1:13.1
+11:43.6 to 11:43.7   REPLAY from 179.0 s before live, camera clock 1:13.1 to 1:13.2
+11:43.8 to 11:44.6   REPLAY from 178.9 s before live, camera clock 1:13.2 to 1:14.2
+11:44.7 to 11:45.1   REPLAY from 178.9 s before live, camera clock 1:14.2 to 1:14.7
+11:45.2 to 11:45.4   REPLAY from 178.9 s before live, camera clock 1:14.7 to 1:15.0
+11:45.5              >> Tap open:matches: ok   [GoPro clock 12:06.5]
+11:45.5 to 11:45.5   camera clock 1:15.0 to 1:15.0
+11:45.6 to 13:48.1   no camera picture that can be read (screen, clip over it, away or zoom)
+11:45.6              >> Tap day:2027-01-01: ok   [GoPro clock 12:06.7]
+11:45.8              >> Tap chg:100000: ok   [GoPro clock 12:06.8]
+11:46.7              >> Tap save: ok   [GoPro clock 12:07.7]
+11:48.6              >> Tap close: ok   [GoPro clock 12:09.7]
+11:50.2              >> === 18d2 Stop camera while live, a wait longer than the app's own 95 s, then start again
+11:50.6              >> Tap scr:court: ok   [GoPro clock 12:11.6]
+11:51.9              >> Tap camstop: ok   [GoPro clock 12:12.9]
+11:55.1              >> Tap camstop: ok   [GoPro clock 12:16.1]
+11:57.8              >> Pretend GoPro off, its clock was at 12:18.8
+12:01.0              >> Tap scr:next: ok   [GoPro clock 12:22.1]
+12:05.5              >> Tap scr:court: ok   [GoPro clock 12:26.5]
+13:48.2 to 14:06.4   REPLAY from 1.0 s before live, camera clock 6:15.7 to 6:33.9
+13:48.8              >> Tap pt:0: ok   [GoPro clock 14:09.8]
+13:49.1              >> Tap gopro: ok   [GoPro clock 14:10.1]
+13:53.1              >> Pretend GoPro on, its clock shows 14:14
+14:06.2              >> Tap pt:0:3: ok   [GoPro clock 14:27.2]
+14:06.5 to 14:07.1   no camera picture that can be read (screen, clip over it, away or zoom)
+14:07.2 to 14:13.1   REPLAY from 13.1 s before live, camera clock 6:22.6 to 6:28.5
+14:13.2 to 14:13.2   camera clock 6:28.5 to 6:28.5
+14:13.3 to 14:13.5   no camera picture that can be read (screen, clip over it, away or zoom)
+14:13.6 to 14:15.2   LIVE, camera clock 6:41.7 to 6:43.3
+14:23.8              >> === 19 End the stream by holding the button
+14:27.4              >> === 19b Practice: a private stream that nobody sees
+14:27.8              >> Tap practice: ok   [GoPro clock 14:48.8]
+14:35.1              >> === 20 Change the picture to the other size, go live again for a few seconds, change it back
+14:36.4              >> The pretend GoPro lost its connection (code 224), trying again
+14:37.1              >> Pretend GoPro on, its clock shows 14:58
+15:07.6              >> Tap golive: ok   [GoPro clock 15:28.6]
+15:12.1              >> Tap scr:court: ok   [GoPro clock 15:33.1]
+15:15.4              >> Tap pt:1:3: ok   [GoPro clock 15:36.5]
+15:34.5              >> === 21 Close the app and open it again: score and sound still there
+15:37.2              >> Tap share: ok   [GoPro clock 15:58.2]
+15:45.0              >> The pretend GoPro lost its connection (code 224), trying again
+15:46.1              >> Pretend GoPro on, its clock shows 16:07
+15:47.3              >> The pretend GoPro lost its connection (code 195), trying again
+15:48.0              >> Pretend GoPro on, its clock shows 16:09
+15:49.2              >> The pretend GoPro lost its connection (code 195), trying again
+15:50.1              >> Pretend GoPro on, its clock shows 16:11
+15:51.3              >> The pretend GoPro lost its connection (code 195), trying again
+15:52.2              >> Pretend GoPro on, its clock shows 16:13
+15:53.4              >> Tap open:matches: ok   [GoPro clock 16:14.5]
+15:53.6              >> Tap day:2027-01-01: ok   [GoPro clock 16:14.6]
+15:53.8              >> Tap chg:100000: ok   [GoPro clock 16:14.8]
+15:54.0              >> Tap addx: ok   [GoPro clock 16:15.0]
+15:54.2              >> Tap close: ok   [GoPro clock 16:15.2]
+15:59.0              >> Pretend GoPro off, its clock was at 16:20.1
