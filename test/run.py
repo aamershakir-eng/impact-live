@@ -283,7 +283,7 @@ class App:
         end = "})()</script></body>"
         if "impactTest" not in text:
             assert text.count(end) == 1, "the end of control.html is not as expected"
-            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw", "F", "MATCHES", "title", "riyadhDay"))
+            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw", "F", "MATCHES", "title", "riyadhDay", "TO", "TQ", "WT"))
             page.write_text(text.replace(end, f"/*impactTest*/Object.defineProperties(window,{{{names}}});" + end))
 
     def install(self):
