@@ -2,8 +2,8 @@
 # Place in the repo: .github/workflows/test.yml, together with the folder test/.
 #
 # The match is split into parts (see PARTS in test/run.py). Every part runs at the same time on its own Mac, from its
-# own clean start, and puts its results on its own branch: test-results-core, -looks, -extras, -link, -added, -stage, and -full for
-# the whole match in one go, which only starts by hand.
+# own clean start, and puts its results on its own branch: test-results-core, -looks, -extras, -link, -added, -stage, -long, and -full for
+# the whole match in one go. The parts long and full only start by hand (long also with all).
 name: Test in the iPad simulator
 
 on:
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Which parts, with commas (core, looks, extras, link, added, gopro, both, more, technical, stage), or all, or full for the whole match in one go
+        description: Which parts, with commas (core, looks, extras, link, added, gopro, both, more, technical, stage, long), or all, or full for the whole match in one go
         type: string
         default: all
       machine:
@@ -70,16 +70,17 @@ jobs:
       - name: Pick the parts
         id: plan
         env:
-          PARTS: ${{ inputs.parts || 'all' }}
+          PARTS: ${{ inputs.parts || 'push' }}
         run: |
           set -euo pipefail
           python3 - >> "$GITHUB_OUTPUT" <<'EOF'
           import json, os
-          every = ["core", "looks", "extras", "link", "added", "gopro", "both", "more", "technical", "stage"]
+          every = ["core", "looks", "extras", "link", "added", "gopro", "both", "more", "technical", "stage", "long"]
           wanted = [p.strip() for p in os.environ["PARTS"].split(",") if p.strip()]
           parts = []
           for part in wanted:
-              parts += every if part == "all" else [part]
+              # A push starts everything but the long part, which takes too long for every small change.
+              parts += every if part == "all" else [p for p in every if p != "long"] if part == "push" else [part]
           parts = list(dict.fromkeys(parts))
           unknown = [p for p in parts if p not in every + ["full"]]
           if unknown or not parts:
@@ -323,7 +324,7 @@ jobs:
       - name: Play the match in the simulator
         id: play
         if: steps.inside.outcome == 'success' && steps.tools.outcome == 'success'
-        timeout-minutes: 40
+        timeout-minutes: ${{ matrix.part == 'long' && 48 || 40 }}
         run: |
           python3 ours/test/run.py "$GITHUB_WORKSPACE/simapp/Moblin.app" "$RESULTS" "$FFMPEG" "$(uname -m)"; code=$?
           echo "play $code" >> "$RESULTS/exit-codes.txt"
@@ -332,7 +333,7 @@ jobs:
       - name: Look at what Twitch got
         id: look
         if: always() && steps.tools.outcome == 'success' && steps.inside.outcome == 'success'
-        timeout-minutes: 12
+        timeout-minutes: ${{ matrix.part == 'long' && 18 || 12 }}
         run: |
           python=$RUNNER_TEMP/tools/python/bin/python
           [ -x "$python" ] || python=python3
