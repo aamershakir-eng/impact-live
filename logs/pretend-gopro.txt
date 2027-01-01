@@ -1,0 +1,42 @@
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 47.957 with rate 1.050 after a lag of 0.365s
+[vist#0:0/h264 @ 0x7c900c300] Resumed reading at pts 48.633 with rate 1.050 after a lag of 0.739s
+[vist#0:0/h264 @ 0x7c900c300] Resumed reading at pts 80.800 with rate 1.050 after a lag of 0.344s
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 91.499 with rate 1.050 after a lag of 0.726s
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 91.819 with rate 1.050 after a lag of 1.187s
+[vist#0:0/h264 @ 0x7c900c300] Resumed reading at pts 91.833 with rate 1.050 after a lag of 1.523s
+[vist#0:0/h264 @ 0x7c900c300] Resumed reading at pts 94.433 with rate 1.050 after a lag of 1.940s
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 95.616 with rate 1.050 after a lag of 2.257s
+[vist#0:0/h264 @ 0x7c900c300] Resumed reading at pts 95.633 with rate 1.050 after a lag of 2.655s
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 95.723 with rate 1.050 after a lag of 3.348s
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 98.219 with rate 1.050 after a lag of 4.087s
+[aist#0:1/aac @ 0x7c900c180] Resumed reading at pts 100.779 with rate 1.050 after a lag of 4.436s
+[aost#0:1/aac @ 0x7c8c98300] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/flv @ 0x7c8c08c00] Error muxing a packet
+[out#0/flv @ 0x7c8c08c00] Task finished with error: Broken pipe
+[out#0/flv @ 0x7c8c08c00] Terminating thread with error: Broken pipe
+[flv @ 0x7c8c1b700] Failed to update header with correct duration.
+[flv @ 0x7c8c1b700] Failed to update header with correct filesize.
+[out#0/flv @ 0x7c8c08c00] Error writing trailer: Broken pipe
+[out#0/flv @ 0x7c8c08c00] Error closing file: Broken pipe
+[tcp @ 0xbe0c88140] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0xbe0c880a0] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0xbe0c18480] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0xca2c78140] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0xca2c780a0] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0xca3014480] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0xc02c58140] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0xc02c580a0] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0xc03014480] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[tcp @ 0x8c4ca8140] Connection to tcp://127.0.0.1:1935?tcp_nodelay=0 failed: Connection refused
+[rtmp @ 0x8c4ca80a0] Cannot open connection tcp://127.0.0.1:1935?tcp_nodelay=0
+[out#0/flv @ 0x8c4c18480] Error opening output rtmp://127.0.0.1:1935/live/gopro: Connection refused
+Error opening output file rtmp://127.0.0.1:1935/live/gopro.
+Error opening output files: Connection refused
+[aist#0:1/aac @ 0x92d00c180] Resumed reading at pts 0.699 with rate 1.050 after a lag of 0.645s

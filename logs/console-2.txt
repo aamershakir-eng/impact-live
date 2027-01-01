@@ -1,0 +1,138 @@
+04:21:32.602 twitch: auth: Failed to query item to keychain
+04:21:32.607 kick: auth: Failed to query item to keychain
+04:21:32.608 doink: auth: Failed to query item to keychain
+04:21:32.609 youtube: auth: Failed to query item to keychain
+04:21:32.642 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+04:21:33.691 keychain: Failed to query items of server www.twitch.tv with status -34018
+04:21:33.692 keychain: Failed to query items of server kick.com with status -34018
+04:21:33.692 keychain: Failed to query items of server doink.tv with status -34018
+04:21:33.692 keychain: Failed to query items of server www.youtube.com with status -34018
+04:21:33.754 rtmp-server: State change to ready
+04:21:33.754 rtmp-server: Listening on port 1935
+04:21:33.827 audio: Preferred sample rate: 48000.0
+04:21:33.894 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+04:21:34.007 Thermal state: nominal
+04:21:34.015 rtmp-server: State change to ready
+04:21:34.015 rtmp-server: Listening on port 1935
+04:21:34.109 watch: Not supported
+04:21:34.187 impact: 101880 MB free
+04:21:34.187 impact-test: Started
+04:21:36.077 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+04:21:36.104 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+04:21:36.105 remote-control-relay: Control connected.
+04:21:36.145 store: Icon product AppIconKing not found
+04:21:36.145 store: Icon product AppIconQueen not found
+04:21:36.145 store: Icon product AppIconLooking not found
+04:21:36.145 store: Icon product AppIconPixels not found
+04:21:36.145 store: Icon product AppIconHeart not found
+04:21:36.145 store: Icon product AppIconPink not found
+04:21:36.145 store: Icon product AppIconHappy not found
+04:21:36.145 store: Icon product AppIconMillionaire not found
+04:21:36.145 store: Icon product AppIconBillionaire not found
+04:21:36.145 store: Icon product AppIconTrillionaire not found
+04:21:36.145 store: Icon product AppIconTetris not found
+04:21:36.145 store: Icon product AppIconTub not found
+04:21:36.145 store: Icon product AppIconGoblin not found
+04:21:36.145 store: Icon product AppIconGoblina not found
+04:21:36.145 store: Icon product AppIconIreland not found
+04:21:36.145 store: Icon product AppIconPeru not found
+04:21:36.702 rtmp-server: Client TCP connected
+04:21:36.723 rtmp-server: client: State change idle -> connecting
+04:21:36.779 rtmp-server: client: Chunk size from client: 1024
+04:21:36.791 rtmp-server: client: Unsupported command releaseStream
+04:21:36.794 rtmp-server: client: State change connecting -> connected
+04:21:36.794 rtmp-server: Number of clients: 1
+04:21:36.824 rtmp-server: client: Ignoring AMF-0 data
+04:21:36.845 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+04:21:36.849 rtmp-server: client: <AVAudioFormat 0x11bfa2ad0:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+04:21:36.977 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+04:21:37.216 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+04:21:39.190 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+04:21:42.009 impact-replay: No recording for 8 seconds. Restarting the recorder.
+04:21:42.010 recorder: Failed to finish writing 
+04:21:44.270 rtmp-server: client: Stopping with reason: Connection closed
+04:21:44.271 rtmp-server: client: State change connected -> idle
+04:21:44.272 rtmp-server: Number of clients: 0
+04:21:44.285 buffered-audio: GoPro (RTMP): Stopping output.
+04:21:45.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+04:21:51.905 Device not ready to zoom
+04:21:52.092 video-unit: Adjust PTS forward in time. Calculated is 499.631864749 and clock is 499.728670833
+04:21:52.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+04:21:52.716 video-unit: Adjust PTS forward in time. Calculated is 499.698531416 and clock is 500.352567416
+04:21:52.745 video-unit: Adjust PTS forward in time. Calculated is 499.831864749 and clock is 500.381415875
+04:21:52.777 video-unit: Adjust PTS forward in time. Calculated is 499.965198083 and clock is 500.413897083
+04:21:52.792 recorder: audio: Inserting 0.044 seconds of silence at 0.000
+04:21:52.793 recorder: audio: Inserting 0.021 seconds of silence at 0.066
+04:21:52.793 recorder: audio: Inserting 0.043 seconds of silence at 0.066
+04:21:52.793 recorder: audio: Inserting 0.064 seconds of silence at 0.066
+04:21:52.793 recorder: audio: Inserting 0.085 seconds of silence at 0.066
+04:21:52.794 recorder: audio: Inserting 0.107 seconds of silence at 0.066
+04:21:52.794 recorder: audio: Inserting 0.128 seconds of silence at 0.066
+04:21:52.795 recorder: audio: Inserting 0.149 seconds of silence at 0.066
+04:21:52.795 recorder: audio: Inserting 0.171 seconds of silence at 0.066
+04:21:52.795 recorder: audio: Inserting 0.192 seconds of silence at 0.066
+04:21:52.795 recorder: audio: Inserting 0.213 seconds of silence at 0.066
+04:21:52.796 recorder: audio: Inserting 0.235 seconds of silence at 0.066
+04:21:52.796 recorder: audio: Inserting 0.256 seconds of silence at 0.066
+04:21:52.796 recorder: audio: Inserting 0.277 seconds of silence at 0.066
+04:21:52.796 recorder: audio: Inserting 0.299 seconds of silence at 0.066
+04:21:52.796 recorder: audio: Inserting 0.021 seconds of silence at 0.386
+04:21:52.797 recorder: audio: Inserting 0.043 seconds of silence at 0.386
+04:21:52.797 recorder: audio: Inserting 0.064 seconds of silence at 0.386
+04:21:52.800 recorder: audio: Inserting 0.085 seconds of silence at 0.386
+04:21:52.800 recorder: audio: Inserting 0.107 seconds of silence at 0.386
+04:21:52.800 recorder: audio: Inserting 0.128 seconds of silence at 0.386
+04:21:52.800 recorder: audio: Inserting 0.149 seconds of silence at 0.386
+04:21:52.801 recorder: audio: Inserting 0.021 seconds of silence at 0.556
+04:21:52.801 recorder: audio: Inserting 0.043 seconds of silence at 0.556
+04:21:52.802 recorder: audio: Inserting 0.021 seconds of silence at 0.620
+04:21:52.808 recorder: audio: Inserting 0.021 seconds of silence at 0.706
+04:21:52.811 video-unit: Adjust PTS forward in time. Calculated is 500.065198083 and clock is 500.447918291
+04:21:52.827 recorder: audio: Inserting 0.021 seconds of silence at 0.748
+04:21:52.845 video-unit: Adjust PTS forward in time. Calculated is 500.165198083 and clock is 500.481636041
+04:21:52.879 video-unit: Adjust PTS forward in time. Calculated is 500.265198083 and clock is 500.515579625
+04:21:52.910 video-unit: Adjust PTS forward in time. Calculated is 500.365198083 and clock is 500.547230291
+04:21:52.945 video-unit: Adjust PTS forward in time. Calculated is 500.431864749 and clock is 500.58171375
+04:21:52.978 video-unit: Adjust PTS forward in time. Calculated is 500.498531416 and clock is 500.615228625
+04:21:53.010 video-unit: Adjust PTS forward in time. Calculated is 500.565198083 and clock is 500.646917541
+04:21:53.045 video-unit: Adjust PTS forward in time. Calculated is 500.631864749 and clock is 500.681364708
+04:21:53.723 recorder: audio: Inserting 0.021 seconds of silence at 1.644
+04:21:53.740 recorder: audio: Inserting 0.043 seconds of silence at 1.644
+04:21:54.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=21 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:21:55.194 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=21 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.119
+04:21:55.320 recorder: audio: Inserting 0.021 seconds of silence at 3.244
+04:21:56.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:21:57.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.117
+04:21:57.845 recorder: audio: Inserting 0.021 seconds of silence at 5.762
+04:21:58.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:21:59.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:22:00.080 recorder: audio: Inserting 0.021 seconds of silence at 7.980
+04:22:00.100 recorder: audio: Inserting 0.021 seconds of silence at 8.023
+04:22:00.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:22:00.999 video-unit: Adjust PTS forward in time. Calculated is 508.598531416 and clock is 508.63619975
+04:22:01.017 recorder: audio: Inserting 0.021 seconds of silence at 8.940
+04:22:01.136 recorder: audio: Inserting 0.021 seconds of silence at 9.047
+04:22:01.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.117
+04:22:02.011 recorder: audio: Inserting 0.021 seconds of silence at 9.922
+04:22:02.062 recorder: audio: Inserting 0.021 seconds of silence at 9.986
+04:22:02.194 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.119
+04:22:03.191 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.116
+04:22:04.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.117
+04:22:04.922 recorder: audio: Inserting 0.021 seconds of silence at 12.844
+04:22:05.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:22:06.094 recorder: audio: Inserting 0.021 seconds of silence at 14.018
+04:22:06.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.117
+04:22:07.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:22:08.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:22:08.721 recorder: audio: Inserting 0.021 seconds of silence at 16.642
+04:22:09.188 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.116
+04:22:10.189 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.116
+04:22:11.192 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.119
+04:22:12.188 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.116
+04:22:13.190 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.117
+04:22:13.524 recorder: audio: Inserting 0.021 seconds of silence at 21.442
+04:22:14.189 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.117
+04:22:14.292 recorder: audio: Inserting 0.021 seconds of silence at 22.210
+04:22:15.124 recorder: audio: Inserting 0.021 seconds of silence at 23.042
+04:22:15.192 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=9 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.118
+04:22:15.336 recorder: audio: Inserting 0.021 seconds of silence at 23.255
