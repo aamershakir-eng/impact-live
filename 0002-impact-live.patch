@@ -9305,7 +9305,7 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +}
 diff --git a/Moblin/Impact/ImpactStage.swift b/Moblin/Impact/ImpactStage.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..d22d5a6d355b1c94894ee12d27d2de982234063b
+index 0000000000000000000000000000000000000000..e3d102454485e035dccbdd65da199331851cc8fb
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStage.swift
 @@ -0,0 +1,494 @@
@@ -9701,7 +9701,7 @@ index 0000000000000000000000000000000000000000..d22d5a6d355b1c94894ee12d27d2de98
 +        case (.phone, _):
 +            showHint("The iPhone stopped. Viewers see the GoPro")
 +        case (.ipad, .phone):
-+            showHint("The iPad's camera stopped. Viewers see only the iPhone")
++            showHint("The iPad stopped. Viewers see only the iPhone")
 +        case (.ipad, _):
 +            showNotice("The iPad's camera stopped, so viewers see the GoPro again.")
 +        }
