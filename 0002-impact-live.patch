@@ -35,6 +35,191 @@ index a37c814873fbbb80a0368eb357e975fa3be80247..0ca14370dc9b86bceddf83afeb7b2793
  				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Impact Live can add transcription to the stream.";
  				INFOPLIST_KEY_NSSupportsLiveActivities = NO;
  				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+diff --git a/Moblin/Impact/ImpactAuto.swift b/Moblin/Impact/ImpactAuto.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..41b36b32d04e9277fe3179318ca8e1763885a833
+--- /dev/null
++++ b/Moblin/Impact/ImpactAuto.swift
+@@ -0,0 +1,179 @@
++import Foundation
++
++private let boomTime = 5.0
++private let breakTime = 8.0
++/// The phone sends already, so its picture is there at once. Viewers never wait for it.
++private let showTimeout = 2.5
++/// A replay that was stopped earlier did not end by itself.
++private let lastSecondsOfReplay = 2
++/// Longer ones are not a break, but the best of the whole match at the end.
++private let maximumBreakSeconds = 120.0
++private let shortestReelSeconds = 3.0
++
++/// Replays that wait until viewers have seen the fans.
++private struct ImpactAutoReel {
++    let seconds: Double
++    let scope: String
++    let isLooping: Bool
++    let time = ContinuousClock.now
++}
++
++/// Viewers see the fans for a moment without a tap: after a BOOM, and before the replays in a break. Both are off until
++/// he switches them on. Without a phone, or when it drops, everything goes on as if this was not here.
++@MainActor
++final class ImpactAuto {
++    static let shared = ImpactAuto()
++    private weak var model: Model?
++    private let timer = MainTimer()
++    private var isRunning = false
++    private var isReturning = false
++    private var visitTime = 0.0
++    private var startTime = ContinuousClock.now
++    private var seenTime: ContinuousClock.Instant?
++    private var reel: ImpactAutoReel?
++    private var latestReplay: ImpactReplayState = .idle
++    private var boomToken = 0
++
++    /// Viewers should see the phone now, or any moment.
++    func isVisiting() -> Bool {
++        isRunning
++    }
++
++    /// For the buttons page: the break goes on, so its STOP works as always.
++    func waitingReelSeconds() -> Int? {
++        guard isRunning, let reel else {
++            return nil
++        }
++        return max(Int(reel.seconds - reel.time.duration(to: .now).seconds), 1)
++    }
++
++    func replayChanged(_ state: ImpactReplayState, shell: ImpactShell) {
++        let previous = latestReplay
++        latestReplay = state
++        boomToken += 1
++        guard state == .idle, case let .playing(k, left) = previous, k == 3, left <= lastSecondsOfReplay,
++              ImpactStage.shared.isBoomFansOn
++        else {
++            return
++        }
++        // A moment later, so that a tap on STOP or the next replay comes first.
++        let token = boomToken
++        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak shell] in
++            guard let shell, self.boomToken == token else {
++                return
++            }
++            self.start(shell: shell, time: boomTime, reel: nil)
++        }
++    }
++
++    /// True when viewers see the fans first. The replays start by themselves after that.
++    func breakStarted(shell: ImpactShell, seconds: Double, scope: String, isLooping: Bool) -> Bool {
++        guard ImpactStage.shared.isBreakFansOn, seconds <= maximumBreakSeconds,
++              seconds >= breakTime + showTimeout + shortestReelSeconds, shell.isReelPossible()
++        else {
++            return false
++        }
++        return start(shell: shell,
++                     time: breakTime,
++                     reel: ImpactAutoReel(seconds: seconds, scope: scope, isLooping: isLooping))
++    }
++
++    /// He tapped a picture button. What he wants is done after this, and nothing changes by itself any more.
++    func forget() {
++        boomToken += 1
++        guard isRunning, !isReturning else {
++            return
++        }
++        end()
++    }
++
++    /// A point, a new replay, STOP or the end of the break. Viewers see the court again at once, without the replays.
++    func stop() {
++        boomToken += 1
++        guard isRunning, !isReturning else {
++            return
++        }
++        goBack()
++    }
++
++    @discardableResult
++    private func start(shell: ImpactShell, time: Double, reel: ImpactAutoReel?) -> Bool {
++        let stage = ImpactStage.shared
++        guard !isRunning, let model = shell.stageModel(), stage.isPhoneArriving(),
++              stage.view == .court, stage.seenView == .court, !stage.isWaiting, !shell.isScreenUp()
++        else {
++            return false
++        }
++        logger.info("impact-auto: The fans for \(time) seconds")
++        self.model = model
++        isRunning = true
++        visitTime = time
++        startTime = .now
++        seenTime = nil
++        self.reel = reel
++        stage.isAuto = true
++        model.impactSetStage(.phone)
++        guard stage.view == .phone else {
++            end()
++            return false
++        }
++        timer.startPeriodic(interval: 0.1) { [weak self] in
++            self?.update()
++        }
++        shell.sendStatus()
++        return true
++    }
++
++    private func update() {
++        let stage = ImpactStage.shared
++        guard isRunning else {
++            timer.stop()
++            return
++        }
++        guard stage.view == .phone else {
++            // The phone dropped, and the stage is back at the court already.
++            finish()
++            return
++        }
++        if let seenTime {
++            if seenTime.duration(to: .now) > .seconds(visitTime) {
++                finish()
++            }
++        } else if stage.seenView == .phone {
++            seenTime = .now
++        } else if startTime.duration(to: .now) > .seconds(showTimeout) {
++            logger.info("impact-auto: No picture from the phone in time")
++            finish()
++        }
++    }
++
++    /// The visit is over. The court again, or the replays that waited.
++    private func finish() {
++        let model = model
++        let reel = reel
++        goBack()
++        guard let model, let reel, ImpactStage.shared.view == .court else {
++            return
++        }
++        let seconds = reel.seconds - reel.time.duration(to: .now).seconds
++        model.impactReelStart(seconds: max(seconds, shortestReelSeconds), scope: reel.scope, isLooping: reel.isLooping)
++    }
++
++    private func goBack() {
++        isReturning = true
++        if ImpactStage.shared.view == .phone {
++            model?.impactSetStage(.court)
++        }
++        isReturning = false
++        end()
++    }
++
++    private func end() {
++        timer.stop()
++        isRunning = false
++        seenTime = nil
++        reel = nil
++        ImpactStage.shared.isAuto = false
++        ImpactShell.shared.sendStatus()
++    }
++}
 diff --git a/Moblin/Impact/ImpactClipSave.swift b/Moblin/Impact/ImpactClipSave.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..f5616722aac7b75a3d3765b30d12d9ed5434364c
@@ -2076,25 +2261,28 @@ index 0000000000000000000000000000000000000000..2f6db74102f313c9b9ad832bf9fbcead
 +}
 diff --git a/Moblin/Impact/ImpactLink.swift b/Moblin/Impact/ImpactLink.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27a24de8e4
+index 0000000000000000000000000000000000000000..b56e8eaddffbcf52ead792441713087f75715024
 --- /dev/null
 +++ b/Moblin/Impact/ImpactLink.swift
-@@ -0,0 +1,822 @@
+@@ -0,0 +1,959 @@
 +import Foundation
 +import Network
 +import UIKit
 +
 +// The friend's link: one page for a phone on the same Wi-Fi. Off until it is switched on.
 +// The iPad is always in charge. The phone can only ask for a point, undo, a time-out and play on.
++// The person who films with the phone gets the same page with ?cam, for their sound and the names on the picture. That
++// works also while the scoring is off, and then nothing else does.
 +
 +private let ports: [UInt16] = [8787, 8788, 8789, 8790]
 +private let codeKey = "impactLinkCode"
 +private let untilKey = "impactLinkUntil"
++private let camUntilKey = "impactLinkCamUntil"
 +private let codeLetters = Array("abcdefghjkmnpqrstuvwxyz23456789")
 +private let codeLength = 8
 +private let keepOnTime: TimeInterval = 12 * 3600
 +private let maximumRequestSize = 8192
-+private let maximumBodySize = 256
++private let maximumBodySize = 1024
 +private let maximumClients = 16
 +private let maximumWaitingTaps = 6
 +private let maximumWrongCodes = 6
@@ -2183,6 +2371,8 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +private struct ImpactLinkRequest {
 +    let method: String
 +    let path: String
++    /// After the question mark.
++    let query: String
 +    let body: Data
 +}
 +
@@ -2306,9 +2496,10 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        guard body.count >= length else {
 +            return .more
 +        }
-+        let path = start[1].split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)[0]
++        let address = start[1].split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)
 +        return .done(ImpactLinkRequest(method: String(start[0]),
-+                                       path: String(path),
++                                       path: String(address[0]),
++                                       query: address.count > 1 ? String(address[1]) : "",
 +                                       body: Data(body.prefix(length))))
 +    }
 +}
@@ -2336,6 +2527,8 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +    private var clients: [Int: ImpactLinkClient] = [:]
 +    private var nextClientId = 0
 +    private var phones: [UInt32: ContinuousClock.Instant] = [:]
++    /// The phone that films has the same page, but it does not keep the score.
++    private var camPhones: Set<UInt32> = []
 +    private var wrongCodes: [UInt32: ImpactLinkWrongCodes] = [:]
 +    private var waitingTaps: [String: ImpactLinkWaitingTap] = [:]
 +    private var takenTaps: [String] = []
@@ -2549,9 +2742,16 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +                client.answerNotFound()
 +                return
 +            }
++            if request.query.hasPrefix("cam") {
++                camPhones.insert(client.address)
++            } else {
++                camPhones.remove(client.address)
++            }
 +            client.answer(status: "200 OK", contentType: "text/html; charset=utf-8", content: page)
 +        case ("GET", 2, "state"):
-+            phones[client.address] = .now
++            if !camPhones.contains(client.address) {
++                phones[client.address] = .now
++            }
 +            let age = Int(stateTime.duration(to: .now).components.seconds)
 +            client.answer(json: "{\"age\":\(age),\"s\":\(state)}")
 +        case ("GET", 3, "logo"):
@@ -2640,8 +2840,18 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +    }
 +}
 +
++/// For the person who films with the phone.
++private func isCamAction(_ action: String) -> Bool {
++    action.hasPrefix("cam:")
++}
++
 +/// Everything a phone can ask for. Nothing else gets through.
 +func impactLinkIsAllowed(_ action: String) -> Bool {
++    if ["cam:sound:phone", "cam:sound:back", "cam:talk:on", "cam:talk:off", "cam:name:hide"].contains(action)
++        || action.hasPrefix("cam:talk:on|") || action.hasPrefix("cam:name:show|")
++    {
++        return true
++    }
 +    if action == "undo" || action == "playon" {
 +        return true
 +    }
@@ -2659,8 +2869,14 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +final class ImpactLink {
 +    /// Gives a tap to the buttons page. True when the page took it.
 +    var onAction: (@MainActor (String, @escaping @MainActor (Bool) -> Void) -> Void)?
++    /// What the person who films with the phone asks for. True when it was done.
++    var onCamAction: (@MainActor (String) -> Bool)?
++    var onCamState: (@MainActor () -> [String: Any])?
 +    private var server: ImpactLinkServer?
 +    private var isOn = false
++    /// The phone is connected, or about to be.
++    private var isCamOn = false
++    private var players = [["", ""], ["", ""]]
 +    private var code = ""
 +    private var port = ports[0]
 +    private var isReady = false
@@ -2681,6 +2897,9 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        let defaults = UserDefaults.standard
 +        if let until = defaults.object(forKey: untilKey) as? Date, until > Date() {
 +            setOn(true)
++        } else if let until = defaults.object(forKey: camUntilKey) as? Date, until > Date() {
++            // The phone still has the page with this code.
++            code = defaults.string(forKey: codeKey) ?? ""
 +        } else {
 +            defaults.removeObject(forKey: codeKey)
 +        }
@@ -2702,16 +2921,44 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        isOn = value
 +        guard value else {
 +            defaults.removeObject(forKey: untilKey)
-+            server?.stop()
-+            isReady = false
 +            phones = 0
++            if isCamOn {
++                sendState(isForced: true)
++            } else {
++                stopServer()
++            }
 +            return
 +        }
-+        code = defaults.string(forKey: codeKey) ?? ""
++        defaults.set(Date().addingTimeInterval(keepOnTime), forKey: untilKey)
++        startServer()
++    }
++
++    /// Also while the scoring is off.
++    func setCamOn(_ value: Bool) {
++        guard value != isCamOn else {
++            return
++        }
++        isCamOn = value
++        logger.info("impact: link: The page for the phone that films is on: \(value)")
++        if value {
++            UserDefaults.standard.set(Date().addingTimeInterval(keepOnTime), forKey: camUntilKey)
++            startServer()
++        } else if isOn {
++            sendState(isForced: true)
++        } else {
++            stopServer()
++        }
++    }
++
++    private func isServing() -> Bool {
++        isOn || isCamOn
++    }
++
++    private func startServer() {
++        code = UserDefaults.standard.string(forKey: codeKey) ?? ""
 +        if code.count != codeLength {
 +            makeCode()
 +        }
-+        defaults.set(Date().addingTimeInterval(keepOnTime), forKey: untilKey)
 +        let server = self.server ?? makeServer()
 +        self.server = server
 +        server.setLogos(logos)
@@ -2720,16 +2967,34 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        server.start(code: code)
 +    }
 +
++    private func stopServer() {
++        server?.stop()
++        isReady = false
++        phones = 0
++    }
++
 +    /// Phones with the old link are out.
 +    func newCode() {
 +        makeCode()
-+        if isOn {
++        if isServing() {
 +            server?.start(code: code)
 +        }
 +    }
 +
 +    func url() -> URL? {
-+        guard isOn, let network else {
++        isOn ? pageUrl() : nil
++    }
++
++    /// For the browser in the phone's Moblin.
++    func camUrl() -> String {
++        guard isCamOn, let url = pageUrl() else {
++            return ""
++        }
++        return "\(url.absoluteString)?cam"
++    }
++
++    private func pageUrl() -> URL? {
++        guard let network else {
 +            return nil
 +        }
 +        return URL(string: "http://\(network.text()):\(port)/\(code)")
@@ -2755,7 +3020,7 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +    func tick(isLive: Bool, isPractice: Bool, wifiName: String?) {
 +        self.isLive = isLive
 +        self.isPractice = isPractice
-+        guard isOn else {
++        guard isServing() else {
 +            return
 +        }
 +        let networks = impactLinkNetworks()
@@ -2778,6 +3043,20 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        server?.setLogos(logos)
 +    }
 +
++    /// The name of its logo, for the overlay page. Empty when there is none.
++    func clubKey(name: String) -> String {
++        guard !name.isEmpty, let teams = score["teams"] as? [[String: String]] else {
++            return ""
++        }
++        let team = teams.first { $0["name"] == name || showName(team: $0) == name }
++        let club = team?["club"] ?? ""
++        return logos[club] == nil ? "" : club
++    }
++
++    private func showName(team: [String: String]) -> String {
++        "\(team["name"] ?? "") \(team["letter"] ?? "")".trim()
++    }
++
 +    func scoreChanged(_ message: [String: Any]) {
 +        guard let game = message["S"] as? [String: Any], let sets = game["pts"] as? [[Int]],
 +              let current = game["cur"] as? Int, sets.indices.contains(current), sets[current].count == 2
@@ -2795,6 +3074,10 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        }
 +        // No match chosen is -1.
 +        match = message["match"] as? Int ?? -1
++        players = [message["A"], message["B"]].map { (value: Any?) -> [String] in
++            let team = value as? [String: Any] ?? [:]
++            return [team["p1"] as? String ?? "", team["p2"] as? String ?? ""]
++        }
 +        score = [
 +            "match": match,
 +            "teams": [makeTeam(message["A"]), makeTeam(message["B"])],
@@ -2820,14 +3103,31 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +        ]
 +    }
 +
++    /// The phone's picture, its sound or the names changed.
++    func camChanged() {
++        sendState(isForced: false)
++    }
++
++    private func camState() -> [String: Any] {
++        var state: [String: Any] = onCamState?() ?? [:]
++        let teams = score["teams"] as? [[String: String]] ?? []
++        state["players"] = players
++        state["clubs"] = teams.map { showName(team: $0) }
++        return state
++    }
++
 +    private func sendState(isForced: Bool) {
-+        guard isOn, let server, !score.isEmpty else {
++        guard isServing(), let server, !score.isEmpty else {
 +            return
 +        }
 +        var state = score
 +        state["timeout"] = isTimeout
 +        state["live"] = isLive
 +        state["practice"] = isPractice
++        if isCamOn {
++            state["scoring"] = isOn
++            state["cam"] = camState()
++        }
 +        guard JSONSerialization.isValidJSONObject(state),
 +              let data = try? JSONSerialization.data(withJSONObject: state, options: .sortedKeys),
 +              let json = String(data: data, encoding: .utf8),
@@ -2860,7 +3160,7 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +            }
 +            DispatchQueue.main.async {
 +                self.port = port
-+                self.isReady = isReady && self.isOn
++                self.isReady = isReady && self.isServing()
 +                self.phones = self.isOn ? phones : 0
 +            }
 +        })
@@ -2871,6 +3171,10 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +                     time: ContinuousClock.Instant,
 +                     onDone: @escaping @Sendable (String?) -> Void)
 +    {
++        guard !isCamAction(action) else {
++            camTap(action: action, time: time, onDone: onDone)
++            return
++        }
 +        guard isOn, let onAction, !score.isEmpty else {
 +            onDone("off")
 +            return
@@ -2900,6 +3204,24 @@ index 0000000000000000000000000000000000000000..5e302bab2cb8e96ffb7c90ab063fea27
 +            logger.info("impact: link: \(action) from the phone, taken \(isTaken)")
 +            onDone(isTaken ? nil : "failed")
 +        }
++    }
++
++    private func camTap(action: String,
++                        time: ContinuousClock.Instant,
++                        onDone: @escaping @Sendable (String?) -> Void)
++    {
++        guard isCamOn, let onCamAction else {
++            onDone("off")
++            return
++        }
++        guard time.duration(to: .now) < tapTime else {
++            onDone("late")
++            return
++        }
++        let isDone = onCamAction(action)
++        logger.info("impact: link: \(action.prefix(14)) from the phone that films, done \(isDone)")
++        onDone(isDone ? nil : "failed")
++        sendState(isForced: false)
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactMainView.swift b/Moblin/Impact/ImpactMainView.swift
@@ -3029,24 +3351,30 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +}
 diff --git a/Moblin/Impact/ImpactPhone.swift b/Moblin/Impact/ImpactPhone.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..e410f06ff4ba9eed7dd90b08786408e869edb2a6
+index 0000000000000000000000000000000000000000..09552ef444d222172d2ddb865715670d5c84efce
 --- /dev/null
 +++ b/Moblin/Impact/ImpactPhone.swift
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,273 @@
 +import Foundation
 +import UIKit
 +
 +// The fans' camera: a phone on the same Wi-Fi with the Moblin app. It sends to the iPad's own RTMP server, beside the
-+// GoPro. Nothing here ever touches the GoPro, the recording or the sound.
++// GoPro. Nothing here ever touches the GoPro or the recording. Viewers hear it only when he wants it, see ImpactVoice.
 +
 +let impactPhoneStreamKey = "phone"
++/// The name of who is interviewed goes away by itself.
++private let nameTime = 12.0
++private let maximumNameLength = 40
++/// How long the phone has for the set-up after the page with the QR code was open, or to come back after it dropped.
++private let setupTime = 15.0 * 60
 +/// When the phone's pictures came. impactCameraFrames is only for the GoPro.
 +let impactPhoneFrames = ImpactFrameClock()
 +/// The name of the stream in the phone's Moblin.
 +private let streamName = "Impact Live fans"
 +
-+/// Opens Moblin on the phone with everything set. Then he only has to go live there.
-+func impactPhoneMoblinLink(url: String) -> String? {
++/// Opens Moblin on the phone with everything set. Then he only has to go live there. The page with the buttons opens in
++/// Moblin's own browser, as the phone films only while Moblin is in front.
++func impactPhoneMoblinLink(url: String, pageUrl: String) -> String? {
 +    let video = MoblinSettingsUrlStreamVideo()
 +    video.resolution = .r1280x720
 +    video.fps = 30
@@ -3058,6 +3386,18 @@ index 0000000000000000000000000000000000000000..e410f06ff4ba9eed7dd90b08786408e8
 +    stream.video = video
 +    let settings = MoblinSettingsUrl()
 +    settings.streams = [stream]
++    if !pageUrl.isEmpty {
++        let webBrowser = MoblinSettingsWebBrowser()
++        webBrowser.home = pageUrl
++        settings.webBrowser = webBrowser
++        // The other buttons stay as they are.
++        let button = MoblinSettingsButton(type: .browser)
++        button.enabled = true
++        button.page = 1
++        let quickButtons = MoblinQuickButtons()
++        quickButtons.buttons = [button]
++        settings.quickButtons = quickButtons
++    }
 +    // Everything else gets a percent sign, so that every scanner takes the whole link.
 +    let linkCharacters = CharacterSet(
 +        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~:/,"
@@ -3078,22 +3418,38 @@ index 0000000000000000000000000000000000000000..e410f06ff4ba9eed7dd90b08786408e8
 +    private var sentUrl: String?
 +    private var qrUrl = ""
 +    private var qr = ""
++    private var openTime: ContinuousClock.Instant?
 +
 +    func ask() {
 +        isAsked = true
 +    }
 +
++    /// He opened the page that sets up the phone.
++    func open() {
++        keepOpen()
++        ask()
++    }
++
++    func keepOpen() {
++        openTime = .now
++    }
++
++    func isOpen() -> Bool {
++        openTime.map { $0.duration(to: .now) < .seconds(setupTime) } ?? false
++    }
++
 +    /// nil when the page has it already. Without a Wi-Fi there is no address.
-+    func news(url: String?) -> [String: Any]? {
++    func news(url: String?, pageUrl: String) -> [String: Any]? {
 +        let url = url ?? ""
-+        guard isAsked || url != sentUrl else {
++        let urls = "\(url) \(pageUrl)"
++        guard isAsked || urls != sentUrl else {
 +            return nil
 +        }
 +        isAsked = false
-+        sentUrl = url
-+        if url != qrUrl {
-+            qrUrl = url
-+            let link = url.isEmpty ? nil : impactPhoneMoblinLink(url: url)
++        sentUrl = urls
++        if urls != qrUrl {
++            qrUrl = urls
++            let link = url.isEmpty ? nil : impactPhoneMoblinLink(url: url, pageUrl: pageUrl)
 +            let image = link.flatMap { generateQrCode(from: $0) }?.pngData()
 +            qr = image.map { "data:image/png;base64,\($0.base64EncodedString())" } ?? ""
 +        }
@@ -3109,13 +3465,20 @@ index 0000000000000000000000000000000000000000..e410f06ff4ba9eed7dd90b08786408e8
 +
 +    func impactPhoneConnected(stream: SettingsRtmpServerStream) {
 +        logger.info("impact-phone: Connected")
-+        // No sound. The server drops it.
 +        media.addBufferedVideo(cameraId: stream.id, name: stream.camera(), latency: stream.latencySeconds())
++        // It came back, and viewers should hear it.
++        if ImpactVoice.shared.source == .phone {
++            impactDetachPhoneSound()
++            impactAttachPhoneSound()
++        }
++        ImpactShell.shared.sendStatus()
 +    }
 +
 +    /// Without a reason it is the whole server that stops, also while the app starts.
 +    func impactPhoneLeft(reason: String?) {
 +        media.removeBufferedVideo(cameraId: impactPhoneStreamId)
++        impactDetachPhoneSound()
++        impactPhoneSounds.cameraLeft()
 +        impactPhoneFrames.cameraLeft()
 +        if let reason {
 +            logger.info("impact-phone: Left with reason \(reason)")
@@ -3126,6 +3489,143 @@ index 0000000000000000000000000000000000000000..e410f06ff4ba9eed7dd90b08786408e8
 +    /// Same form as the GoPro gets.
 +    func impactPhoneUrl(address: String) -> String {
 +        rtmpServerStreamUrl(address: address, port: database.rtmpServer.port, streamKey: impactPhoneStreamKey)
++    }
++}
++
++/// What the person with the phone put on the picture: who is interviewed, and who comments.
++@MainActor
++final class ImpactPhoneSigns {
++    static let shared = ImpactPhoneSigns()
++    fileprivate(set) var isTalking = false
++    fileprivate(set) var talkName = ""
++    fileprivate(set) var name = ""
++    fileprivate(set) var club = ""
++    fileprivate let nameTimer = MainTimer()
++}
++
++/// One line of plain text, however it was typed.
++private func cleanName(_ text: String) -> String {
++    let words = text.components(separatedBy: CharacterSet.whitespacesAndNewlines.union(.controlCharacters))
++    return String(words.filter { !$0.isEmpty }.joined(separator: " ").prefix(maximumNameLength))
++}
++
++extension ImpactShell {
++    /// A button on the phone's page. The iPad can change all of it at any time. True when it was done.
++    func phoneAsked(_ action: String) -> Bool {
++        guard let model = stageModel() else {
++            return false
++        }
++        let parts = action.components(separatedBy: "|")
++        switch parts[0] {
++        case "cam:sound:phone":
++            return model.impactSetVoice(.phone)
++        case "cam:sound:back", "cam:talk:off":
++            phoneTalkEnded()
++            if ImpactVoice.shared.source == .phone {
++                return model.impactSetVoice(ImpactVoice.shared.before) || model.impactSetVoice(.off)
++            }
++            return true
++        case "cam:talk:on":
++            guard model.impactSetVoice(.phone) else {
++                return false
++            }
++            let signs = ImpactPhoneSigns.shared
++            signs.isTalking = true
++            signs.talkName = parts.count > 1 ? cleanName(parts[1]) : ""
++            sendTalk()
++            return true
++        case "cam:name:show":
++            return showName(parts.count > 1 ? parts[1] : "", club: parts.count > 2 ? parts[2] : "")
++        case "cam:name:hide":
++            hideName()
++            return true
++        default:
++            return false
++        }
++    }
++
++    /// Who is interviewed. It goes away by itself, and when viewers see the court alone again.
++    func showName(_ name: String, club: String) -> Bool {
++        let signs = ImpactPhoneSigns.shared
++        let name = cleanName(name)
++        guard !name.isEmpty else {
++            return false
++        }
++        signs.name = name
++        signs.club = cleanName(club)
++        sendName()
++        signs.nameTimer.startSingleShot(timeout: nameTime) { [weak self] in
++            self?.hideName()
++            self?.sendStatus()
++        }
++        return true
++    }
++
++    func hideName() {
++        let signs = ImpactPhoneSigns.shared
++        signs.nameTimer.stop()
++        guard !signs.name.isEmpty else {
++            return
++        }
++        signs.name = ""
++        signs.club = ""
++        sendName()
++    }
++
++    /// Viewers hear something else now.
++    func phoneTalkEnded() {
++        let signs = ImpactPhoneSigns.shared
++        guard signs.isTalking else {
++            return
++        }
++        signs.isTalking = false
++        signs.talkName = ""
++        sendTalk()
++    }
++
++    /// The overlay page started again and knows nothing.
++    func sendPhoneSigns() {
++        let signs = ImpactPhoneSigns.shared
++        if signs.isTalking {
++            sendTalk()
++        }
++        if !signs.name.isEmpty {
++            sendName()
++        }
++    }
++
++    private func sendTalk() {
++        let signs = ImpactPhoneSigns.shared
++        sendToOverlay(["t": "talk", "on": signs.isTalking, "name": signs.talkName])
++    }
++
++    private func sendName() {
++        let signs = ImpactPhoneSigns.shared
++        sendToOverlay([
++            "t": "lower",
++            "on": !signs.name.isEmpty,
++            "name": signs.name,
++            "club": signs.club,
++            "logo": link.clubKey(name: signs.club),
++        ])
++    }
++
++    /// For the phone's page. The players and clubs of the match come from the link itself.
++    func phoneState() -> [String: Any] {
++        let stage = ImpactStage.shared
++        let voice = ImpactVoice.shared
++        let signs = ImpactPhoneSigns.shared
++        let isSeen: Bool = stage.seenView.rawValue.contains("phone")
++        return [
++            "phone": stage.isPhoneArriving(),
++            "seen": isSeen,
++            "sound": voice.source.rawValue,
++            "before": voice.before.rawValue,
++            "talk": signs.isTalking,
++            "talkName": signs.talkName,
++            "name": signs.name,
++            "live": stageModel()?.isLive ?? false,
++        ]
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactPicture.swift b/Moblin/Impact/ImpactPicture.swift
@@ -3512,10 +4012,10 @@ index 0000000000000000000000000000000000000000..5b2f71c3b98a5ae8fcc999fbbac8ead8
 +#endif
 diff --git a/Moblin/Impact/ImpactReel.swift b/Moblin/Impact/ImpactReel.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..7521fdcf07c345bbc2f0806664d001688766af88
+index 0000000000000000000000000000000000000000..2e52356e9bbaab2e92057efc42f915275973cf17
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReel.swift
-@@ -0,0 +1,558 @@
+@@ -0,0 +1,560 @@
 +import Foundation
 +import SwiftUI
 +
@@ -3586,7 +4086,7 @@ index 0000000000000000000000000000000000000000..7521fdcf07c345bbc2f0806664d00168
 +    fileprivate var token = 0
 +    fileprivate var request: ImpactReelRequest?
 +    fileprivate(set) var effect: ImpactReelEffect?
-+    /// It shows the fans and the live match too.
++    /// It shows the fans and the live match too, in the two boxes under the scoreboard.
 +    fileprivate(set) var isThree = false
 +    fileprivate var isStopping = false
 +    fileprivate var playingIds: Set<UUID> = []
@@ -3956,7 +4456,9 @@ index 0000000000000000000000000000000000000000..7521fdcf07c345bbc2f0806664d00168
 +        var inClipUrl: URL?
 +        var outClipUrl: URL?
 +        let isThree = ImpactStage.shared.isThreeNow()
-+        let liveBox = ImpactStage.shared.isLiveBoxOn || isThree ? ImpactLiveBox(isThree: isThree) : nil
++        let isBoxOn = ImpactStage.shared.isLiveBoxOn || isThree
++        // In a break panels stand at the bottom, so these never fill the page with three pictures.
++        let liveBox: ImpactLiveBox? = isBoxOn ? ImpactLiveBox(isThree: isThree) : nil
 +        if liveBox == nil, case let .stingers(inPath, _, outPath, _) = makeImpactReplayTransitionMode() {
 +            inClipUrl = inPath
 +            outClipUrl = outPath
@@ -4557,10 +5059,10 @@ index 0000000000000000000000000000000000000000..f78e83a7275edfdee6e49ea27f3e6e67
 +}
 diff --git a/Moblin/Impact/ImpactReplay.swift b/Moblin/Impact/ImpactReplay.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f5ef40975b1800215feb592aab358c996c5f5b2c
+index 0000000000000000000000000000000000000000..51841cefb663e55ca5256a546a7acc5b607c8337
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReplay.swift
-@@ -0,0 +1,566 @@
+@@ -0,0 +1,577 @@
 +import AVFoundation
 +import SwiftUI
 +
@@ -4643,6 +5145,10 @@ index 0000000000000000000000000000000000000000..f5ef40975b1800215feb592aab358c99
 +    var isRegistered = false
 +    /// It shows the fans and the live match too.
 +    var isThree = false
++    /// The three pictures fill the page, so the page's replay tag stands in the corner of the big one. Otherwise the
++    /// replay is the whole picture, with the two boxes under the scoreboard.
++    var isBig = false
++    var liveBox: ImpactLiveBox?
 +    var effectDelegate: ImpactReplayEffectDelegate?
 +    var isShown = false
 +    var initSegment: Data?
@@ -5001,6 +5507,7 @@ index 0000000000000000000000000000000000000000..f5ef40975b1800215feb592aab358c99
 +        let delegate = ImpactReplayEffectDelegate(model: self, token: token)
 +        let isThree = ImpactStage.shared.isThreeNow()
 +        let isBoxOn = ImpactStage.shared.isLiveBoxOn || isThree
++        let liveBox: ImpactLiveBox? = isBoxOn ? ImpactLiveBox(isThree: isThree) : nil
 +        let effect = ReplayEffect(
 +            video: clip.file,
 +            start: clip.start,
@@ -5010,12 +5517,13 @@ index 0000000000000000000000000000000000000000..f5ef40975b1800215feb592aab358c99
 +            replaySize: impactReplayPictureSize(),
 +            layout: makeImpactReplayLayout(),
 +            transitionMode: isBoxOn ? ReplayEffectTransitionMode.none : transitionMode,
-+            liveBox: isBoxOn ? ImpactLiveBox(isThree: isThree) : nil,
++            liveBox: liveBox,
 +            pixelFormatType: stream.colorRange.pixelFormatType(),
 +            delegate: delegate
 +        )
 +        impactReplay.clip = clip
 +        impactReplay.isThree = isThree
++        impactReplay.liveBox = liveBox
 +        impactReplay.effectDelegate = delegate
 +        impactReplay.effect = effect
 +        impactReplay.state = .waiting(clip.k)
@@ -5028,6 +5536,9 @@ index 0000000000000000000000000000000000000000..f5ef40975b1800215feb592aab358c99
 +        replayCancel()
 +        let token = impactReplay.token
 +        effect.setLayout(layout: makeImpactReplayLayout())
++        // Only now, as the point can have ended the set.
++        impactReplay.isBig = impactReplay.isThree && !impactIsBottomTaken()
++        impactReplay.liveBox?.setBig(impactReplay.isBig)
 +        impactReplay.isRegistered = true
 +        stream.replay.enterForegroundCountAtLatestUsage = enterForegroundCount
 +        media.registerEffectBack(effect)
@@ -5076,6 +5587,8 @@ index 0000000000000000000000000000000000000000..f5ef40975b1800215feb592aab358c99
 +        impactReplay.effect = nil
 +        impactReplay.isRegistered = false
 +        impactReplay.isThree = false
++        impactReplay.isBig = false
++        impactReplay.liveBox = nil
 +        impactReplay.effectDelegate = nil
 +        impactReplay.isShown = false
 +    }
@@ -5531,10 +6044,10 @@ index 0000000000000000000000000000000000000000..d5b00545311a99bd286c4c1d3ce7f801
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314bd71ee631
+index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e3b51a8ba
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1757 @@
+@@ -0,0 +1,1866 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -5583,6 +6096,10 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +    var number = 0
 +    /// With the fans and the live match beside it.
 +    var three = false
++    /// The three pictures fill the page, so the tag stands in the corner of the replay.
++    var big = false
++    /// The live match stands at the bottom left, so the tag goes to the right.
++    var box = false
 +}
 +
 +private struct ImpactLatestPop {
@@ -5637,6 +6154,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +    private var stored: [String: Any] = [:]
 +    private var teams = ["", ""]
 +    private var screen = "court"
++    private var wasSecondCameraOnStream = false
 +    private var isAway = false
 +    private var isCameraRestarting = false
 +    /// He stopped it himself, also while live. Nothing starts it again but he.
@@ -5733,6 +6251,12 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        link.onAction = { [weak self] action, onDone in
 +            self?.friendTapped(action: action, onDone: onDone)
 +        }
++        link.onCamAction = { [weak self] action in
++            self?.phoneAsked(action) ?? false
++        }
++        link.onCamState = { [weak self] in
++            self?.phoneState() ?? [:]
++        }
 +        link.start()
 +        feed.onLoaded = { [weak self] in
 +            self?.sendFeed()
@@ -5745,7 +6269,10 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        // The iPad stops its camera when another app is in front. Never leave the microphone on then.
 +        NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)
 +            .sink { [weak self] _ in
-+                self?.changeStage(.court)
++                ImpactAuto.shared.forget()
++                self?.model?.impactSetStage(.court)
++                self?.model?.impactVoiceEnteredBackground()
++                self?.sendStatus()
 +            }
 +            .store(in: &cancellables)
 +        noticeIfClosedWhileLive()
@@ -6046,6 +6573,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            "check": internetCheck.status(),
 +            "feed": feed.status(),
 +            "muted": model.audio.muted,
++            "sound": ImpactVoice.shared.status(),
 +            "stage": ImpactStage.shared.status(),
 +            "replay": replay,
 +            "again": model.impactReplayAgainCue()?.k ?? -1,
@@ -6069,6 +6597,15 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            values["phoneLink"] = news
 +        }
 +        sendToControl(["t": "app", "n": values])
++        link.camChanged()
++    }
++
++    /// On while the phone is there or may come soon. It stays for a while after the phone dropped.
++    private func updatePhonePage() {
++        if model?.isRtmpStreamConnected(streamKey: impactPhoneStreamKey) == true {
++            phoneLink.keepOpen()
++        }
++        link.setCamOn(phoneLink.isOpen())
 +    }
 +
 +    /// Where the phone sends to. Left out while the page knows it.
@@ -6084,7 +6621,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            // Not looked yet.
 +            return nil
 +        }
-+        return phoneLink.news(url: address.map { model.impactPhoneUrl(address: $0) })
++        return phoneLink.news(url: address.map { model.impactPhoneUrl(address: $0) }, pageUrl: link.camUrl())
 +    }
 +
 +    /// Measures the upload and sets the picture that fits. Never while live.
@@ -6219,6 +6756,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            replay = ["s": "miss"]
 +        }
 +        updateReplayTag()
++        ImpactAuto.shared.replayChanged(state, shell: self)
 +        sendStatus()
 +    }
 +
@@ -6246,6 +6784,8 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            "team": replayTag.team,
 +            "player": replayTag.player,
 +            "three": replayTag.three,
++            "big": replayTag.big,
++            "box": replayTag.box,
 +        ])
 +    }
 +
@@ -6258,11 +6798,14 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            return ImpactReplayTag(k: clip.k,
 +                                   team: mark.team,
 +                                   player: mark.player,
-+                                   three: model.impactReplay.isThree)
++                                   three: model.impactReplay.isThree,
++                                   big: model.impactReplay.isBig,
++                                   box: isLiveBoxLow(isThree: model.impactReplay.isThree))
 +        }
 +        let clips = model.impactReel.playingClips
 +        guard case let .playing(index, _, _) = reel, clips.indices.contains(index - 1) else {
-+            return ImpactReplayTag(three: model.impactReel.isThree)
++            return ImpactReplayTag(three: model.impactReel.isThree,
++                                   box: isLiveBoxLow(isThree: model.impactReel.isThree))
 +        }
 +        let clip = clips[index - 1]
 +        let mark = model.impactReplayLatestMark(clip.mark ?? ImpactReplayMark())
@@ -6270,7 +6813,12 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +                               team: mark.team,
 +                               player: mark.player,
 +                               number: index,
-+                               three: model.impactReel.isThree)
++                               three: model.impactReel.isThree,
++                               box: isLiveBoxLow(isThree: model.impactReel.isThree))
++    }
++
++    private func isLiveBoxLow(isThree: Bool) -> Bool {
++        ImpactStage.shared.isLiveBoxOn && !isThree && !impactIsBottomTaken()
 +    }
 +
 +    /// Picked, changed or taken away (index -1) after viewers saw the pop-up. The replays get it too.
@@ -6335,6 +6883,12 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            status["i"] = index
 +            status["n"] = count
 +            status["left"] = left
++        } else if let left = ImpactAuto.shared.waitingReelSeconds() {
++            // The fans first. For the page the break goes on, and its STOP works.
++            status["s"] = "play"
++            status["i"] = 1
++            status["n"] = model.impactReel.setCount
++            status["left"] = left
 +        }
 +        return status
 +    }
@@ -6376,6 +6930,10 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +                markIds[score] = nil
 +            }
 +        }
++        if let shownScore, score != shownScore {
++            // The game goes on.
++            ImpactAuto.shared.stop()
++        }
 +        shownScore = score
 +    }
 +
@@ -6403,6 +6961,8 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            forgetLiveStart()
 +            events.streamEnded()
 +        }
++        model?.impactVoiceTick()
++        updatePhonePage()
 +        link.tick(isLive: model?.isLive == true,
 +                  isPractice: ImpactPractice.isOn,
 +                  wifiName: model?.statusOther.ipStatuses.first {
@@ -6470,6 +7030,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +
 +    /// An interview is never covered by a replay.
 +    private func isReplayHeldBack() -> Bool {
++        ImpactAuto.shared.stop()
 +        guard ImpactStage.shared.view != .court else {
 +            return false
 +        }
@@ -6485,8 +7046,27 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        model
 +    }
 +
++    /// A screen like Soon or Next covers the picture, or the board for a missing camera.
++    func isScreenUp() -> Bool {
++        isAway || screen != "court"
++    }
++
++    /// There are replays to show.
++    func isReelPossible() -> Bool {
++        guard let model else {
++            return false
++        }
++        return model.impactReel.isEnabled && model.impactReel.matchCount > 0
++    }
++
 +    /// The scoreboard goes away or comes back, and the buttons show what is on.
 +    func stageChanged() {
++        let isSecondCamera = isSecondCameraOnStream()
++        if wasSecondCameraOnStream, !isSecondCamera {
++            // The court alone again.
++            hideName()
++        }
++        wasSecondCameraOnStream = isSecondCamera
 +        sendToOverlay(ImpactStage.shared.overlayCommand())
 +        updateAway()
 +        sendStatus()
@@ -6752,7 +7332,11 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            titleState = ""
 +        }
 +        internetCheck.stop()
-+        changeStage(.court)
++        ImpactAuto.shared.forget()
++        model.impactSetStage(.court)
++        // Never live with a sound that he forgot.
++        model.impactResetVoice()
++        hideName()
 +        setTitle(title)
 +        session = Date()
 +        liveSince = .now
@@ -6778,7 +7362,10 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        guard let model else {
 +            return
 +        }
-+        changeStage(.court)
++        ImpactAuto.shared.forget()
++        model.impactSetStage(.court)
++        model.impactResetVoice()
++        hideName()
 +        model.impactReelStop()
 +        model.impactStopReplay()
 +        model.impactStopSound()
@@ -6867,6 +7454,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        guard let model else {
 +            return
 +        }
++        ImpactAuto.shared.stop()
 +        let mark = markSettings(k: k)
 +        let replayMark = ImpactReplayMark(team: team, playerIndex: playerIndex, player: player)
 +        latestPop = ImpactLatestPop(k: k, mark: replayMark, time: .now)
@@ -6913,6 +7501,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        if isMarkPending || (markScore != nil && markScore == shownScore) {
 +            model?.impactStopSound()
 +            model?.impactStopReplay()
++            ImpactAuto.shared.stop()
 +            latestMarkTime = nil
 +            isMarkPending = false
 +            markScore = nil
@@ -7007,7 +7596,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        }
 +    }
 +
-+    private func sendToOverlay(_ message: [String: Any]) {
++    func sendToOverlay(_ message: [String: Any]) {
 +        if let json = encode(message) {
 +            overlay?.webView.evaluateJavaScript("window.overlay && window.overlay.cmd(\(json));")
 +        }
@@ -7070,19 +7659,24 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            endLive()
 +            sendStatus()
 +        case "mute":
-+            if ImpactStage.shared.isIpadMicrophoneWanted() {
-+                setIpadMicMuted(message["on"] as? Bool ?? true)
-+            } else {
-+                model?.setMuteOn(value: message["on"] as? Bool ?? true)
++            // From a page of before.
++            let isMuted = message["on"] as? Bool ?? true
++            model?.impactSetVoice(isMuted ? .off : .gopro)
++            sendStatus()
++        case "sound":
++            if let source = (message["v"] as? String).flatMap({ ImpactVoiceSource(rawValue: $0) }) {
++                model?.impactSetVoice(source)
 +            }
 +            sendStatus()
 +        case "stage":
-+            if let view = (message["v"] as? String).flatMap({ ImpactStageView(rawValue: $0) }) {
-+                changeStage(view)
++            if let view = stageView(message["v"] as? String ?? "") {
++                ImpactAuto.shared.forget()
++                model?.impactSetStage(view)
 +            }
 +            sendStatus()
 +        case "phone":
-+            phoneLink.ask()
++            phoneLink.open()
++            updatePhonePage()
 +            sendStatus()
 +        case "title":
 +            setTitle(message["v"] as? String ?? "")
@@ -7109,6 +7703,11 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +                           team: message["team"] as? Int ?? -1,
 +                           isTechnical: message["tech"] as? Bool ?? false)
 +            link.timeoutChanged(isOn: message["on"] as? Bool ?? true)
++            let isTimeoutOn = message["on"] as? Bool ?? true
++            impactIsTimeoutOn.mutate { $0 = isTimeoutOn }
++            if message["on"] as? Bool == false {
++                ImpactAuto.shared.stop()
++            }
 +        case "duck":
 +            ImpactSoundInjector.shared.setDuck(on: message["on"] as? Bool ?? true)
 +        case "share":
@@ -7137,14 +7736,13 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            }
 +            model?.impactReelStop()
 +            model?.impactStopReplay()
++            ImpactAuto.shared.stop()
 +        case "reel":
-+            guard ImpactStage.shared.view == .court else {
-+                return
-+            }
-+            model?.impactReelStart(seconds: message["sec"] as? Double ?? 0,
-+                                   scope: message["scope"] as? String ?? "set",
-+                                   isLooping: message["loop"] as? Bool ?? false)
++            startReel(seconds: message["sec"] as? Double ?? 0,
++                      scope: message["scope"] as? String ?? "set",
++                      isLooping: message["loop"] as? Bool ?? false)
 +        case "reelStop":
++            ImpactAuto.shared.stop()
 +            model?.impactReelStop()
 +        case "reelSet":
 +            model?.impactReelNewSet()
@@ -7177,7 +7775,30 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +        }
 +    }
 +
++    /// Both was the phone if it is there, and else the iPad's camera.
++    func stageView(_ name: String) -> ImpactStageView? {
++        guard name == "both" else {
++            return ImpactStageView(rawValue: name)
++        }
++        return ImpactStage.shared.isPhoneArriving() ? .courtPhone : .courtIpad
++    }
++
++    /// The replays of a break, with the fans before them when he wants that.
++    private func startReel(seconds: Double, scope: String, isLooping: Bool) {
++        ImpactAuto.shared.stop()
++        guard ImpactStage.shared.view == .court else {
++            return
++        }
++        guard !ImpactAuto.shared.breakStarted(shell: self, seconds: seconds, scope: scope, isLooping: isLooping) else {
++            return
++        }
++        model?.impactReelStart(seconds: seconds, scope: scope, isLooping: isLooping)
++    }
++
 +    func setSwitch(key: String, isOn: Bool) {
++        if !isOn, key == "boomFans" || key == "breakFans" {
++            ImpactAuto.shared.stop()
++        }
 +        if ImpactStage.shared.setSwitch(key: key, isOn: isOn) {
 +            stageSwitchChanged()
 +            return
@@ -7218,6 +7839,7 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +            if ImpactStage.shared.view != .court {
 +                sendToOverlay(ImpactStage.shared.overlayCommand())
 +            }
++            sendPhoneSigns()
 +        case "state":
 +            teams = [teamName(message["A"]), teamName(message["B"])]
 +            shownScoreChanged(message["shown"])
@@ -7294,10 +7916,10 @@ index 0000000000000000000000000000000000000000..bc11cb78a4dadc04adeaa99ed061314b
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19dfbedfdbfb
+index 0000000000000000000000000000000000000000..93a3d0f996502fcd4ebd3d0fdf0f1694b3b1973c
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,861 @@
+@@ -0,0 +1,892 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import CoreBluetooth
@@ -7666,7 +8288,7 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +
 +/// Runs what the test puts in Documents/impact-test.js and answers in Documents/impact-test-out.txt (JSON).
 +/// The first line says who gets the rest:
-+/// //impact <id> <control|overlay|status|sound|picture|camera|events|orient|link|destination|key|connection|clipSave|copy|gopro|days|check|feed|stage>
++/// //impact <id> <control|overlay|status|sound|switch|cam|picture|camera|events|orient|link|destination|key|connection|clipSave|copy|gopro|days|check|feed|stage>
 +/// [arguments]
 +@MainActor
 +final class ImpactSimulatorTest {
@@ -7802,7 +8424,22 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +        case "status":
 +            answer(id: id, isOk: true, value: status())
 +        case "sound":
-+            importSound(id: id, arguments: arguments)
++            // off, gopro, ipad or phone: what viewers hear. With <k> <file in Documents> one of the app's own sounds.
++            if arguments.count < 2 {
++                setVoice(arguments.first)
++                answer(id: id, isOk: true, value: stage(arguments: []))
++            } else {
++                importSound(id: id, arguments: arguments)
++            }
++        case "switch":
++            // <key> on|off, as the buttons page sends it.
++            answer(id: id, isOk: arguments.count == 2, value: stage(arguments: ["switch"] + arguments))
++        case "cam":
++            // An action of the phone's page, for example: cam cam:talk:on|Sara. An underscore is a space.
++            let action = arguments.joined(separator: " ").replacingOccurrences(of: "_", with: " ")
++            let isDone: Bool = shell?.phoneAsked(action) ?? false
++            shell?.sendStatus()
++            answer(id: id, isOk: isDone, value: shell?.phoneState() ?? [:])
 +        case "picture":
 +            if let picture = arguments.first.flatMap({ ImpactPicture(rawValue: $0) }) {
 +                shell?.changePicture(picture)
@@ -7920,8 +8557,9 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +            shell?.sendStatus()
 +            answer(id: id, isOk: true, value: shell?.daysLeft() ?? -1)
 +        case "stage":
-+            // court, ipad, phone or both, mute or unmute (the pretend camera's pictures), switch <key> on|off,
-+            // high on|off, or nothing. The pretend phone is a stream to rtmp://127.0.0.1:1935/live/phone.
++            // court, ipad, phone, court+ipad, court+phone, ipad+phone or both, mute or unmute (the pretend camera's
++            // pictures), sound <off|gopro|ipad|phone>, switch <key> on|off, high on|off, or nothing. The pretend phone
++            // is a stream to rtmp://127.0.0.1:1935/live/phone.
 +            // Always answers how it stands.
 +            answer(id: id, isOk: true, value: stage(arguments: arguments))
 +        case "setup":
@@ -7941,10 +8579,13 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +
 +    private func stage(arguments: [String]) -> [String: Any] {
 +        switch arguments.first ?? "" {
-+        case "court", "ipad", "phone", "both":
-+            if let view = ImpactStageView(rawValue: arguments[0]) {
-+                shell?.changeStage(view)
++        case "court", "ipad", "phone", "both", "court+ipad", "court+phone", "ipad+phone":
++            if let view = shell?.stageView(arguments[0]) {
++                ImpactAuto.shared.forget()
++                model?.impactSetStage(view)
 +            }
++        case "sound":
++            setVoice(arguments.count > 1 ? arguments[1] : nil)
 +        case "mute", "unmute":
 +            ImpactPretendIpadCamera.shared.isMute = arguments[0] == "mute"
 +        case "high":
@@ -7964,9 +8605,20 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +        values["phoneConnected"] = model?.isRtmpStreamConnected(streamKey: impactPhoneStreamKey) ?? false
 +        values["seen"] = ImpactStage.shared.seenView.rawValue
 +        values["replayThree"] = shell?.replayTag?.three ?? false
++        values["sound"] = ImpactVoice.shared.source.rawValue
++        values["soundBefore"] = ImpactVoice.shared.before.rawValue
++        values["phoneMic"] = impactPhoneSounds.isArriving()
++        values["auto"] = ImpactStage.shared.isAuto
 +        values["muted"] = model?.audio.muted ?? false
 +        values["cameraActive"] = model?.activeBufferedVideoIds.contains(impactCameraStreamId) ?? false
 +        return values
++    }
++
++    private func setVoice(_ name: String?) {
++        if let source = name.flatMap({ ImpactVoiceSource(rawValue: $0) }) {
++            model?.impactSetVoice(source)
++            shell?.sendStatus()
++        }
 +    }
 +
 +    private func setConnection(_ destination: ImpactDestination, action: String) {
@@ -8134,8 +8786,9 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +        let stage: [String: Any] = ImpactStage.shared.status()
 +        values["stage"] = ImpactStage.shared.view.rawValue
 +        values["stageShown"] = stage["shown"] as? String ?? ""
-+        values["stageMic"] = stage["mic"] as? Bool ?? false
-+        values["stageSrc"] = stage["src"] as? String ?? ""
++        values["stageSound"] = ImpactVoice.shared.source.rawValue
++        values["stageMic"] = ImpactVoice.shared.source == .ipad
++        values["stageAuto"] = ImpactStage.shared.isAuto
 +        values["phone"] = stage["phone"] as? Bool ?? false
 +        values["phonePictures"] = impactTestPhonePictures.value
 +        values["replayThree"] = shell.replayTag?.three ?? false
@@ -8148,7 +8801,7 @@ index 0000000000000000000000000000000000000000..f7f591114af9426494c8a974ba7e19df
 +            "live", "connected", "net", "second", "cameraActive", "cameraFramesArriving", "recorderRunning",
 +            "recordingSegments", "replay", "reel", "reelOnStream", "reelSet", "muted", "fps", "failedEncodings",
 +            "practice", "camRes", "again", "title", "events", "viewers", "replayTag", "stage", "stageShown", "stageMic",
-+            "stageSrc", "phone", "replayThree",
++            "stageSound", "stageAuto", "phone", "replayThree",
 +        ]
 +        let line = keys.map { "\($0)=\(values[$0] ?? "?")" }.joined(separator: " ")
 +        guard line != latestLine else {
@@ -8611,60 +9264,100 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +}
 diff --git a/Moblin/Impact/ImpactStage.swift b/Moblin/Impact/ImpactStage.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a255255392e
+index 0000000000000000000000000000000000000000..1a8a3148d1a8020484e5f25cadd6ce962b52b0a7
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStage.swift
-@@ -0,0 +1,445 @@
+@@ -0,0 +1,493 @@
 +import AVFoundation
 +
 +private let sideKey = "impactStageSide"
 +private let boardKey = "impactCamBoard"
 +private let liveBoxKey = "impactLiveBox"
 +private let threeBoxKey = "impactThreeBox"
++private let boomFansKey = "impactBoomFans"
++private let breakFansKey = "impactBreakFans"
 +/// The iPad's camera starts within about a second.
 +private let startTimeout = 8.0
 +/// The phone sends already, or is connected and shows its first picture about 2 seconds later.
 +private let phoneStartTimeout = 5.0
 +private let goneTimeout = 3.0
-+/// The camera goes on until the court fills the picture again.
++/// The camera goes on until it has left the picture.
 +private let detachDelay = 1.5
-+private let phoneNotConnectedNotice = "The phone isn't connected yet. Open Set up the phone."
++private let phoneNotConnectedNotice = "The iPhone isn't connected yet. Open Set up the phone."
 +
 +enum ImpactStageView: String {
 +    case court
 +    case ipad
 +    case phone
-+    case both
++    case courtIpad = "court+ipad"
++    case courtPhone = "court+phone"
++    case ipadPhone = "ipad+phone"
++
++    /// The cameras in it besides the GoPro.
++    func sources() -> [ImpactStageSource] {
++        switch self {
++        case .court:
++            []
++        case .ipad, .courtIpad:
++            [.ipad]
++        case .phone, .courtPhone:
++            [.phone]
++        case .ipadPhone:
++            [.ipad, .phone]
++        }
++    }
++
++    func isTwo() -> Bool {
++        switch self {
++        case .courtIpad, .courtPhone, .ipadPhone:
++            true
++        case .court, .ipad, .phone:
++            false
++        }
++    }
++
++    /// What is left when this camera stops.
++    func without(_ source: ImpactStageSource) -> ImpactStageView {
++        switch self {
++        case .court:
++            .court
++        case .ipad, .courtIpad:
++            source == .ipad ? .court : self
++        case .phone, .courtPhone:
++            source == .phone ? .court : self
++        case .ipadPhone:
++            source == .ipad ? .phone : .ipad
++        }
++    }
 +}
 +
-+/// The camera besides the GoPro.
++/// The cameras besides the GoPro.
 +enum ImpactStageSource: String {
 +    case ipad
 +    case phone
 +}
 +
-+/// Which camera viewers see: the GoPro, the iPad's own back camera, the fans' phone, or the GoPro with one of these.
-+/// The iPad's microphone is on only while its camera shows. The phone is never heard. Nothing here is stored but the
-+/// switches, so the app always opens with the GoPro.
++/// Which cameras viewers see: the GoPro, the iPad's own back camera, the fans' phone, or two of them. The picture never
++/// touches the sound, see ImpactVoice. Nothing here is stored but the switches, so the app always opens with the GoPro.
 +@MainActor
 +final class ImpactStage {
 +    static let shared = ImpactStage()
 +    /// What he tapped.
 +    fileprivate(set) var view: ImpactStageView = .court
-+    fileprivate(set) var source: ImpactStageSource = .ipad
-+    /// What viewers see. Not yet what he tapped while that camera gives no picture.
++    /// What viewers see. Not yet what he tapped while one of its cameras gives no picture.
 +    fileprivate(set) var seenView: ImpactStageView = .court
-+    fileprivate(set) var seenSource: ImpactStageSource = .ipad
-+    fileprivate(set) var isMicOn = false
-+    fileprivate(set) var isMicMuted = false
-+    /// He tapped, but the camera gives no picture yet.
++    /// He tapped, but a camera gives no picture yet.
 +    fileprivate(set) var isWaiting = false
++    /// Viewers see the fans for a moment without a tap. Set by ImpactAuto.
++    var isAuto = false
 +    fileprivate(set) var isAttached = false
 +    #if !targetEnvironment(simulator)
 +    fileprivate(set) var device: AVCaptureDevice?
 +    #endif
++    /// The effect waits for the phone's pictures, or has them.
++    fileprivate var isPhoneStarted = false
 +    fileprivate var startTime = ContinuousClock.now
-+    fileprivate var goneSince: ContinuousClock.Instant?
++    fileprivate var ipadGoneSince: ContinuousClock.Instant?
 +    fileprivate let waitTimer = MainTimer()
 +    fileprivate let detachTimer = MainTimer()
 +    private(set) var isSide = UserDefaults.standard.bool(forKey: sideKey)
@@ -8672,6 +9365,10 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +    private(set) var isLiveBoxOn = UserDefaults.standard.object(forKey: liveBoxKey) as? Bool ?? true
 +    /// Replays show the fans, the replay and the live match at once.
 +    private(set) var isThreeBoxOn = UserDefaults.standard.bool(forKey: threeBoxKey)
++    /// Viewers see the fans after a BOOM.
++    private(set) var isBoomFansOn = UserDefaults.standard.bool(forKey: boomFansKey)
++    /// Viewers see the fans when a break starts.
++    private(set) var isBreakFansOn = UserDefaults.standard.bool(forKey: breakFansKey)
 +
 +    /// True when the switch is one of these.
 +    func setSwitch(key: String, isOn: Bool) -> Bool {
@@ -8688,6 +9385,12 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +        case "threeBox":
 +            isThreeBoxOn = isOn
 +            UserDefaults.standard.set(isOn, forKey: threeBoxKey)
++        case "boomFans":
++            isBoomFansOn = isOn
++            UserDefaults.standard.set(isOn, forKey: boomFansKey)
++        case "breakFans":
++            isBreakFansOn = isOn
++            UserDefaults.standard.set(isOn, forKey: breakFansKey)
 +        default:
 +            return false
 +        }
@@ -8710,77 +9413,78 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +        ImpactShell.shared.stageModel()?.impactIsPhoneArriving() ?? false
 +    }
 +
-+    /// Both keeps the camera of now. From the court it is the phone, when that is connected.
-+    func pickSource(for view: ImpactStageView) -> ImpactStageSource {
-+        switch view {
-+        case .ipad:
-+            return .ipad
-+        case .phone:
-+            return .phone
-+        case .court, .both:
-+            guard self.view == .court else {
-+                return source
-+            }
-+            return isPhoneArriving() ? .phone : .ipad
-+        }
-+    }
-+
 +    /// Decided when a replay is made. Without pictures from the phone it is a replay as always.
 +    func isThreeNow() -> Bool {
 +        isThreeBoxOn && isPhoneArriving()
 +    }
 +
-+    /// Viewers hear the iPad's microphone now, or as soon as its camera gives a picture.
-+    func isIpadMicrophoneWanted() -> Bool {
-+        isMicOn || (view != .court && source == .ipad)
++    /// Viewers see it, or should see it as soon as it starts.
++    func isIpadCameraNeeded() -> Bool {
++        isNeeded(.ipad)
 +    }
 +
-+    fileprivate func isIpadCameraNeeded() -> Bool {
-+        (view != .court && source == .ipad) || (seenView != .court && seenSource == .ipad)
++    fileprivate func isNeeded(_ source: ImpactStageSource) -> Bool {
++        view.sources().contains(source) || seenView.sources().contains(source)
 +    }
 +
 +    func status() -> [String: Any] {
 +        [
 +            "v": view.rawValue,
-+            "src": pickSource(for: .both).rawValue,
-+            "phone": isPhoneArriving(),
-+            "three": isThreeBoxOn,
 +            "wait": isWaiting,
-+            "mic": isMicOn,
-+            "micMuted": isMicMuted,
 +            "side": isSide,
 +            "box": isLiveBoxOn,
 +            "board": isBoardOn,
 +            "ok": isUsable(),
++            "phone": isPhoneArriving(),
++            "three": isThreeBoxOn,
++            "boomFans": isBoomFansOn,
++            "breakFans": isBreakFansOn,
++            "auto": isAuto,
 +            "shown": impactStageEffect.state.value.shown.rawValue,
 +            "attached": isAttached,
 +        ]
 +    }
 +
-+    /// For the overlay page: the scoreboard and the screens go away while the iPad's camera or the phone shows.
++    /// For the overlay page: the screens go away while another camera shows. With two pictures the scoreboard stays.
 +    func overlayCommand() -> [String: Any] {
 +        let isOn = seenView != .court
++        let source: ImpactStageSource = seenView.sources().first ?? .ipad
 +        return [
 +            "t": "cam",
 +            "on": isOn,
-+            "board": isOn && (seenView == .both || isBoardOn),
-+            "side": isOn && seenView == .both && isSide,
-+            "src": seenSource.rawValue,
++            "board": isOn && (seenView.isTwo() || isBoardOn),
++            "side": false,
++            "src": source.rawValue,
++            "lay": overlayLayout(),
 +        ]
++    }
++
++    /// So that his message stands where it covers nobody.
++    private func overlayLayout() -> String {
++        switch seenView {
++        case .courtPhone:
++            "col"
++        case .ipadPhone:
++            "two"
++        case .courtIpad:
++            isSide ? "two" : ""
++        case .court, .ipad, .phone:
++            ""
++        }
++    }
++
++    fileprivate func updateEffect() {
++        impactStageEffect.setView(seenView, isSide: isSide, isWatching: view != .court)
 +    }
 +}
 +
 +extension Model {
-+    /// What must be heard now. The microphone and the mute change in one step, so not a word is heard by mistake.
-+    func impactApplyStageSound() {
-+        let stage = ImpactStage.shared
-+        media.impactSetMicrophone(on: stage.isMicOn, muted: stage.isMicOn ? stage.isMicMuted : audio.muted)
++    /// From a tap on a picture button.
++    func impactSetStage(_ view: ImpactStageView) {
++        ImpactShell.shared.changeStage(view)
 +    }
 +
-+    func impactIsMuted() -> Bool {
-+        ImpactStage.shared.isMicOn ? ImpactStage.shared.isMicMuted : audio.muted
-+    }
-+
++    /// Only the picture. The iPad's microphone is not touched.
 +    fileprivate func impactAttachIpadCamera() {
 +        let stage = ImpactStage.shared
 +        stage.detachTimer.stop()
@@ -8832,90 +9536,86 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +            leaveStage(model: model)
 +            return
 +        }
-+        let source = stage.pickSource(for: view)
-+        guard isCameraAllowed(source, view: view, model: model) else {
-+            return
++        for source in view.sources() {
++            guard isCameraAllowed(source, view: view, model: model) else {
++                return
++            }
 +        }
 +        if stage.view == .court {
 +            model.impactReelStop()
 +            model.impactStopReplay()
 +        }
-+        let isSourceKept = stage.view != .court && stage.source == source
-+        let isSourceSeen = stage.seenView != .court && stage.seenSource == source
++        logger.info("impact-stage: Changing from \(stage.view.rawValue) to \(view.rawValue)")
++        // Viewers keep what they see until every camera of the new one gives pictures.
 +        stage.view = view
-+        stage.source = source
-+        if !isSourceKept {
-+            stage.goneSince = nil
++        stage.isWaiting = true
++        stage.startTime = .now
++        stage.ipadGoneSince = nil
++        if view.sources().contains(.phone), !stage.isPhoneStarted {
++            stage.isPhoneStarted = true
++            impactStageEffect.start(.phone, cameraId: impactPhoneStreamId)
 +        }
-+        if isSourceSeen {
-+            stage.isWaiting = false
-+            stage.seenView = view
-+        } else if !isSourceKept {
-+            // Viewers keep what they see until the first picture of the new camera.
-+            stage.isWaiting = true
-+            stage.startTime = .now
-+            switch source {
-+            case .ipad:
-+                stage.isMicMuted = false
-+            case .phone:
-+                impactStageEffect.start(.phone, cameraId: impactPhoneStreamId)
-+            }
-+            stage.waitTimer.startPeriodic(interval: 0.1) { [weak self] in
-+                self?.updateStage()
-+            }
-+        }
-+        logger.info("impact-stage: Changing to \(view.rawValue) with \(source.rawValue)")
-+        if source == .ipad {
++        if view.sources().contains(.ipad) {
 +            model.impactAttachIpadCamera()
 +        }
-+        impactStageEffect.setView(view, source: source, isSide: stage.isSide)
++        stage.updateEffect()
++        stage.waitTimer.startPeriodic(interval: 0.1) { [weak self] in
++            self?.updateStage()
++        }
 +        updateStage()
-+        stageChanged()
++        if stage.isWaiting {
++            stageChanged()
++        }
 +    }
 +
-+    /// Every 0.1 seconds while the iPad's camera or the phone is wanted.
++    /// Every 0.1 seconds while another camera is wanted.
 +    private func updateStage() {
-+        guard let model = stageModel() else {
-+            return
-+        }
 +        let stage = ImpactStage.shared
-+        guard stage.view != .court else {
++        guard let model = stageModel(), stage.view != .court else {
 +            stage.waitTimer.stop()
 +            return
 +        }
 +        let state = impactStageEffect.state.value
-+        let isArriving = state.isArriving(stage.source)
 +        if stage.isWaiting {
-+            if isArriving {
-+                cameraShows(model: model)
-+            } else if stage.startTime.duration(to: .now) > .seconds(maximumWait(for: stage.source)) {
-+                cameraDidNotStart(model: model)
-+            } else if stage.seenView != .court, !state.isArriving(stage.seenSource) {
-+                // The camera of before stopped too. The court is there meanwhile.
-+                logger.info("impact-stage: The \(stage.seenSource.rawValue) stopped before the next camera started")
-+                stage.seenView = .court
-+                updateIpadMicrophone(model: model)
-+                stageChanged()
-+            }
++            updateWaiting(model: model, state: state)
++        } else {
++            updateShowing(model: model, state: state)
++        }
++    }
++
++    private func updateWaiting(model: Model, state: ImpactStageState) {
++        let stage = ImpactStage.shared
++        guard let missing = stage.view.sources().first(where: { !state.isArriving($0) }) else {
++            stage.isWaiting = false
++            show(stage.view, model: model)
 +            return
 +        }
-+        guard !isArriving else {
-+            stage.goneSince = nil
++        guard stage.startTime.duration(to: .now) <= .seconds(maximumWait(for: missing)) else {
++            cameraDidNotStart(missing, model: model)
 +            return
 +        }
-+        guard stage.source == .ipad else {
++        // A camera of before can stop too.
++        if let stopped = stage.seenView.sources().first(where: { !state.isArriving($0) }) {
++            logger.info("impact-stage: The \(stopped.rawValue) stopped before the next camera started")
++            show(stage.seenView.without(stopped), model: model)
++        }
++    }
++
++    private func updateShowing(model: Model, state: ImpactStageState) {
++        let stage = ImpactStage.shared
++        if stage.view.sources().contains(.phone), !state.isPhoneArriving {
 +            // It is still for a second already.
-+            logger.info("impact-stage: The phone's picture stopped")
-+            leaveStage(model: model)
-+            showNotice("The phone's picture stopped, so viewers see the GoPro again.")
++            cameraStopped(.phone, model: model)
 +            return
 +        }
-+        let goneSince = stage.goneSince ?? .now
-+        stage.goneSince = goneSince
++        guard stage.view.sources().contains(.ipad), !state.isIpadArriving else {
++            stage.ipadGoneSince = nil
++            return
++        }
++        let goneSince = stage.ipadGoneSince ?? .now
++        stage.ipadGoneSince = goneSince
 +        if goneSince.duration(to: .now) > .seconds(goneTimeout) {
-+            logger.info("impact-stage: The iPad's camera stopped")
-+            leaveStage(model: model)
-+            showNotice("The iPad's camera stopped, so viewers see the GoPro again.")
++            cameraStopped(.ipad, model: model)
 +        }
 +    }
 +
@@ -8928,32 +9628,57 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +        }
 +    }
 +
-+    private func cameraShows(model: Model) {
++    /// Its cameras give pictures, so viewers see it from the next picture on.
++    private func show(_ view: ImpactStageView, model: Model) {
 +        let stage = ImpactStage.shared
-+        stage.isWaiting = false
-+        stage.seenView = stage.view
-+        stage.seenSource = stage.source
-+        updateIpadMicrophone(model: model)
-+        logger.info("impact-stage: The \(stage.source.rawValue) shows. The iPad's microphone is on: \(stage.isMicOn)")
-+        detachIpadCameraSoon(model: model)
++        logger.info("impact-stage: Viewers see \(view.rawValue)")
++        stage.seenView = view
++        stage.updateEffect()
++        stopUnneededCameras(model: model)
 +        stageChanged()
 +    }
 +
-+    private func cameraDidNotStart(model: Model) {
++    /// The other picture grows. Without one it is the GoPro again.
++    private func cameraStopped(_ source: ImpactStageSource, model: Model) {
 +        let stage = ImpactStage.shared
-+        let source = stage.source
++        let rest = stage.view.without(source)
++        logger.info("impact-stage: The \(source.rawValue) stopped. Going on with \(rest.rawValue).")
++        stage.ipadGoneSince = nil
++        if rest == .court {
++            leaveStage(model: model)
++        } else {
++            stage.view = rest
++            show(rest, model: model)
++        }
++        guard !stage.isAuto else {
++            return
++        }
++        switch (source, rest) {
++        case (.phone, .ipad):
++            showNotice("The iPhone's picture stopped, so viewers see only the iPad's camera.")
++        case (.phone, _):
++            showNotice("The iPhone's picture stopped, so viewers see the GoPro again.")
++        case (.ipad, .phone):
++            showNotice("The iPad's camera stopped, so viewers see only the iPhone.")
++        case (.ipad, _):
++            showNotice("The iPad's camera stopped, so viewers see the GoPro again.")
++        }
++    }
++
++    private func cameraDidNotStart(_ source: ImpactStageSource, model: Model) {
++        let stage = ImpactStage.shared
 +        logger.info("impact-stage: No picture from the \(source.rawValue)")
 +        if stage.seenView == .court {
 +            leaveStage(model: model)
 +        } else {
-+            // Back to the camera that viewers still see.
++            // Back to what viewers still see.
 +            stage.view = stage.seenView
-+            stage.source = stage.seenSource
 +            stage.isWaiting = false
-+            stage.goneSince = nil
-+            impactStageEffect.setView(stage.view, source: stage.source, isSide: stage.isSide)
-+            detachIpadCameraSoon(model: model)
-+            stageChanged()
++            stage.ipadGoneSince = nil
++            show(stage.view, model: model)
++        }
++        guard !stage.isAuto else {
++            return
 +        }
 +        switch source {
 +        case .ipad:
@@ -8963,42 +9688,24 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +        }
 +    }
 +
-+    /// On only while viewers see the iPad's own camera. Never touches the court sound for the phone.
-+    private func updateIpadMicrophone(model: Model) {
-+        let stage = ImpactStage.shared
-+        let isOn = stage.seenView != .court && stage.seenSource == .ipad
-+        guard isOn != stage.isMicOn else {
-+            return
-+        }
-+        stage.isMicOn = isOn
-+        if !isOn {
-+            stage.isMicMuted = false
-+        }
-+        model.impactApplyStageSound()
-+    }
-+
 +    private func leaveStage(model: Model) {
 +        let stage = ImpactStage.shared
-+        logger.info("impact-stage: Back to the GoPro. The iPad's microphone is off.")
 +        stage.view = .court
-+        stage.seenView = .court
 +        stage.isWaiting = false
-+        stage.isMicOn = false
-+        stage.isMicMuted = false
-+        stage.goneSince = nil
++        stage.ipadGoneSince = nil
 +        stage.waitTimer.stop()
-+        model.impactApplyStageSound()
-+        impactStageEffect.setView(.court, source: stage.source, isSide: stage.isSide)
-+        detachIpadCameraSoon(model: model)
-+        stageChanged()
++        show(.court, model: model)
 +    }
 +
-+    /// Not while viewers can still see it.
-+    private func detachIpadCameraSoon(model: Model) {
++    private func stopUnneededCameras(model: Model) {
 +        let stage = ImpactStage.shared
++        if !stage.isNeeded(.phone) {
++            stage.isPhoneStarted = false
++        }
 +        guard stage.isAttached, !stage.isIpadCameraNeeded() else {
 +            return
 +        }
++        // Not while viewers can still see it.
 +        stage.detachTimer.startSingleShot(timeout: detachDelay) {
 +            guard !ImpactStage.shared.isIpadCameraNeeded() else {
 +                return
@@ -9007,14 +9714,8 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +        }
 +    }
 +
-+    func setIpadMicMuted(_ isMuted: Bool) {
-+        ImpactStage.shared.isMicMuted = isMuted
-+        stageModel()?.impactApplyStageSound()
-+    }
-+
 +    func stageSwitchChanged() {
-+        let stage = ImpactStage.shared
-+        impactStageEffect.setView(stage.view, source: stage.source, isSide: stage.isSide)
++        ImpactStage.shared.updateEffect()
 +        stageChanged()
 +    }
 +
@@ -9062,34 +9763,113 @@ index 0000000000000000000000000000000000000000..60d5edb7ca6b23667cc268c613c96a25
 +}
 diff --git a/Moblin/Impact/ImpactStageEffect.swift b/Moblin/Impact/ImpactStageEffect.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c60c07fd6
+index 0000000000000000000000000000000000000000..c5a980984ddda21ecc93b90dd284426e5451bd9a
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStageEffect.swift
-@@ -0,0 +1,822 @@
+@@ -0,0 +1,1433 @@
 +import CoreImage
 +import CoreImage.CIFilterBuiltins
++import ImageIO
 +import MetalPetal
 +
-+private let moveTime = 0.7
++// Everything is a picture in a place on a page of 1920 x 1080. A move takes all pictures from where they are to their
++// next places, on one clock.
++
++/// The moves of build 26: the court, the iPad's camera, and the court in the small box.
++private let boxMoveTime = 0.7
++/// Every other move.
++private let moveTime = 0.9
++private let tagFadeTime = 0.25
 +private let borderPart = 0.0032
 +private let cornerPart = 0.011
-+private var navy: CIColor {
-+    CIColor(red: 0.051, green: 0.106, blue: 0.165)
-+}
-+
++private let pageWidth = 1920.0
++private let pageHeight = 1080.0
++private let gap = 24 / pageWidth
++private let roundCornerPart = 16 / pageWidth
++private let roundEdgePart = 6 / pageWidth
++private let tagHeight = 46.0
 +private let lowBoxY = 0.648
 +private let highBoxY = 0.215
-+/// The phone's pictures stopped this long ago. Then its box fades away, so it is still for less than a second.
-+private let fansStaleTime = 0.6
++/// The phone's pictures stopped this long ago. Then its picture leaves.
++private let fansStaleTime = 0.8
++/// They must come this long before its picture is back.
++private let fansBackTime = 1.0
 +private let fansFadeTime = 0.35
++private let fanFrameTime = 0.5
++private let fanFrameLeaveTime = 0.25
++private var ink: CIColor {
++    CIColor(red: 0.039, green: 0.078, blue: 0.125)
++}
 +
 +/// The cards after a set and after the match fill the bottom. Then the small box stands under the scoreboard.
 +let impactIsBoxHigh = Atomic<Bool>(false)
++/// A time-out runs, so its panel stands at the bottom. Only for replays with three pictures.
++let impactIsTimeoutOn = Atomic<Bool>(false)
++
++/// Something stands at the bottom, so three pictures can't fill the page.
++func impactIsBottomTaken() -> Bool {
++    isBoxHigh() || impactIsTimeoutOn.value
++}
++
++private func isBoxHigh() -> Bool {
++    #if targetEnvironment(simulator)
++    if impactTestHighBox.value {
++        return true
++    }
++    #endif
++    return impactIsBoxHigh.value
++}
++
++// MARK: Numbers and places
++
++private func limited(_ value: Double) -> Double {
++    min(max(value, 0), 1)
++}
 +
 +private func smooth(_ value: Double) -> Double {
-+    let value = min(max(value, 0), 1)
++    let value = limited(value)
 +    return value * value * (3 - 2 * value)
 +}
++
++/// As cubic-bezier() in a web page.
++private struct ImpactCurve {
++    let x1: Double
++    let y1: Double
++    let x2: Double
++    let y2: Double
++
++    func value(_ x: Double) -> Double {
++        guard x > 0 else {
++            return 0
++        }
++        guard x < 1 else {
++            return 1
++        }
++        var low = 0.0
++        var high = 1.0
++        var middle = x
++        for _ in 0 ..< 20 {
++            if ImpactCurve.bezier(middle, x1, x2) < x {
++                low = middle
++            } else {
++                high = middle
++            }
++            middle = (low + high) / 2
++        }
++        return ImpactCurve.bezier(middle, y1, y2)
++    }
++
++    private static func bezier(_ t: Double, _ first: Double, _ second: Double) -> Double {
++        let rest = 1 - t
++        let firstPart: Double = 3 * rest * rest * t * first
++        let secondPart: Double = 3 * rest * t * t * second
++        let endPart: Double = t * t * t
++        return firstPart + secondPart + endPart
++    }
++}
++
++private let moveCurve = ImpactCurve(x1: 0.55, y1: 0, x2: 0.2, y2: 1)
++private let outCurve = ImpactCurve(x1: 0.2, y1: 0.7, x2: 0.2, y2: 1)
 +
 +private func lerp(_ from: Double, _ to: Double, _ part: Double) -> Double {
 +    from + (to - from) * part
@@ -9102,39 +9882,126 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +           height: lerp(from.height, to.height, part))
 +}
 +
++private func makePlace(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> CGRect {
++    CGRect(x: x / pageWidth, y: y / pageHeight, width: width / pageWidth, height: height / pageHeight)
++}
++
++private let fullPlace = CGRect(x: 0, y: 0, width: 1, height: 1)
++/// The big picture at the right, and the column at its left.
++private let mainPlace = makePlace(624, 246, 1256, 794)
++private let columnPlace = makePlace(40, 246, 560, 794)
++/// The column in two.
++private let topPlace = makePlace(40, 246, 560, 455)
++private let lowPlace = makePlace(40, 725, 560, 315)
++/// The live match on a replay that is the whole picture.
++private let livePlace = makePlace(40, 770, 480, 270)
++/// Two of the same size.
++private let leftPlace = makePlace(40, 246, 908, 794)
++private let rightPlace = makePlace(972, 246, 908, 794)
++
++private func makeOutsideLeft(_ place: CGRect) -> CGRect {
++    let distance: Double = place.maxX + gap
++    return place.offsetBy(dx: -distance, dy: 0)
++}
++
++private func makeOutsideRight(_ place: CGRect) -> CGRect {
++    let distance: Double = 1 + gap - place.minX
++    return place.offsetBy(dx: distance, dy: 0)
++}
++
 +private func makeBox(isHigh: Bool, isLeft: Bool = false) -> CGRect {
 +    CGRect(x: isLeft ? 0.031 : 0.672, y: isHigh ? highBoxY : lowBoxY, width: 0.297, height: 0.297)
 +}
 +
++private func makeSmaller(_ box: CGRect) -> CGRect {
++    box.insetBy(dx: 0.2 * box.width, dy: 0.2 * box.height)
++}
++
++// MARK: Images
++
++private func findImage(name: String) -> URL? {
++    Bundle.main.url(forResource: "ImpactWeb", withExtension: "bundle")?.appending(component: name)
++}
++
 +private func loadLabel(name: String) -> EffectImageCiImage? {
-+    guard let bundle = Bundle.main.url(forResource: "ImpactWeb", withExtension: "bundle"),
-+          let image = CIImage(contentsOf: bundle.appending(component: name))
-+    else {
++    guard let url = findImage(name: name), let image = CIImage(contentsOf: url) else {
 +        return nil
 +    }
 +    return EffectImageCiImage(image: image, isOpaque: false)
 +}
 +
++/// As big as the page, so it is unpacked only once.
++private func loadPage(name: String, isOpaque: Bool) -> EffectImageCiImage? {
++    let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
++    guard let url = findImage(name: name),
++          let source = CGImageSourceCreateWithURL(url as CFURL, nil),
++          let image = CGImageSourceCreateImageAtIndex(source, 0, options)
++    else {
++        return nil
++    }
++    return EffectImageCiImage(image: CIImage(cgImage: image), isOpaque: isOpaque)
++}
++
 +private let liveLabel = loadLabel(name: "label-live.png")
 +private let interviewLabel = loadLabel(name: "label-interview.png")
-+private let fansLabel = loadLabel(name: "label-fans.png")
-+private let fansBigLabel = loadLabel(name: "label-fans-big.png")
++private let liveTag = loadLabel(name: "tag-live.png")
++private let interviewTag = loadLabel(name: "tag-interview.png")
++private let fansTag = loadLabel(name: "tag-fans.png")
++private let fanSign = loadLabel(name: "fan-sign.png")
++private let fanFrame = loadPage(name: "fan-frame.png", isOpaque: false)
++private let pageBackground = loadPage(name: "two-bg.jpg", isOpaque: true)
++
++// MARK: What is painted
 +
 +/// One picture on the canvas. Places are parts of the canvas, from the top left. What does not fit is cut off evenly.
 +struct ImpactLayer {
 +    var rect = CGRect(x: 0, y: 0, width: 1, height: 1)
 +    var alpha = 1.0
-+    /// How much it is a box, with round corners and a white edge: 0 is not at all.
++    /// How much it is the small box, with a white edge: 0 is not at all.
 +    var frame = 0.0
++    /// How much it is a picture beside others, with a dark edge: 0 is not at all.
++    var round = 0.0
 +    /// More than 1 shows only the middle.
 +    var zoom = 1.0
 +
++    /// Nothing under it is seen.
 +    func isEverything() -> Bool {
-+        rect == CGRect(x: 0, y: 0, width: 1, height: 1) && alpha >= 1 && frame <= 0
++        rect == CGRect(x: 0, y: 0, width: 1, height: 1) && alpha >= 1 && frame <= 0 && round <= 0
 +    }
 +
 +    func isSeen() -> Bool {
 +        alpha > 0.004 && rect.width > 0.004 && rect.height > 0.004
++    }
++
++    fileprivate func withAlpha(_ alpha: Double) -> ImpactLayer {
++        var layer = self
++        layer.alpha = alpha
++        return layer
++    }
++
++    fileprivate func withRect(_ rect: CGRect) -> ImpactLayer {
++        var layer = self
++        layer.rect = rect
++        return layer
++    }
++
++    fileprivate func cornerRadius(_ canvasWidth: Double) -> Double {
++        (cornerPart * frame + roundCornerPart * round) * canvasWidth
++    }
++
++    /// Dark as soon as it is more a picture beside others than the small box.
++    fileprivate func isEdgeWhite() -> Bool {
++        frame > 0 && (round <= 0 || frame >= 0.5)
++    }
++
++    fileprivate func edgeWidth(_ canvasWidth: Double) -> Double {
++        if isEdgeWhite() {
++            return (borderPart * canvasWidth * frame).rounded()
++        } else if round > 0 {
++            return (roundEdgePart * canvasWidth).rounded()
++        } else {
++            return 0
++        }
 +    }
 +
 +    fileprivate func pixels(_ size: CGSize) -> CGRect {
@@ -9161,11 +10028,85 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +    }
 +
 +    fileprivate static func between(_ from: ImpactLayer, _ to: ImpactLayer, _ part: Double) -> ImpactLayer {
-+        ImpactLayer(rect: lerp(from.rect, to.rect, part),
-+                    alpha: lerp(from.alpha, to.alpha, part),
-+                    frame: lerp(from.frame, to.frame, part),
-+                    zoom: lerp(from.zoom, to.zoom, part))
++        // Round at once when it leaves the edges of the page.
++        let roundPart = to.round > from.round ? min(3 * part, 1) : part
++        return ImpactLayer(rect: lerp(from.rect, to.rect, part),
++                           alpha: lerp(from.alpha, to.alpha, part),
++                           frame: lerp(from.frame, to.frame, part),
++                           round: lerp(from.round, to.round, roundPart),
++                           zoom: lerp(from.zoom, to.zoom, part))
 +    }
++}
++
++/// A label, a tag, the fans' frame or its sign. Places are parts of the canvas, as in the layers.
++private struct ImpactLabel {
++    let image: EffectImageCiImage?
++    /// The left side, or the right side when isRight is set.
++    let side: Double
++    let top: Double
++    let height: Double
++    let alpha: Double
++    var isRight = false
++    /// Nothing = as wide as the image needs.
++    var width: Double?
++
++    func isSeen() -> Bool {
++        image != nil && alpha > 0.004
++    }
++
++    func pixels(_ imageSize: CGSize, _ canvas: CGSize) -> CGRect {
++        let pixelHeight: Double = height * canvas.height
++        var pixelWidth: Double = imageSize.width * pixelHeight / imageSize.height
++        if let width {
++            pixelWidth = width * canvas.width
++        }
++        var x: Double = side * canvas.width
++        if isRight {
++            x -= pixelWidth
++        }
++        let y: Double = top * canvas.height
++        return CGRect(x: x.rounded(), y: y.rounded(), width: pixelWidth, height: pixelHeight)
++    }
++
++    /// In the bottom corner of a picture, distance in page pixels.
++    static func makeTag(_ image: EffectImageCiImage?,
++                        in rect: CGRect,
++                        isRight: Bool,
++                        distance: Double,
++                        alpha: Double) -> ImpactLabel
++    {
++        let fromSide: Double = distance / pageWidth
++        let fromBottom: Double = (distance + tagHeight) / pageHeight
++        let minX: Double = rect.minX
++        let maxX: Double = rect.maxX
++        let maxY: Double = rect.maxY
++        let side: Double = isRight ? maxX - fromSide : minX + fromSide
++        return ImpactLabel(image: image,
++                           side: side,
++                           top: maxY - fromBottom,
++                           height: tagHeight / pageHeight,
++                           alpha: limited(alpha),
++                           isRight: isRight)
++    }
++
++    /// In the top corner of the small box.
++    static func makeLive(in rect: CGRect, alpha: Double) -> ImpactLabel {
++        ImpactLabel(image: liveLabel,
++                    side: rect.minX + 0.0085,
++                    top: rect.minY + 0.015,
++                    height: 0.041,
++                    alpha: limited(alpha))
++    }
++}
++
++private struct ImpactCiPicture {
++    let image: CIImage
++    let layer: ImpactLayer
++}
++
++private struct ImpactMetalPicture {
++    let image: MTIImage
++    let layer: ImpactLayer
 +}
 +
 +// MARK: Core Image
@@ -9207,17 +10148,18 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +        .scaled(x: target.width / region.width, y: target.height / region.height)
 +        .translated(x: target.minX, y: target.minY)
 +        .cropped(to: target)
-+    if layer.frame > 0 {
-+        let radius = cornerPart * canvas.width * layer.frame
-+        let border = (borderPart * canvas.width * layer.frame).rounded()
++    let radius = layer.cornerRadius(canvas.width)
++    let border = layer.edgeWidth(canvas.width)
++    if radius > 0 {
 +        if let mask = roundedRectangle(target, radius, .white) {
 +            let filter = CIFilter.blendWithMask()
 +            filter.inputImage = image
 +            filter.maskImage = mask
 +            image = filter.outputImage ?? image
 +        }
++        let edgeColor: CIColor = layer.isEdgeWhite() ? .white : ink
 +        if border > 0,
-+           let edge = roundedRectangle(target.insetBy(dx: -border, dy: -border), radius + border, .white)
++           let edge = roundedRectangle(target.insetBy(dx: -border, dy: -border), radius + border, edgeColor)
 +        {
 +            image = image.composited(over: edge)
 +        }
@@ -9225,24 +10167,36 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +    return fade(image, layer.alpha).composited(over: background).cropped(to: canvas)
 +}
 +
-+/// left and top are parts of the canvas, as in the layers.
-+private func paintLabel(_ label: EffectImageCiImage?,
-+                        left: Double,
-+                        top: Double,
-+                        height: Double,
-+                        alpha: Double,
-+                        over background: CIImage) -> CIImage
-+{
-+    guard let label = label?.getCiImage(), alpha > 0.004 else {
++private func paint(_ label: ImpactLabel, over background: CIImage) -> CIImage {
++    guard label.isSeen(), let source = label.image?.getCiImage() else {
 +        return background
 +    }
 +    let canvas = background.extent
-+    let scale = height * canvas.height / label.extent.height
-+    let image = label
-+        .scaled(x: scale, y: scale)
-+        .translated(x: (canvas.minX + left * canvas.width).rounded(),
-+                    y: (canvas.minY + (1 - top - height) * canvas.height).rounded())
-+    return fade(image, alpha).composited(over: background).cropped(to: canvas)
++    let extent = source.extent
++    let pixels = label.pixels(extent.size, canvas.size)
++    let image = source
++        .translated(x: -extent.minX, y: -extent.minY)
++        .scaled(x: pixels.width / extent.width, y: pixels.height / extent.height)
++        .translated(x: canvas.minX + pixels.minX, y: canvas.minY + canvas.height - pixels.maxY)
++    return fade(image, label.alpha).composited(over: background).cropped(to: canvas)
++}
++
++/// The last picture and the last label are on top.
++private func paint(_ pictures: [ImpactCiPicture], _ labels: [ImpactLabel], canvas: CGRect) -> CIImage {
++    var output = CIImage(color: ink).cropped(to: canvas)
++    var first = 0
++    if let covering = pictures.lastIndex(where: { $0.layer.isEverything() }) {
++        first = covering
++    } else if let background = pageBackground?.getCiImage() {
++        output = paint(background, ImpactLayer(), over: output)
++    }
++    for picture in pictures.dropFirst(first) {
++        output = paint(picture.image, picture.layer, over: output)
++    }
++    for label in labels {
++        output = paint(label, over: output)
++    }
++    return output
 +}
 +
 +// MARK: Metal Petal
@@ -9257,19 +10211,25 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +    return filter.outputImage ?? image
 +}
 +
-+private func paint(_ source: MTIImage, _ layer: ImpactLayer, over background: MTIImage) -> MTIImage {
++private func makeColorImage(_ size: CGSize) -> MTIImage {
++    MTIImage(color: MTIColor(red: 0.039, green: 0.078, blue: 0.125, alpha: 1), sRGB: false, size: size)
++}
++
++private func makeLayers(_ source: MTIImage, _ layer: ImpactLayer, _ canvas: CGSize) -> [MTILayer] {
 +    guard layer.isSeen() else {
-+        return background
++        return []
 +    }
-+    let canvas = background.extent.size
 +    let target = layer.pixels(canvas)
 +    let center = CGPoint(x: target.midX, y: target.midY)
-+    let radius = cornerPart * canvas.width * layer.frame
-+    let border = (borderPart * canvas.width * layer.frame).rounded()
++    let radius = layer.cornerRadius(canvas.width)
++    let border = layer.edgeWidth(canvas.width)
 +    var layers: [MTILayer] = []
 +    if border > 0 {
 +        let edge = target.insetBy(dx: -border, dy: -border)
-+        layers.append(MTILayer(content: fade(MTIImage.white, layer.alpha),
++        let edgeImage: MTIImage = layer.isEdgeWhite()
++            ? MTIImage.white
++            : makeColorImage(CGSize(width: 2, height: 2))
++        layers.append(MTILayer(content: fade(edgeImage, layer.alpha),
 +                               position: center,
 +                               size: edge.size,
 +                               cornerRadius: MTICornerRadius(Float(radius + border))))
@@ -9279,70 +10239,86 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +                           position: center,
 +                           size: target.size,
 +                           cornerRadius: MTICornerRadius(Float(radius))))
-+    let filter = MTIMultilayerCompositingFilter()
-+    filter.inputBackgroundImage = background
-+    filter.layers = layers
-+    return filter.outputImage ?? background
++    return layers
 +}
 +
-+private func paintLabel(_ label: EffectImageCiImage?,
-+                        left: Double,
-+                        top: Double,
-+                        height: Double,
-+                        alpha: Double,
-+                        over background: MTIImage) -> MTIImage
-+{
-+    guard let label = label?.getMetalPetalImage(), alpha > 0.004 else {
-+        return background
++private func makeLayer(_ label: ImpactLabel, _ canvas: CGSize) -> MTILayer? {
++    guard label.isSeen(), let source = label.image?.getMetalPetalImage() else {
++        return nil
 +    }
-+    let canvas = background.extent.size
-+    let scale = height * canvas.height / label.extent.height
-+    let size = CGSize(width: label.extent.width * scale, height: label.extent.height * scale)
++    let pixels = label.pixels(source.extent.size, canvas)
++    return MTILayer(content: fade(source, label.alpha),
++                    position: CGPoint(x: pixels.midX, y: pixels.midY),
++                    size: pixels.size)
++}
++
++/// The last picture and the last label are on top. All in one go.
++private func paint(_ pictures: [ImpactMetalPicture], _ labels: [ImpactLabel], canvas: CGSize) -> MTIImage {
++    let color = makeColorImage(canvas)
++    var layers: [MTILayer] = []
++    var first = 0
++    if let covering = pictures.lastIndex(where: { $0.layer.isEverything() }) {
++        first = covering
++    } else if let background = pageBackground?.getMetalPetalImage() {
++        layers += makeLayers(background, ImpactLayer(), canvas)
++    }
++    for picture in pictures.dropFirst(first) {
++        layers += makeLayers(picture.image, picture.layer, canvas)
++    }
++    for label in labels {
++        if let layer = makeLayer(label, canvas) {
++            layers.append(layer)
++        }
++    }
 +    let filter = MTIMultilayerCompositingFilter()
-+    filter.inputBackgroundImage = background
-+    filter.layers = [
-+        MTILayer(content: fade(label, alpha),
-+                 position: CGPoint(x: left * canvas.width + size.width / 2, y: top * canvas.height + size.height / 2),
-+                 size: size),
-+    ]
-+    return filter.outputImage ?? background
++    filter.inputBackgroundImage = color
++    filter.layers = layers
++    return filter.outputImage ?? color
 +}
 +
 +// MARK: The live match in a small box while a replay plays big
 +
-+/// The phone's picture in its box. It fades away when no new pictures come, and comes back with them.
++/// The phone's picture beside a replay. It leaves when no new pictures come, and comes back with them.
 +private struct ImpactFansPicture {
 +    private var latestPictureTime: Double?
 +    private var latestChange = -Double.infinity
 +    private var latestUpdate: Double?
-+    private(set) var alpha = 0.0
-+    /// The last one stays while it fades, as nothing is left of it when the phone hangs up.
++    private var latestStale = -Double.infinity
++    /// 0 = not there, 1 = in its place.
++    private(set) var part = 0.0
++    /// The last one stays until it is gone, as nothing is left of it when the phone hangs up.
 +    private var ciImage: CIImage?
 +    private var metalPetalImage: MTIImage?
 +
-+    mutating func update(_ info: VideoEffectInfo) {
++    mutating func update(_ info: VideoEffectInfo, leaveTime: Double) {
 +        let now = info.presentationTimeStamp.seconds
 +        if let time = info.videoUnit.impactLatestPictureTime(cameraId: impactPhoneStreamId),
 +           time != latestPictureTime
 +        {
-+            // The first one can be old. Only a second one says that the phone sends.
-+            if latestPictureTime != nil {
++            if latestUpdate == nil {
++                // Its pictures came when the replay was made, so it comes in with the live picture's move.
++                part = 1
++                latestChange = now
++            } else if latestPictureTime != nil {
 +                latestChange = now
 +            }
 +            latestPictureTime = time
 +        }
 +        let elapsed = min(max(now - (latestUpdate ?? now), 0), 0.2)
 +        latestUpdate = now
-+        let isFresh = now - latestChange < fansStaleTime
-+        alpha = min(max(alpha + (isFresh ? elapsed : -elapsed) / fansFadeTime, 0), 1)
-+        if alpha <= 0 {
++        if now - latestChange >= fansStaleTime {
++            latestStale = now
++        }
++        let isIn = now - latestStale > fansBackTime
++        part = limited(part + (isIn ? elapsed : -elapsed) / leaveTime)
++        if part <= 0 {
 +            ciImage = nil
 +            metalPetalImage = nil
 +        }
 +    }
 +
 +    mutating func getCiImage(_ info: VideoEffectInfo) -> CIImage? {
-+        guard alpha > 0 else {
++        guard part > 0 else {
 +            return nil
 +        }
 +        ciImage = info.getCiImage(impactPhoneStreamId, false) ?? ciImage
@@ -9350,7 +10326,7 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +    }
 +
 +    mutating func getMetalPetalImage(_ info: VideoEffectInfo) -> MTIImage? {
-+        guard alpha > 0 else {
++        guard part > 0 else {
 +            return nil
 +        }
 +        metalPetalImage = info.getMetalPetalImage(impactPhoneStreamId, false) ?? metalPetalImage
@@ -9358,116 +10334,157 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +    }
 +}
 +
-+/// Used by one replay effect, on processorPipelineQueue.
++/// Used by one replay effect, on processorPipelineQueue. Only setBig() is called from elsewhere.
 +final class ImpactLiveBox: @unchecked Sendable {
-+    /// Three pictures: the replay, the live match at the bottom left and the fans at the bottom right.
++    /// The fans are there too.
 +    private let isThree: Bool
++    private let isBigWanted = Atomic<Bool>(false)
++    /// Three pictures fill the page. Otherwise the replay is the whole picture, with small boxes on it.
++    private var isBig = false
++    /// The live match at the bottom left. Under the scoreboard when something stands at the bottom.
++    private var isLow = false
 +    private var progress = 0.0
 +    private var latestTime: Double?
 +    private var box: CGRect
-+    private var fansBox = makeBox(isHigh: false)
++    private var fansBox = makeBox(isHigh: true)
 +    private var fans = ImpactFansPicture()
 +
 +    init(isThree: Bool) {
 +        self.isThree = isThree
-+        box = makeBox(isHigh: false, isLeft: isThree)
++        box = makeBox(isHigh: isThree, isLeft: isThree)
++    }
++
++    /// Before the replay starts. The page must know the same, for the replay tag.
++    func setBig(_ isBig: Bool) {
++        isBigWanted.mutate { $0 = isBig }
 +    }
 +
 +    /// 0 = the live picture is everything, as without a replay.
 +    func update(now: Double, isLeaving: Bool) -> Double {
 +        if progress <= 0 {
-+            let isHigh = isBoxHigh()
-+            box = makeBox(isHigh: isHigh, isLeft: isThree)
-+            fansBox = makeBox(isHigh: isHigh)
++            updatePlaces()
 +        }
 +        let elapsed = min(max(now - (latestTime ?? now), 0), 0.2)
 +        latestTime = now
-+        progress = min(max(progress + (isLeaving ? -elapsed : elapsed) / moveTime, 0), 1)
++        let time = isBig ? moveTime : boxMoveTime
++        progress = limited(progress + (isLeaving ? -elapsed : elapsed) / time)
 +        return progress
 +    }
 +
-+    private func isBoxHigh() -> Bool {
-+        #if targetEnvironment(simulator)
-+        if impactTestHighBox.value {
-+            return true
++    private func updatePlaces() {
++        isBig = isThree && isBigWanted.value
++        isLow = !isThree && !impactIsBottomTaken()
++        if isBig {
++            box = lowPlace
++        } else if isThree {
++            box = makeBox(isHigh: true, isLeft: true)
++        } else if isLow {
++            box = livePlace
++        } else {
++            box = makeBox(isHigh: true)
 +        }
-+        #endif
-+        return impactIsBoxHigh.value
 +    }
 +
-+    private func makeLayer() -> ImpactLayer {
-+        let part = smooth(progress)
-+        return ImpactLayer(rect: lerp(ImpactLayer().rect, box, part), alpha: 1, frame: part, zoom: 1)
++    private func makeLiveLayer() -> ImpactLayer {
++        if isBig {
++            let part = moveCurve.value(progress)
++            return ImpactLayer(rect: lerp(fullPlace, box, part), round: min(3 * part, 1))
++        } else if isLow {
++            let part = smooth(progress)
++            return ImpactLayer(rect: lerp(fullPlace, box, part), round: min(3 * part, 1))
++        } else {
++            let part = smooth(progress)
++            return ImpactLayer(rect: lerp(fullPlace, box, part), frame: part)
++        }
 +    }
 +
-+    /// It grows a little into its place, under the live picture that gets smaller.
++    /// The replay makes room for the fans, and takes it back when their pictures stop.
++    private func bigPart() -> Double {
++        min(moveCurve.value(progress), moveCurve.value(fans.part))
++    }
++
++    private func makeReplayLayer() -> ImpactLayer {
++        guard isBig else {
++            return ImpactLayer()
++        }
++        let part = bigPart()
++        return ImpactLayer(rect: lerp(fullPlace, mainPlace, part), round: min(3 * part, 1))
++    }
++
 +    private func makeFansLayer() -> ImpactLayer {
-+        let part = smooth(progress)
-+        let from = fansBox.insetBy(dx: 0.2 * fansBox.width, dy: 0.2 * fansBox.height)
-+        return ImpactLayer(rect: lerp(from, fansBox, part), alpha: part * fans.alpha, frame: 1, zoom: 1)
++        if isBig {
++            return ImpactLayer(rect: lerp(makeOutsideLeft(topPlace), topPlace, bigPart()), round: 1)
++        } else {
++            // It grows a little into its place, under the live picture that gets smaller.
++            let part = smooth(progress)
++            return ImpactLayer(rect: lerp(makeSmaller(fansBox), fansBox, part), alpha: part * fans.part, frame: 1)
++        }
 +    }
 +
-+    private func paintFans(_ info: VideoEffectInfo, over replay: CIImage) -> CIImage {
-+        fans.update(info)
-+        guard let image = fans.getCiImage(info) else {
-+            return replay
++    private func makeLabels(_ live: ImpactLayer, _ fansLayer: ImpactLayer?) -> [ImpactLabel] {
++        guard isThree || isLow else {
++            return [ImpactLabel.makeLive(in: live.rect, alpha: 3 * progress - 2)]
 +        }
-+        let layer = makeFansLayer()
-+        return paintLabel(fansLabel,
-+                          left: layer.rect.minX + 0.0085,
-+                          top: layer.rect.minY + 0.015,
-+                          height: 0.041,
-+                          alpha: (3 * progress - 2) * fans.alpha,
-+                          over: paint(image, layer, over: replay))
++        let alpha = limited((progress - 0.72) / 0.28)
++        var labels = [ImpactLabel.makeTag(liveTag, in: live.rect, isRight: false, distance: 12, alpha: alpha)]
++        if let fansLayer {
++            let fansAlpha = limited((fans.part - 0.72) / 0.28)
++            labels.append(ImpactLabel.makeTag(fansTag,
++                                              in: fansLayer.rect,
++                                              isRight: false,
++                                              distance: isBig ? 16 : 12,
++                                              alpha: alpha * fansAlpha))
++        }
++        return labels
 +    }
 +
-+    private func paintFans(_ info: VideoEffectInfo, over replay: MTIImage) -> MTIImage {
-+        fans.update(info)
-+        guard let image = fans.getMetalPetalImage(info) else {
-+            return replay
-+        }
-+        let layer = makeFansLayer()
-+        return paintLabel(fansLabel,
-+                          left: layer.rect.minX + 0.0085,
-+                          top: layer.rect.minY + 0.015,
-+                          height: 0.041,
-+                          alpha: (3 * progress - 2) * fans.alpha,
-+                          over: paint(image, layer, over: replay))
++    private func updateFans(_ info: VideoEffectInfo) {
++        fans.update(info, leaveTime: isBig ? moveTime : fansFadeTime)
 +    }
 +
 +    func paintLive(_ live: CIImage, over replay: CIImage, _ info: VideoEffectInfo) -> CIImage {
-+        let layer = makeLayer()
++        if isThree {
++            updateFans(info)
++        }
++        let layer = makeLiveLayer()
 +        guard !layer.isEverything() else {
 +            return live
 +        }
-+        let replay = isThree ? paintFans(info, over: replay) : replay
-+        return paintLabel(liveLabel,
-+                          left: layer.rect.minX + 0.0085,
-+                          top: layer.rect.minY + 0.015,
-+                          height: 0.041,
-+                          alpha: 3 * progress - 2,
-+                          over: paint(live, layer, over: replay))
++        var pictures = [ImpactCiPicture(image: replay, layer: makeReplayLayer())]
++        var fansLayer: ImpactLayer?
++        if isThree, let image = fans.getCiImage(info) {
++            let layer = makeFansLayer()
++            pictures.append(ImpactCiPicture(image: image, layer: layer))
++            fansLayer = layer
++        }
++        pictures.append(ImpactCiPicture(image: live, layer: layer))
++        return paint(pictures, makeLabels(layer, fansLayer), canvas: live.extent)
 +    }
 +
 +    func paintLive(_ live: MTIImage, over replay: MTIImage, _ info: VideoEffectInfo) -> MTIImage {
-+        let layer = makeLayer()
++        if isThree {
++            updateFans(info)
++        }
++        let layer = makeLiveLayer()
 +        guard !layer.isEverything() else {
 +            return live
 +        }
-+        let replay = isThree ? paintFans(info, over: replay) : replay
-+        return paintLabel(liveLabel,
-+                          left: layer.rect.minX + 0.0085,
-+                          top: layer.rect.minY + 0.015,
-+                          height: 0.041,
-+                          alpha: 3 * progress - 2,
-+                          over: paint(live, layer, over: replay))
++        var pictures = [ImpactMetalPicture(image: replay, layer: makeReplayLayer())]
++        var fansLayer: ImpactLayer?
++        if isThree, let image = fans.getMetalPetalImage(info) {
++            let layer = makeFansLayer()
++            pictures.append(ImpactMetalPicture(image: image, layer: layer))
++            fansLayer = layer
++        }
++        pictures.append(ImpactMetalPicture(image: live, layer: layer))
++        return paint(pictures, makeLabels(layer, fansLayer), canvas: live.extent.size)
 +    }
 +}
 +
-+// MARK: The GoPro and the iPad's camera or the phone
++// MARK: The GoPro, the iPad's camera and the phone
 +
 +struct ImpactStageState {
-+    /// New pictures come from the iPad's camera. Only known while a second camera is on.
++    /// New pictures come from the iPad's camera. Only known while a second camera is wanted or shows.
 +    var isIpadArriving = false
 +    /// The same for the phone.
 +    var isPhoneArriving = false
@@ -9493,86 +10510,387 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +    }
 +}
 +
-+private struct ImpactStageLayout {
-+    var court = ImpactLayer()
-+    /// The iPad's camera or the phone.
-+    var second = ImpactLayer(zoom: 1.18)
-+    /// 0 = the label is in the corner of the box, 1 = at the bottom of the left half.
-+    var side = 0.0
-+    var labels = 0.0
++/// What stands on the page when nothing moves.
++private enum ImpactStageScene {
++    case court
++    case ipad
++    case phone
++    /// The iPad's camera big, the court in the small box.
++    case courtIpadBox
++    case courtIpadSide
++    case courtPhone
++    case ipadPhone
 +
-+    static func make(_ view: ImpactStageView, isSide: Bool) -> ImpactStageLayout {
-+        var layout = ImpactStageLayout()
++    static func make(_ view: ImpactStageView, isSide: Bool, isCourtGone: Bool) -> ImpactStageScene {
 +        switch view {
 +        case .court:
-+            break
-+        case .ipad, .phone:
-+            let box = makeBox(isHigh: false)
-+            layout.court = ImpactLayer(rect: box.insetBy(dx: 0.2 * box.width, dy: 0.2 * box.height),
-+                                       alpha: 0,
-+                                       frame: 1)
-+            layout.second = ImpactLayer()
-+        case .both where isSide:
-+            layout.court = ImpactLayer(rect: CGRect(x: 0, y: 0, width: 0.497, height: 1))
-+            layout.second = ImpactLayer(rect: CGRect(x: 0.503, y: 0, width: 0.497, height: 1))
-+            layout.side = 1
-+            layout.labels = 1
-+        case .both:
-+            layout.court = ImpactLayer(rect: makeBox(isHigh: false), frame: 1)
-+            layout.second = ImpactLayer()
-+            layout.labels = 1
++            .court
++        case .ipad:
++            .ipad
++        case .phone:
++            .phone
++        case .courtIpad:
++            isCourtGone ? .ipad : (isSide ? .courtIpadSide : .courtIpadBox)
++        case .courtPhone:
++            isCourtGone ? .phone : .courtPhone
++        case .ipadPhone:
++            .ipadPhone
 +        }
-+        return layout
 +    }
 +
-+    /// The second camera alone, with the court next to the picture on the left. From there it slides in, solid.
-+    static func makeCourtOutside() -> ImpactStageLayout {
-+        var layout = make(.ipad, isSide: false)
-+        layout.court = ImpactLayer(rect: CGRect(x: -0.497, y: 0, width: 0.497, height: 1))
-+        layout.side = 1
-+        return layout
++    func getView() -> ImpactStageView {
++        switch self {
++        case .court:
++            .court
++        case .ipad:
++            .ipad
++        case .phone:
++            .phone
++        case .courtIpadBox, .courtIpadSide:
++            .courtIpad
++        case .courtPhone:
++            .courtPhone
++        case .ipadPhone:
++            .ipadPhone
++        }
++    }
++
++    func hasIpad() -> Bool {
++        switch self {
++        case .ipad, .courtIpadBox, .courtIpadSide, .ipadPhone:
++            true
++        case .court, .phone, .courtPhone:
++            false
++        }
++    }
++
++    /// One of the three of build 26.
++    func isOld() -> Bool {
++        self == .court || self == .ipad || self == .courtIpadBox
++    }
++
++    /// Nothing = it is not there.
++    func courtLayer() -> ImpactLayer? {
++        switch self {
++        case .court:
++            ImpactLayer()
++        case .courtIpadBox:
++            ImpactLayer(rect: makeBox(isHigh: false), frame: 1)
++        case .courtIpadSide:
++            ImpactLayer(rect: leftPlace, round: 1)
++        case .courtPhone:
++            ImpactLayer(rect: mainPlace, round: 1)
++        case .ipad, .phone, .ipadPhone:
++            nil
++        }
++    }
++
++    func ipadLayer() -> ImpactLayer? {
++        switch self {
++        case .ipad, .courtIpadBox:
++            ImpactLayer()
++        case .courtIpadSide:
++            ImpactLayer(rect: rightPlace, round: 1)
++        case .ipadPhone:
++            ImpactLayer(rect: leftPlace, round: 1)
++        case .court, .phone, .courtPhone:
++            nil
++        }
++    }
++
++    func phoneLayer() -> ImpactLayer? {
++        switch self {
++        case .phone:
++            ImpactLayer()
++        case .courtPhone:
++            ImpactLayer(rect: columnPlace, round: 1)
++        case .ipadPhone:
++            ImpactLayer(rect: rightPlace, round: 1)
++        case .court, .ipad, .courtIpadBox, .courtIpadSide:
++            nil
++        }
++    }
++
++    func courtTag() -> ImpactTagStyle {
++        switch self {
++        case .courtIpadBox:
++            .box
++        case .courtIpadSide:
++            .left
++        case .courtPhone:
++            .right
++        case .court, .ipad, .phone, .ipadPhone:
++            .none
++        }
++    }
++
++    func ipadTag() -> ImpactTagStyle {
++        switch self {
++        case .courtIpadBox:
++            .box
++        case .courtIpadSide, .ipadPhone:
++            .left
++        case .court, .ipad, .phone, .courtPhone:
++            .none
++        }
++    }
++
++    func phoneTag() -> ImpactTagStyle {
++        switch self {
++        case .courtPhone, .ipadPhone:
++            .left
++        case .court, .ipad, .phone, .courtIpadBox, .courtIpadSide:
++            .none
++        }
++    }
++}
++
++private enum ImpactTagStyle {
++    case none
++    /// As in build 26.
++    case box
++    /// In the bottom corner at the left or at the right.
++    case left
++    case right
++}
++
++private struct ImpactTag {
++    var style = ImpactTagStyle.none
++    var alpha = 0.0
++
++    /// Gone before it changes its corner, and back when everything almost stands still.
++    mutating func update(_ wanted: ImpactTagStyle, elapsed: Double, isLate: Bool) {
++        if style != wanted {
++            alpha = limited(alpha - elapsed / tagFadeTime)
++            if alpha <= 0 {
++                style = wanted
++            }
++        } else if style == .none {
++            alpha = 0
++        } else if isLate {
++            alpha = limited(alpha + elapsed / tagFadeTime)
++        }
++    }
++}
++
++private let hiddenLayer = ImpactLayer(alpha: 0)
++
++private struct ImpactStageLayout {
++    var court = ImpactLayer()
++    var ipad = hiddenLayer
++    var phone = hiddenLayer
++
++    static func make(_ scene: ImpactStageScene) -> ImpactStageLayout {
++        ImpactStageLayout(court: scene.courtLayer() ?? hiddenLayer,
++                          ipad: scene.ipadLayer() ?? hiddenLayer,
++                          phone: scene.phoneLayer() ?? hiddenLayer)
 +    }
 +
 +    static func between(_ from: ImpactStageLayout, _ to: ImpactStageLayout, _ part: Double) -> ImpactStageLayout {
 +        ImpactStageLayout(court: ImpactLayer.between(from.court, to.court, part),
-+                          second: ImpactLayer.between(from.second, to.second, part),
-+                          side: lerp(from.side, to.side, part),
-+                          labels: lerp(from.labels, to.labels, part))
++                          ipad: ImpactLayer.between(from.ipad, to.ipad, part),
++                          phone: ImpactLayer.between(from.phone, to.phone, part))
++    }
++}
++
++/// From where the pictures are now to a scene. Who is new comes from the side of its place, and who is no longer wanted
++/// leaves the same way.
++private struct ImpactStageMove {
++    private(set) var from: ImpactStageLayout
++    private(set) var to: ImpactStageLayout
++    private let old: ImpactStageScene
++    private let new: ImpactStageScene
++    private let current: ImpactStageLayout
++    /// The court is over the iPad's camera, and not under it. The phone is always on top.
++    let isCourtOnTop: Bool
++
++    init(current: ImpactStageLayout, old: ImpactStageScene, new: ImpactStageScene, isCourtOnTop: Bool) {
++        self.current = current
++        self.old = old
++        self.new = new
++        if ImpactStageMove.isCourtTouchingIpad(current) {
++            // Never changed while it can be seen.
++            self.isCourtOnTop = isCourtOnTop
++        } else if old == .courtIpadBox || new == .courtIpadBox {
++            self.isCourtOnTop = true
++        } else {
++            self.isCourtOnTop = old.isOld() && new.isOld()
++        }
++        from = current
++        to = ImpactStageLayout.make(new)
++        setCourt()
++        setIpad()
++        setPhone()
 +    }
 +
-+    func liveLeft() -> Double {
-+        lerp(court.rect.minX + 0.0085, 0.026, side)
++    /// With the time and the curve of build 26.
++    func isOld() -> Bool {
++        old.isOld() && new.isOld() && !current.phone.isSeen()
 +    }
 +
-+    func liveTop() -> Double {
-+        lerp(court.rect.minY + 0.015, 0.896, side)
++    static func isCourtTouchingIpad(_ layout: ImpactStageLayout) -> Bool {
++        layout.court.isSeen() && layout.ipad.isSeen() && layout.court.rect.intersects(layout.ipad.rect)
 +    }
 +
-+    func liveHeight() -> Double {
-+        lerp(0.041, 0.06, side)
++    /// The court as it starts and ends under the iPad's camera in build 26.
++    private func makeSmallCourt() -> ImpactLayer {
++        ImpactLayer(rect: makeSmaller(makeBox(isHigh: false)), alpha: 0, frame: 1)
 +    }
 +
-+    func secondLeft() -> Double {
-+        lerp(0.031, 0.529, side)
++    /// It stands in its place already while another picture still covers everything.
++    private func makeStanding(_ place: ImpactLayer, isCovered: Bool) -> ImpactLayer {
++        isCovered ? place : place.withAlpha(0)
 +    }
 +
-+    /// Only near the end of the move, when everything almost stands still.
-+    func labelAlpha() -> Double {
-+        max(3 * labels - 2, 0)
++    private mutating func setCourt() {
++        if let place = new.courtLayer() {
++            if !current.court.isSeen() {
++                from.court = makeCourtStart(place)
++            }
++        } else {
++            to.court = current.court.isSeen() ? makeCourtEnd() : hiddenLayer
++            if !current.court.isSeen() {
++                from.court = hiddenLayer
++            }
++        }
++    }
++
++    private func makeCourtStart(_ place: ImpactLayer) -> ImpactLayer {
++        if current.phone.isEverything() {
++            return place
++        }
++        switch new {
++        case .courtIpadSide:
++            return place.withRect(makeOutsideLeft(place.rect))
++        case .courtIpadBox:
++            return makeSmallCourt()
++        case .court:
++            return old == .ipad ? makeSmallCourt() : place.withAlpha(0)
++        default:
++            return makeStanding(place, isCovered: current.ipad.isEverything())
++        }
++    }
++
++    private func makeCourtEnd() -> ImpactLayer {
++        let layer = current.court
++        switch new {
++        case .ipad:
++            switch old {
++            case .courtIpadSide:
++                return layer.withRect(makeOutsideLeft(leftPlace))
++            case .courtPhone, .ipadPhone, .phone:
++                // The iPad's camera or the phone covers it, or it leaves nothing to see.
++                return current.ipad.isSeen() ? layer.withAlpha(0) : layer
++            default:
++                return makeSmallCourt()
++            }
++        case .phone:
++            return layer
++        default:
++            return old == .courtIpadSide ? layer.withRect(makeOutsideLeft(leftPlace)) : layer.withAlpha(0)
++        }
++    }
++
++    private mutating func setIpad() {
++        if let place = new.ipadLayer() {
++            if !current.ipad.isSeen() {
++                from.ipad = makeIpadStart(place)
++            }
++        } else {
++            to.ipad = current.ipad.isSeen() ? makeIpadEnd() : hiddenLayer
++            if !current.ipad.isSeen() {
++                from.ipad = hiddenLayer
++            }
++        }
++    }
++
++    private func makeIpadStart(_ place: ImpactLayer) -> ImpactLayer {
++        if current.phone.isEverything() {
++            return place
++        }
++        switch new {
++        case .courtIpadSide:
++            return place.withRect(makeOutsideRight(place.rect))
++        case .ipadPhone:
++            return place.withRect(makeOutsideLeft(place.rect))
++        default:
++            if current.court.isEverything(), old == .court {
++                return ImpactLayer(zoom: 1.18)
++            }
++            if new == .ipad, old == .courtPhone {
++                return ImpactLayer(rect: makeOutsideRight(rightPlace), round: 1)
++            }
++            return place.withAlpha(0)
++        }
++    }
++
++    private func makeIpadEnd() -> ImpactLayer {
++        let layer = current.ipad
++        switch new {
++        case .phone:
++            return layer
++        case .court where old.isOld() && isCourtOnTop:
++            return ImpactLayer(zoom: 1.18)
++        case .courtPhone where old == .courtIpadBox:
++            return layer.withAlpha(0)
++        default:
++            if old == .ipadPhone {
++                return layer.withRect(makeOutsideLeft(leftPlace))
++            }
++            return ImpactLayer(rect: makeOutsideRight(rightPlace), round: 1)
++        }
++    }
++
++    private mutating func setPhone() {
++        if let place = new.phoneLayer() {
++            if !current.phone.isSeen() {
++                from.phone = makePhoneStart(place)
++            }
++        } else {
++            to.phone = current.phone.isSeen() ? makePhoneEnd() : hiddenLayer
++            if !current.phone.isSeen() {
++                from.phone = hiddenLayer
++            }
++        }
++    }
++
++    private func makePhoneStart(_ place: ImpactLayer) -> ImpactLayer {
++        switch new {
++        case .courtPhone:
++            return place.withRect(makeOutsideLeft(place.rect))
++        case .ipadPhone:
++            return place.withRect(makeOutsideRight(place.rect))
++        default:
++            return makePhoneOutside(isRight: old == .ipad)
++        }
++    }
++
++    private func makePhoneEnd() -> ImpactLayer {
++        makePhoneOutside(isRight: old == .ipadPhone || (old == .phone && new == .ipad))
++    }
++
++    private func makePhoneOutside(isRight: Bool) -> ImpactLayer {
++        ImpactLayer(rect: isRight ? makeOutsideRight(rightPlace) : makeOutsideLeft(columnPlace), round: 1)
 +    }
 +}
 +
 +/// What the effect knows about the iPad's camera or the phone.
 +private struct ImpactStageCamera {
 +    var id: UUID?
-+    /// It gave a picture since it was started.
-+    var isReady = false
-+    var isArriving = false
-+    var latestTime: Double?
-+    var latestChange = -Double.infinity
-+    /// Only for the phone. When it hangs up nothing is left of its pictures, and this one stays until it is gone.
++    private(set) var isArriving = false
++    private var latestTime: Double?
++    private var latestChange = -Double.infinity
++    /// When a camera stops nothing may be left of its pictures. This one stays until it has left the page.
 +    var latestCiImage: CIImage?
 +    var latestMetalPetalImage: MTIImage?
++
++    init() {}
++
++    init(id: UUID, latestCiImage: CIImage?, latestMetalPetalImage: MTIImage?) {
++        self.id = id
++        self.latestCiImage = latestCiImage
++        self.latestMetalPetalImage = latestMetalPetalImage
++    }
 +
 +    mutating func update(_ info: VideoEffectInfo, _ now: Double) {
 +        guard let id else {
@@ -9586,68 +10904,89 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +            latestTime = time
 +        }
 +        isArriving = now - latestChange < 1
-+        if isArriving {
-+            isReady = true
++    }
++
++    mutating func getCiImage(_ info: VideoEffectInfo) -> CIImage? {
++        if let id, let image = info.getCiImage(id, false) {
++            latestCiImage = image
 +        }
++        return latestCiImage
++    }
++
++    mutating func getMetalPetalImage(_ info: VideoEffectInfo) -> MTIImage? {
++        if let id, let image = info.getMetalPetalImage(id, false) {
++            latestMetalPetalImage = image
++        }
++        return latestMetalPetalImage
++    }
++
++    mutating func forgetPictures() {
++        latestCiImage = nil
++        latestMetalPetalImage = nil
 +    }
 +}
 +
 +let impactStageEffect = ImpactStageEffect()
 +
-+/// Puts the picture of the iPad's own camera or of the fans' phone over the court's, or next to it. The GoPro stays the
-+/// camera of the scene, so it never has to connect again. Everything but the functions that post to the queue runs on
-+/// processorPipelineQueue. Costs nothing while only the court is shown.
++/// Puts the pictures of the iPad's own camera and of the fans' phone over the court's, or beside it. The GoPro stays the
++/// camera of the scene, so it never has to connect again. ImpactStage says what viewers see, and only when its cameras
++/// have pictures. Everything but the functions that post to the queue runs on processorPipelineQueue. Costs nothing
++/// while only the court is shown.
 +final class ImpactStageEffect: VideoSourceEffect, @unchecked Sendable {
 +    let state = Atomic<ImpactStageState>(ImpactStageState())
 +    private var ipad = ImpactStageCamera()
 +    private var phone = ImpactStageCamera()
-+    /// What he wants.
 +    private var view: ImpactStageView = .court
-+    private var source: ImpactStageSource = .ipad
 +    private var isSide = false
-+    /// The latest he wanted that had a picture. It stays until the next camera has one, so the court never flashes.
-+    private var readyView: ImpactStageView = .court
-+    private var readySource: ImpactStageSource = .ipad
++    /// Another camera is wanted, and its pictures are waited for.
++    private var isWatching = false
 +    private var isCourtGone = false
-+    private var goal = "court"
-+    private var goalView: ImpactStageView = .court
-+    private var goalSource: ImpactStageSource = .ipad
++    private var goal: ImpactStageScene = .court
++    /// Where it goes after the move of now. Only for the small box, see startMove().
++    private var nextGoal: ImpactStageScene?
 +    private var from = ImpactStageLayout()
 +    private var to = ImpactStageLayout()
 +    private var current = ImpactStageLayout()
 +    private var startTime = -Double.infinity
++    private var latestTime: Double?
 +    private var isMoving = false
-+    /// From the iPad's camera to the phone, or back: one picture fades into the other, in the same place.
-+    private var previousSource: ImpactStageSource = .ipad
-+    private var isFading = false
-+    private var fadeStartTime = -Double.infinity
-+    private var fadePart = 1.0
++    private var isOldMove = true
++    private var isCourtOnTop = true
++    private var courtTag = ImpactTag()
++    private var ipadTag = ImpactTag()
++    private var phoneTag = ImpactTag()
++    /// 0 = the fans' frame is not there, 1 = it stands.
++    private var fanFramePart = 0.0
 +
-+    /// A camera was attached, or the phone is wanted. Nothing changes for viewers before its first picture.
++    /// A camera was attached, or the phone is wanted. Nothing changes for viewers.
 +    func start(_ source: ImpactStageSource, cameraId: UUID) {
 +        // At once, as the state may still be that of the time before.
 +        state.mutate { $0.setNotArriving(source) }
 +        processorPipelineQueue.async {
-+            let camera = ImpactStageCamera(id: cameraId)
 +            switch source {
 +            case .ipad:
-+                self.ipad = camera
++                self.ipad = ImpactStageCamera(id: cameraId,
++                                              latestCiImage: self.ipad.latestCiImage,
++                                              latestMetalPetalImage: self.ipad.latestMetalPetalImage)
 +            case .phone:
-+                self.phone = camera
++                self.phone = ImpactStageCamera(id: cameraId,
++                                               latestCiImage: self.phone.latestCiImage,
++                                               latestMetalPetalImage: self.phone.latestMetalPetalImage)
 +            }
 +            self.state.mutate { $0.setNotArriving(source) }
 +        }
 +    }
 +
-+    func setView(_ view: ImpactStageView, source: ImpactStageSource, isSide: Bool) {
++    /// What viewers see from the next picture on.
++    func setView(_ view: ImpactStageView, isSide: Bool, isWatching: Bool) {
 +        processorPipelineQueue.async {
 +            self.view = view
-+            self.source = source
 +            self.isSide = isSide
++            self.isWatching = isWatching
 +        }
 +    }
 +
-+    /// The GoPro sends nothing. Then viewers see only the second camera.
++    /// The GoPro sends nothing. Then viewers see only the other camera.
 +    func setCourtGone(_ isGone: Bool) {
 +        processorPipelineQueue.async {
 +            self.isCourtGone = isGone
@@ -9656,11 +10995,11 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +
 +    /// Without this effect viewers would see the court for a moment.
 +    func isCoveringCourt() -> Bool {
-+        goalView != .court || isMoving
++        goal != .court || isMoving
 +    }
 +
 +    override func isEnabled() -> Bool {
-+        view != .court || goalView != .court || isMoving
++        isWatching || view != .court || isCoveringCourt()
 +    }
 +
 +    override func needsFaceDetections(_: Double) -> VideoEffectDetectionsMode {
@@ -9671,210 +11010,183 @@ index 0000000000000000000000000000000000000000..6826bc975535674179c7484d50185e5c
 +        guard update(info) else {
 +            return image
 +        }
-+        let layout = current
-+        let canvas = image.extent
-+        var output = CIImage(color: navy).cropped(to: canvas)
-+        if isFading, let camera = getCiImage(previousSource, info) {
-+            output = paint(camera, layout.second, over: output)
++        let court = ImpactCiPicture(image: image, layer: current.court)
++        var pictures: [ImpactCiPicture] = []
++        if current.ipad.isSeen(), let camera = ipad.getCiImage(info) {
++            pictures.append(ImpactCiPicture(image: camera, layer: current.ipad))
 +        }
-+        if let camera = getCiImage(goalSource, info) {
-+            output = paint(camera, makeSecondLayer(layout), over: output)
++        if current.court.isSeen() {
++            pictures.insert(court, at: isCourtOnTop ? pictures.count : 0)
 +        }
-+        output = paint(image, layout.court, over: output)
-+        output = paintLabel(liveLabel,
-+                            left: layout.liveLeft(),
-+                            top: layout.liveTop(),
-+                            height: layout.liveHeight(),
-+                            alpha: layout.labelAlpha(),
-+                            over: output)
-+        if isFading {
-+            output = paintLabel(getLabel(previousSource),
-+                                left: layout.secondLeft(),
-+                                top: 0.89,
-+                                height: 0.064,
-+                                alpha: layout.labelAlpha() * (1 - fadePart),
-+                                over: output)
++        if current.phone.isSeen(), let camera = phone.getCiImage(info) {
++            pictures.append(ImpactCiPicture(image: camera, layer: current.phone))
 +        }
-+        return paintLabel(getLabel(goalSource),
-+                          left: layout.secondLeft(),
-+                          top: 0.89,
-+                          height: 0.064,
-+                          alpha: layout.labelAlpha() * fadePart,
-+                          over: output)
++        return paint(pictures, makeLabels(), canvas: image.extent)
 +    }
 +
 +    override func executeMetalPetal(_ image: MTIImage, _ info: VideoEffectInfo) -> MTIImage {
 +        guard update(info) else {
 +            return image
 +        }
-+        let layout = current
-+        var output = MTIImage(color: MTIColor(red: 0.051, green: 0.106, blue: 0.165, alpha: 1),
-+                              sRGB: false,
-+                              size: image.extent.size)
-+        if isFading, let camera = getMetalPetalImage(previousSource, info) {
-+            output = paint(camera, layout.second, over: output)
++        let court = ImpactMetalPicture(image: image, layer: current.court)
++        var pictures: [ImpactMetalPicture] = []
++        if current.ipad.isSeen(), let camera = ipad.getMetalPetalImage(info) {
++            pictures.append(ImpactMetalPicture(image: camera, layer: current.ipad))
 +        }
-+        if let camera = getMetalPetalImage(goalSource, info) {
-+            output = paint(camera, makeSecondLayer(layout), over: output)
++        if current.court.isSeen() {
++            pictures.insert(court, at: isCourtOnTop ? pictures.count : 0)
 +        }
-+        output = paint(image, layout.court, over: output)
-+        output = paintLabel(liveLabel,
-+                            left: layout.liveLeft(),
-+                            top: layout.liveTop(),
-+                            height: layout.liveHeight(),
-+                            alpha: layout.labelAlpha(),
-+                            over: output)
-+        if isFading {
-+            output = paintLabel(getLabel(previousSource),
-+                                left: layout.secondLeft(),
-+                                top: 0.89,
-+                                height: 0.064,
-+                                alpha: layout.labelAlpha() * (1 - fadePart),
-+                                over: output)
++        if current.phone.isSeen(), let camera = phone.getMetalPetalImage(info) {
++            pictures.append(ImpactMetalPicture(image: camera, layer: current.phone))
 +        }
-+        return paintLabel(getLabel(goalSource),
-+                          left: layout.secondLeft(),
-+                          top: 0.89,
-+                          height: 0.064,
-+                          alpha: layout.labelAlpha() * fadePart,
-+                          over: output)
++        return paint(pictures, makeLabels(), canvas: image.extent.size)
 +    }
 +
-+    private func makeSecondLayer(_ layout: ImpactStageLayout) -> ImpactLayer {
-+        var layer = layout.second
-+        layer.alpha *= fadePart
-+        return layer
++    private func makeLabels() -> [ImpactLabel] {
++        var labels: [ImpactLabel] = []
++        switch courtTag.style {
++        case .none:
++            break
++        case .box:
++            labels.append(ImpactLabel.makeLive(in: current.court.rect, alpha: courtTag.alpha))
++        case .left, .right:
++            labels.append(makeTag(liveTag, courtTag, current.court))
++        }
++        switch ipadTag.style {
++        case .none:
++            break
++        case .box:
++            labels.append(ImpactLabel(image: interviewLabel,
++                                      side: 0.031,
++                                      top: 0.89,
++                                      height: 0.064,
++                                      alpha: ipadTag.alpha))
++        case .left, .right:
++            labels.append(makeTag(interviewTag, ipadTag, current.ipad))
++        }
++        if phoneTag.style != .none {
++            labels.append(makeTag(fansTag, phoneTag, current.phone))
++        }
++        if fanFramePart > 0, current.phone.isSeen() {
++            labels += makeFanFrame(current.phone.rect)
++        }
++        return labels
 +    }
 +
-+    private func getLabel(_ source: ImpactStageSource) -> EffectImageCiImage? {
-+        switch source {
-+        case .ipad:
-+            interviewLabel
-+        case .phone:
-+            fansBigLabel
-+        }
++    private func makeTag(_ image: EffectImageCiImage?, _ tag: ImpactTag, _ layer: ImpactLayer) -> ImpactLabel {
++        ImpactLabel.makeTag(image,
++                            in: layer.rect,
++                            isRight: tag.style == .right,
++                            distance: 16,
++                            alpha: tag.alpha * layer.alpha)
 +    }
 +
-+    private func getCiImage(_ source: ImpactStageSource, _ info: VideoEffectInfo) -> CIImage? {
-+        switch source {
-+        case .ipad:
-+            return ipad.id.flatMap { info.getCiImage($0, false) }
-+        case .phone:
-+            phone.latestCiImage = phone.id.flatMap { info.getCiImage($0, false) } ?? phone.latestCiImage
-+            return phone.latestCiImage
-+        }
-+    }
-+
-+    private func getMetalPetalImage(_ source: ImpactStageSource, _ info: VideoEffectInfo) -> MTIImage? {
-+        switch source {
-+        case .ipad:
-+            return ipad.id.flatMap { info.getMetalPetalImage($0, false) }
-+        case .phone:
-+            phone.latestMetalPetalImage = phone.id.flatMap { info.getMetalPetalImage($0, false) }
-+                ?? phone.latestMetalPetalImage
-+            return phone.latestMetalPetalImage
-+        }
++    /// It closes around the phone's picture from outside, and its sign rises from the bottom.
++    private func makeFanFrame(_ rect: CGRect) -> [ImpactLabel] {
++        let part = outCurve.value(fanFramePart)
++        let outside: Double = 0.012 * (1 - part)
++        let width: Double = rect.width
++        let height: Double = rect.height
++        let frameRect = rect.insetBy(dx: -outside * width, dy: -outside * height)
++        let signPart = outCurve.value((fanFramePart - 0.1) / 0.9)
++        let signWidth: Double = width * 560 / pageWidth
++        let signHeight: Double = height * 96 / pageHeight
++        let signRise: Double = height * 140 / pageHeight * signPart
++        let middle: Double = rect.midX
++        let bottom: Double = rect.maxY
++        let signLeft: Double = middle - signWidth / 2
++        let signTop: Double = bottom - signRise
++        return [
++            ImpactLabel(image: fanFrame,
++                        side: frameRect.minX,
++                        top: frameRect.minY,
++                        height: frameRect.height,
++                        alpha: part,
++                        width: frameRect.width),
++            ImpactLabel(image: fanSign,
++                        side: signLeft,
++                        top: signTop,
++                        height: signHeight,
++                        alpha: limited(3 * signPart),
++                        width: signWidth),
++        ]
 +    }
 +
 +    /// False when there is nothing but the court.
 +    private func update(_ info: VideoEffectInfo) -> Bool {
 +        let now = info.presentationTimeStamp.seconds
++        let elapsed = min(max(now - (latestTime ?? now), 0), 0.2)
++        latestTime = now
 +        updateCameras(info, now)
-+        updateReadyView()
-+        var wantedView = readyView
-+        if wantedView == .both, isCourtGone {
-+            wantedView = readySource == .phone ? .phone : .ipad
++        let wanted = ImpactStageScene.make(view, isSide: isSide, isCourtGone: isCourtGone)
++        if wanted == goal {
++            nextGoal = nil
++        } else if !isMoving || nextGoal != wanted {
++            startMove(to: wanted, now)
 +        }
-+        if wantedView != .court, readySource != goalSource {
-+            startFade(to: readySource, now)
-+        }
-+        let isWantedSide = wantedView == .both && isSide
-+        let wanted = isWantedSide ? "side" : wantedView.rawValue
-+        if wanted != goal {
-+            from = current
-+            to = ImpactStageLayout.make(wantedView, isSide: isWantedSide)
-+            let outside = ImpactStageLayout.makeCourtOutside()
-+            if isWantedSide, isSecondAlone(goalView), !current.court.isSeen() {
-+                from.court = outside.court
-+                from.side = outside.side
-+            } else if isSecondAlone(wantedView), goal == "side" {
-+                to = outside
-+            }
-+            goal = wanted
-+            goalView = wantedView
-+            startTime = now
-+            isMoving = true
-+        }
-+        if isMoving {
-+            let part = (now - startTime) / moveTime
-+            if part >= 1 || part < 0 {
-+                isMoving = false
-+                // The court can be outside now. Every other move starts from the usual place.
-+                current = ImpactStageLayout.make(goalView, isSide: goal == "side")
-+                let shown = goalView
-+                state.mutate { $0.shown = shown }
-+            } else {
-+                current = ImpactStageLayout.between(from, to, smooth(part))
-+            }
-+        }
-+        updateFade(now)
++        let isLate = updateMove(now)
 +        guard isCoveringCourt() else {
-+            isFading = false
-+            fadePart = 1
-+            phone.latestCiImage = nil
-+            phone.latestMetalPetalImage = nil
++            ipad.forgetPictures()
++            phone.forgetPictures()
++            courtTag = ImpactTag()
++            ipadTag = ImpactTag()
++            phoneTag = ImpactTag()
++            fanFramePart = 0
 +            return false
++        }
++        courtTag.update(goal.courtTag(), elapsed: elapsed, isLate: isLate)
++        ipadTag.update(goal.ipadTag(), elapsed: elapsed, isLate: isLate)
++        phoneTag.update(goal.phoneTag(), elapsed: elapsed, isLate: isLate)
++        if goal == .phone, !isMoving {
++            fanFramePart = limited(fanFramePart + elapsed / fanFrameTime)
++        } else {
++            fanFramePart = limited(fanFramePart - elapsed / fanFrameLeaveTime)
 +        }
 +        return true
 +    }
 +
-+    private func isSecondAlone(_ view: ImpactStageView) -> Bool {
-+        view == .ipad || view == .phone
++    private func startMove(to wanted: ImpactStageScene, _ now: Double) {
++        var scene = wanted
++        nextGoal = nil
++        if wanted == .courtIpadBox, !isCourtOnTop, ImpactStageMove.isCourtTouchingIpad(current) {
++            // A tap in the middle of a move with the court under the iPad's camera. First the camera alone, and then
++            // the small box comes on top of it.
++            scene = .ipad
++            nextGoal = wanted
++        }
++        let move = ImpactStageMove(current: current, old: goal, new: scene, isCourtOnTop: isCourtOnTop)
++        from = move.from
++        to = move.to
++        isOldMove = move.isOld()
++        isCourtOnTop = move.isCourtOnTop
++        goal = scene
++        startTime = now
++        isMoving = true
 +    }
 +
-+    private func updateReadyView() {
-+        if view == .court {
-+            readyView = .court
-+        } else if getCamera(source).isReady {
-+            readyView = view
-+            readySource = source
-+        } else if !getCamera(readySource).isArriving {
-+            // Nothing to hold on to while the next camera starts.
-+            readyView = .court
++    /// True when everything almost stands still, so the tags can come.
++    private func updateMove(_ now: Double) -> Bool {
++        guard isMoving else {
++            return true
 +        }
-+    }
-+
-+    private func getCamera(_ source: ImpactStageSource) -> ImpactStageCamera {
-+        switch source {
-+        case .ipad:
-+            ipad
-+        case .phone:
-+            phone
++        let part = (now - startTime) / (isOldMove ? boxMoveTime : moveTime)
++        guard part < 1, part >= 0 else {
++            isMoving = false
++            isCourtOnTop = goal.isOld()
++            // Who left is outside now, or under the others. Every other move starts from the usual places.
++            current = ImpactStageLayout.make(goal)
++            if !current.ipad.isSeen() {
++                ipad.forgetPictures()
++            }
++            if !current.phone.isSeen() {
++                phone.forgetPictures()
++            }
++            let shown = goal.getView()
++            state.mutate { $0.shown = shown }
++            return true
 +        }
-+    }
-+
-+    private func startFade(to source: ImpactStageSource, _ now: Double) {
-+        if isCoveringCourt() {
-+            // Back again in the middle goes on from where it is.
-+            let part = isFading ? min(max((now - fadeStartTime) / moveTime, 0), 1) : 1
-+            fadeStartTime = now - moveTime * (1 - part)
-+            isFading = true
-+        }
-+        previousSource = goalSource
-+        goalSource = source
-+    }
-+
-+    private func updateFade(_ now: Double) {
-+        guard isFading else {
-+            return
-+        }
-+        let part = (now - fadeStartTime) / moveTime
-+        if part >= 1 || part < 0 {
-+            isFading = false
-+            fadePart = 1
-+        } else {
-+            fadePart = smooth(part)
-+        }
++        current = ImpactStageLayout.between(from, to, isOldMove ? smooth(part) : moveCurve.value(part))
++        return part >= (isOldMove ? 0.6 : 0.8)
 +    }
 +
 +    private func updateCameras(_ info: VideoEffectInfo, _ now: Double) {
@@ -10046,6 +11358,187 @@ index 0000000000000000000000000000000000000000..b3bfdee7effdd1d37c19cf8c4652cab4
 +            max(smallestStep, 0.02 * currentBitrate)
 +        }
 +        currentBitrate = min(currentBitrate + step, targetBitrate)
++    }
++}
+diff --git a/Moblin/Impact/ImpactVoice.swift b/Moblin/Impact/ImpactVoice.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c115e9c41cc355a5f38c7c6905e5d8190169444
+--- /dev/null
++++ b/Moblin/Impact/ImpactVoice.swift
+@@ -0,0 +1,175 @@
++import AVFAudio
++import Foundation
++import UIKit
++
++/// After this the phone does not come back by itself. Then he should know that viewers hear nothing.
++private let phoneWaitTime = 20.0
++
++/// What viewers hear, besides the app's own sounds. One at a time.
++enum ImpactVoiceSource: String {
++    case off
++    case gopro
++    case ipad
++    case phone
++}
++
++/// When the phone's sound came, also while nobody hears it.
++let impactPhoneSounds = ImpactFrameClock()
++/// The phone's sound is only decoded while viewers hear it.
++let impactIsPhoneSoundWanted = Atomic<Bool>(false)
++
++/// The sound of the stream is a choice of its own. The picture never changes it, and it never changes the picture.
++/// Nothing here is stored, so the app always opens silent.
++@MainActor
++final class ImpactVoice {
++    static let shared = ImpactVoice()
++    fileprivate(set) var source: ImpactVoiceSource = .off
++    /// What viewers heard before the phone. Its person can go back to that.
++    fileprivate(set) var before: ImpactVoiceSource = .off
++    fileprivate var isPhoneAttached = false
++    fileprivate var phoneMissingSince: ContinuousClock.Instant?
++    fileprivate var wasLive = false
++    fileprivate let detachTimer = MainTimer()
++
++    func status() -> [String: Any] {
++        [
++            "v": source.rawValue,
++            "before": before.rawValue,
++            "phoneMic": impactPhoneSounds.isArriving(),
++        ]
++    }
++}
++
++extension Model {
++    /// From a tap, here or on the phone. False when that source is not there, and then nothing changes.
++    @discardableResult
++    func impactSetVoice(_ source: ImpactVoiceSource) -> Bool {
++        let voice = ImpactVoice.shared
++        guard source == voice.source || impactIsVoiceAllowed(source) else {
++            return false
++        }
++        if source != voice.source {
++            logger.info("impact-voice: Changing from \(voice.source.rawValue) to \(source.rawValue)")
++            voice.before = source == .phone ? voice.source : source
++            voice.phoneMissingSince = nil
++        }
++        voice.source = source
++        audio.muted = source != .gopro
++        updateMute()
++        setQuickButton(type: .mute, isOn: audio.muted)
++        if source != .phone {
++            ImpactShell.shared.phoneTalkEnded()
++        }
++        return true
++    }
++
++    /// At Go live, and when the stream ends.
++    func impactResetVoice() {
++        impactSetVoice(.off)
++        ImpactVoice.shared.before = .off
++    }
++
++    /// The iPad's microphone is never on while another app is in front.
++    func impactVoiceEnteredBackground() {
++        let voice = ImpactVoice.shared
++        if voice.source == .ipad {
++            impactSetVoice(.off)
++        }
++        if voice.before == .ipad {
++            voice.before = .off
++        }
++    }
++
++    /// Once a second.
++    func impactVoiceTick() {
++        let voice = ImpactVoice.shared
++        if voice.wasLive, !isLive {
++            // It can also end without a tap on End.
++            impactResetVoice()
++        }
++        voice.wasLive = isLive
++        guard voice.source == .phone, !impactPhoneSounds.isArriving() else {
++            voice.phoneMissingSince = nil
++            return
++        }
++        let since = voice.phoneMissingSince ?? ContinuousClock.now
++        voice.phoneMissingSince = since
++        if since.duration(to: .now) > .seconds(phoneWaitTime) {
++            logger.info("impact-voice: The phone's sound did not come back")
++            impactSetVoice(.off)
++            voice.before = .off
++            ImpactShell.shared.showNotice("The iPhone's sound stopped, so viewers hear nothing now.")
++        }
++    }
++
++    /// Also for a new processor, which knows nothing yet.
++    func impactApplyVoice() {
++        let voice = ImpactVoice.shared
++        let isPhone = voice.source == .phone
++        if isPhone {
++            impactAttachPhoneSound()
++        }
++        // After the place for it is there.
++        impactIsPhoneSoundWanted.mutate { $0 = isPhone }
++        media.impactSetVoice(voice.source)
++        guard !isPhone, voice.isPhoneAttached else {
++            return
++        }
++        // Its last sound fades out first. What is already decoded stays until nobody can want it any more, so that a
++        // tap there and back leaves no hole.
++        let latency: Double = getRtmpStream(id: impactPhoneStreamId)?.latencySeconds() ?? 2
++        voice.detachTimer.startSingleShot(timeout: latency + 1) { [weak self] in
++            guard ImpactVoice.shared.source != .phone else {
++                return
++            }
++            self?.impactDetachPhoneSound()
++        }
++    }
++
++    /// It is as late as the phone's picture, so they stay together.
++    func impactAttachPhoneSound() {
++        let voice = ImpactVoice.shared
++        voice.detachTimer.stop()
++        guard !voice.isPhoneAttached, let stream = getRtmpStream(id: impactPhoneStreamId) else {
++            return
++        }
++        voice.isPhoneAttached = true
++        media.addBufferedAudio(cameraId: stream.id, name: stream.camera(), latency: stream.latencySeconds())
++    }
++
++    func impactDetachPhoneSound() {
++        let voice = ImpactVoice.shared
++        voice.detachTimer.stop()
++        guard voice.isPhoneAttached else {
++            return
++        }
++        voice.isPhoneAttached = false
++        media.removeBufferedAudio(cameraId: impactPhoneStreamId)
++    }
++
++    private func impactIsVoiceAllowed(_ source: ImpactVoiceSource) -> Bool {
++        switch source {
++        case .off, .gopro:
++            return true
++        case .ipad:
++            guard UIApplication.shared.applicationState != .background else {
++                return false
++            }
++            #if !targetEnvironment(simulator)
++            guard AVAudioSession.sharedInstance().recordPermission != .denied else {
++                ImpactShell.shared.showNotice(
++                    "The microphone is off for this app. Turn it on in the iPad's Settings, under Impact Live."
++                )
++                return false
++            }
++            #endif
++            return true
++        case .phone:
++            guard isRtmpStreamConnected(streamKey: impactPhoneStreamKey) else {
++                ImpactShell.shared.showNotice("The iPhone isn't connected yet. Open Set up the phone.")
++                return false
++            }
++            return true
++        }
 +    }
 +}
 diff --git a/Moblin/Impact/ImpactZoomEffect.swift b/Moblin/Impact/ImpactZoomEffect.swift
@@ -11101,10 +12594,18 @@ index 85d29d208bf9148e74e46ceb5964359c06c3ed4a..ec04b5d2f6a49e3be0fe874034c47019
              outputHandler: outputHandler
          )
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7d081e159 100644
+index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e775dec3d1 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 +++ b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-@@ -154,11 +154,14 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -149,16 +149,27 @@ private class AudioMeasurement {
+     }
+ }
+ 
++/// How long a source takes to fade in. It fades out within one buffer, about 20 ms.
++private let impactFadeInFrames = 4800
++
+ final class AudioUnit: NSObject, @unchecked Sendable {
+     let encoder = AudioEncoder(lockQueue: processorPipelineQueue)
      var previewEncoder: AudioEncoder?
      private var input: AVCaptureDeviceInput?
      private var output: AVCaptureAudioDataOutput?
@@ -11117,10 +12618,15 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
 +    private var impactBufferedAudioId: UUID?
 +    private var impactIsMicrophoneOn = false
 +    private var impactMicrophoneConverter: AVAudioConverter?
++    /// What is heard now, and what comes as soon as that has faded out.
++    private var impactVoice: ImpactVoiceSource = .off
++    private var impactNextVoice: ImpactVoiceSource?
++    private var impactFadeInPosition: Int?
++    private let impactVoiceTimer = SimpleTimer(queue: processorPipelineQueue)
      private var bufferedAudios: [UUID: BufferedAudio] = [:]
      let session = AVCaptureSession()
      private var speechToTextEnabled = false
-@@ -170,6 +173,12 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -170,6 +181,12 @@ final class AudioUnit: NSObject, @unchecked Sendable {
      private var measurement = AudioMeasurement()
      private let silenceTimer = SimpleTimer(queue: processorPipelineQueue)
      private var latestBuiltinSampleBuffer: CMSampleBuffer?
@@ -11133,7 +12639,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
      private var latestBuiltinPresentationTimeStamp: CMTime = .invalid
      private var nextBuiltinPresentationTimeStamp: CMTime = .invalid
      private var isOutputtingSilence = false
-@@ -207,6 +216,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -207,6 +224,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              self.isOutputtingSilence = false
              self.isRunning = true
              self.updateMixerTimer()
@@ -11143,7 +12649,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
          }
      }
  
-@@ -217,6 +229,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -217,6 +237,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              self.latestBuiltinSampleBuffer = nil
              self.isRunning = false
              self.updateMixerTimer()
@@ -11153,7 +12659,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
          }
      }
  
-@@ -264,23 +279,45 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -264,23 +287,45 @@ final class AudioUnit: NSObject, @unchecked Sendable {
      }
  
      private func outputBuiltinSilence(until end: CMTime) {
@@ -11192,7 +12698,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
 +        guard let sampleBuffer = makeSilence(format, numberOfFrames, presentationTimeStamp) else {
              return
          }
-+        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp, isSilence: true)
 +    }
 +
 +    private func makeSilence(_ format: AVAudioFormat,
@@ -11205,7 +12711,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
          buffer.frameLength = numberOfFrames
          for audioBuffer in UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList) {
              guard let data = audioBuffer.mData else {
-@@ -288,15 +325,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -288,15 +333,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              }
              memset(data, 0, Int(audioBuffer.mDataByteSize))
          }
@@ -11222,17 +12728,17 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
      }
  
      private func updateBuiltinAudio(_ sampleBuffer: CMSampleBuffer, _ presentationTimeStamp: CMTime) {
-@@ -311,7 +340,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -311,7 +348,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
  
      func attach(params: AudioUnitAttachParams) throws {
          processorPipelineQueue.async {
 -            self.selectedBufferedAudioId = params.bufferedAudio
 +            self.impactBufferedAudioId = params.bufferedAudio
-+            self.selectedBufferedAudioId = self.impactIsMicrophoneOn ? nil : params.bufferedAudio
++            self.impactSelectAudio()
              self.bufferedBuiltinAudio = BufferedAudio(
                  cameraId: UUID(),
                  name: "builtin",
-@@ -323,9 +353,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -323,9 +361,11 @@ final class AudioUnit: NSObject, @unchecked Sendable {
                  self.builtinDelay = params.builtinDelay
              }
          }
@@ -11244,34 +12750,157 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
          measurement.reset()
      }
  
-@@ -368,6 +400,16 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -368,6 +408,68 @@ final class AudioUnit: NSObject, @unchecked Sendable {
          }
      }
  
-+    /// Everything in one step, so that the microphone is never heard with the court's mute, or the other way around.
-+    func impactSetMicrophone(on: Bool, muted: Bool) {
++    /// The old source fades out first. Then everything changes in one step, so that no other source is heard by
++    /// mistake.
++    func impactSetVoice(_ voice: ImpactVoiceSource) {
 +        processorPipelineQueue.async {
-+            self.impactIsMicrophoneOn = on
-+            self.selectedBufferedAudioId = on ? nil : self.impactBufferedAudioId
-+            self.muted = muted
-+            self.mixer?.setMasterMuted(muted)
++            self.impactChangeVoice(to: voice)
++        }
++    }
++
++    private func impactChangeVoice(to voice: ImpactVoiceSource) {
++        guard voice != impactVoice else {
++            // He changed his mind before the change was made.
++            impactVoiceTimer.stop()
++            impactNextVoice = nil
++            return
++        }
++        let age: Double = (currentPresentationTimeStamp() - latestSampleBufferAppendTime).seconds
++        guard impactVoice != .off, mixer == nil, isRunning, age < 0.5 else {
++            impactApplyVoice(voice)
++            return
++        }
++        impactNextVoice = voice
++        // Never wait for a source that gives nothing any more.
++        impactVoiceTimer.startSingleShot(timeout: 0.15) { [weak self] in
++            self?.impactApplyNextVoice()
++        }
++    }
++
++    private func impactApplyNextVoice() {
++        if let impactNextVoice {
++            impactApplyVoice(impactNextVoice)
++        }
++    }
++
++    private func impactApplyVoice(_ voice: ImpactVoiceSource) {
++        impactVoiceTimer.stop()
++        impactNextVoice = nil
++        impactVoice = voice
++        impactIsMicrophoneOn = voice == .ipad
++        impactMicrophoneConverter = nil
++        let previousId = selectedBufferedAudioId
++        impactSelectAudio()
++        if selectedBufferedAudioId != previousId {
++            // Silence at once until the phone's sound is there. The GoPro's is always there, so it gets a moment.
++            latestSelectedBufferedAudioTime = voice == .phone ? .zero : currentPresentationTimeStamp()
++        }
++        muted = voice == .off
++        mixer?.setMasterMuted(muted)
++        impactFadeInPosition = muted ? nil : 0
++        logger.info("audio-unit: Viewers hear \(voice.rawValue)")
++    }
++
++    private func impactSelectAudio() {
++        switch impactVoice {
++        case .off, .gopro:
++            selectedBufferedAudioId = impactBufferedAudioId
++        case .ipad:
++            selectedBufferedAudioId = nil
++        case .phone:
++            selectedBufferedAudioId = impactPhoneStreamId
 +        }
 +    }
 +
      func setGain(gain: Float) {
          processorPipelineQueue.async {
              self.gain = gain
-@@ -523,6 +565,9 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -523,7 +625,13 @@ final class AudioUnit: NSObject, @unchecked Sendable {
  
      func removeBufferedAudioInternal(cameraId: UUID) {
          bufferedAudios.removeValue(forKey: cameraId)?.stopOutput()
+-        processor?.removeDriftTracker(cameraId: cameraId)
 +        if cameraId == selectedBufferedAudioId {
 +            latestSelectedBufferedAudioTime = .zero
 +        }
-         processor?.removeDriftTracker(cameraId: cameraId)
++        // The phone's picture goes on without its sound, and both need the same one when the sound comes back.
++        if cameraId != impactPhoneStreamId {
++            processor?.removeDriftTracker(cameraId: cameraId)
++        }
      }
  
-@@ -562,6 +607,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+     func appendBufferedAudioSampleBufferInternal(cameraId: UUID, _ sampleBuffer: CMSampleBuffer) {
+@@ -532,7 +640,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+ 
+     private func appendNewSampleBuffer(_ processor: Processor,
+                                        _ sampleBuffer: CMSampleBuffer,
+-                                       _ presentationTimeStamp: CMTime)
++                                       _ presentationTimeStamp: CMTime,
++                                       isSilence: Bool = false)
+     {
+         guard let sampleBuffer = sampleBuffer.muted(muted)?.withGain(gain) else {
+             return
+@@ -541,9 +650,55 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+             seconds: delay,
+             preferredTimescale: presentationTimeStamp.timescale
+         )
++        if impactNextVoice != nil || impactFadeInPosition != nil,
++           presentationTimeStamp > latestSampleBufferAppendTime
++        {
++            impactFadeVoice(sampleBuffer, isSilence: isSilence)
++        }
+         appendOutputSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
+     }
+ 
++    /// Only while the source changes, so that it never clicks.
++    private func impactFadeVoice(_ sampleBuffer: CMSampleBuffer, isSilence: Bool) {
++        let frames = sampleBuffer.numSamples
++        let start: Float = impactFadeInPosition.map { Float($0) / Float(impactFadeInFrames) } ?? 1
++        if impactNextVoice != nil {
++            // The last buffer of the old source. The next one is of the new source.
++            impactFade(sampleBuffer, from: start, to: 0)
++            impactApplyNextVoice()
++        } else if !isSilence, let position = impactFadeInPosition {
++            let end = min(position + frames, impactFadeInFrames)
++            impactFade(sampleBuffer, from: start, to: Float(end) / Float(impactFadeInFrames))
++            impactFadeInPosition = end < impactFadeInFrames ? end : nil
++        }
++    }
++
++    private func impactFade(_ sampleBuffer: CMSampleBuffer, from start: Float, to end: Float) {
++        let frames = sampleBuffer.numSamples
++        guard let format = sampleBuffer.formatDescription?.audioStreamBasicDescription,
++              format.mChannelsPerFrame > 0,
++              frames > 0
++        else {
++            return
++        }
++        let channels = Int(format.mChannelsPerFrame)
++        let isInterleaved = format.mFormatFlags & kAudioFormatFlagIsNonInterleaved == 0
++        let step: Float = (end - start) / Float(frames)
++        _ = sampleBuffer.foreachAudioSample(float32: { samples, count in
++            for index in 0 ..< count {
++                let frame = isInterleaved ? index / channels : index % frames
++                let gain: Float = start + step * Float(frame)
++                samples[index] *= gain
++            }
++        }, int16: { samples, count in
++            for index in 0 ..< count {
++                let frame = isInterleaved ? index / channels : index % frames
++                let gain: Float = start + step * Float(frame)
++                samples[index] = Int16(Float(samples[index]) * gain)
++            }
++        })
++    }
++
+     private func appendOutputSampleBuffer(_ processor: Processor,
+                                           _ sampleBuffer: CMSampleBuffer,
+                                           _ presentationTimeStamp: CMTime)
+@@ -562,6 +717,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              numberOfDiscardedSampleBuffers = 0
          }
          latestSampleBufferAppendTime = presentationTimeStamp
@@ -11279,14 +12908,13 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
          if let audioLevel = measurement.input(sampleBuffer: sampleBuffer) {
              let numberOfAudioChannels = Int(
                  sampleBuffer.formatDescription?.numberOfAudioChannels() ?? 0
-@@ -647,9 +693,97 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
+@@ -647,9 +803,97 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
              sampleBuffer = bufferedAudio.getSampleBuffer(presentationTimeStamp.seconds) ?? sampleBuffer
          }
          guard selectedBufferedAudioId == nil else {
 +            appendSilenceIfBufferedAudioIsMissing(processor, sampleBuffer, presentationTimeStamp)
-             return
-         }
--        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++            return
++        }
 +        appendNewSampleBuffer(processor,
 +                              impactMakeStreamAudio(sampleBuffer, presentationTimeStamp),
 +                              presentationTimeStamp)
@@ -11307,17 +12935,18 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
 +        guard frames > 0,
 +              let silence = makeSilence(silenceFormat, AVAudioFrameCount(frames), presentationTimeStamp)
 +        else {
-+            return
-+        }
-+        appendNewSampleBuffer(processor, silence, presentationTimeStamp)
+             return
+         }
+-        appendNewSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
++        appendNewSampleBuffer(processor, silence, presentationTimeStamp, isSilence: true)
 +    }
 +
-+    /// The iPad's microphone has one channel, and the GoPro two. The stream's audio format must never change while
-+    /// viewers watch, so the microphone gets the format of the GoPro.
++    /// The iPad's microphone and the phone have one channel, and the GoPro two. The stream's audio format must never
++    /// change while viewers watch, so they get the format of the GoPro.
 +    private func impactMakeStreamAudio(_ sampleBuffer: CMSampleBuffer,
 +                                       _ presentationTimeStamp: CMTime) -> CMSampleBuffer
 +    {
-+        guard impactIsMicrophoneOn,
++        guard impactIsMicrophoneOn || impactVoice == .phone,
 +              let silenceFormat,
 +              var description = sampleBuffer.formatDescription?.audioStreamBasicDescription,
 +              description != silenceFormat.streamDescription.pointee,
@@ -11378,11 +13007,17 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
      }
  }
  
-@@ -668,6 +802,12 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
+@@ -668,6 +912,18 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
          guard selectedBufferedAudioId == cameraId, let processor else {
              return
          }
 +        latestSelectedBufferedAudioTime = sampleBuffer.presentationTimeStamp
++        guard cameraId != impactPhoneStreamId else {
++            appendNewSampleBuffer(processor,
++                                  impactMakeStreamAudio(sampleBuffer, sampleBuffer.presentationTimeStamp),
++                                  sampleBuffer.presentationTimeStamp)
++            return
++        }
 +        if let formatDescription = sampleBuffer.formatDescription,
 +           formatDescription.audioStreamBasicDescription != silenceFormat?.streamDescription.pointee
 +        {
@@ -11391,7 +13026,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..e513237e436b124402f02a1d7aa707c7
          appendNewSampleBuffer(processor, sampleBuffer, sampleBuffer.presentationTimeStamp)
      }
  }
-@@ -697,3 +837,22 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
+@@ -697,3 +953,22 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
      }
      return presentationTimeStamp
  }
@@ -11464,15 +13099,15 @@ index 26f47d8c9e223f8565f206c5ced3bb97f20fbe10..b4dfef7c60d79bbbe3ee3524d9a4ced3
 +    }
  }
 diff --git a/Moblin/Media/HaishinKit/Media/Processor.swift b/Moblin/Media/HaishinKit/Media/Processor.swift
-index aff28da606c72ff134d70934593ce8bcb3df64b2..5bf6a5ac5b7c29e78cecd14c9d01e9edcda8bb99 100644
+index aff28da606c72ff134d70934593ce8bcb3df64b2..913f053959ae72ddacb54b7c883fab8526b7b5f9 100644
 --- a/Moblin/Media/HaishinKit/Media/Processor.swift
 +++ b/Moblin/Media/HaishinKit/Media/Processor.swift
 @@ -116,6 +116,10 @@ final class Processor: @unchecked Sendable {
          audio.setMuted(muted: !value)
      }
  
-+    func impactSetMicrophone(on: Bool, muted: Bool) {
-+        audio.impactSetMicrophone(on: on, muted: muted)
++    func impactSetVoice(_ voice: ImpactVoiceSource) {
++        audio.impactSetVoice(voice)
 +    }
 +
      func setAudioGain(gain: Float) {
@@ -12435,21 +14070,115 @@ index 5066fe4cd24fb60046e6d78b94dc2091c179879b..76f756d3a7ecbf335685c5c3b7d794f8
              break
          }
 diff --git a/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift b/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift
-index 9b6c060471a2b8ee515cb5f6865f58c8393e28e8..406e9536da60e27647f104e56fe5c1300ffeb501 100644
+index 9b6c060471a2b8ee515cb5f6865f58c8393e28e8..d92024dda71d3edc0c1907a6c97d292eb006067c 100644
 --- a/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift
 +++ b/Moblin/Media/RtmpServer/RtmpServerChunkStream.swift
-@@ -297,6 +297,10 @@ class RtmpServerChunkStream: @unchecked Sendable {
+@@ -2,6 +2,16 @@ import AVFoundation
+ import Foundation
+ import Network
+ 
++/// The phone's sound as it came, not decoded.
++private struct ImpactPhoneSound {
++    let body: Data
++    let presentationTimeStamp: CMTime
++}
++
++/// A little longer than it takes until viewers see the picture that came with it.
++private let impactPhoneSoundKeepTime = 0.3
++private let impactMaximumPhoneSounds = 250
++
+ class RtmpServerChunkStream: @unchecked Sendable {
+     private var messageBody: Data
+     var messageLength: Int
+@@ -23,6 +33,8 @@ class RtmpServerChunkStream: @unchecked Sendable {
+     private var audioDecoder: AVAudioConverter?
+     private var pcmAudioFormat: AVAudioFormat?
+     private var pcmAudioBuffer: AVAudioPCMBuffer?
++    /// What viewers don't hear yet, as the stream is some seconds late. Then the phone is heard as soon as he wants it.
++    private var impactPhoneSoundsWaiting: [ImpactPhoneSound] = []
+ 
+     init(
+         client: RtmpServerClient,
+@@ -320,12 +332,40 @@ class RtmpServerChunkStream: @unchecked Sendable {
+         case .seq:
+             processMessageAudioTypeSeq(client: client, codec: codec)
+         case .raw:
+-            processMessageAudioTypeRaw(client: client, codec: codec)
++            if client.cameraId == impactPhoneStreamId {
++                impactProcessPhoneSound(client: client, codec: codec)
++            } else {
++                processMessageAudioTypeRaw(client: client, codec: codec, body: messageBody)
++            }
+         default:
+             break
+         }
      }
  
-     private func processMessageAudio() {
-+        // The phone is never heard, so its sound is not even decoded.
-+        guard client?.cameraId != impactPhoneStreamId else {
++    /// Only decoded while viewers hear the phone.
++    private func impactProcessPhoneSound(client: RtmpServerClient, codec: FlvAudioCodec) {
++        impactPhoneSounds.frameArrived()
++        let sound = ImpactPhoneSound(body: Data(messageBody),
++                                     presentationTimeStamp: makeAudioPresentationTimeStamp(client: client))
++        impactPhoneSoundsWaiting.append(sound)
++        guard impactIsPhoneSoundWanted.value else {
++            let oldest = currentPresentationTimeStamp().seconds - impactPhoneSoundKeepTime
++            impactPhoneSoundsWaiting.removeAll { $0.presentationTimeStamp.seconds < oldest }
++            if impactPhoneSoundsWaiting.count > impactMaximumPhoneSounds {
++                impactPhoneSoundsWaiting.removeFirst()
++            }
 +            return
 +        }
-         guard let client, checkMessageBodyBigEnough(client: client, minimumSize: 2) else {
++        let sounds = impactPhoneSoundsWaiting
++        impactPhoneSoundsWaiting.removeAll(keepingCapacity: true)
++        for sound in sounds {
++            processMessageAudioTypeRaw(client: client,
++                                       codec: codec,
++                                       body: sound.body,
++                                       presentationTimeStamp: sound.presentationTimeStamp)
++        }
++    }
++
+     private func processMessageAudioTypeSeq(client _: RtmpServerClient, codec: FlvAudioCodec) {
+         guard let config =
+             MpegTsAudioConfig(data: [UInt8](messageBody[codec.headerSize ..< messageBody.count]))
+@@ -367,11 +407,15 @@ class RtmpServerChunkStream: @unchecked Sendable {
+         }
+     }
+ 
+-    private func processMessageAudioTypeRaw(client: RtmpServerClient, codec: FlvAudioCodec) {
++    private func processMessageAudioTypeRaw(client: RtmpServerClient,
++                                            codec: FlvAudioCodec,
++                                            body: Data,
++                                            presentationTimeStamp: CMTime? = nil)
++    {
+         guard let audioBuffer else {
              return
          }
-@@ -511,7 +515,9 @@ class RtmpServerChunkStream: @unchecked Sendable {
+-        let length = messageBody.count - codec.headerSize
++        let length = body.count - codec.headerSize
+         guard length > 0 else {
+             return
+         }
+@@ -379,7 +423,7 @@ class RtmpServerChunkStream: @unchecked Sendable {
+             logger.info("rtmp-server: Audio packet too long (\(length) > \(audioBuffer.maximumPacketSize))")
+             return
+         }
+-        messageBody.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) in
++        body.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) in
+             guard let baseAddress = buffer.baseAddress else {
+                 return
+             }
+@@ -404,7 +448,8 @@ class RtmpServerChunkStream: @unchecked Sendable {
+             logger.info("rtmp-server: client: Audio decode error of packet with length \(length): \(error)")
+             return
+         }
+-        guard let sampleBuffer = makeAudioSampleBuffer(client: client, audioBuffer: pcmAudioBuffer) else {
++        let presentationTimeStamp = presentationTimeStamp ?? makeAudioPresentationTimeStamp(client: client)
++        guard let sampleBuffer = pcmAudioBuffer.makeSampleBuffer(presentationTimeStamp) else {
+             return
+         }
+         client.handleAudioBuffer(sampleBuffer: sampleBuffer)
+@@ -511,7 +556,9 @@ class RtmpServerChunkStream: @unchecked Sendable {
      }
  
      private func setupVideoEncoderIfNeeded(formatDescription: CMFormatDescription?) {
@@ -12460,7 +14189,7 @@ index 9b6c060471a2b8ee515cb5f6865f58c8393e28e8..406e9536da60e27647f104e56fe5c130
              return
          }
          videoDecoder = VideoDecoder(name: "rtmp-server",
-@@ -585,9 +591,10 @@ class RtmpServerChunkStream: @unchecked Sendable {
+@@ -585,9 +632,10 @@ class RtmpServerChunkStream: @unchecked Sendable {
              Int64((mediaTimestamp - mediaTimestampZero) - videoTimestamp)
          }
          videoTimestamp = mediaTimestamp - mediaTimestampZero
@@ -12473,15 +14202,25 @@ index 9b6c060471a2b8ee515cb5f6865f58c8393e28e8..406e9536da60e27647f104e56fe5c130
              Int64(client.latency)
          var timing = CMSampleTimingInfo(
              duration: CMTimeMake(value: duration, timescale: 1000),
-@@ -626,7 +633,7 @@ class RtmpServerChunkStream: @unchecked Sendable {
-     private func makeAudioSampleBuffer(client: RtmpServerClient,
-                                        audioBuffer: AVAudioPCMBuffer) -> CMSampleBuffer?
-     {
+@@ -623,15 +671,12 @@ class RtmpServerChunkStream: @unchecked Sendable {
+         return sampleBuffer
+     }
+ 
+-    private func makeAudioSampleBuffer(client: RtmpServerClient,
+-                                       audioBuffer: AVAudioPCMBuffer) -> CMSampleBuffer?
+-    {
 -        let audioTimestamp = mediaTimestamp - mediaTimestampZero
+-        let presentationTimeStamp = CMTimeMake(
++    private func makeAudioPresentationTimeStamp(client: RtmpServerClient) -> CMTime {
 +        let audioTimestamp = client.correctTimestamp(mediaTimestamp - mediaTimestampZero)
-         let presentationTimeStamp = CMTimeMake(
++        return CMTimeMake(
              value: Int64(audioTimestamp + getBasePresentationTimeStamp(client)) + Int64(client.latency),
              timescale: 1000
+         )
+-        return audioBuffer.makeSampleBuffer(presentationTimeStamp)
+     }
+ 
+     private func getBasePresentationTimeStamp(_ client: RtmpServerClient) -> Double {
 diff --git a/Moblin/Media/RtmpServer/RtmpServerClient.swift b/Moblin/Media/RtmpServer/RtmpServerClient.swift
 index e72bb0afe38096cd52245c905f89b4d0b8baef3c..4e21ab76f2bd42fc6c69228617524414a0f5df4c 100644
 --- a/Moblin/Media/RtmpServer/RtmpServerClient.swift
@@ -12701,7 +14440,7 @@ index 4488eb595602cd90adc0dfb2db0a6ef18936ab74..ea264e34442abfe057c86da1b7ad072b
      }
  }
 diff --git a/Moblin/Various/Media.swift b/Moblin/Various/Media.swift
-index b85206ed4e21d545866419b5b7668df367429278..b018424692ec62b7718872b4f34200a7e780b448 100644
+index b85206ed4e21d545866419b5b7668df367429278..222c83ba086f50f5b6e0779f0fcfdcaca83cab93 100644
 --- a/Moblin/Various/Media.swift
 +++ b/Moblin/Various/Media.swift
 @@ -9,7 +9,7 @@ protocol MediaDelegate: AnyObject {
@@ -12910,7 +14649,7 @@ index b85206ed4e21d545866419b5b7668df367429278..b018424692ec62b7718872b4f34200a7
  
 -    func attachBufferedAudio(cameraId: UUID?) {
 +    // The court sound always comes from the GoPro. The iPad's microphone only keeps time, and is never heard unless
-+    // impactSetMicrophone() turned it on.
++    // impactSetVoice() chose it.
 +    func attachBufferedAudio(cameraId _: UUID?) {
          let params = AudioUnitAttachParams(device: nil,
                                             builtinDelay: 0,
@@ -12919,9 +14658,9 @@ index b85206ed4e21d545866419b5b7668df367429278..b018424692ec62b7718872b4f34200a7
          processor?.attachAudio(params: params)
      }
  
-+    /// The iPad's microphone is heard only while its own camera shows.
-+    func impactSetMicrophone(on: Bool, muted: Bool) {
-+        processor?.impactSetMicrophone(on: on, muted: muted)
++    /// The one source that viewers hear, besides the app's own sounds.
++    func impactSetVoice(_ voice: ImpactVoiceSource) {
++        processor?.impactSetVoice(voice)
 +    }
 +
      func addBufferedAudio(cameraId: UUID, name: String, latency: Double) {
@@ -12973,7 +14712,7 @@ index b85206ed4e21d545866419b5b7668df367429278..b018424692ec62b7718872b4f34200a7
              }
          }
 diff --git a/Moblin/Various/Model/Model.swift b/Moblin/Various/Model/Model.swift
-index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..4d8dae97272d672247db8646155896e728ee3eb3 100644
+index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..97230a62a2c380faf646549a6bc0a399eba6cbf4 100644
 --- a/Moblin/Various/Model/Model.swift
 +++ b/Moblin/Various/Model/Model.swift
 @@ -514,6 +514,8 @@ final class Model: NSObject, ObservableObject {
@@ -12993,7 +14732,20 @@ index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..4d8dae97272d672247db8646155896e7
          if #available(iOS 26, *) {
              addObserver(
                  AVAudioSession.availableInputsChangeNotification,
-@@ -2456,7 +2459,7 @@ final class Model: NSObject, ObservableObject {
+@@ -2445,10 +2448,9 @@ final class Model: NSObject, ObservableObject {
+         setQuickButton(type: .workout, isOn: type != nil)
+     }
+ 
++    /// Muted is silence, also when viewers hear the iPad or the phone. Not muted is the sound of the court.
+     func setMuteOn(value: Bool) {
+-        audio.muted = value
+-        updateMute()
+-        setQuickButton(type: .mute, isOn: value)
++        impactSetVoice(value ? .off : .gopro)
+     }
+ 
+     func setIsMuted(value: Bool) {
+@@ -2456,7 +2458,7 @@ final class Model: NSObject, ObservableObject {
      }
  
      func updateScreenAutoOff() {
@@ -13002,13 +14754,25 @@ index 099d3f9b7987018e62a8e48375b268fa70e6c8f1..4d8dae97272d672247db8646155896e7
      }
  
      func reloadConnections() {
-@@ -3200,7 +3203,8 @@ final class Model: NSObject, ObservableObject {
+@@ -3190,17 +3192,16 @@ final class Model: NSObject, ObservableObject {
+     }
+ 
+     func toggleMute() {
+-        audio.muted.toggle()
+-        updateMute()
++        impactSetVoice(ImpactVoice.shared.source == .off ? .gopro : .off)
+     }
+ 
+     func setMuted(value: Bool) {
+-        audio.muted = value
+-        updateMute()
++        setMuteOn(value: value)
      }
  
      func updateMute() {
 -        media.setMute(on: audio.muted)
-+        // Also the microphone, as this can be a new processor.
-+        impactApplyStageSound()
++        // All of it, as this can be a new processor.
++        impactApplyVoice()
          if isWatchLocal() {
              sendIsMutedToWatch(isMuteOn: audio.muted)
          }
@@ -13326,7 +15090,7 @@ index d5c35c2034f67ebfecfef8746ab47acbdbc94f88..24679da33604dae47a1cb06ad772a463
              let elapsed = uptimeFormatter.string(from: now.timeIntervalSince(currentRecording.startTime))!
              let size = currentRecording.url()?.fileSize.formatBytes() ?? "-"
 diff --git a/Moblin/Various/Model/ModelRtmpServer.swift b/Moblin/Various/Model/ModelRtmpServer.swift
-index 5e8bc649acf6baa852e69646a7fc17f494f08586..0bbbe367c4f6f0cd52f445eef38e7a30368468a7 100644
+index 5e8bc649acf6baa852e69646a7fc17f494f08586..5471ce6b59dc2fe4c4a01b9022622575eae1f930 100644
 --- a/Moblin/Various/Model/ModelRtmpServer.swift
 +++ b/Moblin/Various/Model/ModelRtmpServer.swift
 @@ -26,6 +26,10 @@ extension Model {
@@ -13376,7 +15140,7 @@ index 5e8bc649acf6baa852e69646a7fc17f494f08586..0bbbe367c4f6f0cd52f445eef38e7a30
                  continue
              }
              restartGoProLiveStreamIfNeededAfterDelay(device: device)
-@@ -115,10 +131,21 @@ extension Model: RtmpServerDelegate {
+@@ -115,10 +131,19 @@ extension Model: RtmpServerDelegate {
      }
  
      nonisolated func rtmpServerOnVideoBuffer(cameraId: UUID, _ sampleBuffer: CMSampleBuffer) {
@@ -13392,9 +15156,7 @@ index 5e8bc649acf6baa852e69646a7fc17f494f08586..0bbbe367c4f6f0cd52f445eef38e7a30
      }
  
      nonisolated func rtmpServerOnAudioBuffer(cameraId: UUID, _ sampleBuffer: CMSampleBuffer) {
-+        guard cameraId != impactPhoneStreamId else {
-+            return
-+        }
++        // The phone's sound only comes here while viewers hear it.
          media.appendBufferedAudioSampleBuffer(cameraId: cameraId, sampleBuffer: sampleBuffer)
      }
  }
