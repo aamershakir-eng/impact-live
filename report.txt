@@ -1,0 +1,37 @@
+file Impact-Live-build31.ipa 47103432 3bef235ac8bb56590f2d392e2226f67347c141b647d81aa18f5fc6c5dc95a7f6
+made from commit f91b894fbd1832a2c2a5ed02afff4ffdcd368a58
+CFBundleIdentifier = sa.impactsport.live
+CFBundleDisplayName = Impact Live
+CFBundleVersion = 31
+MinimumOSVersion = 16.4
+NSCameraUsageDescription = Impact Live uses the camera for your stream.
+NSMicrophoneUsageDescription = Impact Live uses the microphone for your stream.
+NSBluetoothAlwaysUsageDescription = Impact Live connects to your GoPro using Bluetooth.
+NSLocalNetworkUsageDescription = Impact Live receives the GoPro picture over the local network.
+UIBackgroundModes = ['audio', 'location', 'bluetooth-central', 'voip']
+pages only in the app [] only in the code []
+page Replay-short-in.mp4 SAME 852259875f65b92f
+page Replay-short-out.mp4 SAME 500844a827d084a1
+page control.html SAME 2862da3af838e777
+page fan-frame.png SAME 1a6f14f81491af59
+page fan-sign.png SAME 3dae87f4b1df5160
+page friend.html SAME fba723154526d433
+page label-fans-big.png SAME 359da37c3f9ac85c
+page label-fans.png SAME 81ffc674a4d2ce97
+page label-interview.png SAME 12555ab50fc1b3ed
+page label-live.png SAME 461bdfc9af7f4c6d
+page overlay.html SAME 705be9209a4b61e7
+page scoreboard.html SAME e67eed7e2da8a36a
+page screens.html SAME 3c8f1b765435f481
+page tag-fans.png SAME ec1abf37c2d2811a
+page tag-interview.png SAME d612f5fb218f23b5
+page tag-live.png SAME 0a390e169896ef21
+page two-bg.jpg SAME b9df45a57237cfe7
+words from our code looked for in the app itself: 159 not there: 3
+  not there: '] as? String ?? ' ImpactEvents.swift
+  not there: 'IMPACT_TEST_FEED_URL' ImpactFeed.swift
+  not there: 'IMPACT_TEST_OLD_START' ImpactFrameClock.swift
+looks like a YouTube key: none
+looks like a Twitch key: none
+looks like a mail address: {'Alerts.bundle/Whoosh.mp3': ['b80a57e6 len 17']}
+files in the app 205
