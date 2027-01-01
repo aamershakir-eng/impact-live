@@ -5076,7 +5076,7 @@ index 0000000000000000000000000000000000000000..f78e83a7275edfdee6e49ea27f3e6e67
 +}
 diff --git a/Moblin/Impact/ImpactReplay.swift b/Moblin/Impact/ImpactReplay.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..51841cefb663e55ca5256a546a7acc5b607c8337
+index 0000000000000000000000000000000000000000..33c9858e7b92d5c0ea63942023611335ec48ea85
 --- /dev/null
 +++ b/Moblin/Impact/ImpactReplay.swift
 @@ -0,0 +1,577 @@
@@ -5424,7 +5424,7 @@ index 0000000000000000000000000000000000000000..51841cefb663e55ca5256a546a7acc5b
 +        impactReplay.isShown = true
 +        let duration = clip.stop - clip.start
 +        impactReplay.state = .playing(clip.k, Int(duration.rounded(.up)))
-+        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 3) {
++        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 8) {
 +            guard self.impactReplay.token == token else {
 +                return
 +            }
@@ -12625,7 +12625,7 @@ index 85d29d208bf9148e74e46ceb5964359c06c3ed4a..ec04b5d2f6a49e3be0fe874034c47019
              outputHandler: outputHandler
          )
 diff --git a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
-index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e775dec3d1 100644
+index 81a879eb15da103c3bf886db70976ee23d0de88d..3ecc12457b38324358af9d1a05072b898364c548 100644
 --- a/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 +++ b/Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift
 @@ -149,16 +149,27 @@ private class AudioMeasurement {
@@ -12781,7 +12781,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
          measurement.reset()
      }
  
-@@ -368,6 +408,68 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -368,6 +408,69 @@ final class AudioUnit: NSObject, @unchecked Sendable {
          }
      }
  
@@ -12828,7 +12828,8 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
 +        impactSelectAudio()
 +        if selectedBufferedAudioId != previousId {
 +            // Silence at once until the phone's sound is there. The GoPro's is always there, so it gets a moment.
-+            latestSelectedBufferedAudioTime = voice == .phone ? .zero : currentPresentationTimeStamp()
++            let isThere = selectedBufferedAudioId.map { bufferedAudios[$0] != nil } ?? false
++            latestSelectedBufferedAudioTime = voice != .phone && isThere ? currentPresentationTimeStamp() : .zero
 +        }
 +        muted = voice == .off
 +        mixer?.setMasterMuted(muted)
@@ -12850,7 +12851,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
      func setGain(gain: Float) {
          processorPipelineQueue.async {
              self.gain = gain
-@@ -523,7 +625,13 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -523,7 +626,13 @@ final class AudioUnit: NSObject, @unchecked Sendable {
  
      func removeBufferedAudioInternal(cameraId: UUID) {
          bufferedAudios.removeValue(forKey: cameraId)?.stopOutput()
@@ -12865,7 +12866,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
      }
  
      func appendBufferedAudioSampleBufferInternal(cameraId: UUID, _ sampleBuffer: CMSampleBuffer) {
-@@ -532,7 +640,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -532,7 +641,8 @@ final class AudioUnit: NSObject, @unchecked Sendable {
  
      private func appendNewSampleBuffer(_ processor: Processor,
                                         _ sampleBuffer: CMSampleBuffer,
@@ -12875,7 +12876,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
      {
          guard let sampleBuffer = sampleBuffer.muted(muted)?.withGain(gain) else {
              return
-@@ -541,9 +650,55 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -541,9 +651,55 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              seconds: delay,
              preferredTimescale: presentationTimeStamp.timescale
          )
@@ -12931,7 +12932,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
      private func appendOutputSampleBuffer(_ processor: Processor,
                                            _ sampleBuffer: CMSampleBuffer,
                                            _ presentationTimeStamp: CMTime)
-@@ -562,6 +717,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
+@@ -562,6 +718,7 @@ final class AudioUnit: NSObject, @unchecked Sendable {
              numberOfDiscardedSampleBuffers = 0
          }
          latestSampleBufferAppendTime = presentationTimeStamp
@@ -12939,7 +12940,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
          if let audioLevel = measurement.input(sampleBuffer: sampleBuffer) {
              let numberOfAudioChannels = Int(
                  sampleBuffer.formatDescription?.numberOfAudioChannels() ?? 0
-@@ -647,9 +803,97 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
+@@ -647,9 +804,97 @@ extension AudioUnit: AVCaptureAudioDataOutputSampleBufferDelegate {
              sampleBuffer = bufferedAudio.getSampleBuffer(presentationTimeStamp.seconds) ?? sampleBuffer
          }
          guard selectedBufferedAudioId == nil else {
@@ -13038,7 +13039,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
      }
  }
  
-@@ -668,6 +912,18 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
+@@ -668,6 +913,18 @@ extension AudioUnit: BufferedAudioSampleBufferDelegate {
          guard selectedBufferedAudioId == cameraId, let processor else {
              return
          }
@@ -13057,7 +13058,7 @@ index 81a879eb15da103c3bf886db70976ee23d0de88d..b2c0d08a70b784a626dcfa91fe4fb8e7
          appendNewSampleBuffer(processor, sampleBuffer, sampleBuffer.presentationTimeStamp)
      }
  }
-@@ -697,3 +953,22 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
+@@ -697,3 +954,22 @@ private func syncTimeToHost(processor: Processor, sampleBuffer: CMSampleBuffer)
      }
      return presentationTimeStamp
  }
