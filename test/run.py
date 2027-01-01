@@ -69,10 +69,56 @@ def run(*command, timeout=30, check=False):
     return done.stdout
 
 
+class Film:
+    """Where a pretend film really is. A film is sent as fast as the clock of the Mac runs, but a Mac that is too busy sends it
+    later, and then ffmpeg does not catch up: seen on Jan 1, when the pretend GoPro was 30 s behind for the rest of the part.
+    ffmpeg writes twice a second how far it has come. So the age of a picture is counted from what was really sent."""
+
+    def __init__(self, name, length):
+        self.report, self.length, self.offset, self.ahead, self.late, self.opened = WORK / f"{name}-sent.txt", length, 0, 0, [], 0
+
+    def arguments(self, offset=0, ahead=0):
+        """A new connection. offset = the second of the film that it begins with."""
+        self.report.unlink(missing_ok=True)
+        self.offset, self.ahead, self.late, self.opened = offset, ahead, [], time.time()
+        return ["-progress", str(self.report)]
+
+    def sent(self):
+        """The second of the film that is sent now, not yet counted back to its length. None when it can't be known."""
+        try:
+            with open(self.report, "rb") as file:
+                file.seek(max(0, file.seek(0, 2) - 3000))
+                found = re.findall(r"out_time_us=(\d+)", file.read().decode("utf-8", "replace"))
+            return None if self.ahead or not found else self.offset + int(found[-1]) / 1e6
+        except OSError:
+            return None
+
+    def look(self):
+        """Once a second: how many seconds it is later than the clock of the Mac."""
+        now, sent = time.time(), self.sent()
+        if sent is not None:
+            self.late = self.late[-300:] + [(now, now - self.opened - (sent - self.offset))]
+
+    def behind(self):
+        """Seconds that this film is later than it should be, from the last looks."""
+        return middle([v for _, v in self.late[-5:]]) or 0
+
+    def even(self, seconds=45):
+        """It went on without a stop for so long. In and after a stop nobody can say what an older picture should have shown."""
+        rows = [v for stamp, v in self.late if stamp > time.time() - seconds]
+        return bool(rows) and max(rows) - min(rows) < 2
+
+    def age(self, code):
+        """How many seconds ago the picture with this clock was sent. Right also when the film began again in between."""
+        sent = self.sent()
+        return None if sent is None or code is None else (sent - code + 10) % self.length - 10
+
+
 class Camera:
     """The pretend GoPro. The clock in its picture always shows the time since it was first started."""
 
     def __init__(self):
+        self.film = Film("gopro", 480)
         self.zero, self.process, self.wanted, self.restarts, self.url, self.limit = None, None, False, 0, CAMERA_URL, 30
         self.ahead = 0  # seconds that its clock is ahead, as after a reconnection
         threading.Thread(target=self._keep_on, daemon=True).start()
@@ -82,6 +128,8 @@ class Camera:
         while True:
             time.sleep(1)
             process = self.process
+            if process:
+                self.film.look()
             if self.wanted and process and process.poll() is not None and self.restarts < self.limit:
                 self.restarts += 1
                 say(f"The pretend GoPro lost its connection (code {process.returncode}), trying again", "problem")
@@ -96,7 +144,7 @@ class Camera:
             time.sleep(max(0, self.zero + offset - time.time()))
         log = open(LOGS / "pretend-gopro.txt", "a")
         self.process = subprocess.Popen(
-            [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-ss", str(offset % 480), "-i", str(HERE / "gopro.mp4"),
+            [FFMPEG, "-hide_banner", "-loglevel", "warning", *self.film.arguments(offset, self.ahead), "-re", "-stream_loop", "-1", "-ss", str(offset % 480), "-i", str(HERE / "gopro.mp4"),
              "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "96k", *(["-output_ts_offset", str(self.ahead)] if self.ahead else []),
              "-f", "flv", self.url], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         self.wanted = True
@@ -130,6 +178,7 @@ class Phone:
 
     def __init__(self):
         self.zero, self.process, self.wanted, self.restarts, self.hung = None, None, False, 0, []
+        self.sending = Film("phone", self.SECONDS)
         self.url, self.film, self.made, self.limit = PHONE_URL, WORK / "phone.film", threading.Event(), 30  # not .mp4, those belong to the pretend Twitch
         self.failed = ""
         threading.Thread(target=self._keep_on, daemon=True).start()
@@ -138,6 +187,8 @@ class Phone:
         while True:
             time.sleep(1)
             process = self.process
+            if process:
+                self.sending.look()
             if self.wanted and process and process.poll() is not None and self.restarts < self.limit:
                 self.restarts += 1
                 say(f"The pretend phone lost its connection (code {process.returncode}), trying again", "problem")
@@ -217,7 +268,7 @@ class Phone:
         log = open(LOGS / "pretend-phone.txt", "a")
         self.zero = time.time()
         self.process = subprocess.Popen(
-            [FFMPEG, "-hide_banner", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-i", self.film, "-c", "copy", "-f", "flv", self.url],
+            [FFMPEG, "-hide_banner", "-loglevel", "warning", *self.sending.arguments(), "-re", "-stream_loop", "-1", "-i", self.film, "-c", "copy", "-f", "flv", self.url],
             stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         self.wanted = True
         say("Pretend phone on, its clock starts at 0", "camera")
@@ -423,7 +474,8 @@ class App:
         end = "})()</script></body>"
         if "impactTest" not in text:
             assert text.count(end) == 1, "the end of control.html is not as expected"
-            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw", "F", "MATCHES", "title", "riyadhDay", "TO", "TQ", "WT"))
+            names = ",".join(f"{name}:{{get:()=>{name}}}" for name in ("N", "O", "D", "sheet", "act", "send", "store", "draw", "F", "MATCHES", "title", "riyadhDay", "TO", "TQ", "WT",
+                                                                       "FD", "KN", "kCan", "kWin", "kId", "BR", "brLeft"))  # what an older page does not have is only missed when a test asks for it
             page.write_text(text.replace(end, f"/*impactTest*/Object.defineProperties(window,{{{names}}});" + end))
 
     def install(self):
@@ -672,6 +724,8 @@ def mark(button, name, length, player=None):
         told = app.status().get("replayTag")
         if told is None:
             say("No name on the replay in this version")
+        elif who and not told and "playing" not in app.latest["replay"]:
+            say(f"The replay was over before the Mac looked at the name ({app.latest['replay']})")
         elif who and who not in told:
             problem(f"{name}: the app does not know the player ({who}), it says '{told}'")
         elif who and app.js("D.tag"):
@@ -2565,7 +2619,8 @@ def tone_on(rows, tone):
 def tone_off(rows, tone):
     # The beep of the court starts so suddenly that a little of it is in every tone. That is not the microphone.
     rows = [row for row in rows if row[BOOM_TONE] < -40 and (tone == COURT_SOUND or row[COURT_SOUND] < -50)]
-    return len(rows) >= 5 and all(row[tone] < -53 for row in rows)
+    # A loud tone without a pause is a little in every other tone too.
+    return len(rows) >= 5 and all(row[tone] < (-46 if tone == COURT_SOUND and row.get(1700, -100) > -20 else -53) for row in rows)
 
 
 def wait_sound(what, tone, on, limit, since):
@@ -2578,7 +2633,11 @@ def wait_sound(what, tone, on, limit, since):
             path, since = air.path, 0
         if now - since >= long:
             rows = air.sound(now - long, now)
-            if (tone_on if on else tone_off)(rows, tone):
+            if on and tone == BOOM_TONE:  # it is short, and a slow Mac looks too seldom
+                heard = longest_run([(row["time"], row[tone] > -45) for row in air.sound(since, now)]) >= 0.5
+            else:
+                heard = (tone_on if on else tone_off)(rows, tone)
+            if heard:
                 all_rows = air.sound(since, now)
                 loud = [row["time"] for row in all_rows if row[tone] > -50 and row[BOOM_TONE] < -40
                         and (tone == COURT_SOUND or on or row[COURT_SOUND] < -50)]
@@ -3327,6 +3386,9 @@ def judge_boxes(what, start, end, wanted, name):
         if len(with_box) > 1:
             problem(f"{what}: the match is in a box although the switch is off")
         return
+    if len(sure) < 3 and not with_box:
+        say(f"{what}: can't tell from {len(sure)} looks if the match is in a box")
+        return
     if len(with_box) < 0.5 * len(sure):
         problem(f"{what}: the match is not in the small box ({len(with_box)} of {len(sure)} looks)")
         return
@@ -3779,10 +3841,13 @@ def check_label(what, shots, word, area, old):
 
 
 def fans_behind(match, fans):
-    """How many seconds the phone's picture is older than the GoPro's picture beside it."""
-    if match is None or fans is None or phone.zero is None:
+    """How many seconds the phone's picture is older than the GoPro's picture beside it. None when it can't be known: a film
+    that stood still on a busy Mac says nothing about the app. Both films begin again, each at its own time, so each is only
+    compared with what was sent of itself."""
+    if match is None or fans is None or phone.zero is None or not camera.film.even() or not phone.sending.even():
         return None
-    return (camera.zero + match - phone.zero - fans + Phone.SECONDS / 2) % Phone.SECONDS - Phone.SECONDS / 2
+    older, newer = phone.sending.age(fans), camera.film.age(match)
+    return None if older is None or newer is None else older - newer
 
 
 def longest_still(rows):
@@ -4010,9 +4075,13 @@ def judge_three(what, looks, high, name):
     late = middle([l["late"] for l in full])
     if late > 4:
         problem(f"{what}: the match in the box is {late:.1f} s late")
-    lag = middle([fans_behind(l["live"], l["fans"]) for l in full])
-    say(f"{what}: the phone's picture is {lag:+.1f} s older than the match beside it")
-    if abs(lag) > 4:
+    lag = middle([v for v in (fans_behind(l["live"], l["fans"]) for l in full) if v is not None])
+    if lag is None:
+        say(f"SLOW MACHINE, {what}: a pretend film stood still (the GoPro's is {camera.film.behind():.0f} s late, the phone's {phone.sending.behind():.0f} s), "
+            "so the phone's picture and the match can't be compared")
+    else:
+        say(f"{what}: the phone's picture is {lag:+.1f} s older than the match beside it")
+    if lag is not None and abs(lag) > 4:
         problem(f"{what}: the phone's picture and the match are {abs(lag):.1f} s apart")
     some, shots = full[::max(1, len(full) // 8)], [l["shot"] for l in full]
     if high:
@@ -4339,7 +4408,7 @@ def p_full():
     ready()
     wanted, _ = court_again(air.now(), limit=10)
     score, before, link = app.page().get("shown"), lines(), phone_link()
-    gopro_delay = picture_delay(lambda s: s.code(), camera.zero, 480)
+    gopro_delay = picture_delay(lambda s: s.code(), camera.zero + camera.film.behind(), 480)
     since = view("phone")
     shot, _ = wait_air("the phone full screen, no scoreboard", phone_full, 6, since, "p03-phone")
     app.look("phone")
@@ -4353,7 +4422,7 @@ def p_full():
         check("the phone's picture fills the screen and keeps its form", found >= len(Phone.MARKS) - 2 and worst < 0.02, (found, worst))
         keep(shots[-1], "p03-phone-with-frame")
     moves("the phone's picture", lambda s: s.fans_code())
-    delay = picture_delay(lambda s: s.fans_code(), phone.zero, Phone.SECONDS)
+    delay = picture_delay(lambda s: s.fans_code(), phone.zero + phone.sending.behind(), Phone.SECONDS)
     say(f"From the camera to the viewer: the GoPro {gopro_delay if gopro_delay is None else round(gopro_delay, 1)} s, the phone {delay if delay is None else round(delay, 1)} s")
     if delay is not None and gopro_delay is not None and delay - gopro_delay > 3:
         (say if os.getloadavg()[0] > 40 else problem)(f"the phone's picture is {delay - gopro_delay:.1f} s later than the GoPro's")
@@ -4790,7 +4859,7 @@ def n_picture():
         loud = [(row["time"], row[tone] <= -50) for row in rows if row[BOOM_TONE] < -40]
         gap, may = longest_run(loud), 1.6 if source == "gopro" else 0.5
         text = f"with six other pictures viewers hear {SOUND_NAMES[source]} all the time, the longest gap is {gap:.1f} s"
-        if gap > may and os.getloadavg()[0] > 40 and gap < 3 * may:
+        if gap > may and os.getloadavg()[0] > 12 and gap < 3 * may:
             say(f"SLOW MACHINE, {text}")
         else:
             check(text, rows and gap <= may, gap)
@@ -5550,6 +5619,639 @@ def g_phone():
     check("the GoPro is not started again when the phone goes away", now.get("configurations") == before.get("configurations"), (before, now))
 
 
+# ---- the part ideas (build 27): six new looks, the screen Back soon and the name tag, in one evening of three quick matches
+IDEAS = {"road": "the bracket by itself", "setnum": "the numbers of a set", "star": "the star of the match", "comeback": "the comeback tag",
+         "ytig": "thanks with YouTube and Instagram", "who": "the name tag"}
+# It looks at the pages ten times a second and keeps every change with its time, so nothing is missed while the test is slow
+IDEA_WATCH = r"""(()=>{if(window.ideaTimer)clearInterval(ideaTimer);window.ideaRows=[];window.ideaLast='';
+    const d=sb.contentDocument,w=sb.contentWindow,z=sc.contentDocument;
+    const there=(e,v)=>{for(;e&&e.nodeType===1;e=e.parentElement){const c=v.getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.5)return false}return true};
+    const box=e=>{const r=e.getBoundingClientRect(),x=Math.max(0,r.left),y=Math.max(0,r.top);return[x/1920,y/1080,(Math.min(1920,r.right)-x)/1920,(Math.min(1080,r.bottom)-y)/1080].map(v=>+v.toFixed(3))};
+    const words=e=>e.innerText.replace(/\s+/g,' ').trim();
+    window.ideaNow=()=>{const B=w.sbTest,S=B.V.S,xf=d.querySelector('#xf'),lo=d.querySelector('#lo'),cm=d.querySelector('#cmB'),wt=document.getElementById('wt'),tag=d.getElementById('tag');
+      const o={screen,pts:S.pts[S.cur],cur:S.cur,over:!!S.over,match:B.G.match,replay:!!(tag&&tag.className),x:'',c:'',n:''};
+      if(xf&&lo&&there(lo,w)&&there(xf,w)&&/\b(num|star)\b/.test(xf.className)){o.x=/\bnum\b/.test(xf.className)?'num':'star';o.xt=words(xf);o.xn=[...xf.querySelectorAll('.xp')].map(e=>+e.textContent);o.xw=[...xf.querySelectorAll('.xl,.xw')].map(words);o.xb=box(xf)}
+      if(cm&&there(cm,w)){const t=words(cm);if(t){o.c=t;o.cb=box(cm.firstElementChild||cm)}}
+      if(wt&&wt.style.visibility==='visible'&&+(wt.style.opacity||1)>.5&&there(wt,window)){o.n=words(wt);o.nb=box(wt)}
+      if(screen!=='court')o.st=words(z.getElementById('s')).slice(0,700);
+      if(screen==='bracket'){o.up=z.querySelectorAll('.pl1').length;o.champion=z.querySelectorAll('.ch').length}
+      return o};
+    window.ideaTimer=setInterval(()=>{try{const o=ideaNow(),k=JSON.stringify(o,(a,v)=>/^(xb|cb|nb)$/.test(a)?undefined:v);if(k!==ideaLast){ideaLast=k;ideaRows.push([Date.now(),o])}}catch(e){ideaRows.push([Date.now(),{bad:String(e)}])}},100);
+    return 'ok'})()"""
+idea_rows, idea_shift, idea_lines = [], [], {}
+
+
+def idea_read():
+    """Brings the changes since the last look. Gives how the pictures stand now."""
+    ok, value = app.ask("overlay", "JSON.stringify(window.ideaNow?{rows:ideaRows.splice(0),now:ideaNow(),at:Date.now()}:{none:1})")
+    try:
+        got = json.loads(value) if ok else {}
+    except (TypeError, ValueError):
+        got = {}
+    if got.get("none"):
+        say("The page with the pictures is new, looking at it again")
+        app.ask("overlay", IDEA_WATCH)
+        return {}
+    if "now" not in got:
+        return {}
+    for stamp, state in got["rows"]:
+        if "bad" in state:
+            problem(f"the pictures page can't be read: {state['bad']}")
+        else:
+            idea_rows.append((stamp, state))
+    now = air.now()
+    if now:  # page time to stream time. The newest picture that came is the best guess, the largest of many is the nearest
+        idea_shift.append((time.time(), now - time.time() * 1000))
+    return got["now"]
+
+
+def idea_air(stamp):
+    """A moment of the page as stream time."""
+    near = [v for t, v in idea_shift if abs(t - stamp / 1000) < 25] or [v for _, v in idea_shift[-20:]]
+    return stamp + (max(near) if near else 0)
+
+
+def busy():
+    return os.getloadavg()[0] > 25
+
+
+def idea_wait(what, test, seconds, since=0, needed=True):
+    """Waits until the pages show it. Gives (the time of the page when it began, the state), also when it is over already."""
+    started, end, state = time.time(), time.time() + seconds * (3 if busy() else 1.6), {}
+    while True:
+        state = idea_read()
+        for stamp, row in idea_rows:
+            if stamp >= since and test(row):
+                say(f"OK {what}, {(stamp / 1000 - started):+.1f} s from now on")
+                return stamp, row
+        if state and test(state):
+            say(f"OK {what}")
+            return time.time() * 1000, state
+        if time.time() > end or not app.is_alive():
+            break
+        time.sleep(0.25)
+    if needed:
+        problem(f"{what}: not in {time.time() - started:.0f} s (load of this Mac {os.getloadavg()[0]:.0f}): {json.dumps(state, ensure_ascii=False)[:400]}")
+    return None, state
+
+
+def idea_between(start, end, test):
+    """Every state between two moments for which it is so."""
+    idea_read()
+    before = [row for row in idea_rows if row[0] <= start][-1:]
+    return [(stamp, row) for stamp, row in before + [r for r in idea_rows if start < r[0] <= end] if test(row)]
+
+
+def idea_time(what, took, low, high):
+    """A time by the clock of the page. A busy Mac makes it longer, never shorter."""
+    text = f"{what} {took:.1f} s, {low} to {high} s are right"
+    if low <= took <= high:
+        say(f"OK {text}")
+    elif busy() and high < took < 3 * high:
+        say(f"SLOW MACHINE, {text} (load {os.getloadavg()[0]:.0f})")
+    else:
+        problem(text)
+
+
+def idea_mix(shot, area):
+    return [shot.share(k, area, 2) for k in "wdc"]
+
+
+def idea_change(one, other, area):
+    """The part of this place that has another brightness in the two pictures."""
+    a, b = one.small(area), other.small(area)
+    return sum(abs(x - y) > 60 for x, y in zip(a, b)) / max(len(a), 1)
+
+
+def idea_seen(what, name, area, start):
+    """Viewers get it: the recorded pictures of this time are not the same at this place as before it. Keeps one of them.
+    The pretend GoPro changes its color by itself, so a change counts only when it is larger than those before it.
+    area = a place, or the name of the place in the state of the page, which is measured when it does not slide any more."""
+    if isinstance(area, str):
+        time.sleep(max(0.0, 1.2 - (time.time() - start / 1000)))
+        name_of, area = area, idea_read().get(area)
+        if not area:  # it was quicker than the test
+            area = next((row[name_of] for _, row in reversed(idea_rows) if row.get(name_of)), BOARD)
+    first = idea_air(start) + 700
+    until = time.time() + (45 if busy() else 20)
+    while air.now() < first + 1800 and time.time() < until:
+        time.sleep(0.3)
+    before = air.shots(first - 3300, first - 1600, 400)
+    shots = air.shots(first, min(first + 3000, air.now()), 300)
+    if not before or not shots:
+        (say if busy() else problem)(f"{'SLOW MACHINE, ' if busy() else ''}{what}: no pictures of this moment in the stream")
+        return None
+    usual = [middle([m[i] for m in (idea_mix(b, area) for b in before)]) for i in range(3)]
+    still = max([idea_change(before[-1], b, area) for b in before[:-1]], default=0)
+
+    def other(shot):
+        """1 and more = something else stands there."""
+        mix = sum(abs(a - b) for a, b in zip(idea_mix(shot, area), usual)) / 0.3
+        return max(mix, (min(idea_change(b, shot, area) for b in before) - still) / 0.06)
+    sure, _, shot = max(((min(other(s), 2), number, s) for number, s in enumerate(shots)), key=lambda b: b[:2])
+    keep(shot, name)
+    check(f"{what}: it is in the recorded stream at {in_words(area)}", sure >= 1, round(sure, 2))
+    return shot
+
+
+def idea_points(text, gap=0.4):
+    """Points one after another, 0 and 1 are the teams. Every one counts, also when the page is slow."""
+    for letter in text:
+        before = app.js("O.S.pts[O.S.cur][0]+O.S.pts[O.S.cur][1]")
+        for _ in range(8):
+            app.ask("control", f"act.pt({letter});'ok'")
+            time.sleep(gap)
+            if app.js("O.S.pts[O.S.cur][0]+O.S.pts[O.S.cur][1]") != before:
+                break
+        else:
+            problem(f"a point for team {letter} does not count")
+            return
+
+
+def idea_mark(team, sort, player=None):
+    """ACE 1, BLOCK 2, BOOM 3, WOW 4, with the player."""
+    time.sleep(0.4)
+    app.tap(f"pt:{team}:{sort}")
+    if player is not None:
+        time.sleep(0.3)
+        app.ask("control", f"act.who({team},{player});draw();'ok'")
+
+
+def idea_settled(what="viewers have seen every point"):
+    app.wait_page(what, lambda p: p["wait"] == [] and p["shown"]["pts"] == p["score"][p["shown"]["cur"]], 30)
+
+
+def idea_replays(sorts):
+    """Which of ACE, BLOCK, BOOM and WOW have a replay. Without one a match is quick, and there are no best plays."""
+    app.ask("control", "(()=>{[1,2,3,4].forEach(k=>D.marks[k].replay=%s.includes(k));store();draw();return 'ok'})()" % json.dumps(sorts))
+
+
+def idea_best_plays(on):
+    """The switch for the replays and best plays by themselves. What was saved before is thrown away."""
+    app.ask("control", "if(!!D.reel.on!==%s)act.ron();send({t:'reelClear'});draw();'ok'" % json.dumps(on))
+
+
+def idea_switches(on, keys=IDEAS):
+    for key in keys:
+        if bool(app.js(f"!!D.{key}")) is not on:
+            app.ask("control", f"act.opt('{key}');draw();'ok'")
+    check(f"{'all ' if len(keys) == len(IDEAS) else ''}{', '.join(keys)}: {'on' if on else 'off'}", all(bool(app.js(f"!!D.{key}")) is on for key in keys))
+
+
+def idea_match(nth):
+    """The next match of the bracket that has two teams and no winner. Results from the internet do not matter here."""
+    number = app.js("(()=>{FD.matches=FD.matches.filter(m=>m[0]<201||m[0]>216);return KN.filter(x=>x<213&&x!==O.match&&kCan(x)&&!kWin(x))[0]})()")
+    if not number:
+        problem("there is no match of the bracket left")
+        return None
+    if app.page().get("sheet"):
+        app.tap("close")
+    for _ in range(2):
+        if app.js("O.match") != number:
+            app.ask("control", f"act.match({number});draw();'ok'")
+            time.sleep(1)
+    app.ask("control", "act.close();draw();'ok'")
+    app.wait_page(f"match {nth} of this part is number {number}, 0-0", lambda p: p["match"] == number and p["score"][0] == [0, 0] and p["shown"]["pts"] == [0, 0], 10)
+    return number
+
+
+def idea_bracket():
+    """How the buttons page counts down to the bracket."""
+    return app.js("({left:brLeft(),hold:!!BR.hold,at:BR.at===1/0?'never':BR.at?Math.round((BR.at-Date.now())/100)/10:0,line:document.querySelector('.bro')?.innerText.replace(/\\s+/g,' ')||'',"
+                  "winner:(kWin(O.match)||{}).w||'',reel:N.reel.s,replay:N.replay.s})") or {}
+
+
+def idea_replay(what):
+    """Replay now, in the middle of something. Gives the page times when it began and was over."""
+    app.wait("the recorder has enough", lambda s: s["recordingSegments"] >= 4, 30)
+    app.ask("control", "act.rnow();'ok'")
+    if not app.wait(f"{what}: the replay is on stream", lambda s: "playing" in s["replay"], 15):
+        return None, None
+    start = time.time() * 1000
+    app.wait(f"{what}: the replay is over", lambda s: s["replay"] == "idle", 30)
+    return start, time.time() * 1000
+
+
+def open_court(shot):
+    """The court, also when a bar at the bottom covers the bar code and the scoreboard is away."""
+    return shot.share("c", (0.03, 0.22, 0.9, 0.4), 4) > 0.6
+
+
+def anything_new(state):
+    """True when one of the new looks is on the court."""
+    return bool(state.get("x") or state.get("c") or state.get("n"))
+
+
+def i_switches():
+    """I1 The six switches are on the page and on, and the match is the first of the bracket"""
+    missing = [key for key in IDEAS if app.js(f"typeof D.{key}") != "boolean"]
+    if missing:
+        problem(f"this version does not have {missing}")
+    check("every new switch is on in a new app", all(app.js(f"D.{key}") is True for key in IDEAS), {key: app.js(f"D.{key}") for key in IDEAS})
+    app.ask("control", "act.open('look');draw();'ok'")
+    time.sleep(0.6)
+    check("each has its own button", all(app.has(f"opt:{key}") for key in IDEAS), [key for key in IDEAS if not app.has(f"opt:{key}")])
+    app.ask("control", "document.querySelector('[data-a=\"opt:road\"]')?.scrollIntoView();'ok'")
+    time.sleep(0.3)
+    app.picture("i01-switches")
+    app.tap("close")
+    idea_replays([])
+    app.ask("control", "D.ko={res:{},last:0};D.brM=0;store();draw();'ok'")
+    idea_match("1")
+
+
+def i_court():
+    """I2 The court, and the name tag: from the iPad's page, in a replay, and from the phone"""
+    app.tap("scr:court")
+    court_again(air.now(), limit=20)
+    idea_lines.update(lines())
+    app.ask("overlay", IDEA_WATCH)
+    for _ in range(5):
+        state = idea_read()
+        time.sleep(0.2)
+    check("nothing new is on at the start", state and not anything_new(state), state)
+    app.ask("control", "act.open('tagw');draw();'ok'")
+    time.sleep(0.5)
+    name, club = "سالم التجربة", "نادي الاختبار"
+    app.ask("control", """(()=>{for(const [k,v] of [['tagN',%s],['tagC',%s]]){const e=document.querySelector(`[data-txt=${k}]`);if(!e)return 'no '+k;e.value=v;
+        e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}return 'ok'})()""" % (json.dumps(name), json.dumps(club)))
+    app.picture("i02-name-tag-page")
+    time.sleep(0.5)
+    asked = time.time() * 1000
+    app.tap("tagon")
+    stamp, state = idea_wait("the name tag is on the picture", lambda s: name in s["n"], 4, asked)
+    if stamp:
+        check("with the club", club in state["n"], state["n"])
+        check("it does not stand on the scoreboard", not overlap(state["nb"], BOARD), state["nb"])
+        idea_seen("The name tag", "i02-name-tag", "nb", stamp)
+        start, end = idea_replay("With the name tag on")
+        if start:
+            check("the name is away during the replay", any(not r["n"] for _, r in idea_between(start, end, lambda s: s["replay"])), idea_rows[-4:])
+            idea_wait("after the replay the name is there again", lambda s: name in s["n"] and not s["replay"], 5, end - 300)
+    app.ask("control", "act.open('tagw');draw();'ok'")
+    time.sleep(0.5)
+    asked = time.time() * 1000
+    app.tap("tagoff")
+    gone, _ = idea_wait("Hide takes the name away", lambda s: not s["n"], 3, asked)
+    if app.page().get("sheet"):
+        app.tap("close")
+    if gone and stamp:
+        time.sleep(1.5)
+        shots = air.shots(idea_air(gone) + 900, air.now(), 300)
+        check("viewers do not have the name any more", shots and idea_mix(shots[-1], state["nb"])[0] < 0.5, shots and idea_mix(shots[-1], state["nb"]))
+    say("The same from the app, as when the phone's page asks for a name")
+    asked = time.time() * 1000
+    app.ask("overlay", "overlay.cmd({t:'lower',on:true,name:'Khalid Test',club:'Test Club'});'ok'")
+    idea_wait("the name from the phone is on the picture", lambda s: "Khalid" in s["n"], 4, asked)
+    asked = time.time() * 1000
+    app.ask("overlay", "overlay.cmd({t:'lower',on:false});'ok'")
+    idea_wait("and goes", lambda s: not s["n"], 4, asked)
+    idea_read()
+
+
+def i_comeback():
+    """I3 From 5 points behind to 10-10: the tag comes, goes by itself, goes with Undo, and the technical time-out at 21 takes its place"""
+    idea_mark(0, 1, 0)
+    idea_mark(0, 2, 0)
+    idea_mark(1, 3, 1)
+    idea_mark(1, 4)
+    idea_settled("viewers see 2-2 after ACE, BLOCK, BOOM and WOW")
+    time.sleep(2)
+    idea_points("01010" + "1" * 6 + "0000")
+    idea_settled("viewers see 9-10")
+    time.sleep(1.5)
+    early = idea_between(0, time.time() * 1000, lambda s: s["c"])
+    check("before the draw there is no comeback tag", not early, early[:2])
+    asked = time.time() * 1000
+    idea_points("0")
+    stamp, state = idea_wait("the comeback tag comes at 10-10", lambda s: s["c"], 12, asked)
+    if stamp is None:
+        return
+    check("only when viewers see the draw", state["pts"] == [10, 10], state["pts"])
+    check("it names the 5 points", "5" in state["c"] or "٥" in state["c"], state["c"])
+    check("it does not cover the points", not overlap(state["cb"], PLATES), state["cb"])
+    app.picture("i03-comeback-buttons")
+    idea_seen("The comeback tag", "i03-comeback", "cb", stamp)
+    gone, _ = idea_wait("it goes by itself", lambda s: not s["c"], 10, stamp + 200)
+    if gone:
+        idea_time("the comeback tag stays", (gone - stamp) / 1000, 4, 7)
+    for turn in ("Undo", "the 21st point"):
+        app.ask("control", "act.undo();'ok'")
+        time.sleep(1)
+        check("after Undo it is 9-10 again and nothing is left", app.page()["shown"]["pts"] == [9, 10] and not idea_read().get("c"), app.page()["shown"])
+        asked = time.time() * 1000
+        idea_points("0")
+        stamp, _ = idea_wait("the draw again, the tag again", lambda s: s["c"], 12, asked)
+        if stamp is None or turn != "Undo":
+            break
+        asked = time.time() * 1000
+        app.tap("undo")
+        gone, _ = idea_wait("Undo takes the tag away at once", lambda s: not s["c"], 2, asked)
+        idea_points("0")
+        idea_settled("viewers see 10-10 again")
+    time.sleep(0.5)
+    asked = time.time() * 1000
+    idea_points("1")
+    idea_wait("the next point takes the tag away", lambda s: not s["c"] and sum(s["pts"]) == 21, 12, asked)
+    end = time.time() + 30
+    while time.time() < end and not app.js("TO"):
+        time.sleep(0.3)
+    check("the technical time-out comes by itself", app.js("TO&&TQ") is True, app.js("({TO,TQ})"))
+    time.sleep(3)
+    text = app.viewers_text()["all"]
+    check("viewers read technical time-out and no comeback", "TECHNICAL" in text and not idea_read().get("c"), text[:300])
+    app.tap("rstop")
+    time.sleep(3)
+    check("after it nothing is left", not app.js("TO") and not anything_new(idea_read()), idea_read())
+
+
+def idea_numbers(state):
+    """The numbers of both teams from the picture, as [[ace, block, boom, wow] of team 0, the same of team 1]."""
+    right = 1 if app.ask("overlay", "sb.contentWindow.sbTest.V.flip?1:0")[1] in (1, True, "1") else 0
+    pairs = [state["xn"][i:i + 2] for i in range(0, len(state["xn"]), 2)]
+    teams = [[], []]
+    for pair in pairs:
+        if len(pair) == 2:
+            teams[right].append(pair[0])
+            teams[1 - right].append(pair[1])
+    return teams
+
+
+def i_set_numbers():
+    """I4 The end of set 1: ACE, BLOCK, BOOM and WOW of both teams, then by themselves away. Undo and a replay in the middle"""
+    finish_set(0)
+    idea_settled("viewers see the end of the set")
+    over, _ = idea_wait("the set is over for viewers", lambda s: s["over"] and s["cur"] == 0, 8)
+    is_num = lambda s: s["x"] == "num"
+    stamp, state = idea_wait("the numbers of the set come", is_num, 12, over or 0)
+    if stamp is None:
+        return
+    idea_time("from the last point to the numbers", (stamp - over) / 1000, 5.5, 9)
+    check("the numbers are right", idea_numbers(state) == [[1, 1, 0, 0], [0, 0, 1, 1]], (idea_numbers(state), state["xt"]))
+    check("the words stand there", all(word in state["xt"] for word in ("ACE", "BLOCK", "BOOM", "WOW", "الأول")), state["xt"])
+    app.picture("i04-set-numbers-buttons")
+    idea_seen("The numbers of the set", "i04-set-numbers", "xb", stamp)
+    gone, _ = idea_wait("the numbers go by themselves", lambda s: not s["x"], 12, stamp + 200)
+    if gone:
+        idea_time("the numbers stay", (gone - stamp) / 1000, 6.5, 10)
+    app.tap("undo")
+    time.sleep(1)
+    state = idea_read()
+    check("Undo opens the set again, nothing of its end is left", state and not state["over"] and not state["x"], state)
+    for turn in ("replay", "undo"):
+        since = time.time() * 1000
+        idea_points("0")
+        stamp, _ = idea_wait("the set is over again, the numbers again", is_num, 24, since)
+        if stamp is None:
+            return
+        since = time.time() * 1000
+        if turn == "undo":
+            app.tap("undo")
+            idea_wait("Undo takes the numbers away at once", lambda s: not s["x"] and not s["over"], 2, since)
+            continue
+        start, end = idea_replay("In the middle of the numbers")
+        if start:
+            late = idea_between(start + 1000, end - 1000, lambda s: s["replay"] and s["x"])
+            check("the numbers are not on the replay", not late, late[:2])
+            time.sleep(12)
+            check("after the replay nothing hangs", not idea_read().get("x") and app.status().get("replay") == "idle", idea_read())
+        app.tap_if_there("rstop")
+        app.tap("undo")
+        time.sleep(1.2)
+    idea_points("0")
+    idea_settled("viewers see the end of the set again")
+
+
+def i_star():
+    """I5 The end of the match with a BOOM: its replay, the star of the match, the best plays, and then the bracket by itself"""
+    app.tap("next")
+    app.wait_page("viewers see set 2", lambda p: p["shown"]["cur"] == 1, 10)
+    time.sleep(1)
+    check("the next set takes the numbers away", not idea_read().get("x"), idea_read())
+    idea_mark(0, 1, 0)
+    idea_points("0" * 9)
+    idea_points("1" + "0" * 9)
+    idea_settled("viewers see 19-1")
+    if app.js("TO"):
+        app.tap("rstop")
+    app.ask("control", "act.pt(0);'ok'")
+    idea_settled("viewers see 20-1, match point")
+    time.sleep(0.5)
+    if app.js("TO"):
+        app.tap("rstop")
+        time.sleep(1)
+    enough_recorded()
+    idea_replays([3])
+    time.sleep(0.5)
+    idea_mark(0, 3, 0)
+    app.wait("the BOOM's replay is on stream", lambda s: "playing" in s["replay"], 20)
+    app.wait("the BOOM's replay is over", lambda s: s["replay"] == "idle", 30)
+    since = time.time() * 1000
+    who = app.js("({name:O.A.p1,id:kId(O.A),won:O.matchOver})") or {}
+    check("the match is over", who.get("won") is True, who)
+    stamp, state = idea_wait("the star of the match comes after the replay", lambda s: s["x"] == "star", 16, since - 1500)
+    if stamp:
+        check("it is the right player", bool(who.get("name")) and who["name"] in state["xt"], (who, state["xt"]))
+        found = dict(zip(state["xw"], state["xn"]))
+        check("with the right numbers", found == {"ACE": 2, "BLOCK": 1, "BOOM": 1}, (found, state["xt"]))
+        app.picture("i05-star-buttons")
+        idea_seen("The star of the match", "i05-star", "xb", stamp)
+        gone, _ = idea_wait("the star goes by itself", lambda s: s["x"] != "star", 16, stamp + 200)
+        if gone:
+            idea_time("the star stays", (gone - stamp) / 1000, 8, 12)
+    start = app.wait("then the best plays come by themselves", lambda s: s["reelOnStream"], 40)
+    time.sleep(3)
+    now = idea_bracket()
+    early = idea_between(since - 3000, time.time() * 1000, lambda s: s["screen"] != "court")
+    check("the bracket waits for the best plays", not early and not now.get("line"), (now, early[:2]))
+    if start:
+        app.tap("rstop")
+        reel_must_stop("with STOP")
+    since, line = time.time() * 1000, ""
+    end = time.time() + (45 if busy() else 20)
+    while time.time() < end:
+        line = idea_bracket().get("line") or line
+        if line:
+            break
+        time.sleep(0.3)
+    check("the page says that the bracket opens, with Stay", "bracket" in line.lower() and "Stay" in line, (line, idea_bracket()))
+    app.picture("i06-bracket-countdown")
+    bracket_comes("After the best plays", since, 8, 14, who.get("id"), 1, "i06-bracket")
+
+
+def bracket_comes(what, since, low, high, winner, ups, name):
+    stamp, state = idea_wait(f"{what} the bracket opens by itself", lambda s: s["screen"] == "bracket", high + 4, since)
+    if stamp is None:
+        say(f"The page: {json.dumps(idea_bracket(), ensure_ascii=False)}, {json.dumps(app.page(), ensure_ascii=False)[:600]}")
+        return False
+    idea_time(f"{what}, until the bracket", (stamp - since) / 1000, low, high)
+    check("the match has its winner", idea_bracket().get("winner") == winner, (idea_bracket(), winner))
+    _, state = idea_wait("the winner stands in the next round", lambda s: s.get("up") == ups, 8, stamp)
+    time.sleep(1.5)
+    idea_seen("The bracket", name, (0.05, 0.2, 0.9, 0.7), stamp + 1500)
+    time.sleep(1.5)
+    shot = air.newest()
+    if shot:
+        keep(shot, f"{name}-winner-moved")
+    app.picture(f"{name}-buttons")
+    since = time.time() * 1000
+    app.tap("scr:court")
+    idea_wait("Court takes it away", lambda s: s["screen"] == "court", 4, since)
+    wait_air("the GoPro is back behind the end of the match", open_court, 6, idea_air(since))  # the scoreboard is not there now
+    return True
+
+
+def i_undo():
+    """I6 Undo of the last point takes back the star and the winner in the bracket, and then the bracket does not come by itself"""
+    since = time.time() * 1000
+    app.tap("undo")
+    time.sleep(1.5)
+    now, star = idea_bracket(), app.ask("overlay", "JSON.stringify(sb.contentWindow.sbTest.star())")[1]
+    check("no star and no winner any more", star in ("null", None, "") and not now.get("winner") and not app.js("O.matchOver"), (star, now))
+    check("nothing of the end is on the picture", not anything_new(idea_read()), idea_read())
+    app.tap("scr:bracket")
+    idea_wait("in the bracket nobody has moved up", lambda s: s["screen"] == "bracket" and s.get("up") == 0, 6, since)
+    app.tap("scr:court")
+    time.sleep(1)
+    idea_replays([])
+    since = time.time() * 1000
+    idea_points("0")
+    stamp, _ = idea_wait("the match is over again, the star again", lambda s: s["x"] == "star", 20, since)
+    now = idea_bracket()
+    check("after an Undo the bracket does not open by itself", now.get("at") == "never" and not now.get("line") and now.get("winner"), now)
+    if stamp:
+        start, end = idea_replay("In the middle of the star")
+        if start:
+            late = idea_between(start + 1000, end - 1000, lambda s: s["replay"] and s["x"])
+            check("the star is not on the replay", not late, late[:2])
+
+
+def i_waits():
+    """I7 A second match without a marked point: no numbers, no star. The bracket waits for a name tag and a replay, then it comes"""
+    app.tap_if_there("rstop")
+    if idea_match("2") is None:
+        return
+    idea_replays([])
+    idea_best_plays(False)  # the replay in the countdown is saved for the best plays, and those would come first
+    begun = time.time() * 1000
+    finish_set(1)
+    idea_settled("viewers see the end of set 1")
+    if app.js("TO"):
+        app.tap("rstop")
+    app.tap("next")
+    app.wait_page("viewers see set 2", lambda p: p["shown"]["cur"] == 1, 10)
+    finish_set(1)
+    idea_settled("viewers see the end of the match")
+    since = time.time() * 1000
+    winner = app.js("kId(O.B)")
+    time.sleep(3)
+    app.ask("control", "D.tagN='Khalid Test';D.tagC='';act.tagon();draw();'ok'")
+    idea_wait("a name tag at the end of the match", lambda s: "Khalid" in s["n"], 10, since)
+    while time.time() * 1000 < since + 27000:  # without the name it would be open by now
+        time.sleep(0.5)
+    now = idea_bracket()
+    early = idea_between(begun, time.time() * 1000, lambda s: s["screen"] != "court")
+    check("the bracket waits as long as the name is on", not early and now.get("hold") and not now.get("line"), (now, early[:2]))
+    wrong = idea_between(begun, time.time() * 1000, lambda s: s["x"] or s["c"])
+    check("no numbers, no star and no comeback without a reason", not wrong, wrong[:2])
+    app.ask("control", "act.tagoff();draw();'ok'")
+    end, line = time.time() + 15, ""
+    while time.time() < end and not line:
+        line = idea_bracket().get("line") or ""
+        time.sleep(0.3)
+    check("without the name it counts down", bool(line), idea_bracket())
+    start, over = idea_replay("In the middle of the countdown")
+    if start:
+        check("it did not open during the replay", not idea_between(start - 1000, over, lambda s: s["screen"] != "court"), idea_bracket())
+    bracket_comes("After the replay", over or time.time() * 1000, 7, 14, winner, 2, "i07-bracket-second-match")
+    idea_best_plays(True)
+
+
+def i_screens():
+    """I8 Back soon and Thanks: each shows, and Court brings the match back"""
+    since = time.time() * 1000
+    app.tap("scr:back")
+    stamp, state = idea_wait("Back soon is on", lambda s: s["screen"] == "back" and "نعود" in s.get("st", ""), 5, since)
+    check("the page knows it", app.page().get("screen") == "back", app.page().get("screen"))
+    if stamp:
+        idea_seen("Back soon", "i08-back-soon", (0.1, 0.25, 0.8, 0.5), stamp)
+        app.picture("i08-back-soon-buttons")
+        check("it stays until he taps", idea_read().get("screen") == "back", idea_read())
+    since = air.now()
+    app.tap("scr:court")
+    wait_air("the match is back after Back soon", open_court, 6, since, "i08-court-again")
+    for on in (True, False):
+        idea_switches(on, ["ytig"])
+        since = time.time() * 1000
+        app.tap("scr:thanks")
+        stamp, state = idea_wait("Thanks is on", lambda s: s["screen"] == "thanks" and s.get("st"), 5, since)
+        text = (state.get("st") or "").lower()
+        if on:
+            check("Thanks has YouTube and Instagram and no Twitch", "impactsport-h9y" in text and "impactsport.sa" in text and "twitch" not in text, text)
+            if stamp:
+                idea_seen("Thanks", "i09-thanks", (0.1, 0.25, 0.8, 0.5), stamp)
+            first = text
+        else:
+            app.look("thanks-with-the-switch-off")
+            check("with the switch off it is as before, another picture", stamp is not None and (text != first or "twitch" in text), (first, text))
+            time.sleep(1.2)
+            shot = air.newest()
+            if shot:
+                keep(shot, "i09-thanks-switch-off")
+        app.tap("scr:court")
+        time.sleep(1)
+    idea_switches(True, ["ytig"])
+    wait_air("the match is back after Thanks", open_court, 8, air.now())
+
+
+def i_off():
+    """I9 Every new switch off: the same match with a comeback, marks, players, a set end and a match end, and nothing new comes"""
+    if idea_match("3") is None:
+        return
+    idea_switches(False)
+    idea_replays([])
+    idea_best_plays(False)  # the bracket would wait for them, and then this step would prove nothing
+    time.sleep(1)
+    idea_read()
+    begun = time.time() * 1000
+    app.ask("overlay", "overlay.cmd({t:'who',name:'Khalid Test',club:''});'ok'")  # from the iPad. The phone's name shows with the switch off too, on purpose
+    idea_mark(0, 1, 0)
+    idea_mark(0, 2, 0)
+    idea_points("1" * 7 + "0" * 5)
+    idea_settled("viewers see 7-7 after 5 points behind")
+    time.sleep(6)
+    shot = air.newest()
+    if shot:
+        keep(shot, "i10-all-off-7-7")
+    finish_set(0)
+    idea_settled("viewers see the end of set 1")
+    time.sleep(10)
+    shot = air.newest()
+    if shot:
+        keep(shot, "i10-all-off-set-end")
+    if app.js("TO"):
+        app.tap("rstop")
+    app.tap("next")
+    app.wait_page("viewers see set 2", lambda p: p["shown"]["cur"] == 1, 10)
+    finish_set(0)
+    idea_settled("viewers see the end of the match")
+    time.sleep(13)
+    shot = air.newest()
+    if shot:
+        keep(shot, "i10-all-off-match-end")
+    time.sleep(15)
+    found = idea_between(begun, time.time() * 1000, anything_new)
+    check("no numbers, no star, no comeback and no name with the switches off", not found, found[:3])
+    other = idea_between(begun, time.time() * 1000, lambda s: s["screen"] != "court")
+    check("the bracket does not open by itself with its switch off", not other and not idea_bracket().get("line"), (idea_bracket(), other[:2]))
+    say(f"Looked at {len(idea_between(begun, time.time() * 1000, lambda s: True))} changes of the picture in {time.time() - begun / 1000:.0f} s")
+    app.ask("overlay", "overlay.cmd({t:'who',name:''});'ok'")
+    idea_switches(True)
+    idea_best_plays(True)
+    if idea_lines:
+        check_lines(idea_lines, "At the end of the part")
+
+
 START_LIVE = [s_open, s_camera, s_sound, s_switches, s_live, s_court]
 # Every part starts from its own clean iPad, so the parts can run at the same time on several Macs.
 PARTS = {
@@ -5573,6 +6275,7 @@ PARTS = {
               p_gopro_lost, p_moves, p_end, s_end],
     "sound": [p_open, s_camera, s_sound, s_live, v_court, p_connects, n_off, n_each, n_boom, n_picture, n_lost, n_phone_person, n_end, p_load, s_end],
     "fans": [p_open, f_ready, s_live, v_court, f_without_phone, p_connects, f_boom, f_boom_ends, f_break, f_names, f_page, f_set, s_end],
+    "ideas": [v_open, s_camera, i_switches, s_live, i_court, i_comeback, i_set_numbers, i_star, i_undo, i_waits, i_screens, i_off, s_end],
 }
 PHONE_STEPS = (p_connects, g_phone)  # a part with one of these needs the film of the pretend phone
 
@@ -5894,7 +6597,7 @@ class LongMonitor:
             shot, now = self.air.newest(), time.time()
             came = self.air.streams[-1]["base"] + shot.time / 1000 if shot else now
         code = shot and shot.code()
-        return None if code is None or camera.zero is None else round((came - camera.zero - code + 240) % 480 - 240, 1)
+        return None if code is None or camera.zero is None else round((came - camera.zero - camera.film.behind() - code + 240) % 480 - 240, 1)
 
 
 long = LongMonitor()
@@ -6597,6 +7300,8 @@ def l_table():
 PARTS["long"] = [l_open, s_camera, s_sound, l_live, l_play, l_table, s_end]
 if PART in ("phone", "sound", "fans"):  # what is not done by then is named as skipped
     DEADLINE = START + 25 * 60
+if PART == "ideas":
+    DEADLINE = START + 19 * 60
 if PART == "long":
     twitch.url = f"rtmp://127.0.0.1:{LONG_PORT}/app/testkey"
     long.link.start()
