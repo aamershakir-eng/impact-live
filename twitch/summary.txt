@@ -1,0 +1,42 @@
+twitch-1.flv: 17.6 MB
+Duration: 00:03:23.10, start: 0.000000, bitrate: 692 kb/s
+Stream #0:0: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+pieces older than live (replays): 1
+   3:00.5 to 3:14.2: REPLAY from 0.8 s before live, camera clock 3:26.6 to 3:40.3
+BOOM tone (1000 Hz): 3:10.7 to 3:12.3 at -18 dB
+iPad microphone (300 Hz, must never be there): 3:10.8 to 3:12.3 at -47 dB
+sound of the fans' phone (1700 Hz, must never be there): 3:10.8 to 3:12.2 at -49 dB
+GoPro sound (600 Hz, only while court sound is on): never
+court sound around BOOM: nothing to compare
+volumedetect 3:09.7 to 3:13.3: mean_volume: -25.5 dB, max_volume: -11.2 dB
+picture standing still for 0.3 s or more: 10 times, 133.9 s in all: 0:00.3 (0.5 s), 0:00.8 (1.0 s), 0:02.0 (2.0 s), 0:04.0 (2.0 s), 0:44.5 (5.4 s), 0:57.6 (1.8 s), 0:59.5 (4.0 s), 1:03.5 (1.9 s), 1:05.5 (3.0 s), 1:08.5 (112.1 s)
+volumedetect whole stream: mean_volume: -39.2 dB, max_volume: -11.2 dB
+
+twitch-2.flv: 0.2 MB
+Duration: 00:00:04.89, start: 0.000000, bitrate: 400 kb/s
+Stream #0:0: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+pieces older than live (replays): 0
+BOOM tone (1000 Hz): never
+iPad microphone (300 Hz, must never be there): never
+sound of the fans' phone (1700 Hz, must never be there): never
+GoPro sound (600 Hz, only while court sound is on): never
+court sound around BOOM: nothing to compare
+picture standing still for 0.3 s or more: 0 times, 0.0 s in all: 
+volumedetect whole stream: mean_volume: -91.0 dB, max_volume: -91.0 dB
+
+twitch-3.flv: 1.6 MB
+Duration: 00:00:19.71, start: 0.000000, bitrate: 641 kb/s
+Stream #0:0: Video: h264 (Main), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 819 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 98 kb/s
+pieces older than live (replays): 0
+BOOM tone (1000 Hz): 0:08.2 to 0:09.8 at -18 dB
+iPad microphone (300 Hz, must never be there): never
+sound of the fans' phone (1700 Hz, must never be there): never
+GoPro sound (600 Hz, only while court sound is on): never
+court sound around BOOM: nothing to compare
+volumedetect 0:07.2 to 0:10.8: mean_volume: -21.7 dB, max_volume: -14.7 dB
+picture standing still for 0.3 s or more: 0 times, 0.0 s in all: 
+volumedetect whole stream: mean_volume: -29.1 dB, max_volume: -14.7 dB
+

@@ -1,0 +1,20 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:00.3              >> Tap golive: ok   [GoPro clock 4:34.8]
+0:00.0 to 0:10.2   LIVE, camera clock 4:36.6 to 4:47.1
+0:04.9              >> Tap scr:court: ok   [GoPro clock 4:40.0]
+0:08.3              >> Tap pt:1:3: ok   [GoPro clock 4:43.4]
+0:10.3 to 0:17.6   no camera picture that can be read (screen, clip over it, away or zoom)
+0:17.7 to 0:19.3   LIVE, camera clock 4:54.6 to 4:56.2
+0:24.3              >> === 21 Close the app and open it again: score and sound still there
+0:27.1              >> Tap share: ok   [GoPro clock 5:02.2]
+0:39.9              >> The pretend GoPro lost its connection (code 224), trying again
+0:41.0              >> Pretend GoPro on, its clock shows 5:16
+0:42.5              >> The pretend GoPro lost its connection (code 195), trying again
+0:43.2              >> Pretend GoPro on, its clock shows 5:18
+0:44.2              >> The pretend GoPro lost its connection (code 195), trying again
+0:45.0              >> Pretend GoPro on, its clock shows 5:20
+0:46.9              >> The pretend GoPro lost its connection (code 195), trying again
+0:48.1              >> Pretend GoPro on, its clock shows 5:23
+0:53.2              >> Pretend GoPro off, its clock was at 5:28.3
