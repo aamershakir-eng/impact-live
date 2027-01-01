@@ -1,0 +1,456 @@
+01:06:15.765 +   0.0s Machine x86_64, stream height app, part sound
+01:06:15.773 +   0.0s === 1 Start the iPad simulator
+01:06:16.509 +   0.8s iPad simulator: iPad Air 11-inch (M4), iPadOS 26.5
+01:06:16.515 +   0.8s 172 services of the simulated iPad are switched off
+01:06:16.671 +   0.9s    Mac: load 12, memory free 86%, swap total = 0.00M  used = 0.00M: 68.1 51476 Python | 20.3 217008 mds_stores | 19.9 13808 mdworker_shared | 15.8 14884 mdworker_shared | 12.4 14680 mdworker_shared | 9.5 19124 mdworker_shared | 9.4 16736 mdworker_shared
+01:06:38.833 +  23.1s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+01:06:43.532 +  27.8s    Mac: load 45, memory free 84%, swap total = 0.00M  used = 0.00M: 
+01:07:17.086 +  61.3s    Mac: load 51, memory free 85%, swap total = 0.00M  used = 0.00M: 62.5 60860 ffmpeg-macos-x86_64-v9.0.2 | 51.5 38176 iOS diagnosticd | 49.1 44392 iOS lsd | 45.4 49768 Python | 31.3 4208 diagnosticd | 16.7 48124 CoreSimulatorBridge | 13.6 88292 iOS routined
+01:07:30.990 +  75.2s The film of the pretend phone is ready: 34 MB for 102 s, after 75 s
+01:07:39.134 +  83.4s    Mac: load 40, memory free 85%, swap total = 0.00M  used = 0.00M: 85.8 45804 iOS lsd | 23.5 38984 iOS diagnosticd | 15.3 24920 iOS containermanagerd | 11.1 71424 iOS backboardd | 11.1 5500 diagnosticd | 6.0 36592 SimRenderServer | 5.9 19108 SimMetalHost
+01:07:59.465 + 103.7s    Mac: load 35, memory free 85%, swap total = 0.00M  used = 0.00M: 90.3 51616 iOS com.apple.migrationpluginwrapper | 52.9 60636 mds | 52.7 168316 mds_stores | 38.1 12768 mdworker_shared | 19.3 12676 mdworker_shared | 19.2 12860 mdworker_shared | 15.9 11556 contextstored
+01:08:19.904 + 124.1s The iPad simulator is on
+01:08:20.219 + 124.5s    Mac: load 41, memory free 84%, swap total = 0.00M  used = 0.00M: 90.8 269656 iOS SpringBoard | 47.4 5484 iOS MTLCompilerService | 46.0 5132 iOS extensionkitservice | 41.9 7016 iOS DockFolderViewService | 34.5 42092 iOS diagnosticd | 28.0 7144 iOS filecoordinationd | 20.2 5636 diagnosticd
+01:08:28.424 + 132.7s The simulator says 172 services are off, 68 of its programs are running
+01:08:43.463 + 147.7s    Mac: load 37, memory free 84%, swap total = 0.00M  used = 0.00M: 81.9 4080 top | 58.6 60904 mds | 42.7 150348 mds_stores | 28.4 6324 mdworker_shared | 26.2 6316 mdworker_shared | 21.9 6284 mdworker_shared | 20.6 6312 mdworker_shared
+01:09:04.548 + 168.8s    Mac: load 29, memory free 84%, swap total = 0.00M  used = 0.00M: 99.7 61408 mds | 77.6 156244 mds_stores | 44.2 98956 iOS IntelligencePlatformComputeService | 42.4 33760 provjobd3067758578 | 14.2 11544 contextstored | 9.3 7000 mdworker_shared | 5.5 7068 mdworker_shared
+01:09:25.670 + 189.9s    Mac: load 22, memory free 84%, swap total = 0.00M  used = 0.00M: 157.0 60188 mds | 132.7 158404 mds_stores | 34.8 11600 contextstored | 4.7 7224 mdworker_shared | 3.5 6800 mdworker_shared | 2.5 33760 provjobd3067758578 | 2.2 4344 top
+01:09:46.562 + 210.8s    Mac: load 17, memory free 84%, swap total = 0.00M  used = 0.00M: 66.0 61336 mds | 56.9 160880 mds_stores | 35.9 33768 provjobd3067758578 | 19.1 11580 contextstored | 10.9 5432 diskarbitrationd | 7.7 5828 (diskutil) | 5.3 25616 launchd
+01:10:07.481 + 231.7s    Mac: load 14, memory free 84%, swap total = 0.00M  used = 0.00M: 159.4 231652 mds_stores | 119.2 62152 mds | 25.4 11568 contextstored | 5.2 6776 mdworker_shared | 5.1 6820 mdworker_shared | 5.1 6872 mdworker_shared | 4.8 6900 mdworker_shared
+01:10:27.625 + 251.9s The Mac is calm after the start of the simulator, after 119 s
+01:10:27.626 + 251.9s === 2 Install the app
+01:10:28.382 + 252.6s    Mac: load 10, memory free 84%, swap total = 0.00M  used = 0.00M: 39.2 6624 iOS installcoordinationd | 24.9 10552 simctl | 2.1 48164 diskimagesiod | 1.9 19528 com.apple.CoreSimulator.CoreSimulatorService | 1.4 48960 CoreSimulatorBridge | 1.4 26088 diskimagesiod | 1.3 25080 diskimagesiod
+01:10:37.996 + 262.2s The app is installed
+01:10:37.999 + 262.2s === 3 Open the app with the small picture, every switch of the phone is off
+01:10:38.755 + 263.0s App opened (time 1), process 51329 
+01:10:44.937 + 269.2s OK the app answers, after 6.1 s
+01:10:47.460 + 271.7s OK the buttons page and the scoreboard are ready, after 2.4 s
+01:10:49.772 + 274.0s Picture 01-home-no-camera   [GoPro clock -]
+01:10:49.939 + 274.2s    app:  {"cameraFramesArriving": false, "sentBytes": 0, "camStopped": false, "recordingBytes": 0, "phone": false, "title": "", "withoutAnswer": -1, "reelOnStream": false, "failedEncodings": 0, "cameraFramesSteady": false, "destination": "twitch", "repeatedPictures": 0, "recordingSegments": 0, "replayTag": "", "stageAuto": false, "reel": "idle", "overlayPage": true, "copy": {"on": false, "err": "", "files": [], "left": 3626, "rec": false}, "resolution": "854x480", "clipSave": {"on": false, "name": "", "saved": 0, "seconds": 0, "err": "", "bytes": 0, "waiting": 0}, "camRes": "720", "replay": "idle", "portTaken": false, "stageShown": "court", "gotMbps": 0, "days": -1, "duck": 0, "window": "(0.0, 0.0, 1180.0, 820.0)", "videoBitrate": 1200000, "hole": "(14.0, 155.0, 610.5, 343.5)", "stageSound": "off", "viewers": -1, "testMicBuffers": 0, "reelSet": 0, "freeSpace": 140974448640, "muted": true, "stageMic": false, "mic": "MicrophoneBuiltIn", "skippedPictures": 0, "fps": 0, "again": -1, "replayThree": false, "cameraActive": false, "sounds": [], "stage": "court", "phonePictures": 0, "events": 0, "recordingInitSegment": false, "orientation": 3, "practice": false, "notice": "", "recorderRunning": true, "connected": false, "second": "", "reelAll": 0, "net": "ok", "recordingAge": "none", "droppedVideo": 0, "live": false}
+01:10:50.075 + 274.3s    page: {"gopro": "off", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+01:10:50.407 + 274.7s OK the picture is 480, after 0.2 s
+01:10:50.461 + 274.7s The stage at the start: {"v": "court", "boomFans": false, "phonePictures": 0, "seen": "court", "ok": true, "replayThree": false, "breakFans": false, "muted": true, "cameraActive": false, "attached": false, "soundBefore": "off", "auto": false, "box": true, "board": false, "side": false, "phone": false, "shown": "court", "sound": "off", "wait": false, "phoneConnected": false, "three": false, "pictures": 0, "phoneMic": false}
+01:10:51.177 + 275.4s OK three is off in a new app
+01:10:51.178 + 275.4s OK boomFans is off in a new app
+01:10:51.179 + 275.4s OK breakFans is off in a new app
+01:10:51.180 + 275.4s OK no phone is there yet
+01:10:51.455 + 275.7s    Mac: load 8, memory free 82%, swap total = 0.00M  used = 0.00M: 76.1 10488 tccd | 33.3 33772 provjobd3067758578 | 16.0 45312 iOS diagnosticd | 13.4 71000 iOS backboardd | 10.1 11912 (simctl) | 9.5 54772 SimRenderServer | 6.7 5636 diagnosticd
+01:10:52.315 + 276.6s === 4 Pretend GoPro on
+01:10:52.331 + 276.6s Pretend GoPro on, its clock shows 0:00
+01:10:54.874 + 279.1s OK camera pictures arrive, after 2.5 s
+01:10:55.635 + 279.9s OK the page says the camera is on, after 0.8 s
+01:11:05.598 + 289.8s OK the recorder keeps the last seconds, after 10.0 s
+01:11:05.600 + 289.8s Picture 02-home-camera-on   [GoPro clock 0:13.3]
+01:11:05.707 + 290.0s    app:  {"resolution": "854x480", "camStopped": false, "stageSound": "off", "muted": true, "notice": "", "recordingInitSegment": true, "reelOnStream": false, "title": "", "events": 0, "droppedVideo": 0, "camRes": "720", "cameraActive": true, "practice": false, "stageMic": false, "withoutAnswer": -1, "duck": 0, "cameraFramesArriving": true, "reelAll": 0, "gotMbps": 0, "days": -1, "overlayPage": true, "replayTag": "", "stageShown": "court", "replayThree": false, "again": -1, "second": "", "phone": false, "hole": "(14.0, 155.0, 610.5, 343.5)", "repeatedPictures": 0, "recordingAge": "0.821", "destination": "twitch", "stage": "court", "portTaken": false, "live": false, "phonePictures": 0, "sounds": [], "connected": false, "skippedPictures": 6, "clipSave": {"on": false, "err": "", "seconds": 0, "name": "", "saved": 0, "bytes": 0, "waiting": 0}, "cameraFramesSteady": true, "recorderRunning": true, "mic": "MicrophoneBuiltIn", "net": "ok", "recordingBytes": 625506, "window": "(0.0, 0.0, 1180.0, 820.0)", "fps": 29, "testMicBuffers": 633, "reel": "idle", "replay": "idle", "recordingSegments": 3, "copy": {"files": [], "rec": false, "left": 3626, "err": "", "on": false}, "viewers": -1, "stageAuto": false, "orientation": 3, "sentBytes": 0, "reelSet": 0, "failedEncodings": 0, "freeSpace": 140976463872, "videoBitrate": 1200000}
+01:11:05.906 + 290.2s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+01:11:05.907 + 290.2s === 5 Give BOOM a sound
+01:11:06.115 + 290.4s Import: (True, 'sound 3')
+01:11:06.336 + 290.6s OK the page shows the sound on BOOM, after 0.2 s
+01:11:06.624 + 290.9s Tap open:marks: ok   [GoPro clock 0:14.3]
+01:11:07.366 + 291.6s Picture 03-sounds-page left out, the Mac is still busy with the one before
+01:11:08.609 + 292.9s Tap close: ok   [GoPro clock 0:16.3]
+01:11:08.620 + 292.9s === 6 Go live, on Soon
+01:11:08.818 + 293.1s Tap golive: ok   [GoPro clock 0:16.5]
+01:11:12.922 + 297.2s    Mac: load 7, memory free 82%, swap total = 0.00M  used = 0.00M: 107.1 585948 Moblin | 20.7 55836 SimRenderServer | 18.0 71304 iOS backboardd | 15.8 45240 iOS diagnosticd | 10.5 24392 SimMetalHost | 7.3 5636 diagnosticd | 6.7 25636 launchd
+01:11:19.451 + 303.7s OK connected to the pretend Twitch, after 10.6 s
+01:11:21.007 + 305.3s Pretend twitch gets pictures: twitch-1.flv
+01:11:24.543 + 308.8s Picture 04-live-soon   [GoPro clock 0:32.2]
+01:11:24.757 + 309.0s    app:  {"net": "ok", "resolution": "854x480", "replayThree": false, "sentBytes": 472066, "repeatedPictures": 0, "practice": false, "live": true, "title": "", "phone": false, "testMicBuffers": 1524, "stage": "court", "overlayPage": true, "destination": "twitch", "duck": 0, "second": "", "days": -1, "cameraFramesSteady": true, "sounds": [3], "gotMbps": 0.7794229249011858, "reelAll": 0, "recorderRunning": true, "phonePictures": 0, "reelOnStream": false, "recordingInitSegment": true, "failedEncodings": 0, "replay": "idle", "viewers": -1, "portTaken": false, "replayTag": "", "stageMic": false, "droppedVideo": 0, "notice": "", "mic": "MicrophoneBuiltIn", "reel": "idle", "copy": {"on": false, "files": [], "left": 3626, "err": "", "rec": false}, "again": -1, "events": 2, "freeSpace": 140974911488, "recordingBytes": 4519137, "skippedPictures": 21, "recordingSegments": 22, "withoutAnswer": -1, "reelSet": 0, "connected": true, "camRes": "720", "stageShown": "court", "camStopped": false, "cameraFramesArriving": true, "cameraActive": true, "fps": 30, "window": "(0.0, 0.0, 1180.0, 820.0)", "recordingAge": "0.821", "videoBitrate": 521809, "orientation": 3, "hole": "(350.0, 100.0, 480.0, 270.0)", "muted": true, "clipSave": {"bytes": 0, "saved": 0, "name": "", "on": false, "seconds": 0, "waiting": 0, "err": ""}, "stageSound": "off", "stageAuto": false}
+01:11:24.926 + 309.2s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0.73, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": true, "twitch": "key", "mic": true, "sounds": ["", "", "boom-tone", ""], "screen": "soon", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 37}
+01:11:24.929 + 309.2s === 7 Court, one point, and what viewers see and hear before anything else
+01:11:25.050 + 309.3s Tap scr:court: ok   [GoPro clock 0:32.7]
+01:11:25.518 + 309.8s OK the app is muted, after 0.2 s
+01:11:25.827 + 310.1s Tap pt:0: ok   [GoPro clock 0:33.5]
+01:11:30.129 + 314.4s OK viewers see 1-0, after 4.2 s
+01:11:35.102 + 319.3s OK the GoPro full screen with the scoreboard, viewers see it after 0.5 s
+01:11:35.452 + 319.7s    s01-court.jpg is what viewers got at 13.3 s
+01:11:36.678 + 320.9s    Mac: load 11, memory free 82%, swap total = 0.00M  used = 0.00M: 143.2 656320 Moblin | 23.8 56512 SimRenderServer | 17.6 71312 iOS backboardd | 15.0 45328 iOS diagnosticd | 12.9 24404 SimMetalHost | 7.0 5636 diagnosticd | 6.9 13012 mdworker_shared
+01:11:37.785 + 322.0s OK the court is silent, after 0.0 s of the stream
+01:11:38.602 + 322.8s OK the iPad's microphone is silent, after 0.0 s of the stream
+01:11:38.603 + 322.8s === P2 The phone connects while the GoPro runs: nothing changes for viewers
+01:11:40.202 + 324.4s OK viewers see the court, after 0.2 s
+01:11:41.178 + 325.4s OK the GoPro full screen with the scoreboard, viewers see it after 0.2 s
+01:11:41.398 + 325.6s Pretend phone on, its clock starts at 0
+01:11:43.813 + 328.1s OK the phone's pictures arrive, after 2.4 s
+01:11:49.990 + 334.2s OK While the phone connects: the GoPro stays on in all 9 looks
+01:11:52.700 + 336.9s OK viewers see only the court while the phone connects (33 looks)
+01:11:52.704 + 336.9s OK the score is the same
+01:11:52.964 + 337.2s OK the GoPro's picture does not jump
+01:11:53.174 + 337.4s OK the recorder goes on, after 0.2 s
+01:11:53.367 + 337.6s OK the phone takes neither the picture nor the sound by itself
+01:11:53.370 + 337.6s Picture p02-phone-connected-buttons   [GoPro clock 1:01.0]
+01:11:55.903 + 340.1s With the phone: {'streams': 1, 'gopro': 51637, 'again': 0}, sent 2724262 then 2963995, fps 30
+01:11:56.996 + 341.2s OK the phone's own sound is not heard in 36 s, at most -100 dB
+01:11:56.998 + 341.2s OK the iPad's microphone is not heard in 36 s, at most -100 dB
+01:11:57.005 + 341.2s === N1 After the start and after Go live everything is silent, also when the GoPro and the phone send sound
+01:11:58.803 + 343.0s OK viewers see the court, after 0.2 s
+01:11:58.910 + 343.2s OK the phone's pictures arrive, after 0.1 s
+01:11:59.034 + 343.3s    Mac: load 10, memory free 83%, swap total = 0.00M  used = 0.00M: 158.6 782936 Moblin | 29.1 57072 SimRenderServer | 16.9 71308 iOS backboardd | 13.6 45284 iOS diagnosticd | 9.7 24388 SimMetalHost | 5.9 5636 diagnosticd | 5.0 21444 SimMetalHost
+01:11:59.204 + 343.4s OK the sound is off and the app says it is muted
+01:12:04.818 + 349.1s OK After Go live: viewers do not hear the GoPro, after 0.0 s of the stream
+01:12:05.970 + 350.2s OK After Go live: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:12:07.538 + 351.8s OK After Go live: viewers do not hear the phone, after 0.0 s of the stream
+01:12:11.918 + 356.2s OK no sound of a camera in the whole stream so far (48 s)
+01:12:11.943 + 356.2s Picture n1-sound-off   [GoPro clock 1:19.6]
+01:12:12.062 + 356.3s === N2 Every source alone: only this one is heard, within 1.5 s, and never a moment of another one
+01:12:14.003 + 358.2s OK viewers see the court, after 0.2 s
+01:12:14.215 + 358.5s OK the phone's pictures arrive, after 0.2 s
+01:12:14.524 + 358.8s Tap sound:gopro: ok   [GoPro clock 1:22.2]
+01:12:14.833 + 359.1s OK the sound is on gopro, after 0.2 s
+01:12:14.845 + 359.1s OK 'muted' is right with the sound on gopro
+01:12:18.368 + 362.6s OK the sound is gopro: viewers hear the GoPro, after 1.0 s of the stream
+01:12:19.233 + 363.5s OK the sound is gopro: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:12:19.863 + 364.1s OK the sound is gopro: viewers do not hear the phone, after 0.0 s of the stream
+01:12:20.211 + 364.5s OK From off to gopro: no other sound in between (6 s)
+01:12:20.212 + 364.5s Picture n2-sound-gopro   [GoPro clock 1:27.9]
+01:12:20.462 + 364.7s Tap sound:phone: ok   [GoPro clock 1:28.1]
+01:12:20.697 + 364.9s OK the sound is on phone, after 0.2 s
+01:12:20.698 + 364.9s OK 'muted' is right with the sound on phone
+01:12:25.136 + 369.4s OK the sound is phone: viewers hear the phone, after 0.5 s of the stream
+01:12:32.416 + 376.7s    Mac: load 23, memory free 83%, swap total = 0.00M  used = 0.00M: 165.6 747036 Moblin | 35.0 58300 SimRenderServer | 25.1 31784 Spotlight | 16.7 71280 iOS backboardd | 15.0 45240 iOS diagnosticd | 14.9 10984 (iconservicesagen) | 8.0 24384 SimMetalHost
+01:12:34.489 + 378.7s OK the sound is phone: viewers do not hear the GoPro, after 0.3 s of the stream
+01:12:38.037 + 382.3s OK the sound is phone: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:12:41.117 + 385.4s OK From gopro to phone: no other sound in between (16 s)
+01:12:41.134 + 385.4s Picture n2-sound-phone   [GoPro clock 1:48.8]
+01:12:41.803 + 386.0s Tap sound:ipad: ok   [GoPro clock 1:49.5]
+01:12:42.050 + 386.3s OK the sound is on ipad, after 0.2 s
+01:12:42.066 + 386.3s OK 'muted' is right with the sound on ipad
+01:12:45.937 + 390.2s OK the sound is ipad: viewers hear the iPad's microphone, after 0.4 s of the stream
+01:12:46.982 + 391.2s OK the sound is ipad: viewers do not hear the GoPro, after 0.0 s of the stream
+01:12:47.745 + 392.0s OK the sound is ipad: viewers do not hear the phone, after 0.4 s of the stream
+01:12:48.512 + 392.8s OK From phone to ipad: no other sound in between (6 s)
+01:12:48.527 + 392.8s Picture n2-sound-ipad left out, the Mac is still busy with the one before
+01:12:48.673 + 392.9s Tap sound:gopro: ok   [GoPro clock 1:56.4]
+01:12:48.916 + 393.2s OK the sound is on gopro, after 0.2 s
+01:12:48.935 + 393.2s OK 'muted' is right with the sound on gopro
+01:12:52.608 + 396.9s OK the sound is gopro: viewers hear the GoPro, after 0.5 s of the stream
+01:12:54.036 + 398.3s OK the sound is gopro: viewers do not hear the iPad's microphone, after 0.4 s of the stream
+01:12:54.184 + 398.4s    Mac: load 80, memory free 83%, swap total = 0.00M  used = 0.00M: 168.1 646376 Moblin | 31.4 58284 SimRenderServer | 18.7 11268 storagekitd | 18.5 71364 iOS backboardd | 17.3 45248 iOS diagnosticd | 11.3 11204 bird | 11.3 23752 SimMetalHost
+01:12:55.163 + 399.4s OK the sound is gopro: viewers do not hear the phone, after 0.0 s of the stream
+01:12:55.645 + 399.9s OK From ipad to gopro: no other sound in between (6 s)
+01:12:55.656 + 399.9s Picture n2-sound-gopro left out, the Mac is still busy with the one before
+01:12:55.831 + 400.1s Tap sound:ipad: ok   [GoPro clock 2:03.5]
+01:12:56.298 + 400.5s OK the sound is on ipad, after 0.3 s
+01:12:56.303 + 400.5s OK 'muted' is right with the sound on ipad
+01:12:59.169 + 403.4s OK the sound is ipad: viewers hear the iPad's microphone, after 0.3 s of the stream
+01:13:01.484 + 405.7s OK the sound is ipad: viewers do not hear the GoPro, after 0.0 s of the stream
+01:13:08.309 + 412.6s OK the sound is ipad: viewers do not hear the phone, after 0.0 s of the stream
+01:13:15.169 + 419.4s    Mac: load 92, memory free 83%, swap total = 0.00M  used = 0.00M: 219.4 748124 Moblin | 35.5 58248 SimRenderServer | 26.1 71364 iOS backboardd | 19.7 45248 iOS diagnosticd | 14.8 23752 SimMetalHost | 10.3 5636 diagnosticd | 9.4 20856 SimMetalHost
+01:13:15.169 + 419.4s OK From gopro to ipad: no other sound in between (13 s)
+01:13:15.175 + 419.4s Picture n2-sound-ipad   [GoPro clock 2:22.9]
+01:13:15.807 + 420.1s Tap sound:phone: ok   [GoPro clock 2:23.5]
+01:13:16.208 + 420.5s OK the sound is on phone, after 0.3 s
+01:13:16.210 + 420.5s OK 'muted' is right with the sound on phone
+01:13:26.566 + 430.8s OK the sound is phone: viewers hear the phone, after 2.8 s of the stream
+01:13:26.571 + 430.8s SLOW MACHINE, the sound is phone: viewers hear the phone: only after 2.8 s, not in 1.5 s (load of this Mac 102)
+01:13:40.497 + 444.7s TIMEOUT after 25 s: xcrun simctl io C6D2997E-6F07-43FC-B9AC-832B7AC6F06B screenshot
+01:13:42.458 + 446.7s    Mac: load 112, memory free 82%, swap total = 0.00M  used = 0.00M: 232.8 938124 Moblin | 54.6 55248 SimRenderServer | 25.4 33868 provjobd3067758578 | 23.2 71364 iOS backboardd | 20.6 45248 iOS diagnosticd | 13.3 42284 ReportCrash | 12.6 12684 bird
+01:13:59.951 + 464.2s PROBLEM: the sound is phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -51, -51, -51, -51] dB
+01:14:08.734 + 473.0s    Mac: load 129, memory free 80%, swap total = 0.00M  used = 0.00M: 221.6 956296 Moblin | 41.5 55292 SimRenderServer | 25.9 71364 iOS backboardd | 19.6 45248 iOS diagnosticd | 12.3 23796 SimMetalHost | 12.1 41052 ReportCrash | 7.9 33872 provjobd3067758578
+01:14:16.230 + 480.5s OK the sound is phone: viewers do not hear the iPad's microphone, after 0.2 s of the stream
+01:14:20.442 + 484.7s OK From ipad to phone: no other sound in between (56 s)
+01:14:20.447 + 484.7s Picture n2-sound-phone   [GoPro clock 3:28.1]
+01:14:20.689 + 484.9s Tap sound:off: ok   [GoPro clock 3:28.4]
+01:14:20.853 + 485.1s OK the sound is on off, after 0.2 s
+01:14:20.871 + 485.1s OK 'muted' is right with the sound on off
+01:14:29.535 + 493.8s OK The sound is off: viewers do not hear the GoPro, after 0.0 s of the stream
+01:14:33.650 + 497.9s    Mac: load 115, memory free 82%, swap total = 0.00M  used = 0.00M: 141.6 948096 Moblin | 40.6 55880 SimRenderServer | 22.4 71364 iOS backboardd | 21.9 45240 iOS diagnosticd | 9.4 5636 diagnosticd | 9.3 33892 provjobd3067758578 | 8.9 23772 SimMetalHost
+01:14:34.124 + 498.4s OK The sound is off: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:14:41.799 + 506.0s OK The sound is off: viewers do not hear the phone, after 4.2 s of the stream
+01:14:41.804 + 506.0s SLOW MACHINE, The sound is off: viewers do not hear the phone: only after 4.2 s, not in 1.5 s (load of this Mac 114)
+01:14:51.323 + 515.6s OK From phone to off: no other sound in between (22 s)
+01:14:51.735 + 516.0s === N3 BOOM is always heard, also when everything else is silent, and over the phone's sound
+01:14:53.879 + 518.1s OK viewers see the court, after 0.2 s
+01:14:54.085 + 518.3s OK the phone's pictures arrive, after 0.2 s
+01:14:54.578 + 518.8s Tap sound:off: ok   [GoPro clock 4:02.3]
+01:14:54.694 + 518.9s OK the sound is on off, after 0.1 s
+01:14:54.699 + 518.9s OK 'muted' is right with the sound on off
+01:14:56.133 + 520.4s Tap pt:0:3: ok   [GoPro clock 4:03.8]
+01:15:02.303 + 526.5s    Mac: load 108, memory free 81%, swap total = 0.00M  used = 0.00M: 147.0 842748 Moblin | 52.5 55892 SimRenderServer | 41.4 101888 iOS com.apple.WebKit.GPU | 27.4 71364 iOS backboardd | 24.8 45284 iOS diagnosticd | 13.5 5636 diagnosticd | 13.2 4012 (xpcproxy_sim)
+01:15:26.145 + 550.4s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+01:15:27.195 + 551.4s    Mac: load 106, memory free 78%, swap total = 0.00M  used = 0.00M: 
+01:15:32.708 + 557.0s PROBLEM: with the sound on off viewers hear BOOM: not so in 36 s, the tone of 1000 Hz is at [-100, -100, -100] dB
+01:15:32.934 + 557.2s OK the replay is over, after 0.2 s
+01:15:42.294 + 566.5s OK After BOOM: viewers do not hear the GoPro, after 0.0 s of the stream
+01:15:42.494 + 566.7s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+01:15:47.656 + 571.9s OK After BOOM: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:15:56.055 + 580.3s OK After BOOM: viewers do not hear the phone, after 0.0 s of the stream
+01:15:56.336 + 580.6s Tap sound:phone: ok   [GoPro clock 5:04.0]
+01:15:56.583 + 580.8s OK the sound is on phone, after 0.2 s
+01:15:56.614 + 580.9s OK 'muted' is right with the sound on phone
+01:15:56.644 + 580.9s    Mac: load 101, memory free 78%, swap total = 0.00M  used = 0.00M: 129.8 982892 Moblin | 48.1 3776 (xpcproxy_sim) | 45.9 23972 SimMetalHost | 41.3 20524 SimMetalHost | 20.8 45284 iOS diagnosticd | 20.5 5096 (diskutil) | 18.7 712 (ps)
+01:15:58.086 + 582.3s Tap pt:0:3: ok   [GoPro clock 5:05.8]
+01:16:24.405 + 608.6s    Mac: load 85, memory free 81%, swap total = 0.00M  used = 0.00M: 108.1 785632 Moblin | 65.4 56100 SimRenderServer | 28.2 3844 (managedappdistri) | 24.7 33936 provjobd3067758578 | 13.2 5560 diskutil | 12.8 71380 iOS backboardd | 9.0 45284 iOS diagnosticd
+01:16:41.612 + 625.9s OK with the sound on phone viewers hear BOOM, after 19.6 s of the stream
+01:16:41.832 + 626.1s SLOW MACHINE, with the sound on phone viewers hear BOOM: only after 19.6 s, not in 9 s (load of this Mac 82)
+01:16:42.103 + 626.3s OK the replay is over, after 0.2 s
+01:16:46.368 + 630.6s OK After BOOM the sound is still phone: viewers hear the phone, after 0.0 s of the stream
+01:16:48.830 + 633.1s    Mac: load 79, memory free 82%, swap total = 0.00M  used = 0.00M: 195.3 886120 Moblin | 44.0 56060 SimRenderServer | 22.9 71388 iOS backboardd | 22.5 4056 mdworker_shared | 22.1 45284 iOS diagnosticd | 10.6 5636 diagnosticd | 8.8 57252 Python
+01:17:12.045 + 656.3s    Mac: load 66, memory free 82%, swap total = 0.00M  used = 0.00M: 215.4 897656 Moblin | 41.1 56060 SimRenderServer | 22.4 71388 iOS backboardd | 19.7 45284 iOS diagnosticd | 11.2 33952 provjobd3067758578 | 10.6 24204 SimMetalHost | 8.2 5636 diagnosticd
+01:17:18.033 + 662.3s PROBLEM: After BOOM the sound is still phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -51, -51, -51, -51] dB
+01:17:21.538 + 665.8s OK After BOOM the sound is still phone: viewers do not hear the iPad's microphone, after 26.4 s of the stream
+01:17:21.542 + 665.8s PROBLEM: After BOOM the sound is still phone: viewers do not hear the iPad's microphone: only after 26.4 s, not in 3 s (load of this Mac 64)
+01:17:21.737 + 666.0s Tap sound:gopro: ok   [GoPro clock 6:29.4]
+01:17:21.956 + 666.2s OK the sound is on gopro, after 0.2 s
+01:17:21.966 + 666.2s OK 'muted' is right with the sound on gopro
+01:17:23.381 + 667.6s Tap pt:0:3: ok   [GoPro clock 6:31.1]
+01:17:40.388 + 684.6s    Mac: load 61, memory free 78%, swap total = 0.00M  used = 0.00M: 166.4 1011092 Moblin | 59.7 56112 SimRenderServer | 27.0 3700 (managedappdistri) | 22.4 106188 iOS com.apple.WebKit.GPU | 22.1 71392 iOS backboardd | 15.1 45304 iOS diagnosticd | 9.7 33960 provjobd3067758578
+01:18:00.608 + 704.9s PROBLEM: with the sound on gopro viewers hear BOOM: not so in 36 s, the tone of 1000 Hz is at [-53, -100, -60] dB
+01:18:00.902 + 705.1s OK the replay is over, after 0.3 s
+01:18:04.731 + 709.0s    Mac: load 45, memory free 82%, swap total = 0.00M  used = 0.00M: 188.0 904264 Moblin | 49.0 56076 SimRenderServer | 22.6 71400 iOS backboardd | 19.9 45304 iOS diagnosticd | 19.5 33988 provjobd3067758578 | 8.3 24252 SimMetalHost | 7.9 5636 diagnosticd
+01:18:07.971 + 712.2s OK After BOOM the sound is still gopro: viewers hear the GoPro, after 0.3 s of the stream
+01:18:10.567 + 714.8s OK After BOOM the sound is still gopro: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:18:15.126 + 719.4s OK After BOOM the sound is still gopro: viewers do not hear the phone, after 0.0 s of the stream
+01:18:15.319 + 719.6s Tap sound:off: ok   [GoPro clock 7:23.0]
+01:18:15.482 + 719.7s OK the sound is on off, after 0.2 s
+01:18:15.494 + 719.7s OK 'muted' is right with the sound on off
+01:18:15.496 + 719.7s === N4 Another picture never changes the sound
+01:18:17.709 + 722.0s OK viewers see the court, after 0.1 s
+01:18:17.877 + 722.1s OK the phone's pictures arrive, after 0.2 s
+01:18:18.207 + 722.5s Tap sound:gopro: ok   [GoPro clock 7:25.9]
+01:18:18.383 + 722.6s OK the sound is on gopro, after 0.2 s
+01:18:18.403 + 722.6s OK 'muted' is right with the sound on gopro
+01:18:26.001 + 730.2s    Mac: load 51, memory free 83%, swap total = 0.00M  used = 0.00M: 192.5 845440 Moblin | 36.0 56076 SimRenderServer | 26.3 71400 iOS backboardd | 23.4 45304 iOS diagnosticd | 13.8 24252 SimMetalHost | 10.2 33984 provjobd3067758578 | 9.4 5636 diagnosticd
+01:18:28.074 + 732.3s OK the sound is gopro: viewers hear the GoPro, after 0.8 s of the stream
+01:18:34.632 + 738.9s OK the sound is gopro: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:18:37.236 + 741.5s OK the sound is gopro: viewers do not hear the phone, after 0.0 s of the stream
+01:18:37.915 + 742.2s Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 7:45.6]
+01:18:38.200 + 742.4s OK the app is on phone, after 0.3 s
+01:18:42.747 + 747.0s Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 7:50.4]
+01:18:43.142 + 747.4s OK the app is on court+phone, after 0.4 s
+01:18:47.327 + 751.6s Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 7:55.0]
+01:18:47.406 + 751.7s OK the app is on ipad, after 0.1 s
+01:18:48.864 + 753.1s    Mac: load 46, memory free 80%, swap total = 0.00M  used = 0.00M: 227.1 982492 Moblin | 35.2 56140 SimRenderServer | 22.4 71400 iOS backboardd | 16.6 45348 iOS diagnosticd | 14.9 24540 SimMetalHost | 8.1 20556 SimMetalHost | 7.7 5636 diagnosticd
+01:18:52.305 + 756.5s Tap .cams [data-a="stage:ipad+phone"]: ok   [GoPro clock 7:60.0]
+01:18:52.606 + 756.8s OK the app is on ipad+phone, after 0.3 s
+01:18:57.034 + 761.3s Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 8:04.7]
+01:18:57.565 + 761.8s OK the app is on court+ipad, after 0.5 s
+01:19:01.709 + 766.0s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 8:09.4]
+01:19:01.927 + 766.2s OK the app is on court, after 0.2 s
+01:19:09.710 + 774.0s OK with six other pictures viewers hear the GoPro all the time, the longest gap is 0.8 s
+01:19:12.685 + 776.9s OK Six pictures with the sound on gopro: no other sound in between (21 s)
+01:19:12.901 + 777.1s Tap sound:ipad: ok   [GoPro clock 8:20.6]
+01:19:13.082 + 777.3s OK the sound is on ipad, after 0.2 s
+01:19:13.086 + 777.3s OK 'muted' is right with the sound on ipad
+01:19:13.946 + 778.2s    Mac: load 42, memory free 81%, swap total = 0.00M  used = 0.00M: 106.5 1171420 Moblin | 68.9 56256 SimRenderServer | 21.5 5748 (diskutil) | 15.7 81052 iOS nanotimekitcompaniond | 14.2 62124 Python | 11.2 71380 iOS backboardd | 8.0 15188 ffmpeg-macos-x86_64-v9.0.2
+01:19:23.702 + 787.9s OK the sound is ipad: viewers hear the iPad's microphone, after 5.1 s of the stream
+01:19:23.706 + 788.0s PROBLEM: the sound is ipad: viewers hear the iPad's microphone: only after 5.1 s, not in 1.5 s (load of this Mac 40)
+01:19:26.115 + 790.4s OK the sound is ipad: viewers do not hear the GoPro, after 0.0 s of the stream
+01:19:27.031 + 791.3s OK the sound is ipad: viewers do not hear the phone, after 0.0 s of the stream
+01:19:27.141 + 791.4s Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 8:34.8]
+01:19:27.341 + 791.6s OK the app is on phone, after 0.2 s
+01:19:32.648 + 796.9s Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 8:40.3]
+01:19:34.646 + 798.9s OK the app is on court+phone, after 0.4 s
+01:19:34.726 + 799.0s    Mac: load 41, memory free 81%, swap total = 0.00M  used = 0.00M: 114.3 1112608 Moblin | 51.3 106624 iOS com.apple.WebKit.GPU | 51.3 56288 SimRenderServer | 30.6 45304 iOS diagnosticd | 20.5 71380 iOS backboardd | 13.8 168408 iOS com.apple.WebKit.WebContent | 12.4 5636 diagnosticd
+01:19:38.392 + 802.6s Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 8:46.1]
+01:19:38.622 + 802.9s OK the app is on ipad, after 0.2 s
+01:19:43.128 + 807.4s Tap .cams [data-a="stage:ipad+phone"]: ok   [GoPro clock 8:50.8]
+01:19:43.809 + 808.1s OK the app is on ipad+phone, after 0.6 s
+01:19:48.552 + 812.8s Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 8:56.2]
+01:19:49.043 + 813.3s OK the app is on court+ipad, after 0.3 s
+01:19:53.755 + 818.0s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 9:01.4]
+01:19:54.069 + 818.3s OK the app is on court, after 0.3 s
+01:19:55.091 + 819.3s    Mac: load 40, memory free 79%, swap total = 0.00M  used = 0.00M: 139.2 1343968 Moblin | 61.8 20628 SimMetalHost | 36.6 512 (ps) | 26.2 24912 SimMetalHost | 24.9 33992 provjobd3067758578 | 16.3 384 (ps) | 6.7 15188 ffmpeg-macos-x86_64-v9.0.2
+01:19:59.173 + 823.4s OK with six other pictures viewers hear the iPad's microphone all the time, the longest gap is 0.0 s
+01:20:00.202 + 824.4s OK Six pictures with the sound on ipad: no other sound in between (22 s)
+01:20:00.553 + 824.8s Tap sound:phone: ok   [GoPro clock 9:08.2]
+01:20:00.939 + 825.2s OK the sound is on phone, after 0.4 s
+01:20:00.972 + 825.2s OK 'muted' is right with the sound on phone
+01:20:06.378 + 830.6s OK the sound is phone: viewers hear the phone, after 9.6 s of the stream
+01:20:06.386 + 830.6s PROBLEM: the sound is phone: viewers hear the phone: only after 9.6 s, not in 1.5 s (load of this Mac 35)
+01:20:19.146 + 843.4s    Mac: load 30, memory free 82%, swap total = 0.00M  used = 0.00M: 184.2 1014696 Moblin | 31.2 56244 SimRenderServer | 19.7 71424 iOS backboardd | 18.1 45260 iOS diagnosticd | 15.8 5804 (diskutil) | 11.8 24900 SimMetalHost | 10.0 62540 Python
+01:20:38.332 + 862.6s PROBLEM: the sound is phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -52, -51, -51, -51] dB
+01:20:41.352 + 865.6s    Mac: load 30, memory free 82%, swap total = 0.00M  used = 0.00M: 195.9 978036 Moblin | 40.3 56244 SimRenderServer | 23.5 71424 iOS backboardd | 20.9 45260 iOS diagnosticd | 11.1 34028 provjobd3067758578 | 10.3 24860 SimMetalHost | 7.2 20596 SimMetalHost
+01:20:54.219 + 878.5s OK the sound is phone: viewers do not hear the iPad's microphone, after 9.2 s of the stream
+01:20:54.222 + 878.5s PROBLEM: the sound is phone: viewers do not hear the iPad's microphone: only after 9.2 s, not in 1.5 s (load of this Mac 33)
+01:20:54.335 + 878.6s Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 10:02.0]
+01:20:54.801 + 879.0s OK the app is on phone, after 0.4 s
+01:20:59.699 + 883.9s Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 10:07.4]
+01:21:00.163 + 884.4s OK the app is on court+phone, after 0.5 s
+01:21:03.741 + 888.0s Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 10:11.4]
+01:21:04.609 + 888.9s OK the app is on ipad, after 0.9 s
+01:21:07.301 + 891.5s    Mac: load 31, memory free 80%, swap total = 0.00M  used = 0.00M: 178.7 1172348 Moblin | 35.1 56280 SimRenderServer | 21.4 71424 iOS backboardd | 18.0 275644 iOS com.apple.WebKit.WebContent | 16.3 45304 iOS diagnosticd | 15.5 24904 SimMetalHost | 9.3 5492 (diskutil)
+01:21:09.229 + 893.5s Tap .cams [data-a="stage:ipad+phone"]: ok   [GoPro clock 10:16.9]
+01:21:09.439 + 893.7s OK the app is on ipad+phone, after 0.2 s
+01:21:13.801 + 898.0s Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 10:21.5]
+01:21:14.030 + 898.3s OK the app is on court+ipad, after 0.2 s
+01:21:17.817 + 902.1s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 10:25.5]
+01:21:18.186 + 902.4s OK the app is on court, after 0.4 s
+01:21:24.317 + 908.6s OK with six other pictures viewers hear the phone all the time, the longest gap is 0.1 s
+01:21:26.788 + 911.0s OK Six pictures with the sound on phone: no other sound in between (26 s)
+01:21:27.050 + 911.3s Tap sound:off: ok   [GoPro clock 10:34.7]
+01:21:27.449 + 911.7s OK the sound is on off, after 0.3 s
+01:21:27.560 + 911.8s OK 'muted' is right with the sound on off
+01:21:27.915 + 912.2s Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 10:35.6]
+01:21:28.190 + 912.4s OK the app is on ipad, after 0.3 s
+01:21:30.935 + 915.2s    Mac: load 28, memory free 81%, swap total = 0.00M  used = 0.00M: 111.5 981344 Moblin | 49.8 56276 SimRenderServer | 40.2 106600 iOS com.apple.WebKit.GPU | 37.4 71984 iOS backboardd | 24.5 25000 SimMetalHost | 24.4 169236 iOS com.apple.WebKit.WebContent | 22.5 45304 iOS diagnosticd
+01:21:30.961 + 915.2s Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 10:38.6]
+01:21:31.220 + 915.5s OK the app is on phone, after 0.3 s
+01:21:34.956 + 919.2s Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 10:42.6]
+01:21:35.227 + 919.5s OK the app is on court+ipad, after 0.3 s
+01:21:38.049 + 922.3s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 10:45.7]
+01:21:38.371 + 922.6s OK the app is on court, after 0.3 s
+01:21:45.463 + 929.7s OK Four pictures with the sound off: no other sound in between (12 s)
+01:21:45.917 + 930.2s OK the sound is still off
+01:21:45.929 + 930.2s === N5 The phone is gone while viewers hear it: silence. Back within 20 s it is heard again, later the sound is off
+01:21:47.678 + 931.9s OK viewers see the court, after 0.2 s
+01:21:47.783 + 932.0s OK the phone's pictures arrive, after 0.1 s
+01:21:48.215 + 932.5s Tap sound:phone: ok   [GoPro clock 10:55.9]
+01:21:48.440 + 932.7s OK the sound is on phone, after 0.2 s
+01:21:48.451 + 932.7s OK 'muted' is right with the sound on phone
+01:21:53.596 + 937.8s    Mac: load 29, memory free 81%, swap total = 0.00M  used = 0.00M: 197.8 1047060 Moblin | 41.9 56264 SimRenderServer | 32.4 71956 iOS backboardd | 21.5 45304 iOS diagnosticd | 18.2 34040 provjobd3067758578 | 11.7 21440 SimMetalHost | 9.9 5636 diagnosticd
+01:21:57.052 + 941.3s OK the sound is phone: viewers hear the phone, after 8.7 s of the stream
+01:21:57.056 + 941.3s PROBLEM: the sound is phone: viewers hear the phone: only after 8.7 s, not in 1.5 s (load of this Mac 28)
+01:22:17.932 + 962.2s    Mac: load 26, memory free 82%, swap total = 0.00M  used = 0.00M: 211.3 972556 Moblin | 36.0 56264 SimRenderServer | 29.3 71964 iOS backboardd | 21.8 45304 iOS diagnosticd | 11.0 21400 SimMetalHost | 10.3 5636 diagnosticd | 8.8 25152 SimMetalHost
+01:22:28.224 + 972.5s PROBLEM: the sound is phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -51, -51, -51, -51] dB
+01:22:33.373 + 977.6s OK the sound is phone: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:22:33.507 + 977.8s Pretend phone off
+01:22:37.748 + 982.0s OK the phone is gone: silence, after 1.1 s of the stream
+01:22:40.757 + 985.0s    Mac: load 26, memory free 82%, swap total = 0.00M  used = 0.00M: 176.9 789896 Moblin | 40.6 56268 SimRenderServer | 30.9 72012 iOS backboardd | 17.4 45304 iOS diagnosticd | 15.0 34040 provjobd3067758578 | 13.4 21432 SimMetalHost | 11.3 25152 SimMetalHost
+01:22:43.171 + 987.4s OK the choice stays on the phone for a while
+01:22:48.165 + 992.4s OK While the phone is away: viewers do not hear the GoPro, after 0.0 s of the stream
+01:22:54.975 + 999.2s OK While the phone is away: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:23:01.461 +1005.7s    Mac: load 33, memory free 82%, swap total = 0.00M  used = 0.00M: 194.3 779568 Moblin | 34.6 72028 iOS backboardd | 32.4 56268 SimRenderServer | 21.1 45304 iOS diagnosticd | 16.1 25184 SimMetalHost | 14.2 21436 SimMetalHost | 9.7 5636 diagnosticd
+01:23:06.178 +1010.4s OK While the phone is away: viewers do not hear the phone, after 0.0 s of the stream
+01:23:07.603 +1011.8s Pretend phone on, its clock starts at 0
+01:23:12.470 +1016.7s OK the phone's pictures arrive, after 4.9 s
+01:23:30.788 +1035.0s    Mac: load 41, memory free 82%, swap total = 0.00M  used = 0.00M: 209.8 865968 Moblin | 36.8 56268 SimRenderServer | 29.6 72028 iOS backboardd | 23.6 45304 iOS diagnosticd | 12.5 21436 SimMetalHost | 11.4 25184 SimMetalHost | 10.6 5636 diagnosticd
+01:23:45.810 +1050.1s PROBLEM: the phone is back within 20 s and heard again, and nobody tapped: not so in 32 s, the tone of 1700 Hz is at [-100, -100, -100] dB
+01:23:46.230 +1050.5s PROBLEM: the sound is still on the phone: {"soundBefore": "off", "muted": true, "wait": false, "shown": "court", "cameraActive": true, "sound": "off", "auto": false, "boomFans": false, "breakFans": false, "attached": false, "box": true, "phone": true, "phonePictures": 20490, "phoneConnected": true, "replayThree": false, "board": false, "phoneMic": true, "seen": "court", "pictures": 1432, "v": "court", "ok": true, "three": false, "side": f
+01:23:46.466 +1050.7s Pretend phone off
+01:23:47.118 +1051.4s OK the phone stays away: the sound goes to off, after 0.5 s
+01:23:47.157 +1051.4s PROBLEM: that took about 20 s (1 s): 0.7738697528839111
+01:23:47.359 +1051.6s OK the iPad says so
+01:23:47.364 +1051.6s It says: The iPhone's sound stopped, so viewers hear nothing now.
+01:23:47.432 +1051.7s Pretend phone on, its clock starts at 0
+01:23:50.443 +1054.7s OK the phone's pictures arrive, after 3.0 s
+01:23:55.174 +1059.4s OK the phone does not take the sound by itself when it comes back later
+01:23:56.519 +1060.8s    Mac: load 46, memory free 82%, swap total = 0.00M  used = 0.00M: 201.9 902076 Moblin | 30.9 72028 iOS backboardd | 29.6 56296 SimRenderServer | 26.6 21432 SimMetalHost | 21.2 25144 SimMetalHost | 18.4 45304 iOS diagnosticd | 8.4 5636 diagnosticd
+01:23:57.948 +1062.2s OK After the phone came back late: viewers do not hear the GoPro, after 0.0 s of the stream
+01:24:02.963 +1067.2s OK After the phone came back late: viewers do not hear the iPad's microphone, after 0.0 s of the stream
+01:24:14.419 +1078.7s OK After the phone came back late: viewers do not hear the phone, after 0.0 s of the stream
+01:24:24.451 +1088.7s    Mac: load 53, memory free 82%, swap total = 0.00M  used = 0.00M: 189.2 856744 Moblin | 38.9 56260 SimRenderServer | 31.8 72056 iOS backboardd | 29.0 45304 iOS diagnosticd | 9.5 34052 provjobd3067758578 | 9.4 5636 diagnosticd | 9.1 25192 SimMetalHost
+01:24:25.688 +1089.9s OK The phone goes and comes back: no other sound in between (26 s)
+01:24:25.695 +1089.9s === N6 The person with the phone takes the sound and gives it back. The iPad can always take it
+01:24:28.569 +1092.8s OK viewers see the court, after 0.2 s
+01:24:28.694 +1092.9s OK the phone's pictures arrive, after 0.1 s
+01:24:33.907 +1098.2s PROBLEM: there is a square (QR code) for the phone: ""
+01:24:45.624 +1109.9s Tap close: ok   [GoPro clock 13:53.3]
+01:24:45.677 +1109.9s PROBLEM: the phone's own page has no address, so taking the sound from there can't be tried
+01:24:45.687 +1109.9s === N7 End and Go live again with a sound on: the new stream is silent
+01:24:48.052 +1112.3s OK viewers see the court, after 0.1 s
+01:24:48.884 +1113.1s OK the phone's pictures arrive, after 0.5 s
+01:24:49.599 +1113.8s Tap sound:phone: ok   [GoPro clock 13:57.3]
+01:24:49.800 +1114.0s OK the sound is on phone, after 0.2 s
+01:24:49.807 +1114.1s OK 'muted' is right with the sound on phone
+01:24:51.728 +1116.0s    Mac: load 55, memory free 82%, swap total = 0.00M  used = 0.00M: 185.2 933200 Moblin | 45.7 56260 SimRenderServer | 24.8 72028 iOS backboardd | 22.5 3804 (managedappdistri) | 22.1 34072 provjobd3067758578 | 14.1 45304 iOS diagnosticd | 9.0 21424 SimMetalHost
+01:24:58.854 +1123.1s OK viewers hear the phone, after 1.4 s of the stream
+01:25:01.031 +1125.3s OK the stream is ended, after 1.6 s
+01:25:01.262 +1125.5s OK after End the app is on the court and the sound is off, after 0.2 s
+01:25:01.267 +1125.5s Picture n7-ended   [GoPro clock 14:08.9]
+01:25:03.710 +1128.0s Tap golive: ok   [GoPro clock 14:11.4]
+01:25:04.388 +1128.6s OK live again, after 0.7 s
+01:25:04.616 +1128.9s Tap scr:court: ok   [GoPro clock 14:12.3]
+01:25:06.651 +1130.9s Pretend twitch gets pictures: twitch-2.flv
+01:25:06.754 +1131.0s OK the new stream starts on the court without a sound
+01:25:11.166 +1135.4s OK the GoPro full screen with the scoreboard, viewers see it after 1.1 s
+01:25:13.257 +1137.5s    Mac: load 58, memory free 82%, swap total = 0.00M  used = 0.00M: 199.5 908936 Moblin | 48.9 56300 SimRenderServer | 27.6 72028 iOS backboardd | 19.5 45304 iOS diagnosticd | 11.8 21428 SimMetalHost | 10.1 25196 SimMetalHost | 9.1 34072 provjobd3067758578
+01:25:14.706 +1138.9s    n7-live-again.jpg is what viewers got at 2.0 s
+01:25:20.027 +1144.3s OK nothing is heard in the new stream
+01:25:20.108 +1144.4s === N8 What the phone costs: pictures per second and memory, the same with and without it, and with its sound
+01:25:23.030 +1147.3s OK viewers see the court, after 0.2 s
+01:25:23.356 +1147.6s Pretend phone off
+01:25:24.012 +1148.3s OK the phone is off for the first numbers, after 0.7 s
+01:25:31.853 +1156.1s OK the GoPro full screen with the scoreboard, viewers see it after 0.3 s
+01:25:41.055 +1165.3s    Mac: load 52, memory free 82%, swap total = 0.00M  used = 0.00M: 190.0 791652 Moblin | 39.4 56964 SimRenderServer | 29.1 72056 iOS backboardd | 21.9 45304 iOS diagnosticd | 16.3 34076 provjobd3067758578 | 10.7 25188 SimMetalHost | 10.6 21428 SimMetalHost
+01:25:57.789 +1182.0s Measured, court, no phone: seconds 21, pics/s 22.0, longest gap s 0.07, app fps 22.0, repeated/s 0.0, left out 0, kbps 829, memory MB 359, web MB 283, cpu % 188, threads 46, Mac load 51
+01:25:58.820 +1183.1s Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 15:06.5]
+01:25:59.048 +1183.3s OK the app is on court+ipad, after 0.2 s
+01:26:03.206 +1187.4s    Mac: load 47, memory free 81%, swap total = 0.00M  used = 0.00M: 160.0 811488 Moblin | 37.5 72028 iOS backboardd | 31.0 56964 SimRenderServer | 17.5 45304 iOS diagnosticd | 11.3 21436 SimMetalHost | 11.1 67420 Python | 9.0 25280 SimMetalHost
+01:26:04.150 +1188.4s OK Both, iPad camera, viewers see it after 1.5 s
+01:26:36.538 +1220.8s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+01:26:38.078 +1222.3s    Mac: load 42, memory free 77%, swap total = 0.00M  used = 0.00M: 
+01:26:38.563 +1222.8s TIMEOUT after 10 s: ps -A -ww -o pid=
+01:26:48.049 +1232.3s Measured, Both, iPad camera: seconds 32, pics/s 7.8, longest gap s 0.70, app fps 12.0, repeated/s 0.8, left out 0, kbps 393, memory MB 360, web MB 288, cpu % 149, threads 46, Mac load 41
+01:26:48.818 +1233.1s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 15:56.5]
+01:26:49.002 +1233.2s OK the app is on court, after 0.2 s
+01:26:56.871 +1241.1s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+01:27:02.104 +1246.3s OK the GoPro full screen with the scoreboard, viewers see it after 6.2 s
+01:27:02.111 +1246.4s SLOW MACHINE, the GoPro full screen with the scoreboard: only after 6.2 s, not in 6 s (load of this Mac 50)
+01:27:02.730 +1247.0s    Mac: load 50, memory free 81%, swap total = 0.00M  used = 0.00M: 70.0 1101972 Moblin | 43.1 57036 SimRenderServer | 34.0 80064 Python | 23.6 7156 audioanalyticsd | 14.3 28108 com.apple.Safari.SafeBrowsing.Service | 11.1 4456 diskutil | 9.6 360688 iOS com.apple.WebKit.WebContent
+01:27:04.613 +1248.9s OK a replay is saved, after 0.1 s
+01:27:04.765 +1249.0s Tap brk: ok   [GoPro clock 16:12.4]
+01:27:05.552 +1249.8s Tap tm:0: ok   [GoPro clock 16:13.2]
+01:27:10.504 +1254.7s OK replays, small box: the replays are on stream, after 4.9 s
+01:27:29.191 +1273.4s    Mac: load 42, memory free 81%, swap total = 0.00M  used = 0.00M: 188.1 747400 Moblin | 38.3 72024 iOS backboardd | 36.0 57112 SimRenderServer | 21.0 45304 iOS diagnosticd | 16.1 21412 SimMetalHost | 12.4 25260 SimMetalHost | 11.2 34084 provjobd3067758578
+01:27:36.124 +1280.4s Measured, replays, small box: seconds 32, pics/s 10.8, longest gap s 0.70, app fps 13.0, repeated/s 6.9, left out 0, kbps 517, memory MB 355, web MB 300, cpu % 176, threads 51, Mac load 42
+01:27:36.741 +1281.0s Tap rstop: ok   [GoPro clock 16:44.4]
+01:27:38.322 +1282.6s OK the replays stop with STOP, after 0.5 s
+01:27:49.562 +1293.8s OK the GoPro full screen with the scoreboard, viewers see it after 1.8 s
+01:27:49.866 +1294.1s Pretend phone on, its clock starts at 0
+01:27:50.391 +1294.6s    Mac: load 44, memory free 81%, swap total = 0.00M  used = 0.00M: 187.1 818468 Moblin | 38.4 57116 SimRenderServer | 29.6 72028 iOS backboardd | 28.4 4224 (xpcproxy_sim) | 20.3 45304 iOS diagnosticd | 11.5 21416 SimMetalHost | 10.6 25284 SimMetalHost
+01:27:53.095 +1297.3s OK the phone's pictures arrive, after 3.1 s
+01:27:53.956 +1298.2s OK threeBox is on, after 0.1 s
+01:28:13.990 +1318.2s    Mac: load 54, memory free 81%, swap total = 0.00M  used = 0.00M: 199.2 969056 Moblin | 35.1 57080 SimRenderServer | 33.4 7232 (managedappdistri) | 28.0 72028 iOS backboardd | 19.0 45304 iOS diagnosticd | 11.5 21412 SimMetalHost | 11.0 25284 SimMetalHost
+01:28:19.891 +1324.1s Measured, court, with the phone: seconds 22, pics/s 17.1, longest gap s 0.13, app fps 23.0, repeated/s 0.0, left out 0, kbps 759, memory MB 362, web MB 309, cpu % 172, threads 51, Mac load 54
+01:28:22.784 +1327.0s Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 17:30.5]
+01:28:23.041 +1327.3s OK the app is on court+phone, after 0.2 s
+01:28:30.057 +1334.3s OK Both, with the phone, viewers see it after 1.8 s
+01:28:39.405 +1343.6s    Mac: load 54, memory free 81%, swap total = 0.00M  used = 0.00M: 189.1 963712 Moblin | 38.6 57080 SimRenderServer | 27.1 3840 iOS managedappdistributiond | 27.0 72028 iOS backboardd | 19.5 45304 iOS diagnosticd | 14.5 25260 SimMetalHost | 11.3 21412 SimMetalHost
+01:28:56.569 +1360.8s Measured, Both, with the phone: seconds 23, pics/s 19.0, longest gap s 0.10, app fps 18.0, repeated/s 0.0, left out 0, kbps 1427, memory MB 364, web MB 313, cpu % 174, threads 48, Mac load 52
+01:28:56.735 +1361.0s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 18:04.4]
+01:28:56.940 +1361.2s OK the app is on court, after 0.2 s
+01:29:00.505 +1364.7s    Mac: load 44, memory free 81%, swap total = 0.00M  used = 0.00M: 128.3 979600 Moblin | 42.4 57084 SimRenderServer | 24.3 72028 iOS backboardd | 18.3 45304 iOS diagnosticd | 12.3 21412 SimMetalHost | 11.7 66452 Python | 10.0 25300 SimMetalHost
+01:29:07.127 +1371.4s OK the GoPro full screen with the scoreboard, viewers see it after 1.3 s
+01:29:09.752 +1374.0s Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 18:17.4]
+01:29:09.892 +1374.1s OK the app is on phone, after 0.1 s
+01:29:18.506 +1382.7s OK the phone full screen, viewers see it after 1.9 s
+01:29:25.826 +1390.1s    Mac: load 39, memory free 81%, swap total = 0.00M  used = 0.00M: 170.1 985296 Moblin | 49.3 57076 SimRenderServer | 25.0 72032 iOS backboardd | 21.9 34140 provjobd3067758578 | 18.0 45304 iOS diagnosticd | 10.4 1876 ps | 9.7 21412 SimMetalHost
+01:29:45.205 +1409.4s Measured, phone full screen: seconds 23, pics/s 13.3, longest gap s 0.23, app fps 15.0, repeated/s 0.0, left out 0, kbps 1050, memory MB 364, web MB 321, cpu % 175, threads 49, Mac load 38
+01:29:45.383 +1409.6s Tap sound:phone: ok   [GoPro clock 18:53.1]
+01:29:45.594 +1409.8s OK the sound is on phone, after 0.2 s
+01:29:45.596 +1409.8s OK 'muted' is right with the sound on phone
+01:29:50.658 +1414.9s    Mac: load 36, memory free 81%, swap total = 0.00M  used = 0.00M: 208.6 997200 Moblin | 35.2 57076 SimRenderServer | 27.0 72032 iOS backboardd | 16.3 45304 iOS diagnosticd | 14.0 25384 SimMetalHost | 11.0 21420 SimMetalHost | 10.6 34140 provjobd3067758578
+01:30:08.468 +1432.7s Measured, phone and its sound: seconds 19, pics/s 11.2, longest gap s 0.33, app fps 9.0, repeated/s 0.0, left out 0, kbps 846, memory MB 363, web MB 325, cpu % 149, threads 49, Mac load 48
+01:30:08.665 +1432.9s Tap sound:off: ok   [GoPro clock 19:16.3]
+01:30:08.842 +1433.1s OK the sound is on off, after 0.1 s
+01:30:08.858 +1433.1s OK 'muted' is right with the sound on off
+01:30:09.104 +1433.3s Tap .cams [data-a="stage:court"]: ok   [GoPro clock 19:16.8]
+01:30:09.319 +1433.6s OK the app is on court, after 0.2 s
+01:30:14.519 +1438.8s    Mac: load 64, memory free 81%, swap total = 0.00M  used = 0.00M: 186.4 866080 Moblin | 39.1 57092 SimRenderServer | 26.4 72032 iOS backboardd | 19.6 45304 iOS diagnosticd | 19.6 34140 provjobd3067758578 | 18.1 4016 mdworker_shared | 10.3 21420 SimMetalHost
+01:30:26.211 +1450.5s OK the GoPro full screen with the scoreboard, viewers see it after 1.3 s
+01:30:26.747 +1451.0s OK a replay is saved, after 0.2 s
+01:30:27.050 +1451.3s Tap brk: ok   [GoPro clock 19:34.7]
+01:30:28.490 +1452.7s Tap tm:0: ok   [GoPro clock 19:36.2]
+01:30:34.553 +1458.8s OK replays, three pictures: the replays are on stream, after 6.1 s
+01:30:42.821 +1467.1s    Mac: load 82, memory free 79%, swap total = 0.00M  used = 0.00M: 177.0 1044892 Moblin | 44.7 57112 SimRenderServer | 19.6 72032 iOS backboardd | 17.2 34148 provjobd3067758578 | 13.9 45304 iOS diagnosticd | 9.4 25776 SimMetalHost | 7.8 1844 (ps)
+01:31:02.717 +1487.0s Measured, replays, three pictures: seconds 27, pics/s 5.2, longest gap s 0.33, app fps 5.0, repeated/s 0.0, left out 0, kbps 586, memory MB 383, web MB 336, cpu % 143, threads 66, Mac load 78
+01:31:03.553 +1487.8s Tap rstop: ok   [GoPro clock 20:11.2]
+01:31:03.920 +1488.2s OK the replays stop with STOP, after 0.4 s
+01:31:08.460 +1492.7s    Mac: load 79, memory free 73%, swap total = 0.00M  used = 0.00M: 172.5 1522372 Moblin | 46.2 57128 SimRenderServer | 27.7 71988 iOS backboardd | 18.7 45304 iOS diagnosticd | 15.2 25544 SimMetalHost | 11.5 107192 iOS com.apple.WebKit.GPU | 10.0 21424 SimMetalHost
+01:31:17.790 +1502.0s OK the GoPro full screen with the scoreboard, viewers see it after 3.0 s
+01:31:18.012 +1502.3s Pretend phone off
+01:31:18.238 +1502.5s OK the phone is off again, after 0.2 s
+01:31:32.594 +1516.8s    Mac: load 64, memory free 82%, swap total = 0.00M  used = 0.00M: 196.1 819176 Moblin | 33.3 57088 SimRenderServer | 29.1 72016 iOS backboardd | 21.8 45260 iOS diagnosticd | 12.3 25540 SimMetalHost | 11.2 21424 SimMetalHost | 10.3 34152 provjobd3067758578
+01:31:44.372 +1528.6s Measured, court, no phone again: seconds 22, pics/s 19.2, longest gap s 0.13, app fps 19.0, repeated/s 0.0, left out 0, kbps 791, memory MB 359, web MB 345, cpu % 183, threads 45, Mac load 65
+01:31:44.583 +1528.8s 
+                         seconds  pics/s  longest gap s  app fps  repeated/s  left out  kbps  memory MB  web MB  cpu %  threads  Mac load
+court, no phone               21    22.0           0.07     22.0         0.0         0   829        359     283    188       46        51
+Both, iPad camera             32     7.8           0.70     12.0         0.8         0   393        360     288    149       46        41
+replays, small box            32    10.8           0.70     13.0         6.9         0   517        355     300    176       51        42
+court, with the phone         22    17.1           0.13     23.0         0.0         0   759        362     309    172       51        54
+Both, with the phone          23    19.0           0.10     18.0         0.0         0  1427        364     313    174       48        52
+phone full screen             23    13.3           0.23     15.0         0.0         0  1050        364     321    175       49        38
+phone and its sound           19    11.2           0.33      9.0         0.0         0   846        363     325    149       49        48
+replays, three pictures       27     5.2           0.33      5.0         0.0         0   586        383     336    143       66        78
+court, no phone again         22    19.2           0.13     19.0         0.0         0   791        359     345    183       45        65
+01:31:44.694 +1528.9s OK plain court: 20.6 pictures per second without the phone, 17.1 with it (load of this Mac 58 and 54)
+01:31:44.734 +1529.0s OK plain court: the app has 359 MB without the phone, 362 MB with it
+01:31:44.767 +1529.0s OK Both: 7.8 pictures per second without the phone, 19.0 with it (load of this Mac 41 and 52)
+01:31:45.148 +1529.4s OK Both: the app has 360 MB without the phone, 364 MB with it
+01:31:45.157 +1529.4s SLOW MACHINE, replays: 10.8 pictures per second without the phone, 5.2 with it (load of this Mac 42 and 78)
+01:31:45.162 +1529.4s OK replays: the app has 355 MB without the phone, 383 MB with it
+01:31:45.170 +1529.4s SKIPPED 19 End the stream by holding the button: no time left
+01:31:48.006 +1532.2s Pretend GoPro off, its clock was at 20:55.7
+01:31:54.793 +1539.0s    Mac: load 51, memory free 82%, swap total = 0.00M  used = 0.00M: 134.5 652280 Moblin | 41.0 31000 log | 32.6 72040 iOS backboardd | 23.5 45260 iOS diagnosticd | 22.7 57088 SimRenderServer | 15.3 25576 SimMetalHost | 13.1 21440 SimMetalHost
+01:32:07.275 +1551.5s Finished with 15 problems, 1 steps were not tried

@@ -1,0 +1,63 @@
+Impact Live, test in the iPad simulator
+machine:       x86_64, macOS 26.7.3, run 80, commit 81911e9
+finished:      2027-01-01 01:48 UTC
+job:           failure
+test reached:  16 of 17 steps were tried; SKIPPED, no time left: 19 End the stream by holding the button
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    app
+  success    inside
+  success    tools
+  failure    play
+  success    look
+
+Exit codes:
+look 0
+
+Part sound
+Files in ImpactWeb.bundle inside the built app:
+    207272  control.html
+     18921  overlay.html
+    845754  scoreboard.html
+   2466761  screens.html
+    104081  friend.html
+   1463589  Replay-short-in.mp4
+   1212404  Replay-short-out.mp4
+
+x86_64
+
+Tested with these web pages:
+total 12552
+-rw-r--r--  1 runner  staff   207272 Jan  1 01:05 control.html
+-rw-r--r--  1 runner  staff    14377 Jan  1 01:05 fan-frame.png
+-rw-r--r--  1 runner  staff    15653 Jan  1 01:05 fan-sign.png
+-rw-r--r--  1 runner  staff   104081 Jan  1 01:05 friend.html
+-rw-r--r--  1 runner  staff    12179 Jan  1 01:05 label-fans-big.png
+-rw-r--r--  1 runner  staff     5212 Jan  1 01:05 label-fans.png
+-rw-r--r--  1 runner  staff    13307 Jan  1 01:05 label-interview.png
+-rw-r--r--  1 runner  staff     3136 Jan  1 01:05 label-live.png
+-rw-r--r--  1 runner  staff    18921 Jan  1 01:05 overlay.html
+-rw-r--r--  1 runner  staff  1463589 Jan  1 01:05 Replay-short-in.mp4
+-rw-r--r--  1 runner  staff  1212404 Jan  1 01:05 Replay-short-out.mp4
+-rw-r--r--  1 runner  staff   845754 Jan  1 01:05 scoreboard.html
+-rw-r--r--  1 runner  staff  2466761 Jan  1 01:05 screens.html
+-rw-r--r--  1 runner  staff     7022 Jan  1 01:05 tag-fans.png
+-rw-r--r--  1 runner  staff     8299 Jan  1 01:05 tag-interview.png
+
+Problems the test saw:
+the sound is phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -51, -51, -51, -51] dB
+with the sound on off viewers hear BOOM: not so in 36 s, the tone of 1000 Hz is at [-100, -100, -100] dB
+After BOOM the sound is still phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -51, -51, -51, -51] dB
+After BOOM the sound is still phone: viewers do not hear the iPad's microphone: only after 26.4 s, not in 3 s (load of this Mac 64)
+with the sound on gopro viewers hear BOOM: not so in 36 s, the tone of 1000 Hz is at [-53, -100, -60] dB
+the sound is ipad: viewers hear the iPad's microphone: only after 5.1 s, not in 1.5 s (load of this Mac 40)
+the sound is phone: viewers hear the phone: only after 9.6 s, not in 1.5 s (load of this Mac 35)
+the sound is phone: viewers do not hear the GoPro: not so in 30 s, the tone of 600 Hz is at [-51, -52, -51, -51, -51] dB
+the sound is phone: viewers do not hear the iPad's microphone: only after 9.2 s, not in 1.5 s (load of this Mac 33)
+the sound is phone: viewers hear the phone: only after 8.7 s, not in 1.5 s (load of this Mac 28)
+the phone is back within 20 s and heard again, and nobody tapped: not so in 32 s, the tone of 1700 Hz is at [-100, -100, -100] dB
+the sound is still on the phone: {"soundBefore": "off", "muted": true, "wait": false, "shown": "court", "cameraActive": true, "sound": "off", "auto": false, "boomFans": false, "breakFans": false, "attached": false, "box": true, "phone": true, "phonePictures": 20490, "phoneConnected": true, "replayThree": false, "board": false, "phoneMic": true, "seen": "court", "pictures": 1432, "v": "court", "ok": true, "three": false, "side": f
+that took about 20 s (1 s): 0.7738697528839111
+there is a square (QR code) for the phone: ""
+the phone's own page has no address, so taking the sound from there can't be tried
