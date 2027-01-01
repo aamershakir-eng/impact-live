@@ -37,10 +37,10 @@ index a37c814873fbbb80a0368eb357e975fa3be80247..0ca14370dc9b86bceddf83afeb7b2793
  				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 diff --git a/Moblin/Impact/ImpactAuto.swift b/Moblin/Impact/ImpactAuto.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..41b36b32d04e9277fe3179318ca8e1763885a833
+index 0000000000000000000000000000000000000000..7e650d12edcc9d954505e5fcd46aec64c9ff568a
 --- /dev/null
 +++ b/Moblin/Impact/ImpactAuto.swift
-@@ -0,0 +1,179 @@
+@@ -0,0 +1,188 @@
 +import Foundation
 +
 +private let boomTime = 5.0
@@ -52,6 +52,8 @@ index 0000000000000000000000000000000000000000..41b36b32d04e9277fe3179318ca8e176
 +/// Longer ones are not a break, but the best of the whole match at the end.
 +private let maximumBreakSeconds = 120.0
 +private let shortestReelSeconds = 3.0
++/// Looks every 0.05 seconds if the replay's picture has left.
++private let maximumReplayTries = 60
 +
 +/// Replays that wait until viewers have seen the fans.
 +private struct ImpactAutoReel {
@@ -99,13 +101,20 @@ index 0000000000000000000000000000000000000000..41b36b32d04e9277fe3179318ca8e176
 +        else {
 +            return
 +        }
-+        // A moment later, so that a tap on STOP or the next replay comes first.
-+        let token = boomToken
++        startAfterReplay(shell: shell, token: boomToken, triesLeft: maximumReplayTries)
++    }
++
++    /// A moment later, so that a tap on STOP or the next replay comes first, and the replay's picture has left.
++    private func startAfterReplay(shell: ImpactShell, token: Int, triesLeft: Int) {
 +        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak shell] in
 +            guard let shell, self.boomToken == token else {
 +                return
 +            }
-+            self.start(shell: shell, time: boomTime, reel: nil)
++            if impactIsReplayOnPicture.value, triesLeft > 0 {
++                self.startAfterReplay(shell: shell, token: token, triesLeft: triesLeft - 1)
++            } else {
++                self.start(shell: shell, time: boomTime, reel: nil)
++            }
 +        }
 +    }
 +
@@ -3351,10 +3360,10 @@ index 0000000000000000000000000000000000000000..e82d0de9ea3bc9e9a101a3b72a39329f
 +}
 diff --git a/Moblin/Impact/ImpactPhone.swift b/Moblin/Impact/ImpactPhone.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..09552ef444d222172d2ddb865715670d5c84efce
+index 0000000000000000000000000000000000000000..2703c24aca028f3b683f7c0836094bb401897fc8
 --- /dev/null
 +++ b/Moblin/Impact/ImpactPhone.swift
-@@ -0,0 +1,273 @@
+@@ -0,0 +1,281 @@
 +import Foundation
 +import UIKit
 +
@@ -3570,6 +3579,14 @@ index 0000000000000000000000000000000000000000..09552ef444d222172d2ddb865715670d
 +        signs.name = ""
 +        signs.club = ""
 +        sendName()
++    }
++
++    /// The iPad put up a name or took one away. The newest wins.
++    func forgetPhoneName() {
++        let signs = ImpactPhoneSigns.shared
++        signs.nameTimer.stop()
++        signs.name = ""
++        signs.club = ""
 +    }
 +
 +    /// Viewers hear something else now.
@@ -6044,10 +6061,10 @@ index 0000000000000000000000000000000000000000..d5b00545311a99bd286c4c1d3ce7f801
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e3b51a8ba
+index 0000000000000000000000000000000000000000..16b4e375e71d032160430ecfe535bd5abc75c44b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1866 @@
+@@ -0,0 +1,1879 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -6762,7 +6779,11 @@ index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e
 +
 +    private func updateReplayTag() {
 +        let isOnStream = isReplayPlaying || isReelPlaying
-+        let tag = isOnStream ? makeReplayTag() : nil
++        var tag = isOnStream ? makeReplayTag() : nil
++        if isReplayOnStream, let replayTag {
++            // The live match keeps its place until the replay is over, so the tag does too.
++            tag?.box = replayTag.box
++        }
 +        guard isOnStream != isReplayOnStream || tag != replayTag else {
 +            return
 +        }
@@ -7368,6 +7389,7 @@ index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e
 +        hideName()
 +        model.impactReelStop()
 +        model.impactStopReplay()
++        ImpactAuto.shared.forget()
 +        model.impactStopSound()
 +        ImpactCopy.shared.stop(model: model)
 +        _ = model.stopStream()
@@ -7626,6 +7648,9 @@ index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e
 +                return
 +            }
 +            if command["t"] as? String == "screen", let value = command["v"] as? String {
++                if value != "court" {
++                    ImpactAuto.shared.stop()
++                }
 +                setScreen(value)
 +                updateAway()
 +            } else {
@@ -7637,6 +7662,9 @@ index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e
 +                    if let name = events.pickedPlayer(team: team, index: index) {
 +                        playerPicked(team: team, index: index, name: name)
 +                    }
++                }
++                if command["t"] as? String == "who" {
++                    forgetPhoneName()
 +                }
 +                sendToOverlay(command)
 +            }
@@ -7793,6 +7821,8 @@ index 0000000000000000000000000000000000000000..cdebbac9f234a7d672b185bdc4be0a8e
 +            return
 +        }
 +        model?.impactReelStart(seconds: seconds, scope: scope, isLooping: isLooping)
++        // A BOOM replay that this stopped did not end by itself, so no fans after it.
++        ImpactAuto.shared.stop()
 +    }
 +
 +    func setSwitch(key: String, isOn: Bool) {
@@ -9264,10 +9294,10 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +}
 diff --git a/Moblin/Impact/ImpactStage.swift b/Moblin/Impact/ImpactStage.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..1a8a3148d1a8020484e5f25cadd6ce962b52b0a7
+index 0000000000000000000000000000000000000000..69f9aabf51a9373dcb0af779cd9ea451699036ca
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStage.swift
-@@ -0,0 +1,493 @@
+@@ -0,0 +1,494 @@
 +import AVFoundation
 +
 +private let sideKey = "impactStageSide"
@@ -9456,6 +9486,7 @@ index 0000000000000000000000000000000000000000..1a8a3148d1a8020484e5f25cadd6ce96
 +            "side": false,
 +            "src": source.rawValue,
 +            "lay": overlayLayout(),
++            "v": seenView.rawValue,
 +        ]
 +    }
 +
@@ -14854,7 +14885,7 @@ index e6e4fdb45a3c97f1c1baad6447a5a0c0bd4201f1..5a309ef62eadcd9d398cbca99609c8b7
      }
  }
 diff --git a/Moblin/Various/Model/ModelGoProDevice.swift b/Moblin/Various/Model/ModelGoProDevice.swift
-index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd6860512ed91 100644
+index ebb61631b10c26d8c621f48381ed17248b4eff3f..9f84668eca79f327459116ca66ba3ccc7a04cc2c 100644
 --- a/Moblin/Various/Model/ModelGoProDevice.swift
 +++ b/Moblin/Various/Model/ModelGoProDevice.swift
 @@ -1,7 +1,7 @@
@@ -14895,7 +14926,7 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd686
              guard let device else {
                  return
              }
-@@ -59,18 +59,62 @@ extension Model {
+@@ -59,18 +59,66 @@ extension Model {
              guard device.rtmpUrlType == .server, device.serverRtmpStreamId == rtmpServerStreamId else {
                  continue
              }
@@ -14940,6 +14971,10 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd686
 +        if ImpactPretendGoPro.isOn {
 +            return ImpactPretendGoPro.shared.wifiAddress
 +        }
++        // The Mac of the test has no Wi-Fi.
++        if let address = impactLinkNetworks().first?.text() {
++            return address
++        }
 +        #endif
 +        guard let status = statusOther.ipStatuses
              .first(where: { $0.interfaceType == .wifi && $0.ipType == .ipv4 })
@@ -14962,7 +14997,7 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd686
              port: database.rtmpServer.port,
              streamKey: stream.streamKey
          )
-@@ -78,7 +122,8 @@ extension Model {
+@@ -78,7 +126,8 @@ extension Model {
  
      private func startGoProDeviceLiveStreamInternal(
          goProDevice: GoProDevice,
@@ -14972,7 +15007,7 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd686
      ) {
          let rtmpUrl: String? = switch device.rtmpUrlType {
          case .server:
-@@ -100,8 +145,10 @@ extension Model {
+@@ -100,8 +149,10 @@ extension Model {
              resolution: device.resolution,
              bitrate: device.bitrate,
              lens: device.lens,
@@ -14984,7 +15019,7 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd686
          device.autoRestartStreamTimer.startSingleShot(timeout: 95) { [weak self, weak device] in
              guard let device else {
                  return
-@@ -110,17 +157,30 @@ extension Model {
+@@ -110,17 +161,30 @@ extension Model {
                  .makeErrorToast(
                      title: String(localized: "Failed to start live stream from GoPro \(device.name)")
                  )
@@ -15016,7 +15051,7 @@ index ebb61631b10c26d8c621f48381ed17248b4eff3f..c41a1b7b5295314c39f7037250dbd686
      }
  
      private func getGoProDeviceSettings(_ goProDevice: GoProDevice) -> SettingsGoProDevice? {
-@@ -133,22 +193,41 @@ extension Model: GoProDeviceDelegate {
+@@ -133,22 +197,41 @@ extension Model: GoProDeviceDelegate {
          guard let device = getGoProDeviceSettings(goProDevice) else {
              return
          }
@@ -15520,19 +15555,21 @@ index 0acae55fcc2ed73f006bf53419e5269938fc0b27..1644da8f16a9b5bea4d6b38142f36063
              }
              snapshotInProgress = false
 diff --git a/Moblin/VideoEffects/Replay/ReplayEffect.swift b/Moblin/VideoEffects/Replay/ReplayEffect.swift
-index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af167bdbeb9 100644
+index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..8eb1c6cddab7cfac0905f60936bcc8054dc305c3 100644
 --- a/Moblin/VideoEffects/Replay/ReplayEffect.swift
 +++ b/Moblin/VideoEffects/Replay/ReplayEffect.swift
-@@ -4,7 +4,7 @@ import MetalPetal
+@@ -4,7 +4,9 @@ import MetalPetal
  import Vision
  
  private let fadeTransitionLength = 0.5
 -let replayEffectQueue = DispatchQueue(label: "com.eerimoq.replay-effect")
++/// Viewers see a replay, also while its picture leaves. The app's own state ends a little earlier.
++let impactIsReplayOnPicture = Atomic<Bool>(false)
 +let replayEffectQueue = DispatchQueue(label: "com.eerimoq.replay-effect", qos: .userInitiated)
  
  enum ReplayEffectTransitionMode: Equatable {
      case fade
-@@ -19,6 +19,11 @@ protocol ReplayEffectDelegate: AnyObject {
+@@ -19,6 +21,11 @@ protocol ReplayEffectDelegate: AnyObject {
      func replayEffectStatus(timeLeft: Int)
      func replayEffectCompleted()
      func replayEffectError(message: String)
@@ -15544,7 +15581,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
  }
  
  private enum StingersState {
-@@ -50,6 +55,9 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -50,6 +57,9 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
      private let duration: Double
      private var layout: SettingsWidgetLayout
      private var latestTimeLeft = Int.max
@@ -15554,7 +15591,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
      private var stingersState: StingersState = .setup
      private var stingersInReader: ReplayEffectStingerReader?
      private var stingersOutReader: ReplayEffectStingerReader?
-@@ -65,20 +73,23 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -65,20 +75,23 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
          stop: Double,
          speed: Double,
          size: CMVideoDimensions,
@@ -15579,7 +15616,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
                                            pixelFormatType: pixelFormatType)
          super.init()
          if case let .stingers(inPath, inTransitionPoint, outPath, outTransitionPoint) = transitionMode {
-@@ -103,6 +114,12 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -103,6 +116,12 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
      }
  
      override func execute(_ image: CIImage, _ info: VideoEffectInfo) -> CIImage {
@@ -15592,7 +15629,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
          switch update(info.presentationTimeStamp.seconds) {
          case .background:
              return image
-@@ -119,6 +136,12 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -119,6 +138,12 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
      }
  
      override func executeMetalPetal(_ image: MTIImage, _ info: VideoEffectInfo) -> MTIImage {
@@ -15605,7 +15642,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
          switch update(info.presentationTimeStamp.seconds) {
          case .background:
              return image
-@@ -149,6 +172,7 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -149,6 +174,7 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
  
      private func applyLayoutToReplay(_ replayImage: EffectImageCiImage, _ image: CIImage) -> CIImage {
          replayImage.getCiImage()
@@ -15613,7 +15650,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
              .resizeMirrorMove(layout, image.extent.size, false)
              .cropped(to: image.extent)
              .composited(over: image)
-@@ -158,10 +182,9 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -158,10 +184,9 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
                                                 _ image: MTIImage) -> MTIImage
      {
          let replayImage = replayImage.getMetalPetalImage()
@@ -15627,7 +15664,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
      }
  
      private func fade(_ input: CIImage, _ target: CIImage, _ ratio: Double) -> CIImage? {
-@@ -198,6 +221,14 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+@@ -198,8 +223,18 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
          }
      }
  
@@ -15636,13 +15673,17 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
 +            return
 +        }
 +        isShown = true
++        impactIsReplayOnPicture.mutate { $0 = true }
 +        delegate?.replayEffectShown()
 +    }
 +
      private func replayCompleted() {
          playbackCompleted = true
++        impactIsReplayOnPicture.mutate { $0 = false }
          if !cancelled {
-@@ -207,6 +238,38 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
+             delegate?.replayEffectCompleted()
+         }
+@@ -207,6 +242,39 @@ final class ReplayEffect: VideoEffect, @unchecked Sendable {
  }
  
  extension ReplayEffect {
@@ -15652,7 +15693,8 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
 +            startPresentationTimeStamp = presentationTimeStamp
 +        }
 +        let offset = presentationTimeStamp - startPresentationTimeStamp!
-+        updateStatus(offset: offset)
++        // A slow decoder makes the clip end later than planned. Then it is over when viewers see its end.
++        updateStatus(offset: max(offset - reader.lateTime / speed, 0))
 +        if !cancelled, lastImageOffset == nil {
 +            let replayImage = reader.getImage(offset: offset * speed)
 +            latestImage = replayImage.image ?? latestImage
@@ -15681,7 +15723,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
      private func updateNoneAndFade(_ presentationTimeStamp: Double) -> ReplayEffectOutput {
          if startPresentationTimeStamp == nil {
              startPresentationTimeStamp = presentationTimeStamp
-@@ -236,6 +299,7 @@ extension ReplayEffect {
+@@ -236,6 +304,7 @@ extension ReplayEffect {
          guard let latestImage else {
              return .background
          }
@@ -15689,7 +15731,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
          if case .fade = transitionMode, offset <= fadeTransitionLength {
              return .fadeToReplay(latestImage, offset / fadeTransitionLength)
          } else {
-@@ -271,7 +335,8 @@ extension ReplayEffect {
+@@ -271,7 +340,8 @@ extension ReplayEffect {
      }
  
      private func updateStingersSetup(_ presentationTimeStamp: Double) -> ReplayEffectOutput {
@@ -15699,7 +15741,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
              return .background
          }
          if case .ok = stingersInReader.setupState, case .ok = stingersOutReader.setupState {
-@@ -345,7 +410,11 @@ extension ReplayEffect {
+@@ -345,7 +415,11 @@ extension ReplayEffect {
      private func getReplayImage(_ presentationTimeStamp: Double) -> EffectImageCiImage? {
          let offset = presentationTimeStamp - stingersInTransitionPointPresentationTimeStamp
          updateStatus(offset: offset)
@@ -15713,7 +15755,7 @@ index 99b0e785bf1226ea274c154caf1fe6df7b33ac53..a66397aaabe6ec7efbd86c35f7c93af1
  
      private func updateCancelled(_ presentationTimeStamp: Double) {
 diff --git a/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift b/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift
-index b9260867240b106ab19bdfe0891c035846ddbd4b..d8a3c2f2b50df42cb38f48588e7945364826cb51 100644
+index b9260867240b106ab19bdfe0891c035846ddbd4b..432cbd4a1feae99370c9e25ba5845c3a37ca9996 100644
 --- a/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift
 +++ b/Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift
 @@ -1,7 +1,6 @@
@@ -15736,7 +15778,7 @@ index b9260867240b106ab19bdfe0891c035846ddbd4b..d8a3c2f2b50df42cb38f48588e794536
 +    private var isDry = true
 +    /// The clip goes on where it stood still. Without this every picture that comes late is left out, and a decoder
 +    /// that never gets ahead again would show none until the end.
-+    private var lateTime = 0.0
++    private(set) var lateTime = 0.0
  
      init(video: ReplayBufferFile,
           start: Double,
