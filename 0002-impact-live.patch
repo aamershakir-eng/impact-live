@@ -6061,10 +6061,10 @@ index 0000000000000000000000000000000000000000..d5b00545311a99bd286c4c1d3ce7f801
 +}
 diff --git a/Moblin/Impact/ImpactShell.swift b/Moblin/Impact/ImpactShell.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..16b4e375e71d032160430ecfe535bd5abc75c44b
+index 0000000000000000000000000000000000000000..f2585aceff1534f3e136b9e816c24dd2e2490be6
 --- /dev/null
 +++ b/Moblin/Impact/ImpactShell.swift
-@@ -0,0 +1,1879 @@
+@@ -0,0 +1,1889 @@
 +import AVFAudio
 +import Combine
 +import Foundation
@@ -6077,7 +6077,7 @@ index 0000000000000000000000000000000000000000..16b4e375e71d032160430ecfe535bd5a
 +private let playerPickTime = 10.0
 +private let viewersInterval = 30.0
 +private let liveStartKey = "impactLiveStart"
-+private let liveStartMaximumAge = 3.0 * 60 * 60
++private let liveStartMaximumAge = 12.0 * 60 * 60
 +private let replayNowTwinTime = 6.0
 +private let maximumReplaySkipTime = 60.0
 +
@@ -6154,6 +6154,8 @@ index 0000000000000000000000000000000000000000..16b4e375e71d032160430ecfe535bd5a
 +    @Published var hole = CGRect(x: 0, y: 0, width: 640, height: 360)
 +    @Published var sheet: ImpactSheet?
 +    @Published var notice: String?
++    /// For the test in the simulator.
++    private(set) var latestHint = ""
 +    @Published private(set) var controlWebView: WKWebView?
 +    @Published private(set) var overlay: BrowserEffect?
 +    @Published private(set) var cameraPicture = ImpactPicture.loadCamera()
@@ -7597,6 +7599,14 @@ index 0000000000000000000000000000000000000000..16b4e375e71d032160430ecfe535bd5a
 +        }
 +    }
 +
++    /// One line on the buttons page. It goes away by itself and covers no button, also in the middle of a rally.
++    func showHint(_ text: String) {
++        DispatchQueue.main.async {
++            self.latestHint = text
++            self.sendToControl(["t": "hint", "text": text])
++        }
++    }
++
 +    private func sendToControl(_ message: [String: Any]) {
 +        if let json = encode(message) {
 +            sendToControl(json: json)
@@ -7946,10 +7956,10 @@ index 0000000000000000000000000000000000000000..16b4e375e71d032160430ecfe535bd5a
 +}
 diff --git a/Moblin/Impact/ImpactSimulatorTest.swift b/Moblin/Impact/ImpactSimulatorTest.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..93a3d0f996502fcd4ebd3d0fdf0f1694b3b1973c
+index 0000000000000000000000000000000000000000..902c825d9d00a9af9853c110b223345263204158
 --- /dev/null
 +++ b/Moblin/Impact/ImpactSimulatorTest.swift
-@@ -0,0 +1,892 @@
+@@ -0,0 +1,893 @@
 +#if targetEnvironment(simulator)
 +import AVFoundation
 +import CoreBluetooth
@@ -8769,6 +8779,7 @@ index 0000000000000000000000000000000000000000..93a3d0f996502fcd4ebd3d0fdf0f1694
 +        values["droppedVideo"] = model.media.impactDroppedVideoFrames()
 +        values["videoBitrate"] = Int(model.media.getVideoStreamBitrate(bitrate: model.stream.bitrate))
 +        values["notice"] = shell.notice ?? ""
++        values["hint"] = shell.latestHint
 +        values["net"] = shell.networkState(model: model)
 +        values["second"] = shell.secondState(model: model)
 +        values["cameraActive"] = model.activeBufferedVideoIds.contains(impactCameraStreamId)
@@ -9294,7 +9305,7 @@ index 0000000000000000000000000000000000000000..e595ce9b839767f0f0594cd0723a9f5f
 +}
 diff --git a/Moblin/Impact/ImpactStage.swift b/Moblin/Impact/ImpactStage.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..69f9aabf51a9373dcb0af779cd9ea451699036ca
+index 0000000000000000000000000000000000000000..d22d5a6d355b1c94894ee12d27d2de982234063b
 --- /dev/null
 +++ b/Moblin/Impact/ImpactStage.swift
 @@ -0,0 +1,494 @@
@@ -9686,11 +9697,11 @@ index 0000000000000000000000000000000000000000..69f9aabf51a9373dcb0af779cd9ea451
 +        }
 +        switch (source, rest) {
 +        case (.phone, .ipad):
-+            showNotice("The iPhone's picture stopped, so viewers see only the iPad's camera.")
++            showHint("The iPhone stopped. Viewers see only the iPad")
 +        case (.phone, _):
-+            showNotice("The iPhone's picture stopped, so viewers see the GoPro again.")
++            showHint("The iPhone stopped. Viewers see the GoPro")
 +        case (.ipad, .phone):
-+            showNotice("The iPad's camera stopped, so viewers see only the iPhone.")
++            showHint("The iPad's camera stopped. Viewers see only the iPhone")
 +        case (.ipad, _):
 +            showNotice("The iPad's camera stopped, so viewers see the GoPro again.")
 +        }
@@ -11393,10 +11404,10 @@ index 0000000000000000000000000000000000000000..b3bfdee7effdd1d37c19cf8c4652cab4
 +}
 diff --git a/Moblin/Impact/ImpactVoice.swift b/Moblin/Impact/ImpactVoice.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..9c115e9c41cc355a5f38c7c6905e5d8190169444
+index 0000000000000000000000000000000000000000..2c331fdbcbd82008438d82b7c57e29b116af4caa
 --- /dev/null
 +++ b/Moblin/Impact/ImpactVoice.swift
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,180 @@
 +import AVFAudio
 +import Foundation
 +import UIKit
@@ -11473,6 +11484,11 @@ index 0000000000000000000000000000000000000000..9c115e9c41cc355a5f38c7c6905e5d81
 +        let voice = ImpactVoice.shared
 +        if voice.source == .ipad {
 +            impactSetVoice(.off)
++            if isLive {
++                ImpactShell.shared.showNotice(
++                    "You left the app, so the iPad's microphone is off. Tap iPad in the Sound row to be heard again."
++                )
++            }
 +        }
 +        if voice.before == .ipad {
 +            voice.before = .off
@@ -11497,7 +11513,7 @@ index 0000000000000000000000000000000000000000..9c115e9c41cc355a5f38c7c6905e5d81
 +            logger.info("impact-voice: The phone's sound did not come back")
 +            impactSetVoice(.off)
 +            voice.before = .off
-+            ImpactShell.shared.showNotice("The iPhone's sound stopped, so viewers hear nothing now.")
++            ImpactShell.shared.showHint("The iPhone's sound stopped. Silent now")
 +        }
 +    }
 +
@@ -11565,7 +11581,7 @@ index 0000000000000000000000000000000000000000..9c115e9c41cc355a5f38c7c6905e5d81
 +            return true
 +        case .phone:
 +            guard isRtmpStreamConnected(streamKey: impactPhoneStreamKey) else {
-+                ImpactShell.shared.showNotice("The iPhone isn't connected yet. Open Set up the phone.")
++                ImpactShell.shared.showHint("The iPhone isn't connected yet")
 +                return false
 +            }
 +            return true
