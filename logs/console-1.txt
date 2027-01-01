@@ -1,0 +1,1246 @@
+03:54:17.958 settings: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+03:54:17.997 streaming-history: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+03:54:17.997 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+03:54:19.248 keychain: Failed to query items of server www.twitch.tv with status -34018
+03:54:19.250 keychain: Failed to query items of server kick.com with status -34018
+03:54:19.250 keychain: Failed to query items of server doink.tv with status -34018
+03:54:19.251 keychain: Failed to query items of server www.youtube.com with status -34018
+03:54:19.308 rtmp-server: State change to ready
+03:54:19.308 rtmp-server: Listening on port 1935
+03:54:19.491 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+03:54:19.507 audio: Preferred sample rate: 48000.0
+03:54:19.761 Thermal state: nominal
+03:54:19.769 rtmp-server: State change to ready
+03:54:19.769 rtmp-server: Listening on port 1935
+03:54:19.822 watch: Not supported
+03:54:19.891 impact: 101284 MB free
+03:54:19.891 impact-test: Started
+03:54:20.859 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+03:54:22.252 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+03:54:22.252 store: Icon product AppIconKing not found
+03:54:22.252 store: Icon product AppIconQueen not found
+03:54:22.253 store: Icon product AppIconLooking not found
+03:54:22.253 store: Icon product AppIconPixels not found
+03:54:22.253 store: Icon product AppIconHeart not found
+03:54:22.253 store: Icon product AppIconPink not found
+03:54:22.253 store: Icon product AppIconHappy not found
+03:54:22.253 store: Icon product AppIconMillionaire not found
+03:54:22.253 store: Icon product AppIconBillionaire not found
+03:54:22.254 store: Icon product AppIconTrillionaire not found
+03:54:22.254 store: Icon product AppIconTetris not found
+03:54:22.254 store: Icon product AppIconTub not found
+03:54:22.254 store: Icon product AppIconGoblin not found
+03:54:22.254 store: Icon product AppIconGoblina not found
+03:54:22.254 store: Icon product AppIconIreland not found
+03:54:22.254 store: Icon product AppIconPeru not found
+03:54:22.417 remote-control-relay: Control connected.
+03:54:27.779 impact-replay: No recording for 8 seconds. Restarting the recorder.
+03:54:27.783 recorder: Failed to finish writing 
+03:54:28.225 impact: GoPro discovering
+03:54:28.225 impact: GoPro connecting
+03:54:28.909 video-unit: Adjust PTS forward in time. Calculated is 402.091985416 and clock is 402.4531595
+03:54:28.922 video-unit: Adjust PTS forward in time. Calculated is 402.191985416 and clock is 402.466244166
+03:54:28.931 impact: GoPro pairing
+03:54:28.946 video-unit: Adjust PTS forward in time. Calculated is 402.291985416 and clock is 402.490563416
+03:54:28.979 video-unit: Adjust PTS forward in time. Calculated is 402.358652083 and clock is 402.523548458
+03:54:29.015 video-unit: Adjust PTS forward in time. Calculated is 402.425318749 and clock is 402.558887166
+03:54:29.043 impact: GoPro settingUpWifi
+03:54:29.046 video-unit: Adjust PTS forward in time. Calculated is 402.491985416 and clock is 402.590628625
+03:54:29.080 video-unit: Adjust PTS forward in time. Calculated is 402.558652083 and clock is 402.624425416
+03:54:29.114 video-unit: Adjust PTS forward in time. Calculated is 402.625318749 and clock is 402.658679083
+03:54:31.715 impact: GoPro configuring
+03:54:32.787 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+03:54:32.841 impact: GoPro startingStream
+03:54:35.846 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+03:54:35.901 impact: GoPro streaming
+03:54:36.578 rtmp-server: Client TCP connected
+03:54:36.617 rtmp-server: client: State change idle -> connecting
+03:54:36.635 rtmp-server: client: Chunk size from client: 1024
+03:54:36.646 rtmp-server: client: Unsupported command releaseStream
+03:54:36.647 rtmp-server: client: State change connecting -> connected
+03:54:36.647 rtmp-server: Number of clients: 1
+03:54:36.690 rtmp-server: client: Ignoring AMF-0 data
+03:54:36.707 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:54:36.708 rtmp-server: client: <AVAudioFormat 0x11a32b660:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:54:36.724 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:54:36.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=0 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+03:54:37.546 Device not ready to zoom
+03:54:37.701 buffered-audio: Adjust PTS forward in time. Calculated is 411.100313708 and clock is 411.245328958
+03:54:37.869 buffered-audio: Adjust PTS forward in time. Calculated is 411.249647041 and clock is 411.41288075
+03:54:37.870 video-unit: Adjust PTS forward in time. Calculated is 411.280259249 and clock is 411.414067291
+03:54:37.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+03:54:38.068 buffered-audio: Adjust PTS forward in time. Calculated is 411.420313708 and clock is 411.61218025
+03:54:38.069 video-unit: Adjust PTS forward in time. Calculated is 411.346925916 and clock is 411.612842416
+03:54:38.115 buffered-audio: Adjust PTS forward in time. Calculated is 411.612313708 and clock is 411.658927291
+03:54:38.115 video-unit: Adjust PTS forward in time. Calculated is 411.446925916 and clock is 411.65912875
+03:54:38.191 buffered-audio: Adjust PTS forward in time. Calculated is 411.676313708 and clock is 411.73505425
+03:54:38.191 video-unit: Adjust PTS forward in time. Calculated is 411.513592583 and clock is 411.735691416
+03:54:38.208 video-unit: Adjust PTS forward in time. Calculated is 411.580259249 and clock is 411.752296875
+03:54:38.241 video-unit: Adjust PTS forward in time. Calculated is 411.646925916 and clock is 411.78565125
+03:54:38.249 recorder: audio: Inserting 0.277 seconds of silence at 0.000
+03:54:38.250 recorder: audio: Inserting 0.043 seconds of silence at 0.299
+03:54:38.251 recorder: audio: Inserting 0.107 seconds of silence at 0.299
+03:54:38.251 recorder: audio: Inserting 0.128 seconds of silence at 0.299
+03:54:38.252 recorder: audio: Inserting 0.149 seconds of silence at 0.299
+03:54:38.253 recorder: audio: Inserting 0.171 seconds of silence at 0.299
+03:54:38.266 recorder: audio: Inserting 0.192 seconds of silence at 0.299
+03:54:38.277 video-unit: Adjust PTS forward in time. Calculated is 411.713592583 and clock is 411.821481916
+03:54:38.308 video-unit: Adjust PTS forward in time. Calculated is 411.780259249 and clock is 411.8522225
+03:54:38.318 recorder: audio: Inserting 0.213 seconds of silence at 0.299
+03:54:38.368 buffered-audio: Adjust PTS forward in time. Calculated is 411.846980375 and clock is 411.911989791
+03:54:38.368 video-unit: Adjust PTS forward in time. Calculated is 411.846925916 and clock is 411.912515333
+03:54:38.375 recorder: audio: Inserting 0.064 seconds of silence at 0.533
+03:54:38.591 buffered-audio: Adjust PTS forward in time. Calculated is 412.081647041 and clock is 412.135100875
+03:54:38.599 recorder: audio: Inserting 0.043 seconds of silence at 0.768
+03:54:38.899 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+03:54:38.924 buffered-audio: Adjust PTS forward in time. Calculated is 412.294980375 and clock is 412.468266833
+03:54:38.936 video-unit: Adjust PTS forward in time. Calculated is 412.313592583 and clock is 412.480233125
+03:54:38.956 recorder: audio: Inserting 0.021 seconds of silence at 1.003
+03:54:38.956 recorder: audio: Inserting 0.043 seconds of silence at 1.003
+03:54:38.956 recorder: audio: Inserting 0.064 seconds of silence at 1.003
+03:54:38.956 recorder: audio: Inserting 0.085 seconds of silence at 1.003
+03:54:38.958 recorder: audio: Inserting 0.107 seconds of silence at 1.003
+03:54:38.959 recorder: audio: Inserting 0.021 seconds of silence at 1.131
+03:54:38.987 buffered-audio: Adjust PTS forward in time. Calculated is 412.486980375 and clock is 412.531605375
+03:54:38.990 video-unit: Adjust PTS forward in time. Calculated is 412.380259249 and clock is 412.534502375
+03:54:38.997 recorder: audio: Inserting 0.043 seconds of silence at 1.131
+03:54:38.998 recorder: audio: Inserting 0.021 seconds of silence at 1.195
+03:54:39.322 buffered-audio: Adjust PTS forward in time. Calculated is 412.550980375 and clock is 412.865898916
+03:54:39.323 video-unit: Adjust PTS forward in time. Calculated is 412.446925916 and clock is 412.867365541
+03:54:39.325 recorder: audio: Inserting 0.021 seconds of silence at 1.259
+03:54:39.327 recorder: audio: Inserting 0.021 seconds of silence at 1.323
+03:54:39.327 recorder: audio: Inserting 0.021 seconds of silence at 1.365
+03:54:39.328 recorder: audio: Inserting 0.021 seconds of silence at 1.408
+03:54:39.328 recorder: audio: Inserting 0.043 seconds of silence at 1.408
+03:54:39.328 recorder: audio: Inserting 0.021 seconds of silence at 1.472
+03:54:39.328 recorder: audio: Inserting 0.043 seconds of silence at 1.472
+03:54:40.141 recorder: audio: Inserting 0.502 seconds of silence at 1.536
+03:54:40.150 buffered-audio: Adjust PTS forward in time. Calculated is 412.870980375 and clock is 413.694195875
+03:54:40.160 audio-unit: Discarded 37 old buffers before 413.660313708
+03:54:40.162 video-unit: Adjust PTS forward in time. Calculated is 412.546925916 and clock is 413.706311833
+03:54:40.167 recorder: audio: Inserting 0.021 seconds of silence at 2.060
+03:54:40.178 recorder: audio: Inserting 0.021 seconds of silence at 2.102
+03:54:40.179 recorder: audio: Inserting 0.043 seconds of silence at 2.102
+03:54:40.181 recorder: audio: Inserting 0.064 seconds of silence at 2.102
+03:54:40.183 recorder: audio: Inserting 0.085 seconds of silence at 2.102
+03:54:40.184 recorder: audio: Inserting 0.107 seconds of silence at 2.102
+03:54:40.187 recorder: audio: Inserting 0.021 seconds of silence at 2.230
+03:54:40.187 recorder: audio: Inserting 0.043 seconds of silence at 2.230
+03:54:40.188 recorder: audio: Inserting 0.064 seconds of silence at 2.230
+03:54:40.188 recorder: audio: Inserting 0.085 seconds of silence at 2.230
+03:54:40.188 recorder: audio: Inserting 0.107 seconds of silence at 2.230
+03:54:40.188 recorder: audio: Inserting 0.117 seconds of silence at 2.230
+03:54:40.188 recorder: audio: Inserting 0.138 seconds of silence at 2.230
+03:54:40.253 buffered-audio: Adjust PTS forward in time. Calculated is 413.702980375 and clock is 413.7969645
+03:54:40.254 video-unit: Adjust PTS forward in time. Calculated is 412.746925916 and clock is 413.798619916
+03:54:40.260 recorder: audio: Inserting 0.159 seconds of silence at 2.230
+03:54:40.265 recorder: audio: Inserting 0.021 seconds of silence at 2.411
+03:54:40.266 recorder: audio: Inserting 0.021 seconds of silence at 2.453
+03:54:40.286 video-unit: Adjust PTS forward in time. Calculated is 412.946925916 and clock is 413.8300875
+03:54:40.291 recorder: audio: Inserting 0.043 seconds of silence at 2.453
+03:54:40.309 video-unit: Adjust PTS forward in time. Calculated is 413.113592583 and clock is 413.852865083
+03:54:40.343 video-unit: Adjust PTS forward in time. Calculated is 413.246925916 and clock is 413.886940583
+03:54:40.366 buffered-audio: Adjust PTS forward in time. Calculated is 413.873647041 and clock is 413.910057708
+03:54:40.375 video-unit: Adjust PTS forward in time. Calculated is 413.380259249 and clock is 413.919556541
+03:54:40.376 recorder: audio: Inserting 0.021 seconds of silence at 2.581
+03:54:40.408 video-unit: Adjust PTS forward in time. Calculated is 413.513592583 and clock is 413.952155166
+03:54:40.452 buffered-audio: Adjust PTS forward in time. Calculated is 413.958980375 and clock is 413.996421708
+03:54:40.453 video-unit: Adjust PTS forward in time. Calculated is 413.613592583 and clock is 413.9967955
+03:54:40.480 video-unit: Adjust PTS forward in time. Calculated is 413.713592583 and clock is 414.024500125
+03:54:40.482 recorder: audio: Inserting 0.021 seconds of silence at 2.667
+03:54:40.510 buffered-audio: Adjust PTS forward in time. Calculated is 414.022980375 and clock is 414.054648
+03:54:40.511 video-unit: Adjust PTS forward in time. Calculated is 413.813592583 and clock is 414.054918041
+03:54:40.546 video-unit: Adjust PTS forward in time. Calculated is 413.880259249 and clock is 414.089804958
+03:54:40.556 recorder: audio: Inserting 0.021 seconds of silence at 2.731
+03:54:40.575 video-unit: Adjust PTS forward in time. Calculated is 413.946925916 and clock is 414.119017375
+03:54:40.600 recorder: audio: Inserting 0.021 seconds of silence at 2.795
+03:54:40.608 video-unit: Adjust PTS forward in time. Calculated is 414.013592583 and clock is 414.152159208
+03:54:40.641 video-unit: Adjust PTS forward in time. Calculated is 414.080259249 and clock is 414.18554675
+03:54:40.675 video-unit: Adjust PTS forward in time. Calculated is 414.146925916 and clock is 414.218908958
+03:54:40.770 buffered-audio: Adjust PTS forward in time. Calculated is 414.236313708 and clock is 414.314069916
+03:54:40.772 video-unit: Adjust PTS forward in time. Calculated is 414.213592583 and clock is 414.316250291
+03:54:40.788 recorder: audio: Inserting 0.021 seconds of silence at 2.944
+03:54:41.003 buffered-audio: Adjust PTS forward in time. Calculated is 414.321647041 and clock is 414.547221875
+03:54:41.011 video-unit: Adjust PTS forward in time. Calculated is 414.280259249 and clock is 414.555667708
+03:54:41.015 recorder: audio: Inserting 0.021 seconds of silence at 2.987
+03:54:41.016 recorder: audio: Inserting 0.021 seconds of silence at 3.029
+03:54:41.016 recorder: audio: Inserting 0.043 seconds of silence at 3.029
+03:54:41.017 recorder: audio: Inserting 0.064 seconds of silence at 3.029
+03:54:41.017 recorder: audio: Inserting 0.085 seconds of silence at 3.029
+03:54:41.017 recorder: audio: Inserting 0.107 seconds of silence at 3.029
+03:54:41.018 recorder: audio: Inserting 0.128 seconds of silence at 3.029
+03:54:41.021 recorder: audio: Inserting 0.149 seconds of silence at 3.029
+03:54:41.023 recorder: audio: Inserting 0.021 seconds of silence at 3.200
+03:54:41.255 buffered-audio: Adjust PTS forward in time. Calculated is 414.556313708 and clock is 414.798989958
+03:54:41.262 video-unit: Adjust PTS forward in time. Calculated is 414.380259249 and clock is 414.806334958
+03:54:41.274 recorder: audio: Inserting 0.043 seconds of silence at 3.200
+03:54:41.275 recorder: audio: Inserting 0.021 seconds of silence at 3.264
+03:54:41.275 recorder: audio: Inserting 0.043 seconds of silence at 3.264
+03:54:41.275 recorder: audio: Inserting 0.064 seconds of silence at 3.264
+03:54:41.276 recorder: audio: Inserting 0.021 seconds of silence at 3.349
+03:54:41.276 recorder: audio: Inserting 0.043 seconds of silence at 3.349
+03:54:41.276 recorder: audio: Inserting 0.064 seconds of silence at 3.349
+03:54:41.276 recorder: audio: Inserting 0.085 seconds of silence at 3.349
+03:54:41.277 recorder: audio: Inserting 0.021 seconds of silence at 3.456
+03:54:41.431 buffered-audio: Adjust PTS forward in time. Calculated is 414.812313708 and clock is 414.97562475
+03:54:41.434 video-unit: Adjust PTS forward in time. Calculated is 414.480259249 and clock is 414.978398916
+03:54:41.455 recorder: audio: Inserting 0.043 seconds of silence at 3.456
+03:54:41.456 recorder: audio: Inserting 0.021 seconds of silence at 3.520
+03:54:41.457 recorder: audio: Inserting 0.021 seconds of silence at 3.563
+03:54:41.459 recorder: audio: Inserting 0.021 seconds of silence at 3.605
+03:54:41.588 buffered-audio: Adjust PTS forward in time. Calculated is 414.982980375 and clock is 415.132088
+03:54:41.589 video-unit: Adjust PTS forward in time. Calculated is 414.580259249 and clock is 415.133123833
+03:54:41.604 recorder: audio: Inserting 0.021 seconds of silence at 3.648
+03:54:41.605 recorder: audio: Inserting 0.021 seconds of silence at 3.691
+03:54:41.606 recorder: audio: Inserting 0.043 seconds of silence at 3.691
+03:54:41.609 recorder: audio: Inserting 0.021 seconds of silence at 3.755
+03:54:41.791 buffered-audio: Adjust PTS forward in time. Calculated is 415.132313708 and clock is 415.335366375
+03:54:41.794 video-unit: Adjust PTS forward in time. Calculated is 414.713592583 and clock is 415.338646333
+03:54:41.802 recorder: audio: Inserting 0.021 seconds of silence at 3.797
+03:54:41.803 recorder: audio: Inserting 0.021 seconds of silence at 3.840
+03:54:41.804 recorder: audio: Inserting 0.043 seconds of silence at 3.840
+03:54:41.804 recorder: audio: Inserting 0.064 seconds of silence at 3.840
+03:54:41.805 recorder: audio: Inserting 0.085 seconds of silence at 3.840
+03:54:41.805 recorder: audio: Inserting 0.107 seconds of silence at 3.840
+03:54:41.805 recorder: audio: Inserting 0.128 seconds of silence at 3.840
+03:54:41.805 recorder: audio: Inserting 0.149 seconds of silence at 3.840
+03:54:41.894 buffered-audio: Adjust PTS forward in time. Calculated is 415.345647041 and clock is 415.438254416
+03:54:41.894 video-unit: Adjust PTS forward in time. Calculated is 414.846925916 and clock is 415.438556458
+03:54:41.901 recorder: audio: Inserting 0.021 seconds of silence at 4.011
+03:54:41.902 recorder: audio: Inserting 0.021 seconds of silence at 4.053
+03:54:41.902 recorder: audio: Inserting 0.043 seconds of silence at 4.053
+03:54:41.902 recorder: audio: Inserting 0.064 seconds of silence at 4.053
+03:54:41.972 buffered-audio: Adjust PTS forward in time. Calculated is 415.452313708 and clock is 415.516240791
+03:54:41.974 video-unit: Adjust PTS forward in time. Calculated is 414.980259249 and clock is 415.518242041
+03:54:41.983 recorder: audio: Inserting 0.085 seconds of silence at 4.053
+03:54:41.983 recorder: audio: Inserting 0.021 seconds of silence at 4.160
+03:54:42.009 buffered-audio: Adjust PTS forward in time. Calculated is 415.516313708 and clock is 415.553759708
+03:54:42.010 video-unit: Adjust PTS forward in time. Calculated is 415.113592583 and clock is 415.554479041
+03:54:42.012 recorder: audio: Inserting 0.043 seconds of silence at 4.160
+03:54:42.027 recorder: audio: Inserting 0.021 seconds of silence at 4.224
+03:54:42.041 video-unit: Adjust PTS forward in time. Calculated is 415.213592583 and clock is 415.5855775
+03:54:42.075 video-unit: Adjust PTS forward in time. Calculated is 415.313592583 and clock is 415.619044
+03:54:42.109 video-unit: Adjust PTS forward in time. Calculated is 415.413592583 and clock is 415.653173208
+03:54:42.158 buffered-audio: Adjust PTS forward in time. Calculated is 415.665647041 and clock is 415.702716708
+03:54:42.160 video-unit: Adjust PTS forward in time. Calculated is 415.480259249 and clock is 415.703792291
+03:54:42.260 buffered-audio: Adjust PTS forward in time. Calculated is 415.708313708 and clock is 415.804209416
+03:54:42.261 video-unit: Adjust PTS forward in time. Calculated is 415.546925916 and clock is 415.805309
+03:54:42.280 recorder: audio: Inserting 0.021 seconds of silence at 4.373
+03:54:42.293 recorder: audio: Inserting 0.021 seconds of silence at 4.416
+03:54:42.295 recorder: audio: Inserting 0.043 seconds of silence at 4.416
+03:54:42.296 recorder: audio: Inserting 0.064 seconds of silence at 4.416
+03:54:42.397 buffered-audio: Adjust PTS forward in time. Calculated is 415.814980375 and clock is 415.941554958
+03:54:42.400 recorder: audio: Inserting 0.085 seconds of silence at 4.416
+03:54:42.401 video-unit: Adjust PTS forward in time. Calculated is 415.646925916 and clock is 415.945218166
+03:54:42.411 recorder: audio: Inserting 0.021 seconds of silence at 4.523
+03:54:42.414 recorder: audio: Inserting 0.021 seconds of silence at 4.565
+03:54:42.415 recorder: audio: Inserting 0.043 seconds of silence at 4.565
+03:54:42.489 buffered-audio: Adjust PTS forward in time. Calculated is 415.942980375 and clock is 416.033488333
+03:54:42.499 video-unit: Adjust PTS forward in time. Calculated is 415.746925916 and clock is 416.042908916
+03:54:42.512 recorder: audio: Inserting 0.021 seconds of silence at 4.651
+03:54:42.514 recorder: audio: Inserting 0.021 seconds of silence at 4.693
+03:54:42.583 buffered-audio: Adjust PTS forward in time. Calculated is 416.049647041 and clock is 416.127334958
+03:54:42.585 recorder: audio: Inserting 0.043 seconds of silence at 4.693
+03:54:42.585 video-unit: Adjust PTS forward in time. Calculated is 415.846925916 and clock is 416.12962175
+03:54:42.593 recorder: audio: Inserting 0.021 seconds of silence at 4.779
+03:54:42.674 buffered-audio: Adjust PTS forward in time. Calculated is 416.134980375 and clock is 416.218410875
+03:54:42.675 video-unit: Adjust PTS forward in time. Calculated is 415.946925916 and clock is 416.219413791
+03:54:42.690 recorder: audio: Inserting 0.043 seconds of silence at 4.779
+03:54:42.705 recorder: audio: Inserting 0.021 seconds of silence at 4.843
+03:54:42.705 recorder: audio: Inserting 0.043 seconds of silence at 4.843
+03:54:42.736 buffered-audio: Adjust PTS forward in time. Calculated is 416.220313708 and clock is 416.280506666
+03:54:42.737 video-unit: Adjust PTS forward in time. Calculated is 416.046925916 and clock is 416.2808645
+03:54:42.762 recorder: audio: Inserting 0.064 seconds of silence at 4.843
+03:54:42.766 recorder: audio: Inserting 0.021 seconds of silence at 4.928
+03:54:42.787 buffered-audio: Adjust PTS forward in time. Calculated is 416.284313708 and clock is 416.331485125
+03:54:42.791 video-unit: Adjust PTS forward in time. Calculated is 416.113592583 and clock is 416.334821666
+03:54:42.810 recorder: audio: Inserting 0.021 seconds of silence at 4.992
+03:54:42.824 video-unit: Adjust PTS forward in time. Calculated is 416.180259249 and clock is 416.36854425
+03:54:42.846 recorder: audio: Inserting 0.043 seconds of silence at 4.992
+03:54:42.865 buffered-audio: Adjust PTS forward in time. Calculated is 416.369647041 and clock is 416.408916208
+03:54:42.866 video-unit: Adjust PTS forward in time. Calculated is 416.246925916 and clock is 416.410293166
+03:54:42.894 video-unit: Adjust PTS forward in time. Calculated is 416.313592583 and clock is 416.437975291
+03:54:42.909 video-unit: Adjust PTS forward in time. Calculated is 416.380259249 and clock is 416.453672083
+03:54:42.926 buffered-audio: Adjust PTS forward in time. Calculated is 416.433647041 and clock is 416.470155041
+03:54:42.944 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=10 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.055
+03:54:42.951 video-unit: Adjust PTS forward in time. Calculated is 416.446925916 and clock is 416.495748208
+03:54:43.188 buffered-audio: Adjust PTS forward in time. Calculated is 416.689647041 and clock is 416.732062125
+03:54:43.245 buffered-audio: Adjust PTS forward in time. Calculated is 416.732313708 and clock is 416.788850041
+03:54:43.246 video-unit: Adjust PTS forward in time. Calculated is 416.746925916 and clock is 416.789353708
+03:54:43.246 recorder: audio: Inserting 0.021 seconds of silence at 5.397
+03:54:43.261 recorder: audio: Inserting 0.021 seconds of silence at 5.440
+03:54:43.291 buffered-audio: Adjust PTS forward in time. Calculated is 416.796313708 and clock is 416.8352575
+03:54:43.299 recorder: audio: Inserting 0.043 seconds of silence at 5.440
+03:54:43.388 buffered-audio: Adjust PTS forward in time. Calculated is 416.838980375 and clock is 416.932605583
+03:54:43.390 video-unit: Adjust PTS forward in time. Calculated is 416.846925916 and clock is 416.934525958
+03:54:43.395 recorder: audio: Inserting 0.021 seconds of silence at 5.504
+03:54:43.401 recorder: audio: Inserting 0.021 seconds of silence at 5.547
+03:54:43.402 recorder: audio: Inserting 0.043 seconds of silence at 5.547
+03:54:43.475 buffered-audio: Adjust PTS forward in time. Calculated is 416.945647041 and clock is 417.019239833
+03:54:43.476 video-unit: Adjust PTS forward in time. Calculated is 416.913592583 and clock is 417.019881791
+03:54:43.484 recorder: audio: Inserting 0.021 seconds of silence at 5.611
+03:54:43.487 recorder: audio: Inserting 0.021 seconds of silence at 5.653
+03:54:43.495 impact: GoPro stoppingStream
+03:54:43.550 buffered-audio: Adjust PTS forward in time. Calculated is 417.030980375 and clock is 417.093848708
+03:54:43.550 video-unit: Adjust PTS forward in time. Calculated is 416.980259249 and clock is 417.094343625
+03:54:43.557 recorder: audio: Inserting 0.021 seconds of silence at 5.739
+03:54:43.569 impact: GoPro idle
+03:54:43.653 buffered-audio: Adjust PTS forward in time. Calculated is 417.094980375 and clock is 417.197772166
+03:54:43.655 recorder: audio: Inserting 0.043 seconds of silence at 5.739
+03:54:43.657 video-unit: Adjust PTS forward in time. Calculated is 417.046925916 and clock is 417.200814291
+03:54:43.671 recorder: audio: Inserting 0.021 seconds of silence at 5.803
+03:54:43.671 recorder: audio: Inserting 0.043 seconds of silence at 5.803
+03:54:43.672 recorder: audio: Inserting 0.064 seconds of silence at 5.803
+03:54:43.733 buffered-audio: Adjust PTS forward in time. Calculated is 417.201647041 and clock is 417.276873416
+03:54:43.735 video-unit: Adjust PTS forward in time. Calculated is 417.113592583 and clock is 417.278910083
+03:54:43.741 recorder: audio: Inserting 0.085 seconds of silence at 5.803
+03:54:43.754 recorder: audio: Inserting 0.021 seconds of silence at 5.909
+03:54:43.754 recorder: audio: Inserting 0.043 seconds of silence at 5.909
+03:54:43.766 video-unit: Adjust PTS forward in time. Calculated is 417.180259249 and clock is 417.31015725
+03:54:43.767 recorder: audio: Inserting 0.064 seconds of silence at 5.909
+03:54:43.782 video-unit: Adjust PTS forward in time. Calculated is 417.246925916 and clock is 417.326092833
+03:54:43.797 buffered-audio: Adjust PTS forward in time. Calculated is 417.308313708 and clock is 417.341003791
+03:54:43.808 recorder: audio: Inserting 0.021 seconds of silence at 6.016
+03:54:43.808 video-unit: Adjust PTS forward in time. Calculated is 417.313592583 and clock is 417.352119416
+03:54:43.897 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=16 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.048
+03:54:44.413 buffered-audio: Adjust PTS forward in time. Calculated is 417.905647041 and clock is 417.957184166
+03:54:44.414 video-unit: Adjust PTS forward in time. Calculated is 417.913592583 and clock is 417.9581425
+03:54:44.418 recorder: audio: Inserting 0.021 seconds of silence at 6.613
+03:54:44.524 buffered-audio: Adjust PTS forward in time. Calculated is 417.969647041 and clock is 418.068113208
+03:54:44.524 video-unit: Adjust PTS forward in time. Calculated is 417.980259249 and clock is 418.068437083
+03:54:44.525 recorder: audio: Inserting 0.043 seconds of silence at 6.613
+03:54:44.525 recorder: audio: Inserting 0.021 seconds of silence at 6.677
+03:54:44.525 recorder: audio: Inserting 0.043 seconds of silence at 6.677
+03:54:44.526 recorder: audio: Inserting 0.064 seconds of silence at 6.677
+03:54:44.657 buffered-audio: Adjust PTS forward in time. Calculated is 418.076313708 and clock is 418.200841208
+03:54:44.658 video-unit: Adjust PTS forward in time. Calculated is 418.046925916 and clock is 418.201903541
+03:54:44.661 recorder: audio: Inserting 0.085 seconds of silence at 6.677
+03:54:44.675 recorder: audio: Inserting 0.021 seconds of silence at 6.784
+03:54:44.678 recorder: audio: Inserting 0.021 seconds of silence at 6.827
+03:54:44.786 buffered-audio: Adjust PTS forward in time. Calculated is 418.204313708 and clock is 418.330591333
+03:54:44.789 recorder: audio: Inserting 0.021 seconds of silence at 6.912
+03:54:44.791 video-unit: Adjust PTS forward in time. Calculated is 418.113592583 and clock is 418.334901625
+03:54:44.791 recorder: audio: Inserting 0.021 seconds of silence at 6.955
+03:54:44.801 recorder: audio: Inserting 0.043 seconds of silence at 6.955
+03:54:44.871 buffered-audio: Adjust PTS forward in time. Calculated is 418.332313708 and clock is 418.415739625
+03:54:44.874 recorder: audio: Inserting 0.021 seconds of silence at 7.040
+03:54:44.874 video-unit: Adjust PTS forward in time. Calculated is 418.180259249 and clock is 418.418321666
+03:54:44.874 recorder: audio: Inserting 0.043 seconds of silence at 7.040
+03:54:44.895 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=16 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.047
+03:54:44.959 buffered-audio: Adjust PTS forward in time. Calculated is 418.417647041 and clock is 418.503571666
+03:54:44.961 recorder: audio: Inserting 0.064 seconds of silence at 7.040
+03:54:44.963 video-unit: Adjust PTS forward in time. Calculated is 418.246925916 and clock is 418.50750475
+03:54:44.970 recorder: audio: Inserting 0.021 seconds of silence at 7.147
+03:54:45.016 buffered-audio: Adjust PTS forward in time. Calculated is 418.524313708 and clock is 418.560726583
+03:54:45.017 video-unit: Adjust PTS forward in time. Calculated is 418.346925916 and clock is 418.561311291
+03:54:45.022 recorder: audio: Inserting 0.021 seconds of silence at 7.189
+03:54:45.041 video-unit: Adjust PTS forward in time. Calculated is 418.413592583 and clock is 418.585562916
+03:54:45.075 video-unit: Adjust PTS forward in time. Calculated is 418.480259249 and clock is 418.618833375
+03:54:45.108 video-unit: Adjust PTS forward in time. Calculated is 418.546925916 and clock is 418.652666333
+03:54:45.141 video-unit: Adjust PTS forward in time. Calculated is 418.613592583 and clock is 418.685523208
+03:54:45.175 video-unit: Adjust PTS forward in time. Calculated is 418.680259249 and clock is 418.7190135
+03:54:45.444 buffered-audio: Adjust PTS forward in time. Calculated is 418.929647041 and clock is 418.988070583
+03:54:45.444 video-unit: Adjust PTS forward in time. Calculated is 418.946925916 and clock is 418.988787416
+03:54:45.450 recorder: audio: Inserting 0.021 seconds of silence at 7.637
+03:54:45.502 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1935/live/gopro
+03:54:45.630 recorder: audio: Inserting 0.021 seconds of silence at 7.829
+03:54:45.785 rtmp-server: client: Stopping with reason: Connection closed
+03:54:45.787 rtmp-server: client: State change connected -> idle
+03:54:45.787 rtmp-server: Number of clients: 0
+03:54:45.877 buffered-audio: Adjust PTS forward in time. Calculated is 419.228313708 and clock is 419.421684541
+03:54:45.878 recorder: audio: Inserting 0.021 seconds of silence at 7.936
+03:54:45.878 recorder: audio: Inserting 0.043 seconds of silence at 7.936
+03:54:45.884 recorder: audio: Inserting 0.064 seconds of silence at 7.936
+03:54:45.885 recorder: audio: Inserting 0.021 seconds of silence at 8.021
+03:54:45.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=16 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:54:45.900 recorder: audio: Inserting 0.021 seconds of silence at 8.064
+03:54:45.901 buffered-audio: GoPro (RTMP): Stopping output.
+03:54:45.901 video-unit: Adjust PTS forward in time. Calculated is 419.246925916 and clock is 419.445385625
+03:54:45.901 recorder: audio: Inserting 0.043 seconds of silence at 8.064
+03:54:45.913 audio-unit: Discarded 1 old buffers before 419.43177083333336
+03:54:45.913 video-unit: Adjust PTS forward in time. Calculated is 419.313592583 and clock is 419.457687583
+03:54:45.941 video-unit: Adjust PTS forward in time. Calculated is 419.380259249 and clock is 419.485628625
+03:54:45.975 video-unit: Adjust PTS forward in time. Calculated is 419.446925916 and clock is 419.518894791
+03:54:46.008 video-unit: Adjust PTS forward in time. Calculated is 419.513592583 and clock is 419.552174541
+03:54:46.103 recorder: audio: Inserting 0.021 seconds of silence at 8.268
+03:54:46.126 recorder: audio: Inserting 0.021 seconds of silence at 8.310
+03:54:46.497 impact: GoPro discovering
+03:54:46.497 impact: GoPro connecting
+03:54:46.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=22 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.047
+03:54:47.199 impact: GoPro pairing
+03:54:47.303 impact: GoPro settingUpWifi
+03:54:47.550 recorder: audio: Inserting 0.021 seconds of silence at 9.718
+03:54:47.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=22 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:54:48.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:54:49.164 recorder: audio: Inserting 0.021 seconds of silence at 11.340
+03:54:49.204 recorder: audio: Inserting 0.021 seconds of silence at 11.382
+03:54:49.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:54:49.966 impact: GoPro configuring
+03:54:50.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:54:51.022 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+03:54:51.079 impact: GoPro startingStream
+03:54:51.657 recorder: audio: Inserting 0.021 seconds of silence at 13.836
+03:54:51.896 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:54:52.892 recorder: audio: Inserting 0.021 seconds of silence at 15.073
+03:54:52.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:54:53.793 recorder: audio: Inserting 0.021 seconds of silence at 15.969
+03:54:53.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:54:54.089 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+03:54:54.143 impact: GoPro streaming
+03:54:54.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:54:55.166 rtmp-server: Client TCP connected
+03:54:55.169 rtmp-server: client: State change idle -> connecting
+03:54:55.175 rtmp-server: client: Chunk size from client: 1024
+03:54:55.175 rtmp-server: client: Unsupported command releaseStream
+03:54:55.178 rtmp-server: client: State change connecting -> connected
+03:54:55.178 rtmp-server: Number of clients: 1
+03:54:55.189 rtmp-server: client: Ignoring AMF-0 data
+03:54:55.193 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:54:55.193 rtmp-server: client: <AVAudioFormat 0x1778a21c0:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:54:55.199 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:54:55.836 buffered-audio: Adjust PTS forward in time. Calculated is 429.340289958 and clock is 429.380271916
+03:54:55.839 recorder: audio: Inserting 0.021 seconds of silence at 18.027
+03:54:55.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.079
+03:54:56.904 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.086
+03:54:57.091 buffered-audio: Adjust PTS forward in time. Calculated is 430.598956625 and clock is 430.635764375
+03:54:57.107 recorder: audio: Inserting 0.021 seconds of silence at 19.285
+03:54:57.120 recorder: audio: Inserting 0.021 seconds of silence at 19.328
+03:54:57.900 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:54:58.096 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1999/live/gopro
+03:54:58.351 rtmp-server: client: Stopping with reason: Connection closed
+03:54:58.352 rtmp-server: client: State change connected -> idle
+03:54:58.353 rtmp-server: Number of clients: 0
+03:54:58.374 buffered-audio: GoPro (RTMP): Stopping output.
+03:54:58.379 recorder: audio: Inserting 0.011 seconds of silence at 20.565
+03:54:58.900 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.085
+03:54:59.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:00.058 recorder: audio: Inserting 0.021 seconds of silence at 22.220
+03:55:00.099 recorder: audio: Inserting 0.021 seconds of silence at 22.262
+03:55:00.119 recorder: audio: Inserting 0.021 seconds of silence at 22.305
+03:55:00.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:01.113 recorder: audio: Inserting 0.021 seconds of silence at 23.265
+03:55:01.128 recorder: audio: Inserting 0.021 seconds of silence at 23.308
+03:55:01.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=23 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:55:02.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=24 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:03.093 recorder: audio: Inserting 0.021 seconds of silence at 25.270
+03:55:03.357 impact: GoPro discovering
+03:55:03.357 impact: GoPro connecting
+03:55:03.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=25 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:04.058 impact: GoPro pairing
+03:55:04.162 gopro: Still live from before. Stopping that first.
+03:55:04.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=26 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:55:05.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=27 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.079
+03:55:06.163 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1999/live/gopro
+03:55:06.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=28 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:07.216 impact: GoPro settingUpWifi
+03:55:07.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=29 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:08.896 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=30 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:55:09.881 impact: GoPro configuring
+03:55:09.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=31 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:55:10.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=32 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.079
+03:55:10.935 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+03:55:10.987 impact: GoPro startingStream
+03:55:11.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=33 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:12.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=34 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:13.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=35 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.079
+03:55:13.988 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+03:55:14.040 impact: GoPro streaming
+03:55:14.569 recorder: audio: Inserting 0.021 seconds of silence at 36.748
+03:55:14.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=36 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:15.149 rtmp-server: Client TCP connected
+03:55:15.150 rtmp-server: client: State change idle -> connecting
+03:55:15.165 rtmp-server: client: Chunk size from client: 1024
+03:55:15.165 rtmp-server: client: Unsupported command releaseStream
+03:55:15.166 rtmp-server: client: State change connecting -> connected
+03:55:15.166 rtmp-server: Number of clients: 1
+03:55:15.171 rtmp-server: client: Ignoring AMF-0 data
+03:55:15.172 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:55:15.172 rtmp-server: client: <AVAudioFormat 0x1778a00a0:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:55:15.174 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:55:15.175 recorder: audio: Inserting 0.017 seconds of silence at 37.388
+03:55:15.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=37 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:16.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=38 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:17.899 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=39 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:55:18.090 buffered-audio: Adjust PTS forward in time. Calculated is 451.598552416 and clock is 451.634291958
+03:55:18.099 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1999/live/gopro
+03:55:18.100 recorder: audio: Inserting 0.021 seconds of silence at 40.306
+03:55:18.120 recorder: audio: Inserting 0.043 seconds of silence at 40.306
+03:55:18.191 rtmp-server: client: Stopping with reason: Connection closed
+03:55:18.192 rtmp-server: client: State change connected -> idle
+03:55:18.193 rtmp-server: Number of clients: 0
+03:55:18.208 buffered-audio: GoPro (RTMP): Stopping output.
+03:55:18.209 audio-unit: Discarded 1 old buffers before 451.7304375
+03:55:18.383 recorder: audio: Inserting 0.021 seconds of silence at 40.566
+03:55:18.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=40 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.079
+03:55:19.412 recorder: audio: Inserting 0.021 seconds of silence at 41.569
+03:55:19.476 recorder: audio: Inserting 0.021 seconds of silence at 41.612
+03:55:19.477 video-unit: Adjust PTS forward in time. Calculated is 452.980259249 and clock is 453.021274583
+03:55:19.482 recorder: audio: Inserting 0.021 seconds of silence at 41.654
+03:55:19.567 video-unit: Adjust PTS forward in time. Calculated is 453.080259249 and clock is 453.111648208
+03:55:19.573 recorder: audio: Inserting 0.021 seconds of silence at 41.718
+03:55:19.630 recorder: audio: Inserting 0.021 seconds of silence at 41.761
+03:55:19.634 recorder: audio: Inserting 0.021 seconds of silence at 41.804
+03:55:19.700 video-unit: Adjust PTS forward in time. Calculated is 453.180259249 and clock is 453.243789708
+03:55:19.755 recorder: audio: Inserting 0.021 seconds of silence at 41.889
+03:55:19.756 video-unit: Adjust PTS forward in time. Calculated is 453.246925916 and clock is 453.299908583
+03:55:19.761 recorder: audio: Inserting 0.021 seconds of silence at 41.932
+03:55:19.803 video-unit: Adjust PTS forward in time. Calculated is 453.313592583 and clock is 453.347408791
+03:55:19.857 recorder: audio: Inserting 0.021 seconds of silence at 42.038
+03:55:19.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=41 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:20.900 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=42 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.050
+03:55:21.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=43 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=28 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:55:22.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=44 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:23.107 recorder: audio: Inserting 0.021 seconds of silence at 45.281
+03:55:23.194 impact: GoPro discovering
+03:55:23.194 impact: GoPro connecting
+03:55:23.287 recorder: audio: Inserting 0.021 seconds of silence at 45.473
+03:55:23.503 recorder: audio: Inserting 0.021 seconds of silence at 45.665
+03:55:23.528 recorder: audio: Inserting 0.021 seconds of silence at 45.708
+03:55:23.658 recorder: audio: Inserting 0.021 seconds of silence at 45.836
+03:55:23.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=45 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:23.900 impact: GoPro pairing
+03:55:24.004 gopro: Still live from before. Stopping that first.
+03:55:24.887 recorder: audio: Inserting 0.021 seconds of silence at 47.073
+03:55:24.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=46 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:55:25.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=47 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:26.005 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1999/live/gopro
+03:55:26.384 recorder: audio: Inserting 0.021 seconds of silence at 48.566
+03:55:26.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=48 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:55:27.060 impact: GoPro settingUpWifi
+03:55:27.896 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=49 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:27.986 recorder: audio: Inserting 0.021 seconds of silence at 50.166
+03:55:28.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=50 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:55:29.727 impact: GoPro configuring
+03:55:29.899 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=51 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.085
+03:55:30.782 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+03:55:30.838 impact: GoPro startingStream
+03:55:30.896 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=52 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:55:31.901 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=53 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.086
+03:55:32.899 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=54 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.085
+03:55:33.842 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+03:55:33.900 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=55 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.087
+03:55:33.901 impact: GoPro streaming
+03:55:34.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=56 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:55:35.186 rtmp-server: Client TCP connected
+03:55:35.186 rtmp-server: client: State change idle -> connecting
+03:55:35.197 rtmp-server: client: Chunk size from client: 1024
+03:55:35.202 rtmp-server: client: Unsupported command releaseStream
+03:55:35.203 rtmp-server: client: State change connecting -> connected
+03:55:35.203 rtmp-server: Number of clients: 1
+03:55:35.209 rtmp-server: client: Ignoring AMF-0 data
+03:55:35.210 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:55:35.211 rtmp-server: client: <AVAudioFormat 0x177b017c0:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:55:35.224 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:55:35.228 recorder: audio: Inserting 0.014 seconds of silence at 57.441
+03:55:35.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=57 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:55:36.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=58 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:37.895 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=59 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.081
+03:55:38.044 buffered-audio: Adjust PTS forward in time. Calculated is 471.520267708 and clock is 471.588704125
+03:55:38.048 recorder: audio: Inserting 0.021 seconds of silence at 60.249
+03:55:38.899 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=60 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.083
+03:55:39.751 buffered-audio: Adjust PTS forward in time. Calculated is 473.226934375 and clock is 473.295051166
+03:55:39.753 video-unit: Adjust PTS forward in time. Calculated is 473.246925916 and clock is 473.297376041
+03:55:39.760 recorder: audio: Inserting 0.021 seconds of silence at 61.956
+03:55:39.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=61 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:40.117 recorder: audio: Inserting 0.021 seconds of silence at 62.297
+03:55:40.142 buffered-audio: Adjust PTS forward in time. Calculated is 473.653601041 and clock is 473.686090375
+03:55:40.188 buffered-audio: Adjust PTS forward in time. Calculated is 473.696267708 and clock is 473.732130875
+03:55:40.191 recorder: audio: Inserting 0.021 seconds of silence at 62.361
+03:55:40.237 buffered-audio: Adjust PTS forward in time. Calculated is 473.738934375 and clock is 473.780995458
+03:55:40.237 video-unit: Adjust PTS forward in time. Calculated is 473.746925916 and clock is 473.781670708
+03:55:40.271 recorder: audio: Inserting 0.021 seconds of silence at 62.404
+03:55:40.278 buffered-audio: Adjust PTS forward in time. Calculated is 473.781601041 and clock is 473.822565083
+03:55:40.286 recorder: audio: Inserting 0.021 seconds of silence at 62.447
+03:55:40.316 buffered-audio: Adjust PTS forward in time. Calculated is 473.824267708 and clock is 473.859949958
+03:55:40.319 recorder: audio: Inserting 0.021 seconds of silence at 62.489
+03:55:40.344 recorder: audio: Inserting 0.021 seconds of silence at 62.532
+03:55:40.396 recorder: audio: Inserting 0.021 seconds of silence at 62.596
+03:55:40.576 buffered-audio: Adjust PTS forward in time. Calculated is 473.994934375 and clock is 474.120296041
+03:55:40.578 video-unit: Adjust PTS forward in time. Calculated is 474.013592583 and clock is 474.122429708
+03:55:40.592 recorder: audio: Inserting 0.021 seconds of silence at 62.703
+03:55:40.592 recorder: audio: Inserting 0.043 seconds of silence at 62.703
+03:55:40.615 recorder: audio: Inserting 0.064 seconds of silence at 62.703
+03:55:40.885 buffered-audio: Adjust PTS forward in time. Calculated is 474.122934375 and clock is 474.42878075
+03:55:40.886 recorder: audio: Inserting 0.021 seconds of silence at 62.788
+03:55:40.887 recorder: audio: Inserting 0.021 seconds of silence at 62.831
+03:55:40.892 video-unit: Adjust PTS forward in time. Calculated is 474.080259249 and clock is 474.436332916
+03:55:40.896 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=62 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.082
+03:55:40.917 recorder: audio: Inserting 0.043 seconds of silence at 62.831
+03:55:40.917 recorder: audio: Inserting 0.021 seconds of silence at 62.895
+03:55:40.917 recorder: audio: Inserting 0.043 seconds of silence at 62.895
+03:55:40.918 recorder: audio: Inserting 0.064 seconds of silence at 62.895
+03:55:40.918 recorder: audio: Inserting 0.021 seconds of silence at 62.980
+03:55:40.919 recorder: audio: Inserting 0.043 seconds of silence at 62.980
+03:55:40.921 recorder: audio: Inserting 0.021 seconds of silence at 63.044
+03:55:40.922 recorder: audio: Inserting 0.021 seconds of silence at 63.087
+03:55:41.006 buffered-audio: Adjust PTS forward in time. Calculated is 474.442934375 and clock is 474.550346833
+03:55:41.008 video-unit: Adjust PTS forward in time. Calculated is 474.180259249 and clock is 474.552615
+03:55:41.021 recorder: audio: Inserting 0.021 seconds of silence at 63.172
+03:55:41.022 recorder: audio: Inserting 0.021 seconds of silence at 63.215
+03:55:41.082 buffered-audio: Adjust PTS forward in time. Calculated is 474.570934375 and clock is 474.625916541
+03:55:41.088 video-unit: Adjust PTS forward in time. Calculated is 474.280259249 and clock is 474.632411666
+03:55:41.169 buffered-audio: Adjust PTS forward in time. Calculated is 474.634934375 and clock is 474.71321125
+03:55:41.170 video-unit: Adjust PTS forward in time. Calculated is 474.380259249 and clock is 474.713988541
+03:55:41.183 recorder: audio: Inserting 0.021 seconds of silence at 63.300
+03:55:41.184 recorder: audio: Inserting 0.021 seconds of silence at 63.343
+03:55:41.184 recorder: audio: Inserting 0.043 seconds of silence at 63.343
+03:55:41.202 video-unit: Adjust PTS forward in time. Calculated is 474.480259249 and clock is 474.745961541
+03:55:41.215 recorder: audio: Inserting 0.064 seconds of silence at 63.343
+03:55:41.225 video-unit: Adjust PTS forward in time. Calculated is 474.580259249 and clock is 474.768895875
+03:55:41.265 buffered-audio: Adjust PTS forward in time. Calculated is 474.762934375 and clock is 474.809609208
+03:55:41.267 video-unit: Adjust PTS forward in time. Calculated is 474.646925916 and clock is 474.810842375
+03:55:41.289 video-unit: Adjust PTS forward in time. Calculated is 474.713592583 and clock is 474.832935208
+03:55:41.326 video-unit: Adjust PTS forward in time. Calculated is 474.780259249 and clock is 474.870146166
+03:55:41.345 video-unit: Adjust PTS forward in time. Calculated is 474.846925916 and clock is 474.888952458
+03:55:41.562 recorder: audio: Inserting 0.021 seconds of silence at 63.769
+03:55:41.909 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=63 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=26 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.058
+03:55:41.937 buffered-audio: Adjust PTS forward in time. Calculated is 475.253601041 and clock is 475.481504833
+03:55:41.941 video-unit: Adjust PTS forward in time. Calculated is 475.280259249 and clock is 475.485337916
+03:55:41.954 recorder: audio: Inserting 0.021 seconds of silence at 63.961
+03:55:41.995 recorder: audio: Inserting 0.021 seconds of silence at 64.004
+03:55:42.023 recorder: audio: Inserting 0.043 seconds of silence at 64.004
+03:55:42.031 recorder: audio: Inserting 0.064 seconds of silence at 64.004
+03:55:42.033 recorder: audio: Inserting 0.085 seconds of silence at 64.004
+03:55:42.036 recorder: audio: Inserting 0.107 seconds of silence at 64.004
+03:55:42.037 recorder: audio: Inserting 0.128 seconds of silence at 64.004
+03:55:42.037 recorder: audio: Inserting 0.149 seconds of silence at 64.004
+03:55:42.041 buffered-audio: Adjust PTS forward in time. Calculated is 475.488267708 and clock is 475.585290416
+03:55:42.043 video-unit: Adjust PTS forward in time. Calculated is 475.346925916 and clock is 475.5876365
+03:55:42.048 recorder: audio: Inserting 0.171 seconds of silence at 64.004
+03:55:42.084 recorder: audio: Inserting 0.021 seconds of silence at 64.196
+03:55:42.086 recorder: audio: Inserting 0.043 seconds of silence at 64.196
+03:55:42.086 recorder: audio: Inserting 0.064 seconds of silence at 64.196
+03:55:42.683 buffered-audio: Adjust PTS forward in time. Calculated is 475.594934375 and clock is 476.226979375
+03:55:42.683 recorder: audio: Inserting 0.584 seconds of silence at 64.196
+03:55:42.684 recorder: audio: Inserting 0.021 seconds of silence at 64.801
+03:55:42.684 recorder: audio: Inserting 0.043 seconds of silence at 64.801
+03:55:42.684 audio-unit: Discarded 28 old buffers before 476.192267708
+03:55:42.684 video-unit: Adjust PTS forward in time. Calculated is 475.413592583 and clock is 476.228257666
+03:55:42.684 recorder: audio: Inserting 0.064 seconds of silence at 64.801
+03:55:42.685 recorder: audio: Inserting 0.078 seconds of silence at 64.801
+03:55:42.686 recorder: audio: Inserting 0.099 seconds of silence at 64.801
+03:55:43.318 recorder: audio: Inserting 0.619 seconds of silence at 64.801
+03:55:43.319 buffered-audio: Adjust PTS forward in time. Calculated is 476.234934375 and clock is 476.863709291
+03:55:43.322 audio-unit: Discarded 28 old buffers before 476.832267708
+03:55:43.323 video-unit: Adjust PTS forward in time. Calculated is 475.580259249 and clock is 476.867262
+03:55:43.343 recorder: audio: Inserting 0.021 seconds of silence at 65.441
+03:55:43.344 recorder: audio: Inserting 0.021 seconds of silence at 65.484
+03:55:43.344 recorder: audio: Inserting 0.014 seconds of silence at 65.526
+03:55:43.356 video-unit: Adjust PTS forward in time. Calculated is 475.813592583 and clock is 476.900566625
+03:55:43.359 recorder: audio: Inserting 0.035 seconds of silence at 65.526
+03:55:43.380 video-unit: Adjust PTS forward in time. Calculated is 476.013592583 and clock is 476.924161791
+03:55:43.404 buffered-audio: Adjust PTS forward in time. Calculated is 476.917601041 and clock is 476.947830708
+03:55:43.410 video-unit: Adjust PTS forward in time. Calculated is 476.180259249 and clock is 476.953791833
+03:55:43.442 video-unit: Adjust PTS forward in time. Calculated is 476.346925916 and clock is 476.98583325
+03:55:43.475 video-unit: Adjust PTS forward in time. Calculated is 476.480259249 and clock is 477.019010958
+03:55:43.489 buffered-audio: Adjust PTS forward in time. Calculated is 477.002934375 and clock is 477.033529208
+03:55:43.502 recorder: audio: Inserting 0.021 seconds of silence at 65.711
+03:55:43.509 video-unit: Adjust PTS forward in time. Calculated is 476.613592583 and clock is 477.053493708
+03:55:43.541 video-unit: Adjust PTS forward in time. Calculated is 476.713592583 and clock is 477.085621708
+03:55:43.575 video-unit: Adjust PTS forward in time. Calculated is 476.813592583 and clock is 477.119226541
+03:55:43.608 video-unit: Adjust PTS forward in time. Calculated is 476.913592583 and clock is 477.15230225
+03:55:43.641 video-unit: Adjust PTS forward in time. Calculated is 476.980259249 and clock is 477.185484625
+03:55:43.675 video-unit: Adjust PTS forward in time. Calculated is 477.046925916 and clock is 477.21884675
+03:55:43.708 video-unit: Adjust PTS forward in time. Calculated is 477.113592583 and clock is 477.252065208
+03:55:43.741 video-unit: Adjust PTS forward in time. Calculated is 477.180259249 and clock is 477.285553416
+03:55:43.776 video-unit: Adjust PTS forward in time. Calculated is 477.246925916 and clock is 477.32007825
+03:55:43.808 video-unit: Adjust PTS forward in time. Calculated is 477.313592583 and clock is 477.352155625
+03:55:43.896 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=65 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=13 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.080
+03:55:44.719 recorder: audio: Inserting 0.021 seconds of silence at 66.927
+03:55:44.893 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=66 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=13 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.046
+03:55:45.756 buffered-audio: Adjust PTS forward in time. Calculated is 479.264267708 and clock is 479.300398208
+03:55:45.763 recorder: audio: Inserting 0.021 seconds of silence at 67.972
+03:55:45.899 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=67 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=1.084
+03:55:46.813 buffered-audio: Adjust PTS forward in time. Calculated is 480.224267708 and clock is 480.3573845
+03:55:46.822 buffered-audio: GoPro (RTMP): Stopping output.
+03:55:46.822 video-unit: Adjust PTS forward in time. Calculated is 480.246925916 and clock is 480.366101833
+03:55:46.840 rtmp-server: client: Stopping with reason: Server stop
+03:55:46.851 recorder: audio: Inserting 0.128 seconds of silence at 68.911
+03:55:46.926 video-unit: Adjust PTS forward in time. Calculated is 480.313592583 and clock is 480.470008166
+03:55:46.992 rtmp-server: client: State change connected -> idle
+03:55:46.993 recorder: audio: Inserting 0.021 seconds of silence at 69.089
+03:55:46.999 video-unit: Adjust PTS forward in time. Calculated is 480.380259249 and clock is 480.543421083
+03:55:47.010 recorder: audio: Inserting 0.043 seconds of silence at 69.089
+03:55:47.011 recorder: audio: Inserting 0.021 seconds of silence at 69.153
+03:55:47.024 recorder: audio: Inserting 0.043 seconds of silence at 69.153
+03:55:47.139 video-unit: Adjust PTS forward in time. Calculated is 480.446925916 and clock is 480.683530166
+03:55:47.168 recorder: audio: Inserting 0.021 seconds of silence at 69.238
+03:55:47.169 recorder: audio: Inserting 0.043 seconds of silence at 69.238
+03:55:47.169 recorder: audio: Inserting 0.064 seconds of silence at 69.238
+03:55:47.169 recorder: audio: Inserting 0.085 seconds of silence at 69.238
+03:55:47.301 rtmp: Main: Setting socket state uninitialized -> closed
+03:55:47.306 recorder: audio: Inserting 0.107 seconds of silence at 69.238
+03:55:47.306 recorder: audio: Inserting 0.021 seconds of silence at 69.366
+03:55:47.306 recorder: audio: Inserting 0.043 seconds of silence at 69.366
+03:55:47.306 recorder: audio: Inserting 0.064 seconds of silence at 69.366
+03:55:47.306 recorder: audio: Inserting 0.085 seconds of silence at 69.366
+03:55:47.307 processor: Stopping encoding
+03:55:47.307 recorder: audio: Inserting 0.107 seconds of silence at 69.366
+03:55:47.915 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=2.100
+03:55:50.610 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=4.775
+03:55:51.793 impact: GoPro discovering
+03:55:51.793 impact: GoPro connecting
+03:55:52.525 impact: GoPro pairing
+03:55:52.925 gopro: Still live from before. Stopping that first.
+03:55:54.807 impact-replay: No recording for 8 seconds. Restarting the recorder.
+03:55:54.932 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1935/live/gopro
+03:55:56.155 impact: GoPro settingUpWifi
+03:55:56.709 rtmp-server: State change to ready
+03:55:56.709 rtmp-server: Listening on port 1935
+03:55:56.780 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+03:55:58.317 remote-control-relay: Control connected.
+03:55:58.885 impact: GoPro configuring
+03:55:59.739 rtmp-server: State change to ready
+03:55:59.740 rtmp-server: Listening on port 1935
+03:55:59.946 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+03:56:00.018 impact: GoPro startingStream
+03:56:01.103 rtmp-server: Client TCP connected
+03:56:01.112 rtmp-server: client: State change idle -> connecting
+03:56:01.117 rtmp-server: client: Chunk size from client: 1024
+03:56:01.127 rtmp-server: client: Unsupported command releaseStream
+03:56:01.130 rtmp-server: client: State change connecting -> connected
+03:56:01.130 rtmp-server: Number of clients: 1
+03:56:01.137 rtmp-server: client: Ignoring AMF-0 data
+03:56:01.148 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:56:01.149 rtmp-server: client: <AVAudioFormat 0x177b01db0:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:56:01.152 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:56:01.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=16.081
+03:56:03.021 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+03:56:03.076 impact: GoPro streaming
+03:56:03.326 rtmp-server: client: Stopping with reason: Connection closed
+03:56:03.328 rtmp-server: client: State change connected -> idle
+03:56:03.329 rtmp-server: Number of clients: 0
+03:56:03.345 buffered-audio: GoPro (RTMP): Stopping output.
+03:56:03.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=18.081
+03:56:04.091 rtmp-server: Client TCP connected
+03:56:04.092 rtmp-server: client: State change idle -> connecting
+03:56:04.095 rtmp-server: client: Chunk size from client: 1024
+03:56:04.096 rtmp-server: client: Unsupported command releaseStream
+03:56:04.096 rtmp-server: client: State change connecting -> connected
+03:56:04.096 rtmp-server: Number of clients: 1
+03:56:04.099 rtmp-server: client: Ignoring AMF-0 data
+03:56:04.100 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:56:04.100 rtmp-server: client: <AVAudioFormat 0x177b00190:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:56:04.104 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:56:04.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=19.080
+03:56:06.896 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=21.082
+03:56:09.552 rtmp-server: client: Stopping with reason: Server stop
+03:56:09.555 rtmp-server: client: State change connected -> idle
+03:56:09.573 buffered-audio: GoPro (RTMP): Stopping output.
+03:56:09.574 audio-unit: Discarded 1 old buffers before 503.09041666666667
+03:56:09.829 impact-replay: No recording for 8 seconds. Restarting the recorder.
+03:56:09.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=24.083
+03:56:10.239 video-unit: Adjust PTS forward in time. Calculated is 503.611009249 and clock is 503.783669041
+03:56:10.430 video-unit: Adjust PTS forward in time. Calculated is 503.677675916 and clock is 503.974308916
+03:56:10.616 video-unit: Adjust PTS forward in time. Calculated is 503.777675916 and clock is 504.160340666
+03:56:10.826 video-unit: Adjust PTS forward in time. Calculated is 503.877675916 and clock is 504.370773208
+03:56:10.838 video-unit: Adjust PTS forward in time. Calculated is 503.977675916 and clock is 504.382742875
+03:56:11.009 video-unit: Adjust PTS forward in time. Calculated is 504.077675916 and clock is 504.553031708
+03:56:11.033 video-unit: Adjust PTS forward in time. Calculated is 504.177675916 and clock is 504.577715958
+03:56:11.065 video-unit: Adjust PTS forward in time. Calculated is 504.277675916 and clock is 504.609316291
+03:56:11.099 video-unit: Adjust PTS forward in time. Calculated is 504.377675916 and clock is 504.643546541
+03:56:11.133 video-unit: Adjust PTS forward in time. Calculated is 504.477675916 and clock is 504.677694916
+03:56:11.166 video-unit: Adjust PTS forward in time. Calculated is 504.544342583 and clock is 504.709859125
+03:56:11.199 video-unit: Adjust PTS forward in time. Calculated is 504.611009249 and clock is 504.743656875
+03:56:11.233 video-unit: Adjust PTS forward in time. Calculated is 504.677675916 and clock is 504.7776605
+03:56:11.265 video-unit: Adjust PTS forward in time. Calculated is 504.744342583 and clock is 504.809296208
+03:56:11.296 rtmp-server: State change to ready
+03:56:11.296 rtmp-server: Listening on port 1935
+03:56:11.299 video-unit: Adjust PTS forward in time. Calculated is 504.811009249 and clock is 504.843512083
+03:56:11.414 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+03:56:12.665 remote-control-relay: Control connected.
+03:56:12.900 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=24 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=27.085
+03:56:14.328 rtmp-server: State change to ready
+03:56:14.328 rtmp-server: Listening on port 1935
+03:56:14.802 Device not ready to zoom
+03:56:14.841 video-unit: Adjust PTS forward in time. Calculated is 508.350787625 and clock is 508.385017833
+03:56:14.906 video-unit: Adjust PTS forward in time. Calculated is 508.417454291 and clock is 508.45045575
+03:56:14.906 video-unit: Adjust PTS forward in time. Calculated is 508.418726541 and clock is 508.450602416
+03:56:14.984 video-unit: Adjust PTS forward in time. Calculated is 508.484120958 and clock is 508.527894791
+03:56:14.984 video-unit: Adjust PTS forward in time. Calculated is 508.485393208 and clock is 508.528038375
+03:56:15.008 recorder: audio: Inserting 0.014 seconds of silence at 0.000
+03:56:15.012 recorder: audio: Inserting 0.021 seconds of silence at 0.036
+03:56:15.272 recorder: audio: Inserting 0.021 seconds of silence at 0.313
+03:56:15.348 rtmp-server: Client TCP connected
+03:56:15.349 rtmp-server: client: State change idle -> connecting
+03:56:15.351 rtmp-server: client: Chunk size from client: 1024
+03:56:15.351 rtmp-server: client: Unsupported command releaseStream
+03:56:15.351 rtmp-server: client: State change connecting -> connected
+03:56:15.351 rtmp-server: Number of clients: 1
+03:56:15.363 rtmp-server: client: Ignoring AMF-0 data
+03:56:15.363 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:56:15.363 rtmp-server: client: <AVAudioFormat 0x1778a0050:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:56:15.370 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:56:15.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=30.080
+03:56:15.994 recorder: audio: Inserting 0.021 seconds of silence at 1.017
+03:56:15.994 buffered-audio: Adjust PTS forward in time. Calculated is 509.468946 and clock is 509.538277583
+03:56:15.994 video-unit: Adjust PTS forward in time. Calculated is 509.484120958 and clock is 509.538366125
+03:56:16.016 recorder: audio: Inserting 0.021 seconds of silence at 1.060
+03:56:16.600 recorder: audio: Inserting 0.021 seconds of silence at 1.636
+03:56:16.898 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.943
+03:56:17.896 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.942
+03:56:18.013 buffered-audio: Adjust PTS forward in time. Calculated is 511.474279333 and clock is 511.557084541
+03:56:18.013 recorder: audio: Inserting 0.021 seconds of silence at 3.022
+03:56:18.013 video-unit: Adjust PTS forward in time. Calculated is 511.484120958 and clock is 511.557291416
+03:56:18.015 video-unit: Adjust PTS forward in time. Calculated is 511.485393208 and clock is 511.559293208
+03:56:18.054 recorder: audio: Inserting 0.021 seconds of silence at 3.065
+03:56:18.055 buffered-audio: Adjust PTS forward in time. Calculated is 511.559612666 and clock is 511.599248875
+03:56:18.055 video-unit: Adjust PTS forward in time. Calculated is 511.550787625 and clock is 511.59951975
+03:56:18.060 video-unit: Adjust PTS forward in time. Calculated is 511.552059875 and clock is 511.604619333
+03:56:18.071 recorder: audio: Inserting 0.021 seconds of silence at 3.108
+03:56:18.298 impact: GoPro stoppingStream
+03:56:18.351 impact: GoPro idle
+03:56:18.362 recorder: audio: Inserting 0.021 seconds of silence at 3.406
+03:56:18.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.941
+03:56:19.024 recorder: audio: Inserting 0.021 seconds of silence at 4.046
+03:56:19.051 buffered-audio: Adjust PTS forward in time. Calculated is 512.562279333 and clock is 512.595533125
+03:56:19.052 recorder: audio: Inserting 0.021 seconds of silence at 4.089
+03:56:19.797 recorder: audio: Inserting 0.021 seconds of silence at 4.836
+03:56:19.893 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.941
+03:56:20.303 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1935/live/gopro
+03:56:20.352 buffered-audio: Adjust PTS forward in time. Calculated is 513.863612666 and clock is 513.896517708
+03:56:20.435 rtmp-server: client: Stopping with reason: Connection closed
+03:56:20.436 rtmp-server: client: State change connected -> idle
+03:56:20.436 rtmp-server: Number of clients: 0
+03:56:20.453 buffered-audio: GoPro (RTMP): Stopping output.
+03:56:20.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=29 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.941
+03:56:21.095 recorder: audio: Inserting 0.021 seconds of silence at 6.137
+03:56:21.299 impact: GoPro discovering
+03:56:21.299 impact: GoPro connecting
+03:56:21.866 recorder: audio: Inserting 0.021 seconds of silence at 6.905
+03:56:21.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.942
+03:56:22.002 impact: GoPro pairing
+03:56:22.107 impact: GoPro settingUpWifi
+03:56:22.896 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.942
+03:56:23.303 recorder: audio: Inserting 0.021 seconds of silence at 8.334
+03:56:23.395 recorder: audio: Inserting 0.021 seconds of silence at 8.441
+03:56:23.852 audio: Preferred sample rate: 48000.0
+03:56:23.852 recorder: audio: Inserting 0.021 seconds of silence at 8.889
+03:56:23.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.942
+03:56:23.905 processor: Stopping encoding
+03:56:23.933 rtmp: Main: Setting socket state uninitialized -> closed
+03:56:24.001 video-unit: Adjust PTS forward in time. Calculated is 517.484120958 and clock is 517.545563583
+03:56:24.773 impact: GoPro configuring
+03:56:25.845 pretend-gopro: liveStreamStateReady rtmp://127.0.0.1:1935/live/gopro
+03:56:25.898 impact: GoPro startingStream
+03:56:27.075 video-unit: Adjust PTS forward in time. Calculated is 520.450787625 and clock is 520.619429458
+03:56:27.258 video-unit: Adjust PTS forward in time. Calculated is 520.517454291 and clock is 520.802324708
+03:56:27.458 video-unit: Adjust PTS forward in time. Calculated is 520.617454291 and clock is 521.002309583
+03:56:27.662 video-unit: Adjust PTS forward in time. Calculated is 520.717454291 and clock is 521.204425333
+03:56:27.701 video-unit: Adjust PTS forward in time. Calculated is 520.817454291 and clock is 521.245087291
+03:56:27.741 video-unit: Adjust PTS forward in time. Calculated is 520.917454291 and clock is 521.285610416
+03:56:27.941 video-unit: Adjust PTS forward in time. Calculated is 521.017454291 and clock is 521.485587083
+03:56:28.145 video-unit: Adjust PTS forward in time. Calculated is 521.117454291 and clock is 521.688469
+03:56:28.342 video-unit: Adjust PTS forward in time. Calculated is 521.250787625 and clock is 521.886042541
+03:56:28.511 video-unit: Adjust PTS forward in time. Calculated is 521.384120958 and clock is 522.055704333
+03:56:28.677 video-unit: Adjust PTS forward in time. Calculated is 521.517454291 and clock is 522.221030291
+03:56:28.875 video-unit: Adjust PTS forward in time. Calculated is 521.650787625 and clock is 522.418919083
+03:56:29.062 video-unit: Adjust PTS forward in time. Calculated is 521.817454291 and clock is 522.606663083
+03:56:29.065 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1935/live/gopro
+03:56:29.260 video-unit: Adjust PTS forward in time. Calculated is 521.984120958 and clock is 522.804018708
+03:56:29.260 impact: GoPro streaming
+03:56:29.326 video-unit: Adjust PTS forward in time. Calculated is 522.150787625 and clock is 522.870235416
+03:56:29.398 video-unit: Adjust PTS forward in time. Calculated is 522.284120958 and clock is 522.941969
+03:56:29.462 video-unit: Adjust PTS forward in time. Calculated is 522.417454291 and clock is 523.005933541
+03:56:29.658 video-unit: Adjust PTS forward in time. Calculated is 522.550787625 and clock is 523.202506708
+03:56:29.731 video-unit: Adjust PTS forward in time. Calculated is 522.684120958 and clock is 523.275011541
+03:56:29.746 video-unit: Adjust PTS forward in time. Calculated is 522.817454291 and clock is 523.290630791
+03:56:29.925 video-unit: Adjust PTS forward in time. Calculated is 522.917454291 and clock is 523.46973775
+03:56:30.127 video-unit: Adjust PTS forward in time. Calculated is 523.050787625 and clock is 523.67086575
+03:56:30.324 video-unit: Adjust PTS forward in time. Calculated is 523.184120958 and clock is 523.868056875
+03:56:30.458 video-unit: Adjust PTS forward in time. Calculated is 523.317454291 and clock is 524.002371208
+03:56:30.639 video-unit: Adjust PTS forward in time. Calculated is 523.450787625 and clock is 524.18325825
+03:56:30.665 video-unit: Adjust PTS forward in time. Calculated is 523.584120958 and clock is 524.209098
+03:56:30.864 video-unit: Adjust PTS forward in time. Calculated is 523.717454291 and clock is 524.40864975
+03:56:31.070 video-unit: Adjust PTS forward in time. Calculated is 523.850787625 and clock is 524.614417041
+03:56:31.181 video-unit: Adjust PTS forward in time. Calculated is 524.017454291 and clock is 524.72576325
+03:56:31.391 video-unit: Adjust PTS forward in time. Calculated is 524.150787625 and clock is 524.9355455
+03:56:31.525 video-unit: Adjust PTS forward in time. Calculated is 524.317454291 and clock is 525.068835583
+03:56:31.725 video-unit: Adjust PTS forward in time. Calculated is 524.484120958 and clock is 525.269296208
+03:56:31.925 video-unit: Adjust PTS forward in time. Calculated is 524.650787625 and clock is 525.469110125
+03:56:31.925 impact-replay: No recording for 8 seconds. Restarting the recorder.
+03:56:32.126 video-unit: Adjust PTS forward in time. Calculated is 524.817454291 and clock is 525.670153666
+03:56:32.331 video-unit: Adjust PTS forward in time. Calculated is 524.984120958 and clock is 525.874787875
+03:56:32.386 video-unit: Adjust PTS forward in time. Calculated is 525.150787625 and clock is 525.930376125
+03:56:32.591 video-unit: Adjust PTS forward in time. Calculated is 525.317454291 and clock is 526.135158166
+03:56:32.608 video-unit: Adjust PTS forward in time. Calculated is 525.484120958 and clock is 526.152441583
+03:56:32.658 video-unit: Adjust PTS forward in time. Calculated is 525.617454291 and clock is 526.202316416
+03:56:32.858 video-unit: Adjust PTS forward in time. Calculated is 525.750787625 and clock is 526.402204875
+03:56:32.997 video-unit: Adjust PTS forward in time. Calculated is 525.884120958 and clock is 526.541189958
+03:56:33.075 video-unit: Adjust PTS forward in time. Calculated is 526.017454291 and clock is 526.619451875
+03:56:33.282 video-unit: Adjust PTS forward in time. Calculated is 526.150787625 and clock is 526.82625325
+03:56:33.420 video-unit: Adjust PTS forward in time. Calculated is 526.284120958 and clock is 526.964475708
+03:56:33.459 video-unit: Adjust PTS forward in time. Calculated is 526.417454291 and clock is 527.003453375
+03:56:33.548 video-unit: Adjust PTS forward in time. Calculated is 526.550787625 and clock is 527.091977583
+03:56:33.610 video-unit: Adjust PTS forward in time. Calculated is 526.684120958 and clock is 527.153853791
+03:56:33.681 video-unit: Adjust PTS forward in time. Calculated is 526.784120958 and clock is 527.224897208
+03:56:33.755 video-unit: Adjust PTS forward in time. Calculated is 526.884120958 and clock is 527.298896583
+03:56:33.939 video-unit: Adjust PTS forward in time. Calculated is 526.984120958 and clock is 527.483160833
+03:56:33.964 video-unit: Adjust PTS forward in time. Calculated is 527.084120958 and clock is 527.508265791
+03:56:33.974 video-unit: Adjust PTS forward in time. Calculated is 527.184120958 and clock is 527.5184115
+03:56:34.007 video-unit: Adjust PTS forward in time. Calculated is 527.284120958 and clock is 527.551422583
+03:56:34.040 video-unit: Adjust PTS forward in time. Calculated is 527.384120958 and clock is 527.583809916
+03:56:34.078 video-unit: Adjust PTS forward in time. Calculated is 527.450787625 and clock is 527.622200708
+03:56:34.109 video-unit: Adjust PTS forward in time. Calculated is 527.517454291 and clock is 527.653117125
+03:56:34.140 video-unit: Adjust PTS forward in time. Calculated is 527.584120958 and clock is 527.683973916
+03:56:34.178 video-unit: Adjust PTS forward in time. Calculated is 527.650787625 and clock is 527.722527708
+03:56:34.208 video-unit: Adjust PTS forward in time. Calculated is 527.717454291 and clock is 527.752267
+03:56:34.572 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+03:56:36.025 remote-control-relay: Control connected.
+03:56:37.423 rtmp-server: State change to ready
+03:56:37.424 rtmp-server: Listening on port 1935
+03:56:39.021 rtmp-server: Client TCP connected
+03:56:39.021 rtmp-server: client: State change idle -> connecting
+03:56:39.023 rtmp-server: client: Chunk size from client: 1024
+03:56:39.023 rtmp-server: client: Unsupported command releaseStream
+03:56:39.023 rtmp-server: client: State change connecting -> connected
+03:56:39.023 rtmp-server: Number of clients: 1
+03:56:39.027 rtmp-server: client: Ignoring AMF-0 data
+03:56:39.027 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:56:39.027 rtmp-server: client: <AVAudioFormat 0x1778a3250:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:56:39.029 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:56:39.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=16.944
+03:56:41.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=18.942
+03:56:42.079 Device not ready to zoom
+03:56:42.125 buffered-audio: Adjust PTS forward in time. Calculated is 535.624408 and clock is 535.669235541
+03:56:42.217 buffered-audio: Adjust PTS forward in time. Calculated is 535.709741333 and clock is 535.761173625
+03:56:42.217 video-unit: Adjust PTS forward in time. Calculated is 535.718535541 and clock is 535.76160475
+03:56:42.240 recorder: audio: Inserting 0.021 seconds of silence at 0.030
+03:56:42.281 rtmp-server: client: Stopping with reason: Connection closed
+03:56:42.284 rtmp-server: client: State change connected -> idle
+03:56:42.284 rtmp-server: Number of clients: 0
+03:56:42.310 buffered-audio: GoPro (RTMP): Stopping output.
+03:56:42.380 recorder: audio: Inserting 0.021 seconds of silence at 0.158
+03:56:42.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=19.942
+03:56:43.075 recorder: audio: Inserting 0.021 seconds of silence at 0.862
+03:56:43.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.694
+03:56:44.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.694
+03:56:45.891 impact: The iPad has a new place on the Wi-Fi
+03:56:45.893 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+03:56:46.095 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.896
+03:56:46.426 rtmp-server: State change to ready
+03:56:46.426 rtmp-server: Listening on port 1935
+03:56:46.892 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.694
+03:56:47.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.695
+03:56:48.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.697
+03:56:49.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.694
+03:56:50.894 impact: GoPro discovering
+03:56:50.894 impact: GoPro connecting
+03:56:50.896 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.698
+03:56:51.113 audio: Preferred sample rate: 48000.0
+03:56:51.137 processor: Stopping encoding
+03:56:51.137 rtmp: Main: Setting socket state uninitialized -> closed
+03:56:51.597 impact: GoPro pairing
+03:56:51.698 gopro: Still live from before. Stopping that first.
+03:56:53.699 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1935/live/gopro
+03:56:54.754 impact: GoPro settingUpWifi
+03:56:57.412 impact: GoPro configuring
+03:56:58.468 pretend-gopro: liveStreamStateReady rtmp://192.168.64.11:1935/live/gopro
+03:56:58.522 impact: GoPro startingStream
+03:56:58.762 impact-replay: No recording for 8 seconds. Restarting the recorder.
+03:56:58.763 recorder: Failed to finish writing 
+03:57:01.522 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:57:01.579 impact: GoPro streaming
+03:57:02.137 rtmp-server: Client TCP connected
+03:57:02.138 rtmp-server: client: State change idle -> connecting
+03:57:02.148 rtmp-server: client: Chunk size from client: 1024
+03:57:02.148 rtmp-server: client: Unsupported command releaseStream
+03:57:02.149 rtmp-server: client: State change connecting -> connected
+03:57:02.149 rtmp-server: Number of clients: 1
+03:57:02.156 rtmp-server: client: Ignoring AMF-0 data
+03:57:02.158 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:57:02.158 rtmp-server: client: <AVAudioFormat 0x1778a1680:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:57:02.161 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:57:02.900 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=12.702
+03:57:04.893 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=14.695
+03:57:05.196 impact: GoPro stoppingStream
+03:57:05.309 impact: GoPro idle
+03:57:07.197 pretend-gopro: liveStreamStateCompleteStayOn rtmp://192.168.64.11:1935/live/gopro
+03:57:07.264 rtmp-server: client: Stopping with reason: Connection closed
+03:57:07.265 rtmp-server: client: State change connected -> idle
+03:57:07.265 rtmp-server: Number of clients: 0
+03:57:07.280 buffered-audio: GoPro (RTMP): Stopping output.
+03:57:07.302 audio-unit: Discarded 1 old buffers before 560.8172083333334
+03:57:07.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=17.697
+03:57:08.200 impact: GoPro discovering
+03:57:08.200 impact: GoPro connecting
+03:57:08.901 impact: GoPro pairing
+03:57:09.003 impact: GoPro settingUpWifi
+03:57:09.181 Device not ready to zoom
+03:57:09.362 video-unit: Adjust PTS forward in time. Calculated is 562.833524333 and clock is 562.906604375
+03:57:09.374 recorder: audio: Inserting 0.022 seconds of silence at 0.000
+03:57:09.375 recorder: audio: Inserting 0.021 seconds of silence at 0.044
+03:57:09.379 recorder: audio: Inserting 0.043 seconds of silence at 0.044
+03:57:10.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=1 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:11.669 impact: GoPro configuring
+03:57:11.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=2 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:12.721 pretend-gopro: liveStreamStateReady rtmp://192.168.64.11:1935/live/gopro
+03:57:12.776 impact: GoPro startingStream
+03:57:12.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=3 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:13.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=4 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:14.359 recorder: audio: Inserting 0.021 seconds of silence at 5.057
+03:57:14.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=5 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:15.779 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:57:15.830 impact: GoPro streaming
+03:57:15.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=6 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:16.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=7 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:17.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=8 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:18.228 audio: Preferred sample rate: 48000.0
+03:57:18.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=9 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:19.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=10 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:20.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=11 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:21.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=12 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:22.791 recorder: audio: Inserting 0.021 seconds of silence at 13.484
+03:57:22.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=13 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:23.622 video-unit: Adjust PTS forward in time. Calculated is 577.133524333 and clock is 577.165869
+03:57:23.667 recorder: audio: Inserting 0.021 seconds of silence at 14.358
+03:57:23.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=14 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:24.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=15 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.596
+03:57:25.737 recorder: audio: Inserting 0.021 seconds of silence at 16.428
+03:57:25.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=16 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:26.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=17 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:27.890 recorder: audio: Inserting 0.021 seconds of silence at 18.582
+03:57:27.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=18 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:28.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=19 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:29.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=20 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:30.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=21 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:31.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=22 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:32.002 recorder: audio: Inserting 0.021 seconds of silence at 22.700
+03:57:32.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=23 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:33.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=24 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:34.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=25 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:35.831 impact: The GoPro is on, but there is no picture. Starting it again.
+03:57:35.832 impact: GoPro discovering
+03:57:35.832 impact: GoPro connecting
+03:57:35.906 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=26 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.600
+03:57:35.960 recorder: audio: Inserting 0.021 seconds of silence at 26.646
+03:57:36.037 recorder: audio: Inserting 0.021 seconds of silence at 26.732
+03:57:36.536 impact: GoPro pairing
+03:57:36.592 recorder: audio: Inserting 0.021 seconds of silence at 27.286
+03:57:36.637 gopro: Still live from before. Stopping that first.
+03:57:36.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=27 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:37.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=28 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:38.026 video-unit: Adjust PTS forward in time. Calculated is 591.533524333 and clock is 591.5704035
+03:57:38.027 recorder: audio: Inserting 0.021 seconds of silence at 28.694
+03:57:38.049 recorder: audio: Inserting 0.021 seconds of silence at 28.737
+03:57:38.639 pretend-gopro: liveStreamStateCompleteStayOn rtmp://192.168.64.11:1935/live/gopro
+03:57:38.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=29 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:39.699 impact: GoPro settingUpWifi
+03:57:39.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=30 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.597
+03:57:40.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=31 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:41.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=32 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:42.360 impact: GoPro configuring
+03:57:42.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=33 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:43.416 pretend-gopro: liveStreamStateReady rtmp://192.168.64.11:1935/live/gopro
+03:57:43.468 impact: GoPro startingStream
+03:57:43.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=34 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:44.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=35 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:45.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=36 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:46.475 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:57:46.531 impact: GoPro streaming
+03:57:46.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=37 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:47.124 rtmp-server: Client TCP connected
+03:57:47.125 rtmp-server: client: State change idle -> connecting
+03:57:47.135 rtmp-server: client: Chunk size from client: 1024
+03:57:47.135 rtmp-server: client: Unsupported command releaseStream
+03:57:47.136 rtmp-server: client: State change connecting -> connected
+03:57:47.136 rtmp-server: Number of clients: 1
+03:57:47.141 rtmp-server: client: Ignoring AMF-0 data
+03:57:47.142 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:57:47.142 rtmp-server: client: <AVAudioFormat 0x1778a3250:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:57:47.147 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:57:47.159 recorder: audio: Inserting 0.033 seconds of silence at 37.868
+03:57:47.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=38 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:47.967 buffered-audio: Adjust PTS forward in time. Calculated is 601.469330666 and clock is 601.511097541
+03:57:47.969 recorder: audio: Inserting 0.021 seconds of silence at 38.669
+03:57:48.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=39 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:49.245 buffered-audio: Adjust PTS forward in time. Calculated is 602.727997333 and clock is 602.789712291
+03:57:49.261 recorder: audio: Inserting 0.021 seconds of silence at 39.970
+03:57:49.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=40 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:50.292 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:57:50.617 rtmp-server: client: Stopping with reason: Connection closed
+03:57:50.618 rtmp-server: client: State change connected -> idle
+03:57:50.618 rtmp-server: Number of clients: 0
+03:57:50.631 buffered-audio: GoPro (RTMP): Stopping output.
+03:57:50.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=41 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:51.086 rtmp-server: Client TCP connected
+03:57:51.087 rtmp-server: client: State change idle -> connecting
+03:57:51.088 rtmp-server: client: Chunk size from client: 1024
+03:57:51.089 rtmp-server: client: Unsupported command releaseStream
+03:57:51.089 rtmp-server: client: State change connecting -> connected
+03:57:51.089 rtmp-server: Number of clients: 1
+03:57:51.091 rtmp-server: client: Ignoring AMF-0 data
+03:57:51.091 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:57:51.093 rtmp-server: client: <AVAudioFormat 0x1778a3250:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:57:51.103 rtmp-server: client: Its clock is ahead. Correcting with -119979 ms.
+03:57:51.103 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:57:51.103 recorder: audio: Inserting 0.011 seconds of silence at 41.836
+03:57:51.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=42 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:52.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=43 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:53.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=44 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:54.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=45 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:55.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=46 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:56.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=47 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:57.797 impact: GoPro stoppingStream
+03:57:57.848 impact: GoPro idle
+03:57:57.860 buffered-audio: Adjust PTS forward in time. Calculated is 611.367259833 and clock is 611.404199083
+03:57:57.877 recorder: audio: Inserting 0.021 seconds of silence at 48.588
+03:57:57.895 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=48 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:57:58.137 buffered-audio: Adjust PTS forward in time. Calculated is 611.644593166 and clock is 611.6808
+03:57:58.157 recorder: audio: Inserting 0.021 seconds of silence at 48.866
+03:57:58.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=49 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:57:59.800 pretend-gopro: liveStreamStateCompleteStayOn rtmp://192.168.64.11:1935/live/gopro
+03:57:59.895 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=50 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:58:00.069 rtmp-server: client: Stopping with reason: Connection closed
+03:58:00.071 rtmp-server: client: State change connected -> idle
+03:58:00.071 rtmp-server: Number of clients: 0
+03:58:00.099 buffered-audio: GoPro (RTMP): Stopping output.
+03:58:00.800 impact: GoPro discovering
+03:58:00.800 impact: GoPro connecting
+03:58:00.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=51 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.595
+03:58:01.501 impact: GoPro pairing
+03:58:01.607 impact: GoPro settingUpWifi
+03:58:01.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=52 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:58:02.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=53 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:03.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=54 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:04.265 impact: GoPro configuring
+03:58:04.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=55 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.595
+03:58:05.317 pretend-gopro: liveStreamStateReady rtmp://192.168.64.11:1935/live/gopro
+03:58:05.369 impact: GoPro startingStream
+03:58:05.897 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=56 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.595
+03:58:06.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=57 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:07.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=58 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:08.374 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:58:08.428 impact: GoPro streaming
+03:58:08.895 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=59 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.595
+03:58:09.094 rtmp-server: Client TCP connected
+03:58:09.094 rtmp-server: client: State change idle -> connecting
+03:58:09.097 rtmp-server: client: Chunk size from client: 1024
+03:58:09.097 rtmp-server: client: Unsupported command releaseStream
+03:58:09.097 rtmp-server: client: State change connecting -> connected
+03:58:09.097 rtmp-server: Number of clients: 1
+03:58:09.101 rtmp-server: client: Ignoring AMF-0 data
+03:58:09.101 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:58:09.101 rtmp-server: client: <AVAudioFormat 0x1778a0f50:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:58:09.104 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:58:09.105 video-decoder: rtmp-server: Pretend failure
+03:58:09.681 video-decoder: rtmp-server: Pretend failure
+03:58:09.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=60 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:10.242 video-decoder: rtmp-server: Pretend failure
+03:58:10.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=61 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:58:11.747 video-decoder: rtmp-server: Failed to decode 27 frame(s). Latest status -8969.
+03:58:11.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=62 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:12.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=63 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:13.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=64 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:14.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=65 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:58:15.194 buffered-audio: Adjust PTS forward in time. Calculated is 628.707660542 and clock is 628.738147708
+03:58:15.257 rtmp-server: Client TCP connected
+03:58:15.257 rtmp-server: client: State change idle -> connecting
+03:58:15.263 rtmp-server: client: Chunk size from client: 1024
+03:58:15.263 rtmp-server: client: Unsupported command releaseStream
+03:58:15.263 rtmp-server: client: State change connecting -> connected
+03:58:15.263 rtmp-server: Number of clients: 2
+03:58:15.263 impact-phone: Connected
+03:58:15.264 rtmp-server: client: Ignoring AMF-0 data
+03:58:15.264 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:58:15.264 rtmp-server: client: <AVAudioFormat 0x1778a2080:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:58:15.891 impact: link: The page for the phone that films is on: true
+03:58:15.940 impact: link: Listener state ready
+03:58:16.257 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=66 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.956
+03:58:16.503 buffered-audio: Adjust PTS forward in time. Calculated is 630.008993875 and clock is 630.046820791
+03:58:16.509 recorder: audio: Inserting 0.021 seconds of silence at 67.230
+03:58:16.893 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=67 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:17.196 recorder: audio: Inserting 0.021 seconds of silence at 67.913
+03:58:17.395 buffered-audio: Adjust PTS forward in time. Calculated is 630.862327208 and clock is 630.93909925
+03:58:17.396 video-unit: Adjust PTS forward in time. Calculated is 630.900190999 and clock is 630.940277458
+03:58:17.404 recorder: audio: Inserting 0.021 seconds of silence at 68.083
+03:58:17.423 recorder: audio: Inserting 0.021 seconds of silence at 68.126
+03:58:17.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=68 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.593
+03:58:18.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=69 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.594
+03:58:19.893 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=70 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.593
+03:58:20.893 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=71 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.593
+03:58:21.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=72 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.594
+03:58:22.193 pretend-gopro: liveStreamStateStreaming rtmp://127.0.0.1:1999/live/gopro
+03:58:22.246 rtmp-server: client: Stopping with reason: Connection closed
+03:58:22.247 rtmp-server: client: State change connected -> idle
+03:58:22.247 rtmp-server: Number of clients: 1
+03:58:22.268 buffered-audio: GoPro (RTMP): Stopping output.
+03:58:22.282 audio-unit: Discarded 1 old buffers before 635.803875
+03:58:22.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=73 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.593
+03:58:23.755 video-unit: Adjust PTS forward in time. Calculated is 637.266857666 and clock is 637.299688375
+03:58:23.756 recorder: audio: Inserting 0.021 seconds of silence at 74.454
+03:58:23.892 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=74 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.593
+03:58:24.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=75 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.593
+03:58:25.900 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.599
+03:58:26.910 recorder: audio: Inserting 0.021 seconds of silence at 77.590
+03:58:27.252 impact: GoPro discovering
+03:58:27.252 impact: GoPro connecting
+03:58:27.958 impact: GoPro pairing
+03:58:28.062 gopro: Still live from before. Stopping that first.
+03:58:30.062 pretend-gopro: liveStreamStateCompleteStayOn rtmp://127.0.0.1:1999/live/gopro
+03:58:31.115 impact: GoPro settingUpWifi
+03:58:33.781 impact: GoPro configuring
+03:58:34.836 pretend-gopro: liveStreamStateReady rtmp://192.168.64.11:1935/live/gopro
+03:58:34.891 impact: GoPro startingStream
+03:58:35.141 recorder: audio: Inserting 0.021 seconds of silence at 85.825
+03:58:35.191 recorder: audio: Inserting 0.021 seconds of silence at 85.889
+03:58:37.861 recorder: audio: Inserting 0.021 seconds of silence at 88.556
+03:58:37.898 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:58:37.954 impact: GoPro streaming
+03:58:39.085 rtmp-server: Client TCP connected
+03:58:39.086 rtmp-server: client: State change idle -> connecting
+03:58:39.096 rtmp-server: client: Chunk size from client: 1024
+03:58:39.096 rtmp-server: client: Unsupported command releaseStream
+03:58:39.096 rtmp-server: client: State change connecting -> connected
+03:58:39.096 rtmp-server: Number of clients: 2
+03:58:39.106 rtmp-server: client: Ignoring AMF-0 data
+03:58:39.106 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:58:39.107 rtmp-server: client: <AVAudioFormat 0x1778a3160:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:58:39.111 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:58:39.112 recorder: audio: Inserting 0.020 seconds of silence at 89.836
+03:58:39.894 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.594
+03:58:41.896 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=true replayThree=false recordingAge=0.596
+03:58:42.021 buffered-audio: Adjust PTS forward in time. Calculated is 655.493273374 and clock is 655.565012583
+03:58:42.022 video-unit: Adjust PTS forward in time. Calculated is 655.533524333 and clock is 655.566162833
+03:58:42.022 recorder: audio: Inserting 0.021 seconds of silence at 92.714
+03:58:42.640 rtmp-server: client: Stopping with reason: Connection closed
+03:58:42.641 rtmp-server: client: State change connected -> idle
+03:58:42.642 rtmp-server: Number of clients: 1
+03:58:42.642 impact-phone: Left with reason Connection closed
+03:58:42.894 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.594
+03:58:50.993 pretend-gopro: liveStreamStateCompleteStayOn rtmp://192.168.64.11:1935/live/gopro
+03:58:51.235 rtmp-server: client: Stopping with reason: Connection closed
+03:58:51.236 rtmp-server: client: State change connected -> idle
+03:58:51.236 rtmp-server: Number of clients: 0
+03:58:51.243 buffered-audio: GoPro (RTMP): Stopping output.
+03:58:51.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:58:56.238 impact: GoPro discovering
+03:58:56.238 impact: GoPro connecting
+03:58:56.890 recorder: audio: Inserting 0.021 seconds of silence at 107.585
+03:59:16.986 recorder: audio: Inserting 0.021 seconds of silence at 127.660
+03:59:17.002 recorder: audio: Inserting 0.021 seconds of silence at 127.702
+03:59:19.593 pretend-gopro: liveStreamStateCompleteStayOn rtmp://192.168.64.11:1935/live/gopro
+03:59:20.599 impact: GoPro pairing
+03:59:20.701 impact: GoPro settingUpWifi
+03:59:23.362 impact: GoPro configuring
+03:59:24.415 pretend-gopro: liveStreamStateReady rtmp://192.168.64.11:1935/live/gopro
+03:59:24.468 impact: GoPro startingStream
+03:59:27.470 pretend-gopro: liveStreamStateStreaming rtmp://192.168.64.11:1935/live/gopro
+03:59:27.522 impact: GoPro streaming
+03:59:28.093 rtmp-server: Client TCP connected
+03:59:28.093 rtmp-server: client: State change idle -> connecting
+03:59:28.095 rtmp-server: client: Chunk size from client: 1024
+03:59:28.096 rtmp-server: client: Unsupported command releaseStream
+03:59:28.096 rtmp-server: client: State change connecting -> connected
+03:59:28.096 rtmp-server: Number of clients: 1
+03:59:28.125 rtmp-server: client: Ignoring AMF-0 data
+03:59:28.125 rtmp-server: client: AudioStreamBasicDescription(mSampleRate: 48000.0, mFormatID: 1633772320, mFormatFlags: 2, mBytesPerPacket: 0, mFramesPerPacket: 1024, mBytesPerFrame: 0, mChannelsPerFrame: 2, mBitsPerChannel: 0, mReserved: 0)
+03:59:28.125 rtmp-server: client: <AVAudioFormat 0x1778a3160:  2 ch,  48000 Hz, aac  (0x00000002) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame>
+03:59:28.128 buffered-audio: GoPro (RTMP): Start output with sample rate 48000.0 and frame length 1024.0
+03:59:28.128 recorder: audio: Inserting 0.012 seconds of silence at 138.860
+03:59:28.893 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.593
+03:59:30.897 impact-test: live=false connected=false net=ok second= cameraActive=true cameraFramesArriving=true recorderRunning=true recordingSegments=76 replay=idle reel=idle reelOnStream=false reelSet=0 muted=true fps=30 failedEncodings=0 practice=false camRes=720 again=-1 title= events=0 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=0.596
+03:59:31.464 buffered-audio: Adjust PTS forward in time. Calculated is 704.957299749 and clock is 705.007826291
+03:59:31.465 video-unit: Adjust PTS forward in time. Calculated is 704.966857666 and clock is 705.009775166
+03:59:31.471 recorder: audio: Inserting 0.021 seconds of silence at 142.178
+03:59:31.480 recorder: audio: Inserting 0.043 seconds of silence at 142.178

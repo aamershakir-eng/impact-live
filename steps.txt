@@ -1,0 +1,325 @@
+03:51:25.272 +   0.0s Machine arm64, stream height app, part gopro
+03:51:25.275 +   0.0s === 1 Start the iPad simulator
+03:51:25.346 +   0.1s    Mac: load 25, memory free 76%, swap total = 0.00M  used = 0.00M: 42.0 64464 Python | 26.4 141728 mds_stores | 22.5 105088 Runner.Worker | 3.9 71008 chronod | 3.2 32640 com.apple.quicklook.ThumbnailsAgent | 2.8 20944 trustd | 2.2 138448 Spotlight
+03:51:26.407 +   1.1s iPad simulator: iPad Air 11-inch (M4), iPadOS 26.5
+03:51:26.415 +   1.1s 172 services of the simulated iPad are switched off
+03:51:44.004 +  18.7s TIMEOUT after 5 s: sysctl -n vm.swapusage
+03:51:50.637 +  25.4s    Mac: load 45, memory free 71%, swap total = 0.00M  used = 0.00M: 66.1 59632 iOS lsd | 39.8 55008 ffmpeg | 33.1 114464 iOS geod | 21.3 31872 iOS diagnosticd | 18.3 50800 iOS containermanagerd | 17.8 25840 Python | 12.0 6976 diagnosticd
+03:52:01.548 +  36.3s The film of the pretend phone is ready: 34 MB for 102 s, after 36 s
+03:52:13.023 +  47.8s    Mac: load 49, memory free 69%, swap total = 0.00M  used = 0.00M: 50.0 56896 iOS donotdisturbd | 35.0 129168 iOS profiled | 15.3 11328 iOS ContextService | 10.3 19600 mdworker_shared | 8.7 39696 iOS diagnosticd | 8.2 29968 mdworker_shared | 7.1 19312 mdworker_shared
+03:52:31.022 +  65.8s The iPad simulator is on
+03:52:37.106 +  71.8s The simulator says 172 services are off, 66 of its programs are running
+03:52:37.292 +  72.0s    Mac: load 52, memory free 66%, swap total = 0.00M  used = 0.00M: 51.8 50672 iOS IntelligencePlatformComputeService | 35.3 60992 iOS localizationswitcherd | 19.2 7248 top | 8.1 121952 iOS iconservicesagent | 4.4 18480 privatecloudcomputed | 3.1 30000 mds | 1.8 192 PasswordBreachAgent
+03:52:57.781 +  92.5s    Mac: load 39, memory free 66%, swap total = 0.00M  used = 0.00M: 23.3 42016 provjobd631773647 | 9.2 29760 dasd | 8.2 14064 feedbackd | 5.2 26752 analyticsd | 3.8 22064 coreduetd | 3.0 8800 cfprefsd | 2.5 27616 UserEventAgent
+03:53:18.470 + 113.2s    Mac: load 35, memory free 65%, swap total = 0.00M  used = 0.00M: 53.0 57232 iconservicesagent | 32.6 274816 mds_stores | 25.3 101904 Software softwareupdated | 14.2 55264 corespotlightd | 10.5 30384 spotlightknowledged.updater | 7.4 19984 launchd | 7.2 30400 ODDIExperimentationExtension
+03:53:39.386 + 134.1s    Mac: load 30, memory free 65%, swap total = 0.00M  used = 0.00M: 127.3 230688 mds_stores | 37.3 57952 mds | 12.0 32512 mdworker_shared | 11.2 20016 contextstored | 10.8 33312 mdworker_shared | 9.7 32192 mdworker_shared | 7.5 32736 mdworker_shared
+03:54:00.513 + 155.2s    Mac: load 24, memory free 64%, swap total = 0.00M  used = 0.00M: 32.6 48208 chronod | 19.9 51088 iOS MTLCompilerService | 12.3 47872 WeatherWidget | 9.7 398464 mds_stores | 8.8 12320 MTLCompilerService | 8.2 62688 Runner.Listener | 8.0 64144 trustd
+03:54:03.748 + 158.5s The Mac is calm after the start of the simulator, after 87 s
+03:54:03.749 + 158.5s === 2 Install the app
+03:54:15.783 + 170.5s The app is installed
+03:54:15.798 + 170.5s === 3 Open the app with a chosen GoPro that is off
+03:54:17.096 + 171.8s App opened (time 1), process 9675 
+03:54:22.014 + 176.7s OK the app answers, after 4.9 s
+03:54:23.718 + 178.4s    Mac: load 19, memory free 60%, swap total = 0.00M  used = 0.00M: 68.5 111744 iOS com.apple.WebKit.WebContent | 21.3 111248 iOS com.apple.WebKit.GPU | 17.7 6784 diagnosticd | 15.7 45424 iOS MTLCompilerService | 15.7 392752 Moblin | 11.4 14528 (diskutil) | 9.8 38656 iOS diagnosticd
+03:54:25.469 + 180.2s OK the buttons page and the scoreboard are ready, after 3.4 s
+03:54:25.668 + 180.4s    app:  {"again": -1, "recordingSegments": 0, "fps": 0, "notice": "", "events": 0, "orientation": 3, "stageAuto": false, "cameraFramesSteady": false, "portTaken": false, "sentBytes": 0, "duck": 0, "live": false, "gotMbps": 0, "stageShown": "court", "window": "(0.0, 0.0, 1180.0, 820.0)", "reelSet": 0, "camRes": "720", "phone": false, "failedEncodings": 0, "replayThree": false, "cameraFramesArriving": false, "sounds": [], "recordingAge": "none", "second": "", "copy": {"left": 2594, "rec": false, "on": false, "err": "", "files": []}, "hole": "(14.0, 155.0, 610.5, 343.5)", "stageSound": "off", "reelOnStream": false, "recordingInitSegment": false, "viewers": -1, "freeSpace": 101282566144, "clipSave": {"seconds": 0, "saved": 0, "waiting": 0, "on": false, "err": "", "bytes": 0, "name": ""}, "droppedVideo": 0, "title": "", "camStopped": false, "withoutAnswer": -1, "testMicBuffers": 0, "phonePictures": 0, "resolution": "854x480", "repeatedPictures": 0, "cameraActive": false, "overlayPage": true, "hint": "", "days": -1, "net": "ok", "videoBitrate": 1200000, "recorderRunning": true, "replay": "idle", "replayTag": "", "stage": "court", "reelAll": 0, "connected": false, "skippedPictures": 0, "reel": "idle", "muted": true, "destination": "twitch", "mic": "MicrophoneBuiltIn", "practice": false, "recordingBytes": 0, "stageMic": false}
+03:54:25.816 + 180.5s    page: {"gopro": "off", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+03:54:28.168 + 182.9s === 4 Start camera the first time
+03:54:28.567 + 183.3s Tap gopro: ok   [GoPro clock -]
+03:54:30.733 + 185.5s Picture 01-connecting   [GoPro clock -]
+03:54:35.878 + 190.6s Pretend GoPro on, its clock shows 0:00
+03:54:39.044 + 193.8s OK the first picture, after 8.3 s
+03:54:39.346 + 194.1s    the first picture: picture after 9 s, GoPro {"state": "streaming", "starts": 1, "started": true, "joins": ["known Court true"], "stopsWhileLive": 0, "text": "Streaming", "wifi": "127.0.0.1", "url": "rtmp://127.0.0.1:1935/live/gopro", "status": 3, "help": "", "network": "Court", "configurations": 1, "on": true}
+03:54:39.546 + 194.3s Picture 02-camera-on   [GoPro clock 0:03.7]
+03:54:41.501 + 196.2s Picture 03-setup-status-streaming left out, the Mac is still busy with the one before
+03:54:43.215 + 197.9s === 5 Restart with the picture on
+03:54:43.590 + 198.3s Tap gopro: ok   [GoPro clock 0:07.7]
+03:54:45.793 + 200.5s Pretend GoPro off, its clock was at 0:09.9
+03:54:46.800 + 201.5s    Mac: load 19, memory free 56%, swap total = 0.00M  used = 0.00M: 84.1 540080 Moblin | 24.2 45472 (sips) | 16.6 53456 SimRenderServer | 15.2 28848 provjobd631773647 | 12.7 105328 iOS backboardd | 9.7 15920 iOS diagnosticd | 7.0 26400 BiomeAgent
+03:54:55.027 + 209.8s Pretend GoPro on, its clock shows 0:19
+03:54:57.771 + 212.5s OK picture after Restart, after 11.7 s
+03:54:57.965 + 212.7s    picture after Restart: picture after 12 s, GoPro {"url": "rtmp://127.0.0.1:1935/live/gopro", "joins": ["known Court true", "known Court true"], "started": true, "on": true, "wifi": "127.0.0.1", "status": 3, "configurations": 2, "stopsWhileLive": 1, "help": "", "starts": 2, "state": "streaming", "network": "Court", "text": "Streaming"}
+03:54:57.966 + 212.7s === 6 The fault of Dec 31: the GoPro is still live to an old address, and the app starts it again by itself
+03:54:58.350 + 213.1s Pretend GoPro off, its clock was at 0:22.5
+03:54:58.950 + 213.7s Pretend GoPro on, its clock shows 0:23
+03:54:59.161 + 213.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:00.036 + 214.8s Pretend GoPro on, its clock shows 0:24
+03:55:01.092 + 215.8s The pretend GoPro lost its connection (code 195), trying again
+03:55:02.028 + 216.8s Pretend GoPro on, its clock shows 0:26
+03:55:03.151 + 217.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:04.027 + 218.8s Pretend GoPro on, its clock shows 0:28
+03:55:05.158 + 219.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:05.980 + 220.7s Pretend GoPro on, its clock shows 0:30
+03:55:06.376 + 221.1s Pretend GoPro off, its clock was at 0:30.5
+03:55:07.860 + 222.6s    Mac: load 16, memory free 56%, swap total = 0.00M  used = 0.00M: 68.9 531872 Moblin | 13.5 17024 appleaccounttransparencyd | 12.5 407984 mds_stores | 11.5 104816 iOS backboardd | 10.2 51232 SimRenderServer | 8.4 15840 iOS diagnosticd | 7.7 40192 helpd
+03:55:15.024 + 229.8s Pretend GoPro on, its clock shows 0:39
+03:55:17.609 + 232.3s OK picture after an old stream, after 18.6 s
+03:55:17.814 + 232.5s    picture after an old stream: picture after 19 s, GoPro {"configurations": 3, "starts": 3, "wifi": "127.0.0.1", "network": "Court", "status": 3, "help": "", "started": true, "text": "Streaming", "joins": ["known Court true", "known Court true", "known Court true"], "on": true, "stopsWhileLive": 2, "state": "streaming", "url": "rtmp://127.0.0.1:1935/live/gopro"}
+03:55:18.007 + 232.7s === 7 The same, but he taps the button himself, and once more right after
+03:55:18.191 + 232.9s Pretend GoPro off, its clock was at 0:42.3
+03:55:18.265 + 233.0s OK the page says connecting, after 0.1 s
+03:55:18.433 + 233.2s Tap gopro: ok   [GoPro clock 0:42.6]
+03:55:19.020 + 233.8s Pretend GoPro on, its clock shows 0:43
+03:55:19.645 + 234.4s The pretend GoPro lost its connection (code 195), trying again
+03:55:20.007 + 234.7s Pretend GoPro on, its clock shows 0:44
+03:55:20.610 + 235.3s Tap gopro: ok   [GoPro clock 0:44.7]
+03:55:21.155 + 235.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:21.988 + 236.7s Pretend GoPro on, its clock shows 0:46
+03:55:22.184 + 236.9s Picture 04-second-tap   [GoPro clock 0:46.3]
+03:55:23.132 + 237.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:24.007 + 238.7s Pretend GoPro on, its clock shows 0:48
+03:55:25.155 + 239.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:26.013 + 240.7s Pretend GoPro on, its clock shows 0:50
+03:55:26.249 + 241.0s Pretend GoPro off, its clock was at 0:50.4
+03:55:29.038 + 243.8s    Mac: load 16, memory free 56%, swap total = 0.00M  used = 0.00M: 47.7 525904 Moblin | 45.0 214176 mds_stores | 7.7 100928 iOS backboardd | 7.1 50496 SimRenderServer | 6.1 53952 helpd | 4.9 15296 iOS diagnosticd | 4.3 34816 SimMetalHost
+03:55:35.028 + 249.8s Pretend GoPro on, its clock shows 0:59
+03:55:37.415 + 252.1s OK picture after his tap, after 13.7 s
+03:55:37.613 + 252.3s    picture after his tap: picture after 14 s, GoPro {"status": 3, "started": true, "on": true, "network": "Court", "wifi": "127.0.0.1", "stopsWhileLive": 3, "url": "rtmp://127.0.0.1:1935/live/gopro", "text": "Streaming", "starts": 4, "configurations": 4, "state": "streaming", "joins": ["known Court true", "known Court true", "known Court true", "known Court true"], "help": ""}
+03:55:37.614 + 252.3s === 8 Leave the app while the camera is on, come back: once long, once short, once while it is starting
+03:55:37.614 + 252.3s He opens the iPad's Settings for 15 s
+03:55:49.069 + 263.8s The pretend GoPro lost its connection (code 224), trying again
+03:55:50.004 + 264.7s Pretend GoPro on, its clock shows 1:14
+03:55:51.078 + 265.8s The pretend GoPro lost its connection (code 195), trying again
+03:55:52.026 + 266.8s Pretend GoPro on, its clock shows 1:16
+03:55:53.150 + 267.9s The pretend GoPro lost its connection (code 195), trying again
+03:55:54.022 + 268.8s Pretend GoPro on, its clock shows 1:18
+03:55:54.118 + 268.8s    Mac: load 18, memory free 59%, swap total = 0.00M  used = 0.00M: 4.9 507616 Moblin | 4.7 17344 iOS diagnosticd | 3.8 50672 iOS runningboardd | 3.4 6816 diagnosticd | 2.2 23744 triald | 1.9 147920 iOS com.apple.WebKit.WebContent | 1.2 102768 iOS routined
+03:55:55.101 + 269.8s The pretend GoPro lost its connection (code 195), trying again
+03:55:55.253 + 270.0s Pretend GoPro off, its clock was at 1:19.4
+03:55:56.009 + 270.7s Pretend GoPro on, its clock shows 1:20
+03:55:57.836 + 272.6s The pretend GoPro lost its connection (code 195), trying again
+03:55:57.961 + 272.7s Back in the app sa.impactsport.live: 9675
+03:55:58.948 + 273.7s Pretend GoPro on, its clock shows 1:23
+03:56:00.087 + 274.8s The pretend GoPro lost its connection (code 195), trying again
+03:56:01.030 + 275.8s Pretend GoPro on, its clock shows 1:25
+03:56:03.333 + 278.1s Pretend GoPro off, its clock was at 1:27.5
+03:56:04.027 + 278.8s Pretend GoPro on, its clock shows 1:28
+03:56:06.402 + 281.1s OK picture after 15 s in Settings, after 7.1 s
+03:56:06.644 + 281.4s    picture after 15 s in Settings: picture after 7 s, GoPro {"configurations": 5, "starts": 5, "text": "Streaming", "on": true, "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "help": "", "url": "rtmp://127.0.0.1:1935/live/gopro", "network": "Court", "stopsWhileLive": 4, "state": "streaming", "status": 3, "wifi": "127.0.0.1", "started": true}
+03:56:06.664 + 281.4s He opens the iPad's Settings for 2 s
+03:56:10.045 + 284.8s The pretend GoPro lost its connection (code 224), trying again
+03:56:11.268 + 286.0s Pretend GoPro on, its clock shows 1:35
+03:56:11.280 + 286.0s Back in the app sa.impactsport.live: 9675
+03:56:12.371 + 287.1s The pretend GoPro lost its connection (code 195), trying again
+03:56:13.019 + 287.8s Pretend GoPro on, its clock shows 1:37
+03:56:14.171 + 288.9s The pretend GoPro lost its connection (code 195), trying again
+03:56:15.103 + 289.8s Pretend GoPro on, its clock shows 1:39
+03:56:15.395 + 290.1s    Mac: load 16, memory free 52%, swap total = 0.00M  used = 0.00M: 75.8 578672 Moblin | 14.1 102192 iOS backboardd | 14.1 38688 identityservicesd | 13.9 46976 SimRenderServer | 11.7 29664 provjobd631773647 | 11.5 17376 iOS diagnosticd | 6.4 6608 diagnosticd
+03:56:18.094 + 292.8s OK picture after 2 s in Settings, after 5.4 s
+03:56:18.281 + 293.0s    picture after 2 s in Settings: picture after 6 s, GoPro {"wifi": "127.0.0.1", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "on": true, "state": "streaming", "status": 3, "configurations": 5, "starts": 5, "help": "", "started": true, "text": "Streaming", "network": "Court", "stopsWhileLive": 4, "url": "rtmp://127.0.0.1:1935/live/gopro"}
+03:56:18.475 + 293.2s Tap gopro: ok   [GoPro clock 1:42.6]
+03:56:20.441 + 295.2s Pretend GoPro off, its clock was at 1:44.6
+03:56:24.624 + 299.4s He opens the iPad's Settings for 8 s
+03:56:29.998 + 304.7s Pretend GoPro on, its clock shows 1:54
+03:56:30.757 + 305.5s The pretend GoPro lost its connection (code 195), trying again
+03:56:31.016 + 305.7s Pretend GoPro on, its clock shows 1:55
+03:56:32.141 + 306.9s The pretend GoPro lost its connection (code 195), trying again
+03:56:33.004 + 307.7s Pretend GoPro on, its clock shows 1:57
+03:56:34.605 + 309.3s The pretend GoPro lost its connection (code 195), trying again
+03:56:35.042 + 309.8s Back in the app sa.impactsport.live: 9675
+03:56:35.384 + 310.1s Pretend GoPro on, its clock shows 1:59
+03:56:36.532 + 311.3s The pretend GoPro lost its connection (code 195), trying again
+03:56:36.633 + 311.4s    Mac: load 15, memory free 53%, swap total = 0.00M  used = 0.00M: 19.5 103728 iOS backboardd | 18.8 157600 iOS com.apple.WebKit.GPU | 18.7 46816 SimRenderServer | 18.1 19072 iOS diagnosticd | 15.8 613200 Moblin | 13.6 15840 mdsync | 13.2 42720 mds_stores
+03:56:37.018 + 311.7s Pretend GoPro on, its clock shows 2:01
+03:56:38.124 + 312.9s The pretend GoPro lost its connection (code 195), trying again
+03:56:38.955 + 313.7s Pretend GoPro on, its clock shows 2:03
+03:56:41.591 + 316.3s OK picture after leaving during the start, after 5.2 s
+03:56:41.808 + 316.5s    picture after leaving during the start: picture after 5 s, GoPro {"help": "", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "stopsWhileLive": 5, "configurations": 6, "wifi": "127.0.0.1", "text": "Streaming", "state": "streaming", "network": "Court", "status": 3, "started": true, "url": "rtmp://127.0.0.1:1935/live/gopro", "starts": 6, "on": true}
+03:56:41.809 + 316.5s === 9 The iPad's Wi-Fi goes away and comes back with another address
+03:56:41.837 + 316.6s The Mac has an address on its network
+03:56:42.336 + 317.1s Pretend GoPro off, its clock was at 2:06.5
+03:56:42.510 + 317.2s OK the page says that the iPad is not on Wi-Fi, after 0.2 s
+03:56:42.512 + 317.2s Picture 05-no-wifi   [GoPro clock 2:06.6]
+03:56:57.405 + 332.1s    Mac: load 12, memory free 56%, swap total = 0.00M  used = 0.00M: 46.1 48016 spindump | 30.2 44336 mds_stores | 22.3 15904 mdsync | 8.6 10176 diskarbitrationd | 6.6 19232 launchd | 4.6 103344 iOS backboardd | 3.6 622960 Moblin
+03:57:02.027 + 336.8s Pretend GoPro on, its clock shows 2:26
+03:57:04.566 + 339.3s OK picture on the new address, after 18.7 s
+03:57:04.759 + 339.5s    picture on the new address: picture after 19 s, GoPro {"help": "", "state": "streaming", "starts": 7, "on": true, "started": true, "text": "Streaming", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "stopsWhileLive": 6, "status": 3, "network": "Court", "url": "rtmp://192.168.64.11:1935/live/gopro", "wifi": "192.168.64.11", "configurations": 7}
+03:57:04.895 + 339.6s === 10 The GoPro says that it is live, but no picture comes
+03:57:05.299 + 340.0s Tap gopro: ok   [GoPro clock 2:29.4]
+03:57:07.267 + 342.0s Pretend GoPro off, its clock was at 2:31.4
+03:57:18.432 + 353.2s    Mac: load 11, memory free 56%, swap total = 0.00M  used = 0.00M: 65.3 600368 Moblin | 32.1 15968 mdsync | 25.5 97904 spindump | 12.9 103088 iOS backboardd | 12.1 18704 iOS diagnosticd | 9.9 21552 coreaudiod | 9.9 50400 SimRenderServer
+03:57:36.813 + 371.5s Status said: ['Streaming', 'Connecting', 'Setting up WiFi', 'Configuring', 'Starting stream', 'GoPro is on, waiting for the picture', 'No picture yet, starting again']
+03:57:37.015 + 371.7s OK the page says that no picture comes, after 0.2 s
+03:57:37.017 + 371.7s Picture 06-no-picture-help   [GoPro clock 3:01.1]
+03:57:39.476 + 374.2s    Mac: load 9, memory free 56%, swap total = 0.00M  used = 0.00M: 58.8 547840 Moblin | 21.5 14048 mdsync | 16.6 30112 provjobd631773647 | 11.8 50432 SimRenderServer | 10.1 98704 iOS backboardd | 7.9 16704 iOS diagnosticd | 5.8 35760 SimMetalHost
+03:57:47.010 + 381.7s Pretend GoPro on, its clock shows 3:11
+03:57:49.333 + 384.1s OK picture when the GoPro sends again, after 10.0 s
+03:57:49.504 + 384.2s    picture when the GoPro sends again: picture after 10 s, GoPro {"wifi": "192.168.64.11", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "configurations": 9, "status": 3, "help": "", "url": "rtmp://192.168.64.11:1935/live/gopro", "text": "Streaming", "stopsWhileLive": 8, "started": true, "state": "streaming", "network": "Court", "starts": 9, "on": true}
+03:57:50.235 + 385.0s OK the help is gone, after 0.7 s
+03:57:50.237 + 385.0s === 10b The GoPro reconnects by itself, and its clock goes on from two minutes
+03:57:50.361 + 385.1s The clock of the pretend GoPro is 120 s ahead
+03:57:50.617 + 385.3s Pretend GoPro off, its clock was at 3:14.7
+03:57:51.013 + 385.7s Pretend GoPro on, its clock shows 3:15
+03:57:53.739 + 388.5s OK the picture is shown, after 1.7 s
+03:57:54.270 + 389.0s OK the page says that the camera is on, after 0.5 s
+03:57:57.407 + 392.1s Picture 06b-clock-ahead   [GoPro clock 3:21.5]
+03:57:57.587 + 392.3s === 10c The iPad's video decoder can't start at first
+03:57:57.968 + 392.7s Tap gopro: ok   [GoPro clock 3:22.1]
+03:58:00.069 + 394.8s Pretend GoPro off, its clock was at 3:24.2
+03:58:00.296 + 395.0s    Mac: load 8, memory free 55%, swap total = 0.00M  used = 0.00M: 87.3 560688 Moblin | 15.3 51488 SimRenderServer | 11.2 98816 iOS backboardd | 9.2 16704 iOS diagnosticd | 6.9 35760 SimMetalHost | 4.6 6640 diagnosticd | 4.3 55472 ControlCenter
+03:58:09.010 + 403.7s Pretend GoPro on, its clock shows 3:33
+03:58:14.727 + 409.5s OK picture although the decoder failed three times, after 14.6 s
+03:58:14.817 + 409.5s    picture although the decoder failed three times: picture after 15 s, GoPro {"configurations": 10, "stopsWhileLive": 9, "wifi": "192.168.64.11", "on": true, "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "help": "", "starts": 10, "state": "streaming", "network": "Court", "started": true, "text": "Streaming", "status": 3, "url": "rtmp://192.168.64.11:1935/live/gopro"}
+03:58:14.827 + 409.6s === 10d A phone sends its pictures too, and the GoPro has the fault of Dec 31: the phone must not hide it
+03:58:15.025 + 409.8s OK the GoPro's picture is there, after 0.2 s
+03:58:15.166 + 409.9s Pretend phone on, its clock starts at 0
+03:58:17.829 + 412.6s OK the phone's pictures arrive, after 2.7 s
+03:58:21.323 + 416.1s    Mac: load 8, memory free 55%, swap total = 0.00M  used = 0.00M: 83.6 741456 Moblin | 28.6 16080 STExtractionService.privileged | 14.3 51600 SimRenderServer | 10.0 98960 iOS backboardd | 6.7 13712 fseventsd | 6.2 35776 SimMetalHost | 5.6 16816 iOS diagnosticd
+03:58:22.094 + 416.8s OK the GoPro goes on when the phone connects
+03:58:22.095 + 416.8s From now on the GoPro sends to an old address. The phone goes on
+03:58:22.246 + 417.0s Pretend GoPro off, its clock was at 3:46.4
+03:58:22.535 + 417.3s OK the app notices that the GoPro's pictures stopped, although the phone's keep coming, after 0.2 s
+03:58:22.930 + 417.7s OK the phone's pictures keep coming
+03:58:23.017 + 417.7s Pretend GoPro on, its clock shows 3:47
+03:58:23.051 + 417.8s OK the page says that the GoPro is not there, after 0.1 s
+03:58:23.052 + 417.8s Picture 06c-fault-with-a-phone   [GoPro clock 3:47.2]
+03:58:23.545 + 418.3s The pretend GoPro lost its connection (code 195), trying again
+03:58:24.011 + 418.7s Pretend GoPro on, its clock shows 3:48
+03:58:25.123 + 419.9s The pretend GoPro lost its connection (code 195), trying again
+03:58:26.026 + 420.8s Pretend GoPro on, its clock shows 3:50
+03:58:27.177 + 421.9s The pretend GoPro lost its connection (code 195), trying again
+03:58:27.984 + 422.7s Pretend GoPro on, its clock shows 3:52
+03:58:29.133 + 423.9s The pretend GoPro lost its connection (code 195), trying again
+03:58:29.992 + 424.7s Pretend GoPro on, its clock shows 3:54
+03:58:30.099 + 424.8s Pretend GoPro off, its clock was at 3:54.2
+03:58:38.986 + 433.7s Pretend GoPro on, its clock shows 4:03
+03:58:41.612 + 436.3s OK picture after an old stream with a phone connected, after 18.4 s
+03:58:41.807 + 436.5s    picture after an old stream with a phone connected: picture after 19 s, GoPro {"starts": 11, "wifi": "192.168.64.11", "stopsWhileLive": 10, "on": true, "url": "rtmp://192.168.64.11:1935/live/gopro", "configurations": 11, "started": true, "network": "Court", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"], "help": "", "state": "streaming", "status": 3, "text": "Streaming"}
+03:58:42.240 + 437.0s The phone after the GoPro started again: {'phone': 18807, 'again': 0}, {"box": true, "attached": false, "replayThree": false, "phonePictures": 818, "phoneConnected": true, "muted": true, "sound": "off", "ok": true, "seen": "court", "v": "court", "phone": true, "three": false, "shown": "court", "pictures": 0, "side": false, "wait": false, "boomFans": false, "breakFans": false, "soundBefore": "off", "cameraActive": true, "board": false, "phoneMic": true, "auto": false}
+03:58:42.242 + 437.0s    Mac: load 7, memory free 55%, swap total = 0.00M  used = 0.00M: 83.1 708864 Moblin | 15.7 31584 provjobd631773647 | 15.3 51536 SimRenderServer | 15.0 35728 SimMetalHost | 10.9 97776 iOS backboardd | 6.1 15856 iOS diagnosticd | 5.4 143024 iOS com.apple.WebKit.GPU
+03:58:42.443 + 437.2s OK the phone's pictures arrive after the GoPro started again, after 0.2 s
+03:58:42.646 + 437.4s Pretend phone off
+03:58:50.772 + 445.5s OK The phone goes away: the GoPro stays on in all 12 looks
+03:58:50.961 + 445.7s OK the GoPro is not started again when the phone goes away
+03:58:50.962 + 445.7s === 11 The GoPro is off, then on
+03:58:51.235 + 446.0s Pretend GoPro off, its clock was at 4:15.4
+03:59:03.105 + 457.8s    Mac: load 6, memory free 56%, swap total = 0.00M  used = 0.00M: 40.3 65552 amsengagementd | 38.4 564272 Moblin | 5.9 97792 iOS backboardd | 4.9 51488 SimRenderServer | 4.2 14416 fseventsd | 3.9 15920 iOS diagnosticd | 3.2 35664 SimMetalHost
+03:59:17.364 + 472.1s OK the page says that it can't find the GoPro, after 26.2 s
+03:59:17.367 + 472.1s Picture 07-cannot-find   [GoPro clock 4:41.5]
+03:59:23.944 + 478.7s    Mac: load 5, memory free 56%, swap total = 0.00M  used = 0.00M: 52.6 564272 Moblin | 7.4 97808 iOS backboardd | 6.7 51504 SimRenderServer | 5.3 15920 iOS diagnosticd | 4.4 35664 SimMetalHost | 3.4 6528 diagnosticd | 2.4 31392 SimMetalHost
+03:59:28.020 + 482.8s Pretend GoPro on, its clock shows 4:52
+03:59:30.792 + 485.5s OK picture when the GoPro is on again, after 11.1 s
+03:59:30.909 + 485.6s    picture when the GoPro is on again: picture after 11 s, GoPro {"starts": 12, "status": 3, "wifi": "192.168.64.11", "help": "", "started": true, "network": "Court", "configurations": 12, "url": "rtmp://192.168.64.11:1935/live/gopro", "on": true, "stopsWhileLive": 10, "state": "streaming", "text": "Streaming", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"]}
+03:59:30.925 + 485.7s === 12 The app is swiped away while the GoPro stays live, then opened again
+03:59:31.104 + 485.8s Before: {"starts": 12, "status": 3, "wifi": "192.168.64.11", "help": "", "started": true, "network": "Court", "configurations": 12, "url": "rtmp://192.168.64.11:1935/live/gopro", "on": true, "stopsWhileLive": 10, "state": "streaming", "text": "Streaming", "joins": ["known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true", "known Court true"]}
+03:59:32.198 + 486.9s The pretend GoPro lost its connection (code 224), trying again
+03:59:33.013 + 487.7s Pretend GoPro on, its clock shows 4:57
+03:59:34.143 + 488.9s The pretend GoPro lost its connection (code 195), trying again
+03:59:35.009 + 489.7s Pretend GoPro on, its clock shows 4:59
+03:59:36.107 + 490.8s The pretend GoPro lost its connection (code 195), trying again
+03:59:36.747 + 491.5s App opened (time 2), process 22335 
+03:59:36.973 + 491.7s Pretend GoPro on, its clock shows 5:01
+03:59:38.204 + 492.9s The pretend GoPro lost its connection (code 195), trying again
+03:59:39.019 + 493.8s Pretend GoPro on, its clock shows 5:03
+03:59:39.998 + 494.7s OK the app answers, after 3.2 s
+03:59:40.266 + 495.0s The pretend GoPro lost its connection (code 224), trying again
+03:59:41.027 + 495.8s Pretend GoPro on, its clock shows 5:05
+03:59:42.196 + 496.9s Pretend GoPro off, its clock was at 5:06.3
+03:59:46.019 + 500.8s    Mac: load 5, memory free 57%, swap total = 0.00M  used = 0.00M: 5.9 101984 iOS backboardd | 3.4 18128 iOS diagnosticd | 2.7 483472 Moblin | 1.8 6928 diagnosticd | 1.6 50416 SimRenderServer | 1.3 18928 Python | 0.9 31424 provjobd631773647
+03:59:50.977 + 505.7s Pretend GoPro on, its clock shows 5:15
+03:59:53.660 + 508.4s OK picture after opening the app again, after 13.4 s
+03:59:53.798 + 508.5s    picture after opening the app again: picture after 14 s, GoPro {"status": 3, "wifi": "127.0.0.1", "state": "streaming", "help": "", "text": "Streaming", "stopsWhileLive": 1, "starts": 1, "on": true, "joins": ["known Court true"], "network": "Court", "started": true, "configurations": 1, "url": "rtmp://127.0.0.1:1935/live/gopro"}
+03:59:53.800 + 508.5s === 13 The small Twitch picture, live, and leaving the app while live
+03:59:54.170 + 508.9s OK the picture is 480, after 0.2 s
+03:59:54.373 + 509.1s OK picture after the change to 480, after 0.2 s
+03:59:54.540 + 509.3s    picture after the change to 480: picture after 0 s, GoPro {"stopsWhileLive": 1, "status": 3, "help": "", "url": "rtmp://127.0.0.1:1935/live/gopro", "started": true, "state": "streaming", "network": "Court", "configurations": 1, "joins": ["known Court true"], "text": "Streaming", "wifi": "127.0.0.1", "on": true, "starts": 1}
+04:00:01.730 + 516.5s OK the recorder works, after 7.2 s
+04:00:01.892 + 516.6s Tap golive: ok   [GoPro clock 5:26.0]
+04:00:06.801 + 521.5s    Mac: load 4, memory free 54%, swap total = 0.00M  used = 0.00M: 54.5 677952 Moblin | 20.7 31424 provjobd631773647 | 7.1 101312 iOS backboardd | 6.6 50416 SimRenderServer | 6.5 17536 iOS diagnosticd | 4.8 31216 amsaccountsd | 4.3 39792 SimMetalHost
+04:00:15.734 + 530.5s OK live, after 13.8 s
+04:00:15.903 + 530.6s Tap scr:court: ok   [GoPro clock 5:40.0]
+04:00:17.128 + 531.9s Pretend twitch gets pictures: twitch-1.flv
+04:00:24.036 + 538.8s Picture 08-live-480   [GoPro clock 5:48.2]
+04:00:24.045 + 538.8s Look live at 480   [GoPro clock 5:48.2]
+04:00:24.270 + 539.0s Tap pt:1:3: ok   [GoPro clock 5:48.4]
+04:00:24.276 + 539.0s Picture 09-BOOM-480-1-just-tapped left out, the Mac is still busy with the one before
+04:00:27.985 + 542.7s    Mac: load 5, memory free 53%, swap total = 0.00M  used = 0.00M: 104.0 625488 Moblin | 12.2 15328 mdworker_shared | 12.1 51040 SimRenderServer | 11.0 19728 mdworker_shared | 10.0 98944 iOS backboardd | 8.7 36720 SimMetalHost | 6.1 15584 iOS diagnosticd
+04:00:28.486 + 543.2s OK 09-BOOM-480 pop-up starts (replay waits), after 4.2 s
+04:00:29.452 + 544.2s Look 09-BOOM-480-pop-up   [GoPro clock 5:53.6]
+04:00:29.465 + 544.2s Picture 09-BOOM-480-2-pop-up   [GoPro clock 5:53.6]
+04:00:31.064 + 545.8s OK 09-BOOM-480 replay on stream, after 1.6 s
+04:00:32.768 + 547.5s Look 09-BOOM-480-replay   [GoPro clock 5:56.9]
+04:00:32.769 + 547.5s Picture 09-BOOM-480-3-replay left out, the Mac is still busy with the one before
+04:00:36.748 + 551.5s OK 09-BOOM-480 replay over, after 4.0 s
+04:00:37.011 + 551.7s    app:  {"hint": "", "testMicBuffers": 2279, "window": "(0.0, 0.0, 1180.0, 820.0)", "reelAll": 1, "recordingInitSegment": true, "connected": true, "videoBitrate": 1200000, "camStopped": false, "repeatedPictures": 0, "stageShown": "court", "destination": "twitch", "hole": "(350.0, 100.0, 480.0, 270.0)", "replay": "idle", "withoutAnswer": -1, "again": 3, "portTaken": false, "copy": {"on": false, "rec": false, "left": 2610, "files": [], "err": ""}, "orientation": 3, "net": "ok", "live": true, "recordingAge": "0.536", "cameraFramesSteady": true, "reelOnStream": false, "sounds": [], "duck": 0, "camRes": "720", "days": -1, "reel": "idle", "overlayPage": true, "replayTag": "", "stageSound": "off", "notice": "", "stageMic": false, "practice": false, "droppedVideo": 0, "replayThree": false, "sentBytes": 2275536, "recordingBytes": 6675128, "cameraActive": true, "title": "", "reelSet": 1, "viewers": -1, "stageAuto": false, "recordingSegments": 39, "skippedPictures": 67, "cameraFramesArriving": true, "mic": "MicrophoneBuiltIn", "clipSave": {"seconds": 0, "err": "", "saved": 0, "bytes": 0, "waiting": 0, "on": false, "name": ""}, "fps": 26, "gotMbps": 0.8959605267474591, "stage": "court", "phone": false, "second": "", "phonePictures": 0, "muted": true, "failedEncodings": 0, "resolution": "854x480", "events": 3, "recorderRunning": true, "freeSpace": 101899194368}
+04:00:37.254 + 552.0s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0.88, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 1, "all": 1, "was": false}, "clips": 1, "live": true, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 1], [0, 0], [0, 0]], "shown": {"pts": [0, 1], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 38}
+04:00:37.529 + 552.3s He opens the iPad's Settings for 6 s
+04:00:47.073 + 561.8s Back in the app sa.impactsport.live: 22335
+04:00:51.875 + 566.6s OK picture after leaving while live, after 0.2 s
+04:00:52.033 + 566.8s    picture after leaving while live: picture after 0 s, GoPro {"stopsWhileLive": 1, "network": "Court", "starts": 1, "url": "rtmp://127.0.0.1:1935/live/gopro", "help": "", "started": true, "state": "streaming", "on": true, "wifi": "127.0.0.1", "configurations": 1, "status": 3, "joins": ["known Court true"], "text": "Streaming"}
+04:00:52.172 + 566.9s OK still live, after 0.1 s
+04:00:52.173 + 566.9s The GoPro falls back to an old address while live
+04:00:52.251 + 567.0s Pretend GoPro off, its clock was at 6:16.4
+04:00:52.967 + 567.7s    Mac: load 8, memory free 51%, swap total = 0.00M  used = 0.00M: 74.9 574576 Moblin | 16.7 28352 provjobd631773647 | 9.4 50960 SimRenderServer | 8.1 101696 iOS backboardd | 5.7 43008 SimMetalHost | 4.4 16560 iOS diagnosticd | 3.1 33536 SimMetalHost
+04:00:53.034 + 567.8s Pretend GoPro on, its clock shows 6:17
+04:00:54.156 + 568.9s The pretend GoPro lost its connection (code 195), trying again
+04:00:55.026 + 569.8s Pretend GoPro on, its clock shows 6:19
+04:00:56.181 + 570.9s The pretend GoPro lost its connection (code 195), trying again
+04:00:57.031 + 571.8s Pretend GoPro on, its clock shows 6:21
+04:00:58.173 + 572.9s The pretend GoPro lost its connection (code 195), trying again
+04:00:59.031 + 573.8s Pretend GoPro on, its clock shows 6:23
+04:01:00.149 + 574.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:00.292 + 575.0s Pretend GoPro off, its clock was at 6:24.4
+04:01:01.031 + 575.8s Pretend GoPro on, its clock shows 6:25
+04:01:02.142 + 576.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:03.006 + 577.7s Pretend GoPro on, its clock shows 6:27
+04:01:04.125 + 578.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:04.993 + 579.7s Pretend GoPro on, its clock shows 6:29
+04:01:06.111 + 580.8s The pretend GoPro lost its connection (code 195), trying again
+04:01:07.027 + 581.8s Pretend GoPro on, its clock shows 6:31
+04:01:07.900 + 582.6s Pretend GoPro off, its clock was at 6:32.0
+04:01:09.028 + 583.8s Pretend GoPro on, its clock shows 6:33
+04:01:11.675 + 586.4s OK picture while live after an old stream, after 19.3 s
+04:01:11.874 + 586.6s    picture while live after an old stream: picture after 19 s, GoPro {"configurations": 2, "starts": 2, "wifi": "127.0.0.1", "started": true, "joins": ["known Court true", "known Court true"], "text": "Streaming", "state": "streaming", "status": 3, "on": true, "stopsWhileLive": 2, "url": "rtmp://127.0.0.1:1935/live/gopro", "help": "", "network": "Court"}
+04:01:13.765 + 588.5s    Mac: load 7, memory free 52%, swap total = 0.00M  used = 0.00M: 84.4 641584 Moblin | 8.8 50960 SimRenderServer | 6.8 101696 iOS backboardd | 6.1 34896 SimMetalHost | 4.8 16688 iOS diagnosticd | 3.1 6880 diagnosticd | 2.6 33552 SimMetalHost
+04:01:17.955 + 592.7s === 19 End the stream by holding the button
+04:01:18.110 + 592.8s Hold 'Hold to end': ok
+04:01:19.714 + 594.4s OK the stream is ended, after 1.6 s
+04:01:21.330 + 596.1s Picture 20-ended   [GoPro clock 6:45.5]
+04:01:21.527 + 596.3s    app:  {"hint": "", "testMicBuffers": 4372, "window": "(0.0, 0.0, 1180.0, 820.0)", "reelAll": 1, "recordingInitSegment": true, "connected": false, "videoBitrate": 1200000, "camStopped": false, "repeatedPictures": 0, "stageShown": "court", "destination": "twitch", "hole": "(14.0, 155.0, 610.5, 343.5)", "replay": "idle", "withoutAnswer": -1, "again": 3, "portTaken": false, "copy": {"err": "", "files": [], "left": 2610, "on": false, "rec": false}, "orientation": 3, "net": "ok", "live": false, "recordingAge": "1.136", "cameraFramesSteady": true, "reelOnStream": false, "sounds": [], "duck": 0, "camRes": "720", "days": -1, "reel": "idle", "overlayPage": true, "replayTag": "", "stageSound": "off", "notice": "", "stageMic": false, "practice": false, "droppedVideo": 0, "replayThree": false, "sentBytes": 0, "recordingBytes": 9600870, "cameraActive": true, "title": "", "reelSet": 1, "viewers": -1, "stageAuto": false, "recordingSegments": 76, "skippedPictures": 241, "clipSave": {"name": "", "on": false, "err": "", "waiting": 0, "bytes": 0, "saved": 0, "seconds": 0}, "cameraFramesArriving": true, "mic": "MicrophoneBuiltIn", "fps": 30, "gotMbps": 0, "stage": "court", "phone": false, "second": "", "phonePictures": 0, "muted": true, "failedEncodings": 0, "resolution": "854x480", "events": 4, "recorderRunning": true, "freeSpace": 101895102464}
+04:01:21.640 + 596.4s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 1, "all": 1, "was": false}, "clips": 1, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 1], [0, 0], [0, 0]], "shown": {"pts": [0, 1], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 26}
+04:01:21.642 + 596.4s === 14 Proof: the old way of starting gets stuck, as it did at the court
+04:01:21.970 + 596.7s Pretend GoPro off, its clock was at 6:46.1
+04:01:22.977 + 597.7s Pretend GoPro on, its clock shows 6:47
+04:01:23.831 + 598.6s The pretend GoPro lost its connection (code 195), trying again
+04:01:24.010 + 598.7s Pretend GoPro on, its clock shows 6:48
+04:01:25.146 + 599.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:26.284 + 601.0s Pretend GoPro on, its clock shows 6:50
+04:01:26.286 + 601.0s App opened (time 3), process 26365 
+04:01:27.420 + 602.2s The pretend GoPro lost its connection (code 195), trying again
+04:01:28.018 + 602.7s Pretend GoPro on, its clock shows 6:52
+04:01:28.707 + 603.4s OK the app answers, after 2.4 s
+04:01:29.370 + 604.1s The pretend GoPro lost its connection (code 195), trying again
+04:01:30.019 + 604.8s Pretend GoPro on, its clock shows 6:54
+04:01:31.158 + 605.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:31.978 + 606.7s Pretend GoPro on, its clock shows 6:56
+04:01:33.147 + 607.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:33.935 + 608.7s Pretend GoPro off, its clock was at 6:58.1
+04:01:34.016 + 608.7s Pretend GoPro on, its clock shows 6:58
+04:01:35.093 + 609.8s The pretend GoPro lost its connection (code 195), trying again
+04:01:35.298 + 610.0s    Mac: load 6, memory free 55%, swap total = 0.00M  used = 0.00M: 4.2 102416 iOS backboardd | 2.0 475760 Moblin | 1.8 18816 Python | 1.5 51104 SimRenderServer | 0.9 19376 iOS diagnosticd | 0.7 7312 diagnosticd | 0.6 245264 iOS com.apple.WebKit.WebContent
+04:01:36.023 + 610.8s Pretend GoPro on, its clock shows 7:00
+04:01:37.138 + 611.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:38.004 + 612.7s Pretend GoPro on, its clock shows 7:02
+04:01:39.095 + 613.8s The pretend GoPro lost its connection (code 195), trying again
+04:01:40.030 + 614.8s Pretend GoPro on, its clock shows 7:04
+04:01:41.126 + 615.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:42.024 + 616.8s Pretend GoPro on, its clock shows 7:06
+04:01:42.873 + 617.6s With the old way: {"state": "streaming", "started": true, "configurations": 0, "network": "Court", "help": "", "starts": 0, "status": 4, "on": true, "stopsWhileLive": 1, "joins": ["known Court true"], "text": "GoPro is on, waiting for the picture", "wifi": "127.0.0.1", "url": "rtmp://127.0.0.1:1999/live/gopro"}
+04:01:42.875 + 617.6s OK the old way is stuck: the app thinks it streams, the GoPro got no address
+04:01:42.875 + 617.6s === 15 Proof: with the old way a picture with a clock ahead arrives, but is never shown
+04:01:43.124 + 617.9s The pretend GoPro lost its connection (code 195), trying again
+04:01:43.258 + 618.0s Pretend GoPro off, its clock was at 7:07.4
+04:01:43.893 + 618.6s Pretend GoPro on, its clock shows 7:08
+04:01:44.046 + 618.8s Pretend GoPro on, its clock shows 7:08
+04:01:46.943 + 621.7s OK the picture is there with a normal clock, after 3.7 s
+04:01:47.042 + 621.8s GoPro before: {"wifi": "127.0.0.1", "text": "Streaming", "url": "rtmp://127.0.0.1:1935/live/gopro", "configurations": 0, "state": "streaming", "on": true, "started": true, "joins": ["known Court true"], "network": "Court", "status": 3, "help": "", "stopsWhileLive": 1, "starts": 0} rtmp://127.0.0.1:1999/live/gopro
+04:01:47.132 + 621.9s Pretend GoPro off, its clock was at 7:11.3
+04:01:48.051 + 622.8s Pretend GoPro on, its clock shows 7:12
+04:01:56.092 + 630.8s    Mac: load 6, memory free 54%, swap total = 0.00M  used = 0.00M: 66.4 814272 Moblin | 21.7 28800 provjobd631773647 | 9.0 51104 SimRenderServer | 8.4 102416 iOS backboardd | 5.8 19344 iOS diagnosticd | 4.5 38800 SimMetalHost | 3.4 7328 diagnosticd
+04:02:14.874 + 649.6s Pictures arrive, shown, page: [(True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try'), (True, False, 'try')]
+04:02:14.877 + 649.6s Picture 10-old-way-hidden-picture   [GoPro clock 7:39.0]
+04:02:16.935 + 651.7s    Mac: load 5, memory free 54%, swap total = 0.00M  used = 0.00M: 96.6 747760 Moblin | 16.5 51120 SimRenderServer | 12.5 102432 iOS backboardd | 10.5 19360 iOS diagnosticd | 6.5 38800 SimMetalHost | 5.8 7344 diagnosticd | 5.0 33568 SimMetalHost
+04:02:17.029 + 651.8s OK the old way hides a picture that arrives, for 12 looks of about 2 s
+04:02:17.721 + 652.5s Pretend GoPro off, its clock was at 7:41.8
+04:02:21.024 + 655.8s Finished with 0 problems
