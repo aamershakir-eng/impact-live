@@ -1,0 +1,77 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:04.2              >> Tap close: ok   [GoPro clock 0:15.7]
+-0:04.2              >> === 5b Every new look has its own switch, and all of them are on
+-0:03.9              >> Tap open:look: ok   [GoPro clock 0:16.0]
+-0:02.3              >> Tap opt:calm: ok   [GoPro clock 0:17.6]
+-0:01.5              >> Tap opt:calm: ok   [GoPro clock 0:18.4]
+-0:01.0              >> Tap close: ok   [GoPro clock 0:18.9]
+-0:00.9              >> === 6 Go live, on Soon
+-0:00.4              >> Tap golive: ok   [GoPro clock 0:19.6]
+0:00.0 to 0:06.3   no camera picture that can be read (screen, clip over it, away or zoom)
+0:06.4 to 0:06.7   REPLAY from -1.9 s before live, camera clock 0:31.2 to 0:31.5
+0:06.8 to 0:14.2   no camera picture that can be read (screen, clip over it, away or zoom)
+0:12.7              >> === 7 Court, and zoom for a moment
+0:12.9              >> Tap scr:court: ok   [GoPro clock 0:32.8]
+0:14.3 to 0:14.4   STANDING STILL, camera clock 0:38.7 to 0:38.7
+0:14.5 to 0:15.2   REPLAY from -1.6 s before live, camera clock 0:38.9 to 0:39.7
+0:15.3 to 0:15.6   REPLAY from -1.6 s before live, camera clock 0:39.7 to 0:40.2
+0:15.7 to 0:16.0   REPLAY from -1.6 s before live, camera clock 0:40.2 to 0:40.5
+0:16.1 to 0:16.4   REPLAY from -1.6 s before live, camera clock 0:40.5 to 0:41.0
+0:16.5 to 0:16.8   REPLAY from -1.6 s before live, camera clock 0:41.0 to 0:41.4
+0:16.9 to 0:17.2   REPLAY from -1.7 s before live, camera clock 0:41.4 to 0:41.8
+0:17.3 to 0:17.6   REPLAY from -1.7 s before live, camera clock 0:41.8 to 0:42.3
+0:17.7 to 0:18.3   REPLAY from -1.7 s before live, camera clock 0:42.3 to 0:43.0
+0:18.4 to 0:18.8   REPLAY from -1.8 s before live, camera clock 0:43.0 to 0:43.5
+0:18.9 to 0:19.5   REPLAY from -1.8 s before live, camera clock 0:43.5 to 0:44.2
+0:19.6 to 0:23.9   no camera picture that can be read (screen, clip over it, away or zoom)
+0:24.0 to 0:36.0   REPLAY from -1.8 s before live, camera clock 0:48.8 to 1:00.7
+0:26.5              >> Tap zoom:2: ok   [GoPro clock 0:46.4]
+0:27.4              >> Tap zoom:2: ok   [GoPro clock 0:47.3]
+0:30.0              >> Tap zoom:-2: ok   [GoPro clock 0:49.9]
+0:30.9              >> Tap zoom:-2: ok   [GoPro clock 0:50.8]
+0:33.6              >> Tap open:marks: ok   [GoPro clock 0:53.5]
+0:34.5              >> Tap delay:1: ok   [GoPro clock 0:54.4]
+0:34.7              >> Tap delay:-1: ok   [GoPro clock 0:54.6]
+0:34.9              >> Tap close: ok   [GoPro clock 0:54.8]
+0:36.1 to 0:37.2   STANDING STILL, camera clock 1:00.7 to 1:00.7
+0:36.1              >> === 13b The technical time-out starts by itself at 21 points together, in set 1, while live on the court
+0:37.3 to 0:58.6   LIVE, camera clock 1:00.8 to 1:22.1
+0:58.7 to 0:58.7   camera clock 1:22.1 to 1:22.1
+0:58.8 to 1:05.7   no camera picture that can be read (screen, clip over it, away or zoom)
+0:59.8              >> Tap pt:0:3: ok   [GoPro clock 1:19.7]
+1:05.8 to 1:10.2   LIVE, camera clock 1:29.3 to 1:33.7
+1:10.3 to 1:12.0   no camera picture that can be read (screen, clip over it, away or zoom)
+1:12.1 to 1:16.2   LIVE, camera clock 1:35.6 to 1:39.7
+1:16.3 to 1:21.5   REPLAY from -1.3 s before live, camera clock 1:40.5 to 1:45.8
+1:18.4              >> Tap undo: ok   [GoPro clock 1:38.3]
+1:21.6 to 1:28.5   no camera picture that can be read (screen, clip over it, away or zoom)
+1:22.5              >> Tap pt:0:3: ok   [GoPro clock 1:42.4]
+1:28.6 to 1:29.1   REPLAY from -1.3 s before live, camera clock 1:52.9 to 1:53.4
+1:29.2 to 1:32.8   REPLAY from -1.3 s before live, camera clock 1:53.4 to 1:57.1
+1:33.1 to 1:33.2   STANDING STILL, camera clock 1:37.8 to 1:37.8
+1:33.3 to 1:33.5   REPLAY from 18.3 s before live, camera clock 1:37.9 to 1:38.1
+1:33.6 to 1:51.9   no camera picture that can be read (screen, clip over it, away or zoom)
+1:52.0 to 1:52.0   camera clock 0:00.0 to 0:00.0
+1:52.1 to 1:52.2   STANDING STILL, camera clock 2:15.0 to 2:15.0
+1:52.3 to 1:52.5   STANDING STILL, camera clock 2:15.2 to 2:15.2
+1:52.6 to 1:53.3   LIVE, camera clock 2:15.3 to 2:16.1
+1:53.4 to 1:53.6   LIVE, camera clock 2:16.1 to 2:16.5
+1:53.7 to 1:55.1   LIVE, camera clock 2:16.5 to 2:18.0
+1:55.2 to 1:55.8   LIVE, camera clock 2:18.0 to 2:18.7
+1:55.9 to 1:56.6   LIVE, camera clock 2:18.7 to 2:19.6
+1:56.7 to 1:57.3   STANDING STILL, camera clock 2:19.6 to 2:19.6
+1:57.4 to 2:13.9   LIVE, camera clock 2:19.7 to 2:36.2
+1:58.4              >> Tap rstop: ok   [GoPro clock 2:18.3]
+2:07.1              >> === 18a The set ends: winner, summary, then replays by themselves until STOP
+2:14.0 to 2:14.0   camera clock 0:00.0 to 0:00.0
+2:14.1 to 2:32.2   no camera picture that can be read (screen, clip over it, away or zoom)
+2:32.3 to 2:34.2   REPLAY from 77.5 s before live, camera clock 1:37.8 to 1:39.7
+2:34.3 to 2:35.7   REPLAY from 76.7 s before live, camera clock 1:40.6 to 1:41.9
+2:35.8 to 2:36.0   STANDING STILL, camera clock 1:41.9 to 1:41.9
+2:36.3 to 2:36.6   REPLAY from 1.4 s before live, camera clock 2:57.9 to 2:58.1
+2:36.7 to 2:49.3   no camera picture that can be read (screen, clip over it, away or zoom)
+2:42.6              >> Tap rstop: ok   [GoPro clock 3:02.5]
+2:55.2              >> === 19 End the stream by holding the button
+3:01.0              >> Pretend GoPro off, its clock was at 3:20.9
