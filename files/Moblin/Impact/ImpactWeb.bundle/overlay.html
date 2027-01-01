@@ -13,9 +13,20 @@ body.k1{--ro:18px;--ri:10px;--rt:8px;--rl:4px}
 /* the red edge is painted with the white in one go, so no light line shows in the round corners */
 body.k1 #nt,body.k1 #nt.sc{border-radius:var(--ro);background:linear-gradient(90deg,#E63946 12px,#fff 12px)}
 body.k1 #nt:before{background:none}
-/*k1-m-end*//* on the bracket his message stands in the free place under the headline, so it covers no match */body #nt.sc.br.br{left:50%;top:152px;bottom:auto;min-width:1000px;scale:.78;transform-origin:0 0}</style></head><body>
+/*k1-m-end*//* on the bracket his message stands in the free place under the headline, so it covers no match */body #nt.sc.br.br{left:50%;top:152px;bottom:auto;min-width:1000px;scale:.78;transform-origin:0 0}/*pp-a*/
+/* the interview name (#lt) and the commentator's sign (#tk): one small block of its own, from pp-a to pp-a-end here, pp-b to pp-b-end in the page and pp-c to pp-c-end in the script.
+   Never wider than 528 px, so they stand inside the narrow picture at the left too, above its tag (y 978) and beside the sign of the fans' frame (x 680) */
+#pp{position:absolute;left:56px;bottom:136px;width:528px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px;visibility:hidden;transform-origin:0 100%;font-family:Taj,sans-serif;color:#fff;pointer-events:none}
+#pp>div{display:none;align-items:center;max-width:528px;box-sizing:border-box;background:#0A1420;border-radius:18px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+#lt{min-height:112px;padding:8px;gap:18px}#lt img{width:96px;height:96px;box-sizing:border-box;padding:5px;object-fit:contain;background:#fff;border-radius:11px;flex:none}
+#lt i{width:5px;height:72px;border-radius:3px;background:#E63946;flex:none;margin:0}#lt.nl i{margin-inline-start:14px}
+#lt div{min-width:0;padding-inline-end:20px;display:flex;flex-direction:column;gap:13px}
+#lt b,#lt span{display:block;white-space:nowrap;line-height:1;transform:translateY(.1em)}#lt b{font-weight:900;font-size:46px}#lt b.two{white-space:normal;line-height:1.12;overflow-wrap:anywhere}#lt span{font-weight:700;font-size:28px;color:#C9D6E4}
+#tk{height:54px;padding:0 20px 0 20px;gap:12px;border-radius:15px!important}#tk svg{width:22px;height:30px;flex:none}#tk b,#tk span{display:block;white-space:nowrap;line-height:1;transform:translateY(.1em)}#tk b{font-weight:800;font-size:29px}#tk i{width:4px;height:26px;border-radius:2px;background:#E63946;flex:none}#tk span{font-weight:700;font-size:28px;color:#E4ECF5}
+/*pp-a-end*/</style></head><body>
 <iframe id=sb src="scoreboard.html" allowtransparency></iframe><iframe id=sc src="screens.html"></iframe>
 <div id=nt><span dir=auto></span></div>
+<!--pp-b--><div id=pp><div id=tk><svg viewBox="0 0 22 30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><rect x="6.6" y="1.6" width="8.8" height="16" rx="4.4" fill="#fff" stroke="none"/><path d="M2 13.5a9 9 0 0 0 18 0M11 22.5V28M6 28h10"/></svg><b>التعليق</b><i></i><span></span></div><div id=lt><img alt=""><i></i><div><b></b><span></span></div></div></div><!--pp-b-end-->
 <script>
 /* Everything viewers see on top of the camera, in one page that is always loaded, so a screen shows at once.
    The scoreboard inside holds the score. The app talks to this page with overlay.cmd({...}) and listens to its messages. */
@@ -28,8 +39,14 @@ function state(){if(!B)return;const now=sb.contentWindow.performance.now(),G=B.G
 /* the message slides in and out by the clock, like everything else */
 const nt=document.getElementById('nt'),NT={p:0,from:0,at:0,on:false,timer:0};
 function ntGo(){clearTimeout(NT.timer);const w=sb.contentWindow,now=w.performance.now(),t=Math.max(0,Math.min(1,(now-NT.at)/(NT.on?550:300))),e=1-(1-t)**3;NT.p=NT.from+((NT.on?1:0)-NT.from)*e;
-  const c=screen!=='court'&&!CAM.board;if(!!nt.className!==c)setTimeout(triGo);nt.className=c?'sc'+(screen==='thanks'?' th':screen==='next'?' nx':screen==='bracket'?' br':''):'';nt.style.visibility=NT.p>0?'visible':'';nt.style.opacity=Math.min(1,NT.p*1.6)*CAM.b;nt.style.transform=c?`translate(-50%,${40*(1-NT.p)}px)`:NT.p<1?`translateX(${-70*(1-NT.p)}px)`:'';if(t<1)NT.timer=setTimeout(ntGo,33)}
-function ntShow(text){const s=nt.firstChild,on=!!text;if(on){s.textContent=text;s.style.fontSize='';const k=s.offsetWidth;if(k>1140)s.style.fontSize=Math.max(24,Math.floor(44*1140/k))+'px'}
+  const c=screen!=='court'&&!CAM.board;if(!!nt.className!==c)setTimeout(()=>{triGo();npGo();ntFit()});nt.className=c?'sc'+(screen==='thanks'?' th':screen==='next'?' nx':screen==='bracket'?' br':''):'';nt.style.visibility=NT.p>0?'visible':'';nt.style.opacity=Math.min(1,NT.p*1.6)*CAM.b;nt.style.transform=c?`translate(-50%,${40*(1-NT.p)}px)`:NT.p<1?`translateX(${-70*(1-NT.p)}px)`:'';if(t<1)NT.timer=setTimeout(ntGo,33)}
+function ntFit(){const s=nt.firstChild,max=nt.className?1140:NP.max;s.style.cssText='';const k=s.offsetWidth;if(k<=max)return;const z=Math.floor(44*max/k);if(z>=30||max===1140)s.style.fontSize=Math.max(24,z)+'px';else s.style.cssText=`font-size:31px;white-space:normal;line-height:1.14;width:${max}px`}
+/* where his message stands on the picture, x. Alone: under the logo, as always. With the fans in the left column (match and fans, or the big replay with three pictures): on the top edge of the big
+   picture beside them, so the fans stay free. With two equal pictures: on the top edge of the left one, no wider than that picture */
+const NP={x:40,from:40,to:40,max:1140,at:-1e9,timer:0};
+function ntPlace(quick){/* lay from the app: 'col' = narrow left and big right, 'two' = two equal, '' = one picture or the small box. Without it, a guess that is safe for all */const lay=!CAM.on?'':CAM.lay??(!CAM.board||CAM.side?'':CAM.src==='phone'?'col':'two'),two=lay==='two',col=(TRI.on&&TRI.big)||lay==='col',to=col?648:two?56:40,max=col?1130:two?800:1140;if(to===NP.to)return;const now=sb.contentWindow.performance.now();Object.assign(NP,{from:NP.x,to,max,at:quick?-1e9:now});ntFit();if(NT.on&&!quick)B.keepMoving?.(1200);npGo()}
+function npGo(){clearTimeout(NP.timer);const t=Math.max(0,Math.min(1,(sb.contentWindow.performance.now()-NP.at)/900));NP.x=t<1?NP.from+(NP.to-NP.from)*t*t*(3-2*t):NP.to;nt.style.left=NP.x!==40&&!nt.className?NP.x+'px':'';if(t<1)NP.timer=setTimeout(npGo,33)}
+function ntShow(text){const s=nt.firstChild,on=!!text;if(on){s.textContent=text;ntFit();if(!NT.on)ntPlace(true)}
   if(on===NT.on)return;NT.on=on;NT.from=NT.p;NT.at=sb.contentWindow.performance.now()+250;B.keepMoving?.(1000);ntGo()}
 /* the iPad's own camera is on: all of this fades away by the clock and comes back as it stood. Only the replay tag stays. With board the scoreboard and the message stay too.
    b = the scoreboard and the message, s = the screens, 1 = seen. Whatever comes in the meantime still happens underneath */
@@ -40,19 +57,45 @@ function camGo(){clearTimeout(CAM.timer);const R0=document.body.classList.contai
   sb.contentWindow.camC=CAM.c;B.camMove?.();sc.style.opacity=CAM.s<1?CAM.s:'';ntGo();if(t<1)CAM.timer=setTimeout(camGo,33)}
 /* three pictures: the replay is big, the live match stands at the left and the fans at the right, so the replay tag goes to the middle between them.
    After a set both boxes stand high (over, with the cards at the bottom), just where his message is, so the message goes under them. d = how far it has moved */
-const TRI={on:false,hi:false,d:0,from:0,at:-1e9,timer:0,off:0};
-function triGo(){clearTimeout(TRI.timer);const t=Math.max(0,Math.min(1,(sb.contentWindow.performance.now()-TRI.at)/700)),to=TRI.on&&TRI.hi?1:0;TRI.d=t<1?TRI.from+(to-TRI.from)*t*t*(3-2*t):to;nt.style.top=TRI.d>0&&!nt.className?266+314*TRI.d+'px':'';if(t<1)TRI.timer=setTimeout(triGo,33)}
-function triSet(m){const on=!!m.on&&!!m.three,b=sb.contentDocument.body.classList;clearTimeout(TRI.off);if(on&&!TRI.on)TRI.hi=!!B.G.S.over&&!B.sumOff;
-  if(m.on)b.toggle('tri',on);else TRI.off=setTimeout(()=>b.remove('tri'),400);if(on===TRI.on)return;Object.assign(TRI,{on,from:TRI.d,at:sb.contentWindow.performance.now()});if(TRI.hi||TRI.d>0)B.keepMoving?.(1000);triGo()}
+/* big: the replay is the big picture at the right (624, 246, 1256 x 794), the tag stands inside its bottom right corner. big false: the two boxes stand high, also in a time-out */
+const TRI={on:false,big:false,hi:false,d:0,from:0,at:-1e9,timer:0,off:0};
+function triGo(){clearTimeout(TRI.timer);const t=Math.max(0,Math.min(1,(sb.contentWindow.performance.now()-TRI.at)/700)),to=TRI.on&&TRI.hi?1:0;TRI.d=t<1?TRI.from+(to-TRI.from)*t*t*(3-2*t):to;nt.style.top=TRI.d>0&&!nt.className?266+294*TRI.d+'px':'';nt.style.scale=TRI.d>0&&!nt.className?1-.1*TRI.d:'';nt.style.transformOrigin=TRI.d>0&&!nt.className?'0 0':'';if(t<1)TRI.timer=setTimeout(triGo,33)}
+function triSet(m){const on=!!m.on&&!!m.three,big=on&&!!m.big,b=sb.contentDocument.body.classList,was=TRI.on+' '+TRI.big+' '+TRI.hi;clearTimeout(TRI.off);if(on&&(!TRI.on||'big'in m))TRI.hi=!big&&(m.big===false||!!B.G.S.over&&!B.sumOff);
+  if(m.on){b.toggle('tri',on&&!big);b.toggle('tri3',big);b.toggle('boxl',!on&&!!m.box)}else TRI.off=setTimeout(()=>b.remove('tri','tri3','boxl'),400);if(on+' '+big+' '+TRI.hi===was)return;setTimeout(()=>ntPlace());Object.assign(TRI,{on,big,from:TRI.d,at:sb.contentWindow.performance.now()});if(TRI.hi||TRI.d>0)B.keepMoving?.(1000);triGo()}
+/*pp-c*/
+/* the interview name and the commentator's sign. {t:'lower',on,name,club,logo} and {t:'talk',on,name}: they stay until off. logo = a picture (data:...) or the club's id; without it the club's name finds it.
+   They slide in 0.45 s by the clock. They step up over the bar and the names, get smaller beside the board of a time-out, and step aside for a replay and for the full screens (Soon, Next ...), then come back.
+   Nothing runs while both are off */
+const PP={timer:0,rp:false},ppEl=document.getElementById('pp'),ppQ=(s,r=ppEl)=>r.querySelector(s);
+for(const k of['lt','tk','see','up','sm'])PP[k]={on:false,v:0,from:0,to:0,at:-1e9,ms:450};
+/* sm: in a time-out the board stands at the bottom from x 458, so they get small enough to stay beside it, and no face is covered */const ppSmall=()=>(!CAM.on||CAM.board)&&sb.contentDocument.body.classList.contains('wide')?1:0;
+const ppTo=(q,to,ms,wait=0)=>{if(q.to===to)return;Object.assign(q,{from:q.v,to,ms,at:sb.contentWindow.performance.now()+wait});B.keepMoving?.(ms+wait+400)};
+const ppNow=q=>{const t=Math.max(0,Math.min(1,(sb.contentWindow.performance.now()-q.at)/q.ms));q.v=t<1?q.from+(q.to-q.from)*(1-(1-t)**3):q.to;return t<1};
+function ppRoom(){/* how far up, px */const d=sb.contentDocument,c=d.body.classList,has=(i,x='on')=>!!d.getElementById(i)?.classList.contains(x);if(CAM.on&&!CAM.board)return 0;let y=944;
+  if(has('in'))y=592;else{if(has('lo'))y=has('lo','big')?716:860;else if(c.contains('low')&&!c.contains('wide'))y=860;if(has('nz'))y=Math.min(y,854)}return 944-y}
+function ppGo(){clearTimeout(PP.timer);const see=PP.rp||(screen!=='court'&&!CAM.on)?0:1;ppTo(PP.see,see,250,see&&PP.see.at>0?450:0);ppTo(PP.up,ppRoom(),450);ppTo(PP.sm,ppSmall(),450);let busy=ppNow(PP.see)|ppNow(PP.up)|ppNow(PP.sm),any=false;
+  for(const k of['lt','tk']){const q=PP[k],e=document.getElementById(k);busy|=ppNow(q);const x=q.v>0||q.to>0;any=any||x;e.style.display=x?'flex':'none';e.style.opacity=Math.min(1,q.v*1.4);e.style.transform=q.v<1?`translateX(${-70*(1-q.v)}px)`:''}
+  ppEl.style.visibility=any&&PP.see.v>0?'visible':'';ppEl.style.opacity=PP.see.v;ppEl.style.transform=PP.up.v||PP.sm.v?`translateY(${-PP.up.v}px) scale(${1-.26*PP.sm.v})`:'';if(any||busy)PP.timer=setTimeout(ppGo,busy?33:150)}
+const ppText=(s,n)=>[...String(s??'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()].slice(0,n).join(''),ppRtl=s=>!/[a-z]/i.test(s)||/[\u0590-\u08ff]/.test(s);
+function ppLogo(m){const L=B.LOGOS||{},x=String(m.logo||'');if(/^(data|blob):/.test(x))return x;if(typeof L[x]==='string')return L[x];const c=ppText(m.club||m.name,40);if(!c)return'';for(const T of[B.G.A,B.G.B])if(T&&T.name&&(c===T.name||c===(T.name+' '+T.letter).trim()))return L[T.club]||'';return''}
+function ppLower(m){const e=document.getElementById('lt');if(m.on){const nm=ppText(m.name,40)||ppText(m.club,40),club=ppText(m.name,40)?ppText(m.club,40):'',b=ppQ('b',e),s=ppQ('span',e),g=ppQ('img',e),l=ppLogo(m);if(!nm)return;
+    e.dir=ppRtl(nm)?'rtl':'ltr';b.textContent=nm;s.textContent=club;s.dir='auto';s.style.display=club?'':'none';if(g.getAttribute('src')!==l)l?g.src=l:g.removeAttribute('src');g.style.display=l?'':'none';e.classList.toggle('nl',!l);
+    b.className='';b.style.fontSize=s.style.fontSize='';e.style.display='flex';const max=528-16-(l?114:14)-5-18-20,w=b.offsetWidth?Math.max(b.scrollWidth,ppWide(b)):0;if(w>max){const z=Math.floor(46*max/w);if(z>=33)b.style.fontSize=z+'px';else{b.className='two';b.style.fontSize='34px'}}const k=ppWide(s);if(club&&k>max)s.style.fontSize=Math.max(18,Math.floor(28*max/k))+'px'}
+  PP.lt.on=!!m.on;ppTo(PP.lt,m.on?1:0,m.on?450:300,m.on&&!PP.lt.v?250:0);ppGo()}
+const ppWide=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};
+function ppTalk(m){const e=document.getElementById('tk');if(m.on){const nm=ppText(m.name,40),s=ppQ('span',e);e.dir='rtl';s.textContent=nm;s.dir='auto';s.style.fontSize='';s.style.display=ppQ('i',e).style.display=nm?'':'none';e.style.display='flex';const k=ppWide(s);if(k>300)s.style.fontSize=Math.max(17,Math.floor(28*300/k))+'px'}
+  PP.tk.on=!!m.on;ppTo(PP.tk,m.on?1:0,m.on?450:300,m.on&&!PP.tk.v?250:0);ppGo()}
+/*pp-c-end*/
 const cmds={
-  cam(m){const on=!!m.on,board=on&&!!m.board,side=board&&!!m.side;if(on===CAM.on&&board===CAM.board&&side===CAM.side)return;Object.assign(CAM,{on,board,side,fc:CAM.c,fb:CAM.b,fs:CAM.s,at:boot?-1e9:sb.contentWindow.performance.now()});B.keepMoving?.(1000);camGo()},
+  lower(m){ppLower(m)},talk(m){ppTalk(m)},
+  cam(m){const on=!!m.on,board=on&&!!m.board,side=board&&!!m.side;CAM.src=m.src;CAM.lay=m.lay;setTimeout(()=>ntPlace());if(on===CAM.on&&board===CAM.board&&side===CAM.side)return;Object.assign(CAM,{on,board,side,fc:CAM.c,fb:CAM.b,fs:CAM.s,at:boot?-1e9:sb.contentWindow.performance.now()});B.keepMoving?.(1000);camGo()},
   act(m){(m.a===undefined?[]:[].concat(m.a)).forEach(a=>B.act(a))},
   screen(m){screen=m.v;const on=screen!=='court';if(on)sc.contentWindow.setWhich(screen);sc.style.visibility=on?'visible':'hidden';ntGo();lastJson='';state()},
-  replay(m){triSet(m);sb.contentDocument.getElementById('tag').className=m.on?'on':'';B.replayTag?.(m.on&&m.k>0?{k:+m.k,team:+(m.team??-1),player:m.player||''}:null);B.replay(m.on)},
+  replay(m){PP.rp=!!m.on;if(PP.lt.to||PP.tk.to)ppGo();triSet(m);sb.contentDocument.getElementById('tag').className=m.on?'on':'';B.replayTag?.(m.on&&m.k>0?{k:+m.k,team:+(m.team??-1),player:m.player||''}:null);B.replay(m.on)},
   player(m){B.setPlayer(+m.team,+m.i)},feature(m){B.feature(m.name,m.on);if(m.name==='k1'){document.body.classList.toggle('k1',!!m.on);sc.contentWindow.setLook?.(!!m.on);if(CAM.css)CAM.lg=sb.contentWindow.getComputedStyle(sb.contentDocument.getElementById('lg')).filter.replace('none','');camGo()}},timeout(m){if(m.on&&(m.team===0||m.team===1))B.setDot?.(m.team,true);B.timeout(!!m.on,!!m.tech)},dot(m){B.setDot?.(+m.team,!!m.on)},note(m){note=String(m.text||'').trim().slice(0,80);ntShow(note);lastJson='';state()},names(){B.names?.()},intro(){B.intro()},
   matches(m){B.setMatches(m.m,m.teams,m.title);sc.contentWindow.setMatches(m.m,m.teams,m.foot,m.title)},dest(m){sc.contentWindow.setDest?.(m.v)},ko(m){sc.contentWindow.setKO?.(m)},delay(m){B.setDelay(m.v)},team(m){B.setTeam(m.i,m.v)},hello(){lastJson='';out({t:'init',matches:B.MATCHES0,teams:B.TEAMS0,logos:B.LOGOS});state()}};
 window.overlay={cmd(m){B&&sc.contentWindow.setWhich?cmds[m.t]?.(m):queue.push(m)}};
 const ready=()=>{const w=sb.contentWindow;if(!w?.sbTest||!sc.contentWindow?.setWhich){setTimeout(ready,40);return}
   B=w.sbTest;/* the letters of the scoreboard, for the message */const f=[...sb.contentDocument.styleSheets].flatMap(x=>[...x.cssRules]).filter(r=>r.type===5&&r.style.getPropertyValue('font-weight')==='800').map(r=>r.cssText).join('');document.head.append(Object.assign(document.createElement('style'),{textContent:f}));
-  /* the replay tag and the name above it, in the middle */sb.contentDocument.head.append(Object.assign(sb.contentDocument.createElement('style'),{textContent:'body.tri #tag#tag{left:0;right:0;margin:0 auto;width:max-content;transition:opacity .25s,transform .25s}body.tri #tag#tag:not(.on){transform:translateY(40px)}body.tri #tag#tag b.rt{left:50%;translate:-50% 0}'}));w.onState=state;w.onPop=(f,name)=>out(f?{t:'pop',k:f.k,team:f.t,p:f.p??-1,player:name||''}:{t:'unpop'});w.onPlayer=(f,name)=>out({t:'player',k:f.k,team:f.t,p:f.p,player:name});cmds.hello();queue.splice(0).forEach(m=>overlay.cmd(m));setTimeout(()=>boot=false,2000)};ready();
+  /* the replay tag and the name above it, in the middle */sb.contentDocument.head.append(Object.assign(sb.contentDocument.createElement('style'),{textContent:'body.tri #tag#tag{left:0;right:0;margin:0 auto;width:max-content;transition:opacity .25s,transform .25s}body.tri #tag#tag:not(.on){transform:translateY(40px)}body.tri #tag#tag b.rt{left:50%;translate:-50% 0}body.tri3 #tag#tag{left:auto;right:60px;scale:.8;transform-origin:100% 100%;transition:opacity .25s,transform .25s}body.tri3:not(.wide) #tag#tag{bottom:60px}body.boxl #tag#tag{left:auto;right:40px}body.boxl #tag#tag:not(.on){transform:translateX(60px)}body.boxl #tag#tag b.rt{left:auto;right:0}body.tri3 #tag#tag:not(.on){transform:translateX(40px)}body.tri3 #tag#tag b.rt{left:auto;right:0}'}));w.onState=state;w.onPop=(f,name)=>out(f?{t:'pop',k:f.k,team:f.t,p:f.p??-1,player:name||''}:{t:'unpop'});w.onPlayer=(f,name)=>out({t:'player',k:f.k,team:f.t,p:f.p,player:name});cmds.hello();queue.splice(0).forEach(m=>overlay.cmd(m));setTimeout(()=>boot=false,2000)};ready();
 </script></body></html>
