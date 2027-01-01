@@ -3,6 +3,7 @@
 Usage: analyze.py <results folder> <work folder> <ffmpeg>
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -19,6 +20,8 @@ except ImportError as problem:
     print("no numpy or Pillow:", problem)
     np = None
 CELLS, BARCODE_RATE = 20, 10
+# In these parts he chooses what viewers hear. In all others only the GoPro may be heard, and only when it is switched on
+CHOSEN = os.environ.get("IMPACT_PART", "") in ("sound", "fans", "stage", "long", "phone")
 known = {"events": [], "twitch": [], "camera": None}
 if (WORK / "events.json").exists():
     known = json.loads((WORK / "events.json").read_text())
@@ -229,7 +232,7 @@ def graph(name, moments, levels, zero):
         draw.line((x, 60, x, 880), fill=(232, 232, 232))
         draw.text((x - 10, 882), clock(t)[:-2], font=small, fill=grey)
     draw.text((60, 5), "Up: camera moment on air (a dip = replay, a gap = no camera picture). Down: sound in dB, black = all, "
-                       "red = BOOM tone, blue = iPad microphone, green = GoPro sound", font=small, fill=(0, 0, 0))
+                       "red = BOOM tone, blue = iPad microphone, green = GoPro sound, pink = the phone", font=small, fill=(0, 0, 0))
     for t, kind, text in stream_events(zero):
         if kind == "tap" and 0 <= t < seconds:
             x = 60 + t * scale
@@ -243,7 +246,7 @@ def graph(name, moments, levels, zero):
         y = 540 - db * 4
         draw.line((60, y, width, y), fill=(232, 232, 232))
         draw.text((10, y - 8), f"{db}", font=small, fill=grey)
-    for key, color in (("all", (0, 0, 0)), (600, (20, 150, 70)), (300, (40, 110, 230)), (1000, (220, 40, 50))):
+    for key, color in (("all", (0, 0, 0)), (600, (20, 150, 70)), (300, (40, 110, 230)), (1700, (225, 60, 190)), (1000, (220, 40, 50))):
         values = levels.get(key, [])
         points = [(60 + i / 10 * scale, 540 - max(-85.0, float(v)) * 4) for i, v in enumerate(values)]
         if len(points) > 1:
@@ -281,8 +284,8 @@ def look_at(video, number):
         try:
             levels = sound(video)
             for tone, title, limit in ((1000, "BOOM tone (1000 Hz)", -40),
-                                       (300, "iPad microphone (300 Hz, must never be there)", -55),
-                                       (1700, "sound of the fans' phone (1700 Hz, must never be there)", -50),
+                                       (300, f"iPad microphone (300 Hz, {'only while it is chosen' if CHOSEN else 'must never be there'})", -55),
+                                       (1700, f"sound of the fans' phone (1700 Hz, {'only while it is chosen' if CHOSEN else 'must never be there'})", -50),
                                        (600, "GoPro sound (600 Hz, only while court sound is on)", -50)):
                 found = times_above(levels.get(tone, []), limit)
                 lines.append(f"{title}: " + ("; ".join(f"{clock(a)} to {clock(b)} at {db:.0f} dB" for a, b, db in found) or "never"))
