@@ -1,0 +1,289 @@
+04:30:03.071 +   0.0s Machine arm64, stream height app, part ideas
+04:30:03.076 +   0.0s === 1 Start the iPad simulator
+04:30:03.209 +   0.1s    Mac: load 50, memory free 78%, swap total = 0.00M  used = 0.00M: 52.2 62784 Python | 12.7 104928 Runner.Worker | 7.2 21808 homeenergyd | 6.1 57712 mds | 5.7 41904 provjobd3097412563 | 4.3 43968 siriknowledged | 4.2 17872 parsec-fbf
+04:30:04.225 +   1.2s iPad simulator: iPad Air 11-inch (M4), iPadOS 26.5
+04:30:04.230 +   1.2s 172 services of the simulated iPad are switched off
+04:30:20.053 +  17.0s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+04:30:25.738 +  22.7s    Mac: load 66, memory free 72%, swap total = 0.00M  used = 0.00M: 
+04:30:46.137 +  43.1s    Mac: load 62, memory free 70%, swap total = 0.00M  used = 0.00M: 55.6 68352 iOS lsd | 20.5 51136 iOS containermanagerd | 18.2 33632 iOS diagnosticd | 10.8 6992 diagnosticd | 10.6 41456 diskimagesiod | 5.2 120912 iOS backboardd | 4.9 21488 storagekitd
+04:31:07.779 +  64.7s    Mac: load 50, memory free 69%, swap total = 0.00M  used = 0.00M: 71.1 347696 iOS SpringBoard | 31.5 78768 iOS appprotectiond | 26.0 43408 iOS fontservicesd | 19.6 35360 iOS diagnosticd | 14.2 46272 diskimagesiod | 12.6 7344 diagnosticd | 9.8 26064 launchd_sim
+04:31:20.096 +  77.0s The iPad simulator is on
+04:31:25.218 +  82.2s The simulator says 172 services are off, 65 of its programs are running
+04:31:32.274 +  89.2s    Mac: load 56, memory free 67%, swap total = 0.00M  used = 0.00M: 26.9 64208 BackgroundShortcutRunner | 16.9 34512 mdworker_shared | 15.1 30144 mdworker_shared | 14.5 33104 mdworker_shared | 12.4 104704 iOS trustd | 12.1 60544 siriactionsd | 8.5 18656 SoftwareUpdateSubscriber
+04:31:52.802 + 109.7s    Mac: load 41, memory free 66%, swap total = 0.00M  used = 0.00M: 38.2 46064 BackgroundShortcutRunner | 18.1 83584 siriactionsd | 14.9 16208 dataaccessd | 12.6 8208 top | 8.4 30816 dasd | 3.7 37072 imagent | 2.9 43904 mds
+04:32:13.449 + 130.4s    Mac: load 32, memory free 66%, swap total = 0.00M  used = 0.00M: 72.4 76048 Software softwareupdated | 50.8 66000 BackgroundShortcutRunner | 19.6 75792 siriactionsd | 9.3 93904 mds_stores | 5.4 18752 intents_helper | 3.7 41264 mds | 3.6 19248 trustd
+04:32:29.320 + 146.3s The Mac is calm after the start of the simulator, after 64 s
+04:32:29.323 + 146.3s === 2 Install the app
+04:32:33.933 + 150.9s    Mac: load 24, memory free 66%, swap total = 0.00M  used = 0.00M: 61.4 45888 diskimagesiod | 29.2 40688 provjobd3097412563 | 21.3 43744 iOS installd | 16.3 123424 mds_stores | 2.4 41680 mds | 1.3 29424 mdworker_shared | 1.3 30976 dasd
+04:32:46.179 + 163.1s The app is installed
+04:32:46.206 + 163.1s === 3 Open the app with the small picture
+04:32:48.182 + 165.1s App opened (time 1), process 7008 
+04:32:51.521 + 168.5s OK the app answers, after 3.2 s
+04:32:54.952 + 171.9s    Mac: load 18, memory free 62%, swap total = 0.00M  used = 0.00M: 27.1 159040 iOS com.apple.WebKit.WebContent | 24.5 462080 Moblin | 17.2 55920 iOS MTLCompilerService | 14.5 37952 iOS GSSCred | 11.2 36848 SimMetalHost | 11.0 33296 iOS diagnosticd | 7.1 136912 iOS com.apple.WebKit.WebContent
+04:32:55.888 + 172.8s OK the buttons page and the scoreboard are ready, after 4.0 s
+04:32:58.031 + 175.0s Picture 01-home-no-camera   [GoPro clock -]
+04:32:58.266 + 175.2s    app:  {"second": "", "droppedVideo": 0, "videoBitrate": 1200000, "cameraFramesArriving": false, "connected": false, "viewers": -1, "stageShown": "court", "camRes": "720", "skippedPictures": 0, "stageMic": false, "notice": "", "sentBytes": 0, "copy": {"err": "", "on": false, "left": 2613, "files": [], "rec": false}, "recordingInitSegment": false, "recordingAge": "none", "live": false, "withoutAnswer": -1, "sounds": [], "orientation": 3, "duck": 0, "fps": 0, "hole": "(14.0, 155.0, 610.5, 343.5)", "stageSound": "off", "stage": "court", "again": -1, "days": -1, "portTaken": false, "clipSave": {"bytes": 0, "name": "", "on": false, "err": "", "seconds": 0, "waiting": 0, "saved": 0}, "failedEncodings": 0, "reelSet": 0, "net": "ok", "freeSpace": 102029905920, "recordingBytes": 0, "events": 0, "camStopped": false, "replay": "idle", "cameraFramesSteady": false, "muted": true, "testMicBuffers": 0, "reelOnStream": false, "stageAuto": false, "mic": "MicrophoneBuiltIn", "reelAll": 0, "practice": false, "phone": false, "reel": "idle", "title": "", "window": "(0.0, 0.0, 1180.0, 820.0)", "recordingSegments": 0, "destination": "twitch", "overlayPage": true, "resolution": "854x480", "hint": "", "cameraActive": false, "recorderRunning": true, "phonePictures": 0, "gotMbps": 0, "replayThree": false, "repeatedPictures": 0, "replayTag": ""}
+04:32:58.432 + 175.4s    page: {"gopro": "off", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+04:32:58.848 + 175.8s OK the picture is 480, after 0.2 s
+04:32:59.024 + 176.0s The stage at the start: {"auto": false, "replayThree": false, "breakFans": false, "sound": "off", "three": false, "cameraActive": false, "side": false, "soundBefore": "off", "board": false, "box": true, "boomFans": false, "attached": false, "shown": "court", "muted": true, "wait": false, "ok": true, "phone": false, "phoneConnected": false, "seen": "court", "phonePictures": 0, "phoneMic": false, "pictures": 0, "v": "court"}
+04:33:00.569 + 177.5s === 4 Pretend GoPro on
+04:33:00.596 + 177.5s Pretend GoPro on, its clock shows 0:00
+04:33:03.469 + 180.4s OK camera pictures arrive, after 2.9 s
+04:33:04.175 + 181.1s OK the page says the camera is on, after 0.7 s
+04:33:12.393 + 189.3s OK the recorder keeps the last seconds, after 8.2 s
+04:33:12.429 + 189.4s Picture 02-home-camera-on   [GoPro clock 0:11.8]
+04:33:12.588 + 189.5s    app:  {"second": "", "droppedVideo": 0, "videoBitrate": 1200000, "cameraFramesArriving": true, "connected": false, "viewers": -1, "stageShown": "court", "camRes": "720", "skippedPictures": 9, "stageMic": false, "notice": "", "sentBytes": 0, "copy": {"files": [], "rec": false, "on": false, "err": "", "left": 2613}, "recordingInitSegment": true, "recordingAge": "0.828", "live": false, "withoutAnswer": -1, "sounds": [], "orientation": 3, "duck": 0, "fps": 28, "hole": "(14.0, 155.0, 610.5, 343.5)", "stageSound": "off", "stage": "court", "again": -1, "days": -1, "portTaken": false, "clipSave": {"on": false, "seconds": 0, "name": "", "err": "", "saved": 0, "bytes": 0, "waiting": 0}, "failedEncodings": 0, "reelSet": 0, "net": "ok", "freeSpace": 102005895168, "recordingBytes": 493513, "events": 0, "camStopped": false, "replay": "idle", "cameraFramesSteady": true, "muted": true, "testMicBuffers": 613, "reelOnStream": false, "stageAuto": false, "reelAll": 0, "mic": "MicrophoneBuiltIn", "practice": false, "phone": false, "reel": "idle", "window": "(0.0, 0.0, 1180.0, 820.0)", "title": "", "recordingSegments": 3, "destination": "twitch", "overlayPage": true, "resolution": "854x480", "hint": "", "cameraActive": true, "recorderRunning": true, "phonePictures": 0, "gotMbps": 0, "replayThree": false, "repeatedPictures": 0, "replayTag": ""}
+04:33:12.828 + 189.8s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+04:33:12.847 + 189.8s === I1 The six switches are on the page and on, and the match is the first of the bracket
+04:33:16.467 + 193.4s OK every new switch is on in a new app
+04:33:17.088 + 194.0s    Mac: load 21, memory free 57%, swap total = 0.00M  used = 0.00M: 79.0 578272 Moblin | 17.3 39184 SimMetalHost | 11.6 53072 SimRenderServer | 10.4 109920 iOS backboardd | 8.5 156688 iOS com.apple.WebKit.GPU | 8.0 30576 provjobd3097412563 | 7.7 21216 iOS diagnosticd
+04:33:19.625 + 196.6s OK each has its own button
+04:33:20.139 + 197.1s Picture i01-switches   [GoPro clock 0:19.5]
+04:33:20.373 + 197.3s Tap close: ok   [GoPro clock 0:19.8]
+04:33:23.497 + 200.4s OK match 1 of this part is number 201, 0-0, after 0.2 s
+04:33:23.499 + 200.4s === 6 Go live, on Soon
+04:33:24.151 + 201.1s Tap golive: ok   [GoPro clock 0:23.6]
+04:33:27.060 + 204.0s OK connected to the pretend Twitch, after 2.9 s
+04:33:28.435 + 205.4s Pretend twitch gets pictures: twitch-1.flv
+04:33:32.203 + 209.1s Picture 04-live-soon   [GoPro clock 0:31.6]
+04:33:32.361 + 209.3s    app:  {"droppedVideo": 0, "second": "", "videoBitrate": 1175000, "cameraFramesArriving": true, "connected": true, "viewers": -1, "stageShown": "court", "camRes": "720", "skippedPictures": 16, "stageMic": false, "notice": "", "sentBytes": 477643, "copy": {"on": false, "rec": false, "left": 2613, "err": "", "files": []}, "recordingInitSegment": true, "recordingAge": "0.627", "live": true, "withoutAnswer": -1, "sounds": [], "orientation": 3, "duck": 0, "fps": 30, "hole": "(350.0, 100.0, 480.0, 270.0)", "stageSound": "off", "stage": "court", "again": -1, "days": -1, "portTaken": false, "clipSave": {"on": false, "seconds": 0, "name": "", "err": "", "saved": 0, "bytes": 0, "waiting": 0}, "failedEncodings": 0, "reelSet": 0, "net": "ok", "freeSpace": 102007123968, "recordingBytes": 4121164, "events": 2, "camStopped": false, "replay": "idle", "cameraFramesSteady": true, "muted": true, "testMicBuffers": 1541, "reelOnStream": false, "stageAuto": false, "reelAll": 0, "mic": "MicrophoneBuiltIn", "practice": false, "phone": false, "reel": "idle", "window": "(0.0, 0.0, 1180.0, 820.0)", "title": "", "recordingSegments": 23, "destination": "twitch", "overlayPage": true, "resolution": "854x480", "hint": "", "cameraActive": true, "recorderRunning": true, "phonePictures": 0, "gotMbps": 0.6839194868391949, "replayThree": false, "repeatedPictures": 0, "replayTag": ""}
+04:33:32.544 + 209.5s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0.63, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": true, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "soon", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 201, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 38}
+04:33:32.545 + 209.5s === I2 The court, and the name tag: from the iPad's page, in a replay, and from the phone
+04:33:32.777 + 209.7s Tap scr:court: ok   [GoPro clock 0:32.2]
+04:33:39.329 + 216.3s    Mac: load 34, memory free 45%, swap total = 0.00M  used = 0.00M: 113.4 615968 Moblin | 23.8 50480 SimRenderServer | 17.4 22352 iOS diagnosticd | 16.6 108336 iOS backboardd | 16.1 173536 iOS com.apple.WebKit.GPU | 11.2 6400 diagnosticd | 9.3 30752 SimMetalHost
+04:33:41.485 + 218.4s OK the GoPro full screen with the scoreboard, viewers see it after 6.2 s
+04:33:44.332 + 221.3s OK nothing new is on at the start
+04:33:45.263 + 222.2s Picture i02-name-tag-page   [GoPro clock 0:44.7]
+04:33:46.109 + 223.0s Tap tagon: ok   [GoPro clock 0:45.5]
+04:33:47.048 + 224.0s OK the name tag is on the picture, +0.3 s from now on
+04:33:47.049 + 224.0s OK with the club
+04:33:47.051 + 224.0s OK it does not stand on the scoreboard
+04:33:50.652 + 227.6s    i02-name-tag.jpg is what viewers got at 22.7 s
+04:33:50.654 + 227.6s OK The name tag: it is in the recorded stream at x 0.754 y 0.826 w 0.225 h 0.133
+04:33:50.852 + 227.8s OK the recorder has enough, after 0.2 s
+04:33:52.918 + 229.9s OK With the name tag on: the replay is on stream, after 1.9 s
+04:34:01.619 + 238.6s OK With the name tag on: the replay is over, after 8.7 s
+04:34:02.108 + 239.0s OK the name is away during the replay
+04:34:02.996 + 239.9s OK after the replay the name is there again, +0.4 s from now on
+04:34:04.046 + 241.0s Tap tagoff: ok   [GoPro clock 1:03.5]
+04:34:04.549 + 241.5s    Mac: load 44, memory free 42%, swap total = 0.00M  used = 0.00M: 72.7 722000 Moblin | 69.2 47376 SimRenderServer | 19.5 21216 iOS diagnosticd | 16.7 102944 iOS backboardd | 15.0 6384 diagnosticd | 13.9 165520 iOS com.apple.WebKit.GPU | 9.6 32480 SimMetalHost
+04:34:04.905 + 241.8s OK Hide takes the name away, +0.1 s from now on
+04:34:05.302 + 242.2s Tap close: ok   [GoPro clock 1:04.7]
+04:34:08.173 + 245.1s OK viewers do not have the name any more
+04:34:08.207 + 245.1s The same from the app, as when the phone's page asks for a name
+04:34:09.319 + 246.3s OK the name from the phone is on the picture, +0.3 s from now on
+04:34:10.313 + 247.3s OK and goes, +0.2 s from now on
+04:34:10.511 + 247.4s === I3 From 5 points behind to 10-10: the tag comes, goes by itself, goes with Undo, and the technical time-out at 21 takes its place
+04:34:11.198 + 248.1s Tap pt:0:1: ok   [GoPro clock 1:10.6]
+04:34:12.751 + 249.7s Tap pt:0:2: ok   [GoPro clock 1:12.2]
+04:34:14.119 + 251.1s Tap pt:1:3: ok   [GoPro clock 1:13.5]
+04:34:15.509 + 252.4s Tap pt:1:4: ok   [GoPro clock 1:14.9]
+04:34:19.672 + 256.6s OK viewers see 2-2 after ACE, BLOCK, BOOM and WOW, after 4.1 s
+04:34:28.768 + 265.7s    Mac: load 57, memory free 49%, swap total = 0.00M  used = 0.00M: 123.6 587040 Moblin | 24.4 47664 SimRenderServer | 20.6 103360 iOS backboardd | 17.8 22608 iOS diagnosticd | 17.5 172672 iOS com.apple.WebKit.GPU | 13.2 32784 SimMetalHost | 11.1 8944 (managedappdistri)
+04:34:43.539 + 280.5s OK viewers see 9-10, after 3.8 s
+04:34:45.414 + 282.4s OK before the draw there is no comeback tag
+04:34:50.214 + 287.2s OK the comeback tag comes at 10-10, +3.5 s from now on
+04:34:50.216 + 287.2s OK only when viewers see the draw
+04:34:50.217 + 287.2s OK it names the 5 points
+04:34:50.236 + 287.2s OK it does not cover the points
+04:34:50.263 + 287.2s Picture i03-comeback-buttons   [GoPro clock 1:49.7]
+04:34:50.720 + 287.7s    Mac: load 59, memory free 49%, swap total = 0.00M  used = 0.00M: 119.0 419280 Moblin | 20.5 43392 SimRenderServer | 18.8 21184 iOS diagnosticd | 18.0 80512 iOS backboardd | 16.6 131280 iOS com.apple.WebKit.GPU | 15.8 30272 SimMetalHost | 12.0 6416 diagnosticd
+04:34:55.265 + 292.2s    i03-comeback.jpg is what viewers got at 86.2 s
+04:34:55.268 + 292.2s OK The comeback tag: it is in the recorded stream at x 0.778 y 0.205 w 0.204 h 0.041
+04:34:56.084 + 293.0s OK it goes by itself, +0.2 s from now on
+04:34:56.104 + 293.0s OK the comeback tag stays 5.5 s, 4 to 7 s are right
+04:34:58.205 + 295.1s OK after Undo it is 9-10 again and nothing is left
+04:35:03.052 + 300.0s OK the draw again, the tag again
+04:35:03.307 + 300.2s Tap undo: ok   [GoPro clock 2:02.7]
+04:35:03.602 + 300.5s OK Undo takes the tag away at once, -0.2 s from now on
+04:35:08.152 + 305.1s OK viewers see 10-10 again, after 3.4 s
+04:35:10.213 + 307.2s OK after Undo it is 9-10 again and nothing is left
+04:35:10.740 + 307.7s    Mac: load 62, memory free 49%, swap total = 0.00M  used = 0.00M: 108.9 487232 Moblin | 20.6 48000 SimRenderServer | 17.5 9760 iOS managedappdistributiond | 17.4 80832 iOS backboardd | 16.8 22288 iOS diagnosticd | 15.4 30848 SimMetalHost | 12.8 132960 iOS com.apple.WebKit.GPU
+04:35:14.969 + 311.9s OK the draw again, the tag again, +3.4 s from now on
+04:35:20.745 + 317.7s OK the next point takes the tag away, +3.3 s from now on
+04:35:25.652 + 322.6s OK the technical time-out comes by itself
+04:35:29.482 + 326.4s OK viewers read technical time-out and no comeback
+04:35:29.719 + 326.7s Tap rstop: ok   [GoPro clock 2:29.1]
+04:35:33.317 + 330.3s OK after it nothing is left
+04:35:33.332 + 330.3s === I4 The end of set 1: ACE, BLOCK, BOOM and WOW of both teams, then by themselves away. Undo and a replay in the middle
+04:35:34.534 + 331.5s    Mac: load 56, memory free 52%, swap total = 0.00M  used = 0.00M: 118.3 511552 Moblin | 20.6 48464 SimRenderServer | 16.9 33520 SimMetalHost | 16.0 81312 iOS backboardd | 14.9 25584 iOS diagnosticd | 12.8 135936 iOS com.apple.WebKit.GPU | 9.6 6720 diagnosticd
+04:35:46.302 + 343.2s OK viewers see the end of the set, after 3.9 s
+04:35:46.528 + 343.5s OK the set is over for viewers, -0.6 s from now on
+04:35:52.781 + 349.7s OK the numbers of the set come, +6.1 s from now on
+04:35:52.785 + 349.7s OK from the last point to the numbers 6.9 s, 5.5 to 9 s are right
+04:35:53.511 + 350.4s OK the numbers are right
+04:35:53.582 + 350.5s OK the words stand there
+04:35:53.589 + 350.5s Picture i04-set-numbers-buttons   [GoPro clock 2:53.0]
+04:35:54.797 + 351.7s    Mac: load 50, memory free 50%, swap total = 0.00M  used = 0.00M: 127.0 536960 Moblin | 23.7 137120 iOS com.apple.WebKit.GPU | 22.6 48480 SimRenderServer | 21.6 37488 SimMetalHost | 14.2 82704 iOS backboardd | 13.1 25744 iOS diagnosticd | 8.2 155824 iOS com.apple.WebKit.WebContent
+04:35:57.868 + 354.8s    i04-set-numbers.jpg is what viewers got at 148.9 s
+04:35:57.869 + 354.8s OK The numbers of the set: it is in the recorded stream at x 0.000 y 0.819 w 1.000 h 0.181
+04:36:01.355 + 358.3s OK the numbers go by themselves
+04:36:01.358 + 358.3s OK the numbers stay 8.8 s, 6.5 to 10 s are right
+04:36:01.559 + 358.5s Tap undo: ok   [GoPro clock 3:01.0]
+04:36:03.073 + 360.0s OK Undo opens the set again, nothing of its end is left
+04:36:14.836 + 371.8s OK the set is over again, the numbers again, +10.0 s from now on
+04:36:15.359 + 372.3s OK the recorder has enough, after 0.5 s
+04:36:19.068 + 376.0s OK In the middle of the numbers: the replay is on stream, after 3.5 s
+04:36:23.263 + 380.2s    Mac: load 53, memory free 34%, swap total = 0.00M  used = 0.00M: 112.7 626704 Moblin | 45.2 48416 SimRenderServer | 12.6 35296 SimMetalHost | 11.3 82384 iOS backboardd | 8.5 25104 iOS diagnosticd | 7.9 137088 iOS com.apple.WebKit.GPU | 7.6 13488 (diskutil)
+04:36:27.030 + 384.0s OK In the middle of the numbers: the replay is over, after 7.8 s
+04:36:28.052 + 385.0s OK the numbers are not on the replay
+04:36:40.679 + 397.6s OK after the replay nothing hangs
+04:36:40.870 + 397.8s No button rstop on this page
+04:36:41.084 + 398.0s Tap undo: ok   [GoPro clock 3:40.5]
+04:36:43.282 + 400.2s    Mac: load 56, memory free 50%, swap total = 0.00M  used = 0.00M: 117.7 430784 Moblin | 27.8 129616 iOS com.apple.WebKit.GPU | 25.8 45984 SimRenderServer | 22.3 31984 SimMetalHost | 19.1 20928 iOS diagnosticd | 17.7 81056 iOS backboardd | 10.9 6512 diagnosticd
+04:36:53.791 + 410.7s OK the set is over again, the numbers again, +10.1 s from now on
+04:36:54.165 + 411.1s Tap undo: ok   [GoPro clock 3:53.6]
+04:36:55.267 + 412.2s OK Undo takes the numbers away at once, +0.3 s from now on
+04:37:00.471 + 417.4s OK viewers see the end of the set again, after 4.0 s
+04:37:00.498 + 417.4s === I5 The end of the match with a BOOM: its replay, the star of the match, the best plays, and then the bracket by itself
+04:37:00.683 + 417.6s Tap next: ok   [GoPro clock 4:00.1]
+04:37:03.949 + 420.9s    Mac: load 55, memory free 51%, swap total = 0.00M  used = 0.00M: 137.5 433936 Moblin | 25.0 45984 SimRenderServer | 19.7 22304 iOS diagnosticd | 19.5 81312 iOS backboardd | 17.3 130528 iOS com.apple.WebKit.GPU | 13.1 32432 SimMetalHost | 11.2 6560 diagnosticd
+04:37:04.997 + 421.9s OK viewers see set 2, after 4.3 s
+04:37:07.047 + 424.0s OK the next set takes the numbers away
+04:37:07.683 + 424.6s Tap pt:0:1: ok   [GoPro clock 4:07.1]
+04:37:25.348 + 442.3s    Mac: load 57, memory free 49%, swap total = 0.00M  used = 0.00M: 89.4 515456 Moblin | 18.0 22384 iOS diagnosticd | 17.5 46048 SimRenderServer | 16.9 81552 iOS backboardd | 14.3 133392 iOS com.apple.WebKit.GPU | 11.5 6672 diagnosticd | 11.0 14352 mdworker_shared
+04:37:34.269 + 451.2s OK viewers see 19-1, after 3.4 s
+04:37:38.851 + 455.8s OK viewers see 20-1, match point, after 4.3 s
+04:37:39.847 + 456.8s OK the recorder has enough, after 0.2 s
+04:37:41.487 + 458.4s Tap pt:0:3: ok   [GoPro clock 4:40.9]
+04:37:48.220 + 465.2s OK the BOOM's replay is on stream, after 6.1 s
+04:37:53.226 + 470.2s TIMEOUT after 10 s: ps -A -o %cpu,rss,comm -r
+04:37:54.445 + 471.4s    Mac: load 55, memory free 27%, swap total = 0.00M  used = 0.00M: 
+04:37:57.390 + 474.3s OK the BOOM's replay is over, after 6.0 s
+04:37:58.447 + 475.4s OK the match is over
+04:38:05.500 + 482.4s OK the star of the match comes after the replay, +6.8 s from now on
+04:38:05.510 + 482.4s OK it is the right player
+04:38:05.546 + 482.5s OK with the right numbers
+04:38:05.657 + 482.6s Picture i05-star-buttons   [GoPro clock 5:05.0]
+04:38:29.682 + 506.6s    Mac: load 58, memory free 15%, swap total = 0.00M  used = 0.00M: 118.6 488896 Moblin | 27.7 38848 SimRenderServer | 16.4 26608 SimMetalHost | 12.0 14352 (diskutil) | 11.9 125408 iOS com.apple.WebKit.GPU | 11.7 20160 iOS diagnosticd | 11.4 75696 iOS backboardd
+04:38:31.651 + 508.6s TIMEOUT after 25 s: xcrun simctl io BB674A5A-607E-47FD-9BFA-9830B6BE4534 screenshot
+04:38:31.750 + 508.7s No picture i05-star-buttons
+04:38:50.113 + 527.1s    Mac: load 60, memory free 22%, swap total = 2048.00M  used = 943.44M: 121.7 293072 Moblin | 22.7 31808 SimRenderServer | 18.3 10880 iOS diagnosticd | 17.0 26816 iOS backboardd | 15.2 63040 iOS com.apple.WebKit.GPU | 13.9 19888 SimMetalHost | 9.9 6064 diagnosticd
+04:38:55.691 + 532.6s    i05-star.jpg is what viewers got at 281.8 s
+04:38:55.708 + 532.6s OK The star of the match: it is in the recorded stream at x 0.000 y 0.685 w 1.000 h 0.315
+04:38:55.924 + 532.9s OK the star goes by itself, -39.8 s from now on
+04:38:55.925 + 532.9s OK the star stays 10.6 s, 8 to 12 s are right
+04:38:56.141 + 533.1s OK then the best plays come by themselves, after 0.2 s
+04:39:02.696 + 539.6s OK the bracket waits for the best plays
+04:39:03.498 + 540.4s Tap rstop: ok   [GoPro clock 6:02.9]
+04:39:03.599 + 540.5s OK the replays stop with STOP, after 0.1 s
+04:39:06.248 + 543.2s OK the page says that the bracket opens, with Stay
+04:39:06.587 + 543.5s Picture i06-bracket-countdown   [GoPro clock 6:06.0]
+04:39:12.732 + 549.7s    Mac: load 56, memory free 66%, swap total = 2048.00M  used = 927.44M: 108.9 637504 Moblin | 13.4 30544 SimRenderServer | 13.3 21008 simctl | 10.6 29200 iOS backboardd | 7.9 12096 iOS diagnosticd | 6.1 17488 SimMetalHost | 4.6 6032 diagnosticd
+04:39:14.562 + 551.5s OK After the best plays the bracket opens by itself, +7.4 s from now on
+04:39:14.565 + 551.5s OK After the best plays, until the bracket 10.4 s, 8 to 14 s are right
+04:39:14.967 + 551.9s OK the match has its winner
+04:39:19.299 + 556.2s OK the winner stands in the next round, +3.8 s from now on
+04:39:25.961 + 562.9s    i06-bracket.jpg is what viewers got at 352.2 s
+04:39:25.963 + 562.9s OK The bracket: it is in the recorded stream at x 0.050 y 0.200 w 0.900 h 0.700
+04:39:27.882 + 564.8s    i06-bracket-winner-moved.jpg is what viewers got at 360.8 s
+04:39:27.883 + 564.8s Picture i06-bracket-buttons   [GoPro clock 6:27.3]
+04:39:28.106 + 565.0s Tap scr:court: ok   [GoPro clock 6:27.5]
+04:39:28.297 + 565.2s OK Court takes it away, -0.2 s from now on
+04:39:29.333 + 566.3s OK the GoPro is back behind the end of the match, viewers see it after 0.6 s
+04:39:29.335 + 566.3s === I6 Undo of the last point takes back the star and the winner in the bracket, and then the bracket does not come by itself
+04:39:29.653 + 566.6s Tap undo: ok   [GoPro clock 6:29.1]
+04:39:31.788 + 568.7s OK no star and no winner any more
+04:39:32.313 + 569.3s OK nothing of the end is on the picture
+04:39:32.531 + 569.5s Tap scr:bracket: ok   [GoPro clock 6:31.9]
+04:39:32.736 + 569.7s OK in the bracket nobody has moved up, -0.0 s from now on
+04:39:32.948 + 569.9s Tap scr:court: ok   [GoPro clock 6:32.4]
+04:39:37.271 + 574.2s    Mac: load 46, memory free 63%, swap total = 2048.00M  used = 911.44M: 95.9 640752 Moblin | 28.2 16768 (managedappdistri) | 23.0 35904 SimRenderServer | 22.5 13200 iOS diagnosticd | 20.3 29504 iOS backboardd | 16.0 18752 SimMetalHost | 14.3 86352 iOS com.apple.WebKit.GPU
+04:39:49.761 + 586.7s OK the match is over again, the star again, +13.5 s from now on
+04:39:50.035 + 587.0s OK after an Undo the bracket does not open by itself
+04:39:50.352 + 587.3s OK the recorder has enough, after 0.3 s
+04:39:53.255 + 590.2s OK In the middle of the star: the replay is on stream, after 2.7 s
+04:40:05.913 + 602.9s OK In the middle of the star: the replay is over, after 12.7 s
+04:40:07.093 + 604.0s OK the star is not on the replay
+04:40:07.095 + 604.0s === I7 A second match without a marked point: no numbers, no star. The bracket waits for a name tag and a replay, then it comes
+04:40:07.505 + 604.4s No button rstop on this page
+04:40:09.684 + 606.6s    Mac: load 49, memory free 29%, swap total = 2048.00M  used = 903.44M: 108.1 745296 Moblin | 40.3 35984 SimRenderServer | 15.5 19696 SimMetalHost | 13.2 13232 iOS diagnosticd | 12.9 86912 iOS com.apple.WebKit.GPU | 12.1 29664 iOS backboardd | 8.8 6448 diagnosticd
+04:40:12.969 + 609.9s OK match 2 of this part is number 202, 0-0, after 0.4 s
+04:40:33.507 + 630.4s OK viewers see the end of set 1, after 3.5 s
+04:40:33.913 + 630.9s Tap next: ok   [GoPro clock 7:33.3]
+04:40:35.610 + 632.5s    Mac: load 42, memory free 38%, swap total = 2048.00M  used = 895.44M: 101.0 308912 Moblin | 20.8 11424 iOS diagnosticd | 20.4 29936 SimRenderServer | 17.7 28512 iOS backboardd | 13.6 69664 iOS com.apple.WebKit.GPU | 12.8 6032 diagnosticd | 11.0 17888 SimMetalHost
+04:40:38.349 + 635.3s OK viewers see set 2, after 4.4 s
+04:40:59.431 + 656.4s OK viewers see the end of the match, after 3.4 s
+04:41:00.703 + 657.6s    Mac: load 35, memory free 63%, swap total = 2048.00M  used = 887.44M: 111.2 376608 Moblin | 35.9 21168 ControlCenter | 20.3 30304 SimRenderServer | 16.5 12720 iOS diagnosticd | 15.7 29264 iOS backboardd | 11.1 13152 SimMetalHost | 10.5 73536 iOS com.apple.WebKit.GPU
+04:41:03.966 + 660.9s OK a name tag at the end of the match, +0.2 s from now on
+04:41:22.655 + 679.6s    Mac: load 29, memory free 64%, swap total = 2048.00M  used = 855.44M: 111.0 416736 Moblin | 15.1 30320 SimRenderServer | 10.8 29248 iOS backboardd | 7.8 12704 iOS diagnosticd | 7.8 35680 mdworker_shared | 7.3 32304 mdworker_shared | 7.3 16816 spotlightknowledged
+04:41:27.042 + 684.0s OK the bracket waits as long as the name is on
+04:41:27.250 + 684.2s OK no numbers, no star and no comeback without a reason
+04:41:28.548 + 685.5s OK without the name it counts down
+04:41:28.858 + 685.8s OK the recorder has enough, after 0.3 s
+04:41:30.980 + 687.9s OK In the middle of the countdown: the replay is on stream, after 2.0 s
+04:41:40.572 + 697.5s OK In the middle of the countdown: the replay is over, after 9.6 s
+04:41:42.024 + 699.0s OK it did not open during the replay
+04:41:43.134 + 700.1s    Mac: load 35, memory free 58%, swap total = 2048.00M  used = 847.44M: 122.4 451072 Moblin | 29.9 19472 SimMetalHost | 23.7 31024 SimRenderServer | 20.7 75264 iOS com.apple.WebKit.GPU | 17.0 29440 iOS backboardd | 16.0 14208 iOS diagnosticd | 8.6 120992 iOS com.apple.WebKit.WebContent
+04:41:51.139 + 708.1s OK After the replay the bracket opens by itself, +8.7 s from now on
+04:41:51.146 + 708.1s OK After the replay, until the bracket 10.1 s, 7 to 14 s are right
+04:41:51.556 + 708.5s OK the match has its winner
+04:41:55.828 + 712.8s OK the winner stands in the next round, +3.9 s from now on
+04:42:03.211 + 720.1s    Mac: load 43, memory free 63%, swap total = 2048.00M  used = 847.44M: 84.8 450768 Moblin | 50.5 75344 Python | 10.0 31056 SimRenderServer | 7.9 29568 iOS backboardd | 6.4 33808 mdworker_shared | 5.9 14544 iOS diagnosticd | 4.8 8720 diskarbitrationd
+04:42:04.659 + 721.6s    i07-bracket-second-match.jpg is what viewers got at 508.9 s
+04:42:04.661 + 721.6s OK The bracket: it is in the recorded stream at x 0.050 y 0.200 w 0.900 h 0.700
+04:42:06.666 + 723.6s    i07-bracket-second-match-winner-moved.jpg is what viewers got at 519.4 s
+04:42:06.667 + 723.6s Picture i07-bracket-second-match-buttons   [GoPro clock 9:06.1]
+04:42:06.847 + 723.8s Tap scr:court: ok   [GoPro clock 9:06.3]
+04:42:07.013 + 724.0s OK Court takes it away, -0.2 s from now on
+04:42:10.005 + 726.9s OK the GoPro is back behind the end of the match, viewers see it after 0.5 s
+04:42:10.230 + 727.2s === I8 Back soon and Thanks: each shows, and Court brings the match back
+04:42:10.429 + 727.4s Tap scr:back: ok   [GoPro clock 9:09.8]
+04:42:10.778 + 727.7s OK Back soon is on, -0.2 s from now on
+04:42:11.171 + 728.1s OK the page knows it
+04:42:16.297 + 733.2s    i08-back-soon.jpg is what viewers got at 526.6 s
+04:42:16.301 + 733.2s OK Back soon: it is in the recorded stream at x 0.100 y 0.250 w 0.800 h 0.500
+04:42:16.302 + 733.2s Picture i08-back-soon-buttons   [GoPro clock 9:15.7]
+04:42:16.653 + 733.6s OK it stays until he taps
+04:42:16.856 + 733.8s Tap scr:court: ok   [GoPro clock 9:16.3]
+04:42:18.062 + 735.0s OK the match is back after Back soon, viewers see it after 0.5 s
+04:42:18.162 + 735.1s    i08-court-again.jpg is what viewers got at 530.8 s
+04:42:18.492 + 735.4s OK ytig: on
+04:42:18.713 + 735.7s Tap scr:thanks: ok   [GoPro clock 9:18.1]
+04:42:18.919 + 735.9s OK Thanks is on, -0.1 s from now on
+04:42:18.919 + 735.9s OK Thanks has YouTube and Instagram and no Twitch
+04:42:22.944 + 739.9s    i09-thanks.jpg is what viewers got at 534.0 s
+04:42:22.946 + 739.9s PROBLEM: Thanks: it is in the recorded stream at x 0.100 y 0.250 w 0.800 h 0.500: 0.25
+04:42:23.034 + 740.0s Tap scr:court: ok   [GoPro clock 9:22.4]
+04:42:24.629 + 741.6s OK ytig: off
+04:42:24.915 + 741.9s Tap scr:thanks: ok   [GoPro clock 9:24.3]
+04:42:25.302 + 742.2s OK Thanks is on, -0.2 s from now on
+04:42:25.304 + 742.2s Look thanks-with-the-switch-off   [GoPro clock 9:24.7]
+04:42:25.305 + 742.2s OK with the switch off it is as before, another picture
+04:42:27.035 + 744.0s    Mac: load 41, memory free 65%, swap total = 2048.00M  used = 847.44M: 128.2 459536 Moblin | 39.9 20384 (managedappdistri) | 14.8 36672 SimRenderServer | 14.3 29552 iOS backboardd | 11.1 14592 iOS diagnosticd | 10.4 20128 SimMetalHost | 9.7 31168 provjobd3097412563
+04:42:27.773 + 744.7s    i09-thanks-switch-off.jpg is what viewers got at 539.8 s
+04:42:27.948 + 744.9s Tap scr:court: ok   [GoPro clock 9:27.4]
+04:42:29.397 + 746.3s OK ytig: on
+04:42:30.740 + 747.7s OK the match is back after Thanks, viewers see it after 0.2 s
+04:42:30.741 + 747.7s === I9 Every new switch off: the same match with a comeback, marks, players, a set end and a match end, and nothing new comes
+04:42:34.333 + 751.3s OK match 3 of this part is number 203, 0-0, after 0.2 s
+04:42:37.371 + 754.3s OK all road, setnum, star, comeback, ytig, who: off
+04:42:39.817 + 756.8s Tap pt:0:1: ok   [GoPro clock 9:39.2]
+04:42:41.079 + 758.0s Tap pt:0:2: ok   [GoPro clock 9:40.5]
+04:42:49.733 + 766.7s    Mac: load 35, memory free 63%, swap total = 2048.00M  used = 847.44M: 116.9 454368 Moblin | 26.4 36672 SimRenderServer | 19.4 14736 iOS diagnosticd | 19.0 86896 iOS com.apple.WebKit.GPU | 18.0 29632 iOS backboardd | 12.5 20128 SimMetalHost | 10.1 6448 diagnosticd
+04:42:59.647 + 776.6s OK viewers see 7-7 after 5 points behind, after 3.6 s
+04:43:06.352 + 783.3s    i10-all-off-7-7.jpg is what viewers got at 578.9 s
+04:43:16.750 + 793.7s    Mac: load 35, memory free 58%, swap total = 2048.00M  used = 847.44M: 107.7 439968 Moblin | 22.4 36672 SimRenderServer | 21.3 14752 iOS diagnosticd | 20.4 87152 iOS com.apple.WebKit.GPU | 18.5 29632 iOS backboardd | 12.7 6464 diagnosticd | 12.6 20128 SimMetalHost
+04:43:22.916 + 799.9s OK viewers see the end of set 1, after 3.9 s
+04:43:34.180 + 811.1s    i10-all-off-set-end.jpg is what viewers got at 606.2 s
+04:43:34.651 + 811.6s Tap next: ok   [GoPro clock 10:34.1]
+04:43:38.231 + 815.2s    Mac: load 45, memory free 56%, swap total = 2048.00M  used = 847.44M: 112.5 452976 Moblin | 17.7 15232 storagekitd | 13.3 36816 SimRenderServer | 10.9 29696 iOS backboardd | 8.9 19872 SimMetalHost | 8.6 31184 provjobd3097412563 | 8.3 14768 iOS diagnosticd
+04:43:39.439 + 816.4s OK viewers see set 2, after 4.7 s
+04:44:03.612 + 840.6s OK viewers see the end of the match, after 3.5 s
+04:44:05.352 + 842.3s    Mac: load 49, memory free 37%, swap total = 2048.00M  used = 839.44M: 113.1 441536 Moblin | 23.7 36000 SimRenderServer | 20.3 12464 iOS diagnosticd | 19.3 80816 iOS com.apple.WebKit.GPU | 18.8 29440 iOS backboardd | 11.8 6096 diagnosticd | 10.5 14368 (diskutil)
+04:44:17.447 + 854.4s    i10-all-off-match-end.jpg is what viewers got at 650.0 s
+04:44:27.579 + 864.5s    Mac: load 45, memory free 64%, swap total = 2048.00M  used = 767.44M: 118.2 436592 Moblin | 15.9 31440 mdworker_shared | 14.5 28816 chronod | 14.1 32368 mdworker_shared | 13.4 37824 SimRenderServer | 11.0 29328 iOS backboardd | 9.6 31072 mdworker_shared
+04:44:32.804 + 869.7s OK no numbers, no star, no comeback and no name with the switches off
+04:44:33.541 + 870.5s OK the bracket does not open by itself with its switch off
+04:44:33.782 + 870.7s Looked at 51 changes of the picture in 115 s
+04:44:37.145 + 874.1s OK all road, setnum, star, comeback, ytig, who: on
+04:44:39.716 + 876.7s At the end of the part: {'streams': 1, 'gopro': 7309, 'again': 0}, sent 69533522 then 69765381, fps 30
+04:44:39.741 + 876.7s === 19 End the stream by holding the button
+04:44:39.950 + 876.9s Hold 'Hold to end': ok
+04:44:42.136 + 879.1s OK the stream is ended, after 2.2 s
+04:44:43.784 + 880.7s Picture 20-ended   [GoPro clock 11:43.2]
+04:44:44.015 + 881.0s    app:  {"droppedVideo": 0, "second": "", "videoBitrate": 1200000, "cameraFramesArriving": true, "connected": false, "viewers": -1, "stageShown": "court", "camRes": "720", "skippedPictures": 1475, "stageMic": false, "notice": "", "copy": {"err": "", "rec": false, "on": false, "files": [], "left": 2554}, "sentBytes": 0, "recordingInitSegment": true, "recordingAge": "1.243", "live": false, "withoutAnswer": -1, "sounds": [], "orientation": 3, "duck": 0, "fps": 29, "hole": "(14.0, 155.0, 610.5, 343.5)", "stageSound": "off", "stage": "court", "again": -1, "days": -1, "portTaken": false, "clipSave": {"seconds": 0, "bytes": 0, "waiting": 0, "on": false, "saved": 0, "err": "", "name": ""}, "failedEncodings": 0, "reelSet": 0, "net": "ok", "freeSpace": 99744321536, "recordingBytes": 8831595, "events": 179, "camStopped": false, "replay": "idle", "cameraFramesSteady": true, "muted": true, "testMicBuffers": 33023, "reelOnStream": false, "stageAuto": false, "mic": "MicrophoneBuiltIn", "reelAll": 0, "practice": false, "phone": false, "title": "", "window": "(0.0, 0.0, 1180.0, 820.0)", "reel": "idle", "recordingSegments": 76, "destination": "twitch", "overlayPage": true, "resolution": "854x480", "hint": "", "cameraActive": true, "recorderRunning": true, "phonePictures": 0, "gotMbps": 0, "replayThree": false, "repeatedPictures": 3379, "replayTag": ""}
+04:44:44.266 + 881.2s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 8, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[21, 7], [21, 0], [0, 0]], "shown": {"pts": [21, 0], "cur": 1}, "wait": [], "match": 203, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 26}
+04:44:49.275 + 886.2s Pretend GoPro off, its clock was at 11:48.7
+04:44:51.569 + 888.5s    Mac: load 38, memory free 65%, swap total = 2048.00M  used = 759.44M: 57.7 394528 Moblin | 16.1 51344 log | 13.1 14416 mdworker_shared | 12.7 14384 mdworker_shared | 11.4 14768 mdworker_shared | 9.8 29520 iOS backboardd | 8.5 38224 SimRenderServer
+04:44:55.145 + 892.1s Finished with 1 problems
