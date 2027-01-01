@@ -1,0 +1,143 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:03.3              >> === 5 Give BOOM a sound
+-0:02.7              >> Tap open:marks: ok   [GoPro clock 0:13.1]
+-0:00.5              >> Tap close: ok   [GoPro clock 0:15.3]
+-0:00.5              >> === 6 Go live, on Soon
+-0:00.3              >> Tap golive: ok   [GoPro clock 0:15.5]
+0:00.0 to 0:06.3   no camera picture that can be read (screen, clip over it, away or zoom)
+0:06.4 to 1:28.9   LIVE, camera clock 0:31.1 to 1:53.6
+0:16.6              >> === 7 Court, one point, and what viewers see and hear before anything else
+0:16.8              >> Tap scr:court: ok   [GoPro clock 0:32.7]
+0:17.5              >> Tap pt:0: ok   [GoPro clock 0:33.3]
+0:28.4              >> === P2 The phone connects while the GoPro runs: nothing changes for viewers
+0:32.0              >> Pretend phone on, its clock starts at 0
+0:45.9              >> === N1 After the start and after Go live everything is silent, also when the GoPro and the phone send sound
+0:56.4              >> === N2 Every source alone: only this one is heard, within 1.5 s, and never a moment of another one
+0:59.0              >> Tap sound:gopro: ok   [GoPro clock 1:14.8]
+1:03.1              >> Tap sound:phone: ok   [GoPro clock 1:18.9]
+1:07.2              >> Tap sound:ipad: ok   [GoPro clock 1:23.1]
+1:10.9              >> Tap sound:gopro: ok   [GoPro clock 1:26.8]
+1:16.0              >> Tap sound:ipad: ok   [GoPro clock 1:31.9]
+1:20.6              >> Tap sound:phone: ok   [GoPro clock 1:36.4]
+1:24.5              >> Tap sound:off: ok   [GoPro clock 1:40.4]
+1:29.0 to 1:36.1   no camera picture that can be read (screen, clip over it, away or zoom)
+1:29.6              >> === N3 BOOM is always heard, also when everything else is silent, and over the phone's sound
+1:32.1              >> Tap sound:off: ok   [GoPro clock 1:48.0]
+1:33.6              >> Tap pt:0:3: ok   [GoPro clock 1:49.5]
+1:36.2 to 1:48.9   LIVE, camera clock 2:01.0 to 2:13.6
+1:49.0 to 1:55.7   no camera picture that can be read (screen, clip over it, away or zoom)
+1:52.1              >> Tap sound:phone: ok   [GoPro clock 2:08.0]
+1:53.6              >> Tap pt:0:3: ok   [GoPro clock 2:09.5]
+1:55.8 to 1:55.9   STANDING STILL, camera clock 2:20.6 to 2:20.6
+1:56.0 to 1:56.9   LIVE, camera clock 2:20.8 to 2:21.6
+1:57.0 to 1:57.4   STANDING STILL, camera clock 2:21.6 to 2:21.6
+1:57.5 to 2:01.6   LIVE, camera clock 2:21.7 to 2:25.8
+2:01.7 to 2:08.3   no camera picture that can be read (screen, clip over it, away or zoom)
+2:05.4              >> Tap sound:gopro: ok   [GoPro clock 2:21.3]
+2:07.0              >> Tap pt:0:3: ok   [GoPro clock 2:22.8]
+2:08.4 to 2:19.8   LIVE, camera clock 2:32.5 to 2:44.0
+2:19.9 to 2:20.1   LIVE, camera clock 2:44.0 to 2:44.2
+2:20.2 to 2:44.0   no camera picture that can be read (screen, clip over it, away or zoom)
+2:23.8              >> Tap sound:off: ok   [GoPro clock 2:39.6]
+2:24.1              >> === N4 Another picture never changes the sound
+2:26.7              >> Tap sound:gopro: ok   [GoPro clock 2:42.6]
+2:30.7              >> Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 2:46.5]
+2:36.4              >> Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 2:52.3]
+2:40.5              >> Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 2:56.4]
+2:44.1 to 2:44.2   LIVE, camera clock 3:08.5 to 3:08.7
+2:44.3 to 2:44.4   STANDING STILL, camera clock 3:08.7 to 3:08.7
+2:44.5 to 2:44.6   STANDING STILL, camera clock 3:08.9 to 3:08.9
+2:44.7 to 2:44.9   STANDING STILL, camera clock 3:09.2 to 3:09.2
+2:45.0 to 2:45.1   STANDING STILL, camera clock 3:09.4 to 3:09.4
+2:45.2 to 2:45.3   STANDING STILL, camera clock 3:09.6 to 3:09.6
+2:45.4 to 2:45.5   LIVE, camera clock 3:09.8 to 3:10.0
+2:45.5              >> Tap .cams [data-a="stage:ipad+phone"]: ok   [GoPro clock 3:01.3]
+2:45.6 to 2:45.8   LIVE, camera clock 3:10.0 to 3:10.3
+2:45.9 to 2:53.6   LIVE, camera clock 3:10.3 to 3:18.1
+2:50.2              >> Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 3:06.1]
+2:53.7 to 3:17.3   no camera picture that can be read (screen, clip over it, away or zoom)
+2:54.3              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 3:10.1]
+2:59.6              >> Tap sound:ipad: ok   [GoPro clock 3:15.4]
+3:04.2              >> Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 3:20.0]
+3:09.3              >> Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 3:25.1]
+3:13.5              >> Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 3:29.3]
+3:17.4 to 3:17.5   LIVE, camera clock 3:41.8 to 3:42.0
+3:17.6 to 3:17.7   LIVE, camera clock 3:42.0 to 3:42.2
+3:17.8 to 3:17.9   STANDING STILL, camera clock 3:42.2 to 3:42.2
+3:18.0 to 3:18.1   STANDING STILL, camera clock 3:42.4 to 3:42.4
+3:18.2 to 3:18.3   STANDING STILL, camera clock 3:42.6 to 3:42.6
+3:18.4 to 3:18.5   STANDING STILL, camera clock 3:42.8 to 3:42.8
+3:18.6 to 3:18.8   LIVE, camera clock 3:43.0 to 3:43.3
+3:18.8              >> Tap .cams [data-a="stage:ipad+phone"]: ok   [GoPro clock 3:34.6]
+3:18.9 to 3:25.3   LIVE, camera clock 3:43.3 to 3:49.8
+3:23.7              >> Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 3:39.5]
+3:25.4 to 3:48.5   no camera picture that can be read (screen, clip over it, away or zoom)
+3:27.7              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 3:43.5]
+3:32.7              >> Tap sound:phone: ok   [GoPro clock 3:48.6]
+3:36.0              >> Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 3:51.8]
+3:40.8              >> Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 3:56.6]
+3:44.7              >> Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 4:00.6]
+3:48.6 to 3:48.7   LIVE, camera clock 4:13.1 to 4:13.2
+3:48.8 to 3:48.9   STANDING STILL, camera clock 4:13.2 to 4:13.2
+3:49.0 to 3:49.2   STANDING STILL, camera clock 4:13.5 to 4:13.5
+3:49.3 to 3:49.4   STANDING STILL, camera clock 4:13.7 to 4:13.7
+3:49.5 to 3:49.6   STANDING STILL, camera clock 4:14.0 to 4:14.0
+3:49.7 to 3:49.9   STANDING STILL, camera clock 4:14.2 to 4:14.2
+3:49.9              >> Tap .cams [data-a="stage:ipad+phone"]: ok   [GoPro clock 4:05.8]
+3:50.0 to 3:50.1   LIVE, camera clock 4:14.4 to 4:14.6
+3:50.2 to 3:50.4   LIVE, camera clock 4:14.6 to 4:14.9
+3:50.5 to 3:54.2   LIVE, camera clock 4:14.9 to 4:18.7
+3:54.3 to 4:04.9   no camera picture that can be read (screen, clip over it, away or zoom)
+3:54.9              >> Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 4:10.8]
+3:58.8              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 4:14.6]
+4:04.4              >> Tap sound:off: ok   [GoPro clock 4:20.2]
+4:04.8              >> Tap .cams [data-a="stage:ipad"]: ok   [GoPro clock 4:20.7]
+4:05.0 to 6:26.8   LIVE, camera clock 4:29.7 to 6:51.5
+4:08.0              >> Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 4:23.9]
+4:12.1              >> Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 4:28.0]
+4:15.2              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 4:31.0]
+4:18.9              >> === N5 The phone is gone while viewers hear it: silence. Back within 20 s it is heard again, later the sound is off
+4:21.5              >> Tap sound:phone: ok   [GoPro clock 4:37.4]
+4:25.0              >> Pretend phone off
+4:34.5              >> Pretend phone on, its clock starts at 0
+4:38.9              >> Pretend phone off
+4:59.8              >> Pretend phone on, its clock starts at 0
+5:09.1              >> === N6 The person with the phone takes the sound and gives it back. The iPad can always take it
+6:00.1              >> Tap close: ok   [GoPro clock 6:16.0]
+6:00.4              >> Tap sound:gopro: ok   [GoPro clock 6:16.3]
+6:05.0              >> The person with the phone: cam:sound:phone: 200
+6:08.4              >> The person with the phone: cam:sound:back: 200
+6:14.1              >> Tap sound:off: ok   [GoPro clock 6:30.0]
+6:14.4              >> The person with the phone: cam:sound:phone: 200
+6:16.6              >> The person with the phone: cam:sound:back: 200
+6:20.2              >> The person with the phone: cam:sound:phone: 200
+6:22.1              >> Tap sound:gopro: ok   [GoPro clock 6:37.9]
+6:25.8              >> The person with the phone: cam:sound:back: 200
+6:27.4              >> The person with the phone: cam:sound:phone: 200
+6:28.7              >> Tap sound:off: ok   [GoPro clock 6:44.5]
+6:32.8              >> === N7 End and Go live again with a sound on: the new stream is silent
+6:35.1              >> Tap sound:phone: ok   [GoPro clock 6:50.9]
+6:41.1              >> Tap golive: ok   [GoPro clock 6:56.9]
+6:41.7              >> Tap scr:court: ok   [GoPro clock 6:57.5]
+6:49.5              >> === N8 What the phone costs: pictures per second and memory, the same with and without it, and with its sound
+6:51.7              >> Pretend phone off
+7:19.6              >> Tap .cams [data-a="stage:court+ipad"]: ok   [GoPro clock 7:35.4]
+7:45.2              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 8:01.1]
+7:54.5              >> Tap brk: ok   [GoPro clock 8:10.3]
+7:55.9              >> Tap tm:0: ok   [GoPro clock 8:11.7]
+8:23.8              >> Tap rstop: ok   [GoPro clock 8:39.7]
+8:29.8              >> Pretend phone on, its clock starts at 0
+8:56.9              >> Tap .cams [data-a="stage:court+phone"]: ok   [GoPro clock 9:12.7]
+9:22.5              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 9:38.4]
+9:28.7              >> Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 9:44.6]
+9:59.5              >> Tap sound:phone: ok   [GoPro clock 10:15.3]
+10:23.0              >> Tap sound:off: ok   [GoPro clock 10:38.8]
+10:23.5              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 10:39.3]
+10:27.4              >> Tap brk: ok   [GoPro clock 10:43.2]
+10:28.5              >> Tap tm:0: ok   [GoPro clock 10:44.4]
+10:54.6              >> Tap rstop: ok   [GoPro clock 11:10.4]
+10:59.5              >> Pretend phone off
+11:22.5              >> === 19 End the stream by holding the button
+11:31.9              >> Pretend GoPro off, its clock was at 11:47.7

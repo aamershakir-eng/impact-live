@@ -1,0 +1,322 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-01 04:15:45.482 E  Moblin[6688:5f33] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x1024400f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2027-01-01 04:15:45.547 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2027-01-01 04:15:45.548 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2027-01-01 04:15:45.549 E  Moblin[6688:5f1d] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2027-01-01 04:15:45.549 E  Moblin[6688:5f1d] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2027-01-01 04:15:45.549 E  Moblin[6688:5f1d] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2027-01-01 04:15:45.549 E  Moblin[6688:5f1d] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2027-01-01 04:15:45.550 E  Moblin[6688:5f1d] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2027-01-01 04:15:45.550 E  Moblin[6688:5f1d] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2027-01-01 04:15:45.550 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2027-01-01 04:15:45.550 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2027-01-01 04:15:46.667 F  Moblin[6688:5f1d] [com.apple.runtime-issues:UIKit App Config] Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
+2027-01-01 04:15:46.698 E  Moblin[6688:5f3d] [com.apple.UIIntelligenceSupport:xpc] unable to create XPCSession for service "com.apple.uiintelligencesupport.agent": The operation couldn’t be completed. (XPC.XPCRichError error 1.); underlying error: Underlying connection was invalidated. Reason: Connection init failed at lookup with error 3 - No such process
+2027-01-01 04:15:47.126 E  Moblin[6688:5f3f] [com.apple.bluetooth:CoreBluetooth] XPC connection invalid
+2027-01-01 04:15:47.182 E  Moblin[6688:5f1d] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2027-01-01 04:15:47.200 E  Moblin[6688:5f32] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2027-01-01 04:15:47.202 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2027-01-01 04:15:47.205 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2027-01-01 04:15:47.254 E  Moblin[6688:5f3f] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x106ab7060> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2027-01-01 04:15:47.284 E  Moblin[6688:5f1d] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2027-01-01 04:15:47.338 E  Moblin[6688:5f3d] [com.apple.network:connection] nw_endpoint_flow_failed_with_error [C1 Hostname#4209e83d:443 waiting parent-flow (unsatisfied (Interface type cellular is required by parameters), interface: en0)] already failing, returning
+2027-01-01 04:15:47.340 E  Moblin[6688:5f3d] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2027-01-01 04:15:47.340 E  Moblin[6688:5f3d] [com.apple.network:] nw_listener_socket_inbox_create_socket bind(16, ::.1935) tcp, local: 0.0.0.0:1935, definite, attribution: developer, server failed [48: Address already in use]
+2027-01-01 04:15:47.340 E  Moblin[6688:5f3d] [com.apple.network:listener] nw_listener_reconcile_inboxes_on_queue [L2] Error Address already in use starting inbox socket: 0, endpoint: <NULL>, interface: <NULL>. Parameters: tcp, local: 0.0.0.0:1935, definite, attribution: developer, server
+2027-01-01 04:15:47.432 E  Moblin[6688:5f37] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 1E87245E-1B5B-4296-A05A-B50B6DB06875])
+2027-01-01 04:15:47.543 E  Moblin[6688:5f3d] [com.apple.WebPrivacy:XPC] Handled error from server: Connection invalid
+2027-01-01 04:15:47.671 E  Moblin[6688:5f86] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2027-01-01 04:15:48.018 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2027-01-01 04:15:48.019 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2027-01-01 04:15:48.019 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1 "DecodingFailure" UserInfo={NSLocalizedFailureReason=DecodingFailure}
+2027-01-01 04:15:48.478 F  Moblin[6688:5f1d] [com.apple.WebKit:Process] Networking process (0x121088190) took 1.058944 seconds to launch
+2027-01-01 04:15:48.949 E  Moblin[6688:5f91] [com.apple.appintents:General] Failed to connect to linkd to request update AppShortcut parameters, error: Couldn’t communicate with a helper application.
+2027-01-01 04:15:49.003 E  Moblin[6688:5f32] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:49.003 E  Moblin[6688:5f32] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:49.023 E  Moblin[6688:5f32] [com.apple.storekit:Default] Error in products service call: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:49.035 E  Moblin[6688:5f91] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 04:15:49.046 E  Moblin[6688:5f32] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:49.046 E  Moblin[6688:5f32] [com.apple.storekit:Default] Error checking for transaction updates: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:49.737 E  Moblin[6688:5f91] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 04:15:50.047 F  Moblin[6688:5f1d] [com.apple.WebKit:Process] WebContent process (0x12110c680) took 2.265662 seconds to launch
+2027-01-01 04:15:50.048 F  Moblin[6688:5f1d] [com.apple.WebKit:Process] GPU process (0x1211441e0) took 2.428202 seconds to launch
+2027-01-01 04:15:50.048 E  Moblin[6688:5f96] [com.apple.storekit:Default] Failed in XPC: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:50.433 E  Moblin[6688:5f87] [com.apple.Safari.SafeBrowsing:XPC] Handle connection with error: Connection invalid
+2027-01-01 04:15:50.447 E  Moblin[6688:5f87] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2027-01-01 04:15:50.447 E  Moblin[6688:5f87] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2027-01-01 04:15:50.447 E  Moblin[6688:5f87] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2027-01-01 04:15:50.456 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2027-01-01 04:15:50.456 E  Moblin[6688:5f87] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:50.457 E  Moblin[6688:5f37] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2027-01-01 04:15:50.459 E  Moblin[6688:5f37] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2027-01-01 04:15:50.459 E  Moblin[6688:5f37] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2027-01-01 04:15:50.459 E  Moblin[6688:5f83] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:50.462 E  Moblin[6688:5f37] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2027-01-01 04:15:50.463 E  Moblin[6688:5f91] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:50.463 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2027-01-01 04:15:50.464 E  Moblin[6688:5f37] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2027-01-01 04:15:50.464 E  Moblin[6688:5f37] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2027-01-01 04:15:51.097 E  Moblin[6688:603f] [com.apple.WebKit:Process] WebContent[6704] 0x104944008 - [webPageID=26] WebPage::runJavaScriptInFrameInScriptWorld: Request to run JavaScript failed with error ReferenceError: Can't find variable: N
+2027-01-01 04:15:51.261 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6698] Unable to filter tracking query parameters (missing data)
+2027-01-01 04:15:51.261 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6704] Unable to filter tracking query parameters (missing data)
+2027-01-01 04:15:51.284 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6698] Unable to hide query parameters from script (missing data)
+2027-01-01 04:15:51.285 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6704] Unable to hide query parameters from script (missing data)
+2027-01-01 04:15:51.289 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2027-01-01 04:15:51.291 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2027-01-01 04:15:51.315 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6698] Unable to hide query parameters from script (missing data)
+2027-01-01 04:15:51.320 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6698] Unable to hide query parameters from script (missing data)
+2027-01-01 04:15:51.323 E  Moblin[6688:5f91] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2027-01-01 04:15:51.323 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2027-01-01 04:15:51.324 E  Moblin[6688:5f83] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:51.326 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2027-01-01 04:15:51.326 E  Moblin[6688:5f83] [com.apple.authkit:nto] Failed to fetch authorized URLs with XPC error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.ak.authorizationservices.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2027-01-01 04:15:51.326 E  Moblin[6688:5f91] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2027-01-01 04:15:51.327 E  Moblin[6688:5f91] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2027-01-01 04:15:51.327 E  Moblin[6688:5f91] [com.apple.Safari.SafeBrowsing:XPC] Encountered xpc error for GetSafeBrowsingEnabledState response with error: Connection invalid
+2027-01-01 04:15:51.329 E  Moblin[6688:5f91] [com.apple.Safari.SafeBrowsing:Database] Encountered xpc error for GetDatabases response with error: Connection invalid
+2027-01-01 04:15:51.330 E  Moblin[6688:5f91] [com.apple.Safari.SafeBrowsing:Database] Encountered error when trying to get databases: Connection invalid
+2027-01-01 04:15:51.389 E  Moblin[6688:5f1d] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2027-01-01 04:15:51.426 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6698] Unable to hide query parameters from script (missing data)
+2027-01-01 04:15:51.603 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:51.604 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:51.604 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:51.612 E  Moblin[6688:603f] [com.apple.WebKit:ResourceLoadStatistics] WebContent[6698] Unable to hide query parameters from script (missing data)
+2027-01-01 04:15:51.767 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:51.953 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:51.954 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:51.954 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.075 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.075 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.075 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.076 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.270 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.270 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.273 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.273 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.273 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.273 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.274 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.274 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.274 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.274 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.275 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.275 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.275 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.275 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.276 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.276 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.276 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.276 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.277 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.277 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.277 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.277 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.278 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.279 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.279 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.279 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.280 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.280 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.280 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:52.280 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6698] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:15:56.388 E  Moblin[6688:5f3f] [com.apple.cameracapture:] <<<< FigCaptureSessionSimulator >>>> signalled err=-12782 at <>:297
+2027-01-01 04:15:57.671 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:15:57.671 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:16:05.711 E  Moblin[6688:5f83] [com.apple.coremedia:] <<<< AudioFormatDescription >>>> signalled err=-12710 at <>:1134
+2027-01-01 04:16:05.748 E  Moblin[6688:5f83] [com.apple.coremedia:] (Fig) signalled err=0 at <>:85
+2027-01-01 04:16:07.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:16:07.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:16:12.500 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6704] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:16:12.500 E  Moblin[6688:603f] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[6704] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-01 04:16:17.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:16:17.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:16:27.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:16:27.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:16:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:16:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:16:45.960 E  Moblin[6688:65cc] [com.apple.network:] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+2027-01-01 04:16:47.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:16:47.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:16:57.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:16:57.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:07.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:17:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:17:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:27.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:17:27.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:37.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:17:37.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:47.687 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:17:47.687 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:51.989 E  Moblin[6688:65cc] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:17:57.679 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:17:57.679 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:17:58.729 E  Moblin[6688:9382] [com.apple.coremedia:] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4345
+2027-01-01 04:18:07.689 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:18:07.689 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:18:12.009 E  Moblin[6688:8b67] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:18:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:18:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:18:24.961 E  Moblin[6688:7cb2] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:18:27.694 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:18:27.695 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:18:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:18:37.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:18:48.335 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:18:48.335 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:18:57.697 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:18:57.697 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:19:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:19:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:19:17.691 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:19:17.692 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:19:27.686 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:19:27.686 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:19:37.679 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:19:37.679 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:19:47.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:19:47.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:19:57.674 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:19:57.674 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:20:07.671 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:20:07.671 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:20:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:20:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:20:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:20:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:20:37.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:20:37.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:20:47.677 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:20:47.677 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:20:57.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:20:57.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:21:07.745 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2027-01-01 04:21:07.751 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2027-01-01 04:21:07.751 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 04:21:07.751 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x17eec3200: couldn't apply loudness info, no ionode.
+2027-01-01 04:21:07.928 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 04:21:07.928 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 04:21:08.067 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:21:08.067 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:21:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:21:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:21:27.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:21:27.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:21:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:21:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:21:47.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:21:47.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:21:57.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:21:57.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:22:07.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:22:07.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:22:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:22:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:22:17.811 E  Moblin[6688:b0a4] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C8] Cannot set state changed handler after cancel
+2027-01-01 04:22:20.884 E  Moblin[6688:b6c5] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C9] Cannot set state changed handler after cancel
+2027-01-01 04:22:21.206 E  Moblin[6688:de44] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C10] Cannot set state changed handler after cancel
+2027-01-01 04:22:27.238 E  Moblin[6688:9e1a] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C11] Cannot set state changed handler after cancel
+2027-01-01 04:22:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:22:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:22:29.373 E  Moblin[6688:ac44] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C12] Cannot set state changed handler after cancel
+2027-01-01 04:22:33.066 E  Moblin[6688:ac44] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C13] Cannot set state changed handler after cancel
+2027-01-01 04:22:37.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:22:37.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:22:38.427 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:22:38.592 E  Moblin[6688:977e] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C14] Cannot set state changed handler after cancel
+2027-01-01 04:22:38.610 E  Moblin[6688:ac44] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C15] Cannot set state changed handler after cancel
+2027-01-01 04:22:40.175 E  Moblin[6688:9775] [com.apple.network:connection] nw_connection_set_state_changed_handler_block_invoke [C16] Cannot set state changed handler after cancel
+2027-01-01 04:22:47.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:22:47.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:22:57.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:22:57.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:23:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:23:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:23:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:23:17.667 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:23:26.636 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:23:27.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:23:27.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:23:37.061 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:23:37.677 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:23:37.677 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:23:47.689 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:23:47.689 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:23:57.686 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:23:57.686 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:24:07.283 E  Moblin[6688:a801] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:24:07.687 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:24:07.687 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:24:13.032 E  Moblin[6688:9e1a] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:24:17.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:24:17.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:24:18.973 E  Moblin[6688:10974] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:24:25.007 E  Moblin[6688:10972] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:24:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:24:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:24:32.254 E  Moblin[6688:10974] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:24:37.676 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:24:37.676 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:24:47.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:24:47.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:24:57.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:24:57.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:25:07.670 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:25:07.670 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:25:17.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:25:17.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:25:27.672 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:25:27.672 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:25:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:25:37.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:25:47.671 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:25:47.671 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:25:57.673 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:25:57.673 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:26:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:17.720 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 04:26:17.720 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:6196  ApplyLoudnessInfo: aq@0x17edd9400: couldn't apply loudness info, no ionode.
+2027-01-01 04:26:17.774 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 04:26:17.774 E  Moblin[6688:5f1d] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 04:26:17.796 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:26:17.796 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:26:27.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:37.668 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:26:37.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:40.014 E  Moblin[6688:10d0d] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:26:45.715 E  Moblin[6688:10974] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:26:47.676 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:26:47.677 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:51.807 E  Moblin[6688:10974] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:26:57.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:26:57.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:26:57.761 E  Moblin[6688:1094e] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:27:03.976 E  Moblin[6688:1094e] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2027-01-01 04:27:07.665 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:27:07.666 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:27:08.111 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:27:17.737 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:27:17.737 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:27:21.867 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:27:23.567 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:27:23.672 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:27:27.674 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:27:27.675 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
+2027-01-01 04:27:28.792 E  Moblin[6688:5f4c] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 04:27:37.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork failed to communicate to helper server for Wi-Fi information request
+2027-01-01 04:27:37.669 E  Moblin[6688:5f1d] [com.apple.networkextension:] NEHotspotNetwork nehelper sent invalid result code [5] for Wi-Fi information request
