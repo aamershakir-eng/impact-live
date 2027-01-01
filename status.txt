@@ -1,0 +1,51 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 26.7.3, run 88, commit f91b894
+finished:      2027-01-01 04:28 UTC
+job:           failure
+test reached:  15 of 15 steps were tried
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    app
+  success    inside
+  success    tools
+  failure    play
+  success    look
+
+Exit codes:
+look 0
+
+Part fans
+Files in ImpactWeb.bundle inside the built app:
+    212878  control.html
+     25230  overlay.html
+    857389  scoreboard.html
+   2829651  screens.html
+    104081  friend.html
+   1463589  Replay-short-in.mp4
+   1212404  Replay-short-out.mp4
+
+arm64
+
+Tested with these web pages:
+total 13376
+-rw-r--r--  1 runner  staff   212878 Jan  1 04:09 control.html
+-rw-r--r--  1 runner  staff    14377 Jan  1 04:09 fan-frame.png
+-rw-r--r--  1 runner  staff    15653 Jan  1 04:09 fan-sign.png
+-rw-r--r--  1 runner  staff   104081 Jan  1 04:09 friend.html
+-rw-r--r--  1 runner  staff    12179 Jan  1 04:09 label-fans-big.png
+-rw-r--r--  1 runner  staff     5212 Jan  1 04:09 label-fans.png
+-rw-r--r--  1 runner  staff    13307 Jan  1 04:09 label-interview.png
+-rw-r--r--  1 runner  staff     3136 Jan  1 04:09 label-live.png
+-rw-r--r--  1 runner  staff    25230 Jan  1 04:09 overlay.html
+-rw-r--r--  1 runner  staff  1463589 Jan  1 04:09 Replay-short-in.mp4
+-rw-r--r--  1 runner  staff  1212404 Jan  1 04:09 Replay-short-out.mp4
+-rw-r--r--  1 runner  staff   857389 Jan  1 04:09 scoreboard.html
+-rw-r--r--  1 runner  staff  2829651 Jan  1 04:09 screens.html
+-rw-r--r--  1 runner  staff     7022 Jan  1 04:09 tag-fans.png
+-rw-r--r--  1 runner  staff     8299 Jan  1 04:09 tag-interview.png
+-rw-r--r--  1 runner  staff     4706 Jan  1 04:09 tag-live.png
+-rw-r--r--  1 runner  staff    26174 Jan  1 04:09 two-bg.jpg
+
+Problems the test saw:
+viewers do not see it: The visit before a new BOOM: viewers see the fans, in 30 s
