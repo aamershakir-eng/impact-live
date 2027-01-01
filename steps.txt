@@ -1,0 +1,132 @@
+04:00:29.004 +   0.0s Machine arm64, stream height app, part more
+04:00:29.007 +   0.0s === 1 Start the iPad simulator
+04:00:29.050 +   0.0s    Mac: load 38, memory free 77%, swap total = 0.00M  used = 0.00M: 21.7 62112 Python | 20.3 101488 Runner.Worker | 19.4 77328 BackgroundShortcutRunner | 9.3 101216 mds_stores | 9.1 83728 siriactionsd | 7.1 19296 mdworker_shared | 5.2 19328 mdworker_shared
+04:00:29.722 +   0.7s iPad simulator: iPad Air 11-inch (M4), iPadOS 26.5
+04:00:29.724 +   0.7s 172 services of the simulated iPad are switched off
+04:00:50.909 +  21.9s    Mac: load 54, memory free 72%, swap total = 0.00M  used = 0.00M: 51.1 109920 iOS geod | 49.8 36560 iOS diagnosticd | 49.3 55696 iOS lsd | 32.8 7488 diagnosticd | 19.8 49968 iOS containermanagerd | 10.0 74480 iOS trustd | 5.3 44224 diskimagesiod
+04:01:15.026 +  46.0s    Mac: load 42, memory free 71%, swap total = 0.00M  used = 0.00M: 24.8 209424 iOS nanotimekitcompaniond | 16.4 95328 mds_stores | 12.0 11984 amsondevicestoraged | 9.6 22016 homeenergyd | 8.7 56080 mds | 8.5 35568 iOS diagnosticd | 5.8 121248 iOS backboardd
+04:01:34.251 +  65.2s The iPad simulator is on
+04:01:35.523 +  66.5s    Mac: load 49, memory free 68%, swap total = 0.00M  used = 0.00M: 125.4 472720 iOS SpringBoard | 47.7 51472 iOS MTLCompilerService | 24.6 52080 iOS MTLCompilerService | 21.7 151216 iOS WidgetRenderer_Default | 12.5 61824 iOS diagnosticd | 11.4 47696 diskimagesiod | 8.8 14896 MTLCompilerService
+04:01:39.996 +  71.0s The simulator says 172 services are off, 64 of its programs are running
+04:01:56.239 +  87.2s    Mac: load 42, memory free 67%, swap total = 0.00M  used = 0.00M: 87.3 104720 Software softwareupdated | 14.3 19328 mdworker_shared | 4.3 30864 mdworker_shared | 3.9 30448 mdworker_shared | 3.9 73776 mds_stores | 3.8 17520 runningboardd | 3.4 30832 mdworker_shared
+04:02:16.947 + 107.9s    Mac: load 33, memory free 67%, swap total = 0.00M  used = 0.00M: 39.8 113712 mds_stores | 21.6 190144 iOS IntelligencePlatformComputeService | 13.4 36224 mds | 10.3 32800 mdworker_shared | 9.3 33216 mdworker_shared | 8.7 32992 mdworker_shared | 7.3 33728 mdworker_shared
+04:02:34.004 + 125.0s The Mac is calm after the start of the simulator, after 54 s
+04:02:34.011 + 125.0s === 2 Install the app
+04:02:37.424 + 128.4s    Mac: load 24, memory free 67%, swap total = 0.00M  used = 0.00M: 63.1 46640 diskimagesiod | 21.3 45664 iOS installd | 16.9 39696 provjobd1070693054 | 12.1 16704 mdworker_shared | 2.6 32816 mdworker_shared | 2.0 41936 mds | 1.8 33216 mdworker_shared
+04:02:49.305 + 140.3s The app is installed
+04:02:49.310 + 140.3s === 3 Open the app, no camera yet
+04:02:50.557 + 141.6s App opened (time 1), process 6928 
+04:02:55.149 + 146.1s OK the app answers, after 4.6 s
+04:02:58.220 + 149.2s OK the buttons page and the scoreboard are ready, after 2.7 s
+04:03:00.346 + 151.3s Picture 01-home-no-camera   [GoPro clock -]
+04:03:00.460 + 151.5s    app:  {"failedEncodings": 0, "freeSpace": 102088699904, "live": false, "phone": false, "recordingSegments": 0, "camRes": "720", "gotMbps": 0, "recordingAge": "none", "stageAuto": false, "recordingBytes": 0, "net": "ok", "sounds": [], "resolution": "854x480", "mic": "MicrophoneBuiltIn", "droppedVideo": 0, "withoutAnswer": -1, "sentBytes": 0, "overlayPage": true, "second": "", "window": "(0.0, 0.0, 1180.0, 820.0)", "replayThree": false, "fps": 0, "days": -1, "testMicBuffers": 0, "stageShown": "court", "hint": "", "orientation": 3, "again": -1, "viewers": -1, "reelOnStream": false, "destination": "twitch", "events": 0, "muted": true, "stage": "court", "stageMic": false, "replayTag": "", "skippedPictures": 0, "camStopped": false, "cameraActive": false, "reelSet": 0, "cameraFramesSteady": false, "title": "", "duck": 0, "hole": "(14.0, 155.0, 610.5, 343.5)", "repeatedPictures": 0, "portTaken": false, "connected": false, "copy": {"on": false, "files": [], "rec": false, "left": 2615, "err": ""}, "clipSave": {"seconds": 0, "bytes": 0, "on": false, "saved": 0, "waiting": 0, "name": "", "err": ""}, "reelAll": 0, "recordingInitSegment": false, "notice": "", "stageSound": "off", "videoBitrate": 1200000, "phonePictures": 0, "practice": false, "cameraFramesArriving": false, "reel": "idle", "replay": "idle", "recorderRunning": true}
+04:03:00.616 + 151.6s    page: {"gopro": "off", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+04:03:01.046 + 152.0s    Mac: load 23, memory free 57%, swap total = 0.00M  used = 0.00M: 20.7 30800 iOS diagnosticd | 17.3 15024 simctl | 17.0 25152 provjobd1070693054 | 16.8 122144 iOS backboardd | 13.9 166320 iOS com.apple.WebKit.GPU | 13.4 33152 SimRenderServer | 12.4 6384 diagnosticd
+04:03:01.672 + 152.7s === 4 Pretend GoPro on
+04:03:01.682 + 152.7s Pretend GoPro on, its clock shows 0:00
+04:03:04.323 + 155.3s OK camera pictures arrive, after 2.6 s
+04:03:04.821 + 155.8s OK the page says the camera is on, after 0.5 s
+04:03:14.999 + 166.0s OK the recorder keeps the last seconds, after 10.2 s
+04:03:15.006 + 166.0s Picture 02-home-camera-on   [GoPro clock 0:13.3]
+04:03:15.179 + 166.2s    app:  {"failedEncodings": 0, "freeSpace": 102083194880, "live": false, "phone": false, "recordingAge": "0.707", "camRes": "720", "recordingSegments": 3, "gotMbps": 0, "stageAuto": false, "recordingBytes": 539404, "net": "ok", "second": "", "resolution": "854x480", "droppedVideo": 0, "withoutAnswer": -1, "mic": "MicrophoneBuiltIn", "sentBytes": 0, "overlayPage": true, "sounds": [], "window": "(0.0, 0.0, 1180.0, 820.0)", "replayThree": false, "fps": 29, "days": -1, "testMicBuffers": 602, "stageShown": "court", "hint": "", "orientation": 3, "again": -1, "viewers": -1, "muted": true, "destination": "twitch", "reelOnStream": false, "events": 0, "stage": "court", "stageMic": false, "replayTag": "", "skippedPictures": 3, "camStopped": false, "cameraActive": true, "reelSet": 0, "cameraFramesSteady": true, "title": "", "duck": 0, "hole": "(14.0, 155.0, 610.5, 343.5)", "repeatedPictures": 0, "portTaken": false, "connected": false, "reelAll": 0, "clipSave": {"seconds": 0, "name": "", "bytes": 0, "waiting": 0, "saved": 0, "err": "", "on": false}, "notice": "", "recordingInitSegment": true, "copy": {"files": [], "err": "", "on": false, "rec": false, "left": 2615}, "stageSound": "off", "videoBitrate": 1200000, "phonePictures": 0, "practice": false, "cameraFramesArriving": true, "reel": "idle", "replay": "idle", "recorderRunning": true}
+04:03:15.359 + 166.4s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+04:03:15.363 + 166.4s === M1 New matches load by themselves, a broken file changes nothing
+04:03:15.508 + 166.5s Feed: (True, {'status': {'on': True, 'at': '', 'n': 0, 's': 'run'}, 'data': {}})
+04:03:15.865 + 166.9s OK the page has the new match, after 0.4 s
+04:03:16.263 + 167.3s OK a match with a new time is not there twice
+04:03:16.468 + 167.5s Tap open:extras: ok   [GoPro clock 0:14.8]
+04:03:17.428 + 168.4s Picture 40-extras   [GoPro clock 0:15.8]
+04:03:19.246 + 170.2s Tap close: ok   [GoPro clock 0:17.6]
+04:03:22.720 + 173.7s    Mac: load 22, memory free 58%, swap total = 0.00M  used = 0.00M: 112.3 607648 Moblin | 19.5 14624 (diskutil) | 16.9 53152 SimRenderServer | 15.1 118544 iOS backboardd | 10.7 37600 SimMetalHost | 10.2 28208 iOS diagnosticd | 6.3 6384 diagnosticd
+04:03:22.883 + 173.9s OK a broken file changes nothing
+04:03:23.208 + 174.2s Tap open:matches: ok   [GoPro clock 0:21.5]
+04:03:24.138 + 175.1s Tap day:2027-01-01: ok   [GoPro clock 0:22.5]
+04:03:24.732 + 175.7s Picture 41-new-match-in-the-list   [GoPro clock 0:23.1]
+04:03:26.782 + 177.8s Tap match:501: ok   [GoPro clock 0:25.1]
+04:03:27.212 + 178.2s OK the new match is on, after 0.3 s
+04:03:27.478 + 178.5s No button close on this page
+04:03:27.479 + 178.5s === M2 The internet check picks the picture
+04:03:27.722 + 178.7s Check at 3 x 0.3 Mbps: (True, {'s': 'run', 'pick': '480', 'mbps': 0, 'low': False, 'ago': 0})
+04:03:36.445 + 187.4s    after 9 s: {'s': 'done', 'pick': '480', 'mbps': 0.89, 'low': False, 'ago': 0}, this Mac got 0.76 Mbps
+04:03:36.447 + 187.4s OK the check picks 480
+04:03:37.814 + 188.8s OK the picture is 480
+04:03:37.935 + 188.9s Check at 3 x 1.3 Mbps: (True, {'pick': '480', 's': 'run', 'low': False, 'ago': 0, 'mbps': 0.89})
+04:03:45.726 + 196.7s    Mac: load 29, memory free 59%, swap total = 0.00M  used = 0.00M: 76.5 546768 Moblin | 28.3 46400 iconservicesagent | 18.9 112512 mds_stores | 13.4 31376 provjobd1070693054 | 10.7 114864 iOS backboardd | 10.2 53088 SimRenderServer | 8.2 17488 SearchUploadWorker
+04:03:46.473 + 197.5s    after 9 s: {'ago': 0, 's': 'done', 'pick': '720', 'mbps': 4.18, 'low': False}, this Mac got 3.41 Mbps
+04:03:46.728 + 197.7s OK the check picks 720
+04:03:47.443 + 198.4s The pretend GoPro lost its connection (code 224), trying again
+04:03:48.400 + 199.4s OK the picture is 720
+04:03:48.401 + 199.4s Picture 42-after-the-check   [GoPro clock 0:46.7]
+04:03:48.865 + 199.9s Pretend GoPro on, its clock shows 0:47
+04:03:50.206 + 201.2s Picture 43-two-days-left left out, the Mac is still busy with the one before
+04:03:50.966 + 202.0s OK the camera and the recorder work, after 0.2 s
+04:03:50.967 + 202.0s === M3 Live at 480 with the clear copy and the ready clips on
+04:03:51.466 + 202.5s The pretend GoPro lost its connection (code 224), trying again
+04:03:51.824 + 202.8s Pretend GoPro on, its clock shows 0:50
+04:03:52.967 + 204.0s The pretend GoPro lost its connection (code 195), trying again
+04:03:52.983 + 204.0s Both on: {'name': '', 'saved': 0, 'err': '', 'waiting': 0, 'on': True, 'bytes': 0, 'seconds': 0} {'err': '', 'rec': False, 'on': True, 'files': [], 'left': 2614}
+04:03:53.267 + 204.3s Tap golive: ok   [GoPro clock 0:51.6]
+04:03:53.825 + 204.8s Pretend GoPro on, its clock shows 0:52
+04:04:07.768 + 218.8s    Mac: load 30, memory free 56%, swap total = 0.00M  used = 0.00M: 41.0 116000 mds_stores | 37.0 62352 iconservicesagent | 22.3 31152 provjobd1070693054 | 15.1 560832 Moblin | 12.9 29440 dasd | 10.7 40256 mds | 6.5 34288 mobileassetd
+04:04:28.936 + 239.9s    Mac: load 23, memory free 54%, swap total = 0.00M  used = 0.00M: 20.0 25840 triald | 15.9 542912 Moblin | 12.4 89712 Spotlight | 11.3 31568 mdworker_shared | 10.2 111472 iOS backboardd | 9.2 26624 mdworker_shared | 8.7 37856 mds
+04:04:50.374 + 261.4s    Mac: load 27, memory free 56%, swap total = 0.00M  used = 0.00M: 111.7 643696 Moblin | 15.2 8736 xpcproxy_sim | 13.1 111600 iOS backboardd | 13.0 49152 SimRenderServer | 10.9 14176 mdworker_shared | 9.7 29552 iOS diagnosticd | 9.5 14352 mdworker_shared
+04:04:53.786 + 264.8s NOT SEEN: live, in 60 s. {"failedEncodings": 0, "freeSpace": 101915701248, "live": true, "phone": false, "recordingSegments": 3, "camRes": "720", "recordingAge": "1.051", "gotMbps": 0, "stageAuto": false, "recordingBytes": 571246, "net": "lost", "second": "", "resolution": "854x480", "droppedVideo": 0, "withoutAnswer": -1, "mic": "MicrophoneBuiltIn", "overlayPage": true, "sentBytes": 0, "sounds": [], "window": "(0.0, 0.0, 1180.0, 820.0)", "replayThree": false, "fps": 30, "days": -1, "testMicBuffers": 4365, "stageShown": "court", "hint": "", "orientation": 3, "again": -1, "viewers": -1, "muted": true, "destination": "twitch", "events": 2, "reelOnStream": false, "stage": "court", "stageMic": false, "replayTag": "", "skippedPictures": 128, "camStopped": false, "cameraActive": true, "reelSet": 0, "cameraFramesSteady": true, "title": "", "duck": 0, "hole": "(350.0, 100.0, 480.0, 270.0)", "repeatedPictures": 4, "portTaken": false, "connected": false, "reelAll": 0, "notice": "", "clipSave": {"on": true, "saved": 0, "waiting": 0, "err": "", "bytes": 0, "seconds": 0, "name": ""}, "recordingInitSegment": true, "copy": {"left": 2611, "err": "", "files": [{"bytes": 0, "name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 2.mp4"}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 3.mp4", "bytes": 0}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 4.mp4", "bytes": 0}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 5.mp4", "bytes": 572400}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A.mp4", "bytes": 0}], "on": true, "rec": true}, "stageSound": "off", "videoBitrate": 500000, "phonePictures": 0, "practice": false, "cameraFramesArriving": true, "reel": "idle", "replay": "idle", "recorderRunning": true}
+04:04:53.936 + 264.9s OK the copy is recording, after 0.1 s
+04:04:54.134 + 265.1s Tap scr:court: ok   [GoPro clock 1:52.5]
+04:05:01.061 + 272.1s Pretend twitch gets pictures: twitch-1.flv
+04:05:08.255 + 279.3s Picture 44-live-with-copy   [GoPro clock 2:06.6]
+04:05:08.460 + 279.5s Tap pt:0:3: ok   [GoPro clock 2:06.8]
+04:05:08.463 + 279.5s Picture 45-BOOM-with-copy-1-just-tapped left out, the Mac is still busy with the one before
+04:05:12.626 + 283.6s OK 45-BOOM-with-copy pop-up starts (replay waits), after 4.1 s
+04:05:13.518 + 284.5s Look 45-BOOM-with-copy-pop-up   [GoPro clock 2:11.8]
+04:05:13.533 + 284.5s Picture 45-BOOM-with-copy-2-pop-up left out, the Mac is still busy with the one before
+04:05:14.821 + 285.8s OK 45-BOOM-with-copy replay on stream, after 1.3 s
+04:05:15.180 + 286.2s    Mac: load 31, memory free 52%, swap total = 0.00M  used = 0.00M: 86.3 725648 Moblin | 24.6 48064 iOS MTLCompilerService | 22.6 48992 SimRenderServer | 18.6 171088 iOS com.apple.WebKit.GPU | 16.5 35888 SimMetalHost | 15.9 29408 iOS diagnosticd | 14.9 110736 iOS backboardd
+04:05:16.602 + 287.6s Look 45-BOOM-with-copy-replay   [GoPro clock 2:14.9]
+04:05:16.775 + 287.8s Picture 45-BOOM-with-copy-3-replay   [GoPro clock 2:15.1]
+04:05:21.289 + 292.3s OK 45-BOOM-with-copy replay over, after 4.5 s
+04:05:21.577 + 292.6s    app:  {"failedEncodings": 0, "freeSpace": 101895069696, "live": true, "phone": false, "recordingAge": "1.018", "camRes": "720", "gotMbps": 0.8559558232931727, "recordingSegments": 31, "stageAuto": false, "recordingBytes": 5521314, "second": "", "sounds": [], "mic": "MicrophoneBuiltIn", "droppedVideo": 0, "withoutAnswer": -1, "resolution": "854x480", "sentBytes": 2179031, "overlayPage": true, "net": "ok", "window": "(0.0, 0.0, 1180.0, 820.0)", "replayThree": false, "fps": 16, "days": -1, "testMicBuffers": 5676, "stageShown": "court", "hint": "", "orientation": 3, "again": 3, "viewers": -1, "reelOnStream": false, "muted": true, "destination": "twitch", "events": 3, "stage": "court", "stageMic": false, "replayTag": "", "skippedPictures": 266, "camStopped": false, "cameraActive": true, "reelSet": 1, "cameraFramesSteady": true, "title": "", "duck": 0, "hole": "(350.0, 100.0, 480.0, 270.0)", "repeatedPictures": 4, "portTaken": false, "connected": true, "copy": {"err": "", "on": true, "left": 2610, "files": [{"bytes": 0, "name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 2.mp4"}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 3.mp4", "bytes": 0}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 4.mp4", "bytes": 0}, {"bytes": 5522468, "name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A 5.mp4"}, {"name": "2027-01-01 4.03 AM - \u0627\u0644\u0646\u0648\u0631 A x \u0631\u0636\u0648\u0649 A.mp4", "bytes": 0}], "rec": true}, "notice": "", "reelAll": 1, "recordingInitSegment": true, "clipSave": {"err": "", "name": "", "seconds": 12.028333333333334, "bytes": 2078807, "on": true, "waiting": 1, "saved": 0}, "stageSound": "off", "videoBitrate": 1200000, "phonePictures": 0, "practice": false, "cameraFramesArriving": true, "reel": "idle", "replay": "idle", "recorderRunning": true}
+04:05:21.812 + 292.8s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0.84, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 1, "all": 1, "was": false}, "clips": 1, "live": true, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[1, 0], [0, 0], [0, 0]], "shown": {"pts": [1, 0], "cur": 0}, "wait": [], "match": 501, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 38}
+04:05:22.081 + 293.1s Tap pt:1:2: ok   [GoPro clock 2:20.4]
+04:05:30.612 + 301.6s Tap undo: ok   [GoPro clock 2:28.9]
+04:05:39.970 + 311.0s    Mac: load 36, memory free 53%, swap total = 0.00M  used = 0.00M: 98.4 544608 Moblin | 70.2 106928 assetsd | 21.7 31888 iOS diagnosticd | 12.5 7216 diagnosticd | 11.5 48880 SimRenderServer | 7.8 84592 iOS backboardd | 5.7 34624 SimMetalHost
+04:05:45.058 + 316.1s OK one clip is saved, the undone one is not, after 14.3 s
+04:05:45.092 + 316.1s The clip: {'name': 'BOOM النور A 2027-01-01 4.05.12 AM', 'err': '', 'on': True, 'saved': 1, 'waiting': 0, 'bytes': 2078807, 'seconds': 12.028333333333334}
+04:05:45.094 + 316.1s OK the clip is long enough
+04:05:45.298 + 316.3s Tap pt:0:3: ok   [GoPro clock 2:43.6]
+04:05:46.672 + 317.7s Tap stop: ok   [GoPro clock 2:45.0]
+04:05:58.122 + 329.1s OK No replay really stops the replay before it starts
+04:05:59.672 + 330.7s OK the stream is ended, after 1.3 s
+04:06:03.343 + 334.3s    Mac: load 51, memory free 54%, swap total = 0.00M  used = 0.00M: 82.2 500784 Moblin | 19.8 29984 mdworker_shared | 15.0 19392 mdworker_shared | 10.8 81680 iOS backboardd | 10.8 48864 SimRenderServer | 9.1 34816 iOS diagnosticd | 7.4 14368 (diskutil)
+04:06:08.996 + 340.0s The files: [{'name': '2027-01-01 4.03 AM - النور A x رضوى A 5.mp4', 'bytes': 12564766}]
+04:06:08.997 + 340.0s OK there is one copy
+04:06:12.268 + 343.3s copy-1.mp4, 12564766 bytes: Duration: 00:01:10.21, start: 0.000000, bitrate: 1431 kb/s | Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default) | Stream #0:1[0x2](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 1427 kb/s, 26.76 fps, 30 tbr, 600 tbn, start 0.170000 (default) | Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default) | Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default) | frame=  309 fps=0.0 q=-0.0 size=N/A time=00:00:10.80 bitrate=N/A speed=16.7x elapsed=0:00:00.64 | frame=  676 fps=5
+04:06:12.269 + 343.3s OK the copy is bigger than the stream
+04:06:12.270 + 343.3s === M4 The app is closed while live: the copy can be played, and the app says what happened
+04:06:12.526 + 343.5s Tap golive: ok   [GoPro clock 3:10.9]
+04:06:12.710 + 343.7s OK live, after 0.2 s
+04:06:12.895 + 343.9s OK the copy is recording, after 0.2 s
+04:06:14.288 + 345.3s Pretend twitch gets pictures: twitch-2.flv
+04:06:24.968 + 356.0s    Mac: load 45, memory free 54%, swap total = 0.00M  used = 0.00M: 115.9 730832 Moblin | 14.4 48880 SimRenderServer | 11.4 81616 iOS backboardd | 11.2 26096 provjobd1070693054 | 10.7 34816 iOS diagnosticd | 9.0 33184 SimMetalHost | 8.4 12768 MessagesBlastDoorService
+04:06:37.607 + 368.6s The pretend GoPro lost its connection (code 224), trying again
+04:06:38.710 + 369.7s Pretend GoPro on, its clock shows 3:37
+04:06:39.795 + 370.8s The pretend GoPro lost its connection (code 195), trying again
+04:06:40.776 + 371.8s App opened (time 2), process 14014 
+04:06:40.785 + 371.8s Pretend GoPro on, its clock shows 3:39
+04:06:41.973 + 373.0s The pretend GoPro lost its connection (code 195), trying again
+04:06:42.825 + 373.8s Pretend GoPro on, its clock shows 3:41
+04:06:43.962 + 375.0s The pretend GoPro lost its connection (code 195), trying again
+04:06:44.758 + 375.8s Pretend GoPro on, its clock shows 3:43
+04:06:46.270 + 377.3s The pretend GoPro lost its connection (code 195), trying again
+04:06:46.517 + 377.5s OK the app answers, after 5.7 s
+04:06:47.636 + 378.6s OK the app says that it closed while live, after 0.5 s
+04:06:47.683 + 378.7s Picture 46-closed-while-live   [GoPro clock 3:46.0]
+04:06:47.837 + 378.8s Pretend GoPro on, its clock shows 3:46
+04:06:48.875 + 379.9s    Mac: load 40, memory free 57%, swap total = 0.00M  used = 0.00M: 33.9 14368 (managedappdistri) | 26.4 12080 iOS com.apple.WebKit.WebContent | 24.3 112272 iOS com.apple.WebKit.GPU | 15.9 480384 Moblin | 12.9 33664 SimMetalHost | 12.7 91104 iOS backboardd | 8.6 39344 iOS diagnosticd
+04:06:49.514 + 380.5s OK there are two copies
+04:06:50.811 + 381.8s copy-2-closed.mp4, 3902175 bytes: Duration: 00:00:23.15, start: 0.000000, bitrate: 1348 kb/s | Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 2 kb/s (default) | Stream #0:1[0x2](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 1349 kb/s, 29.83 fps, 30 tbr, 600 tbn, start 0.108333 (default) | Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default) | Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default) | frame=  388 fps=0.0 q=-0.0 size=N/A time=00:00:13.06 bitrate=N/A speed=20.1x elapsed=0:00:00.64 | frame=  686 fps=6
+04:06:50.814 + 381.8s OK the cut copy can be played
+04:06:50.996 + 382.0s Switches after opening again: {'bytes': 0, 'waiting': 0, 'name': '', 'saved': 2, 'err': '', 'seconds': 0, 'on': True} {'files': [{'name': '2027-01-01 4.03 AM - النور A x رضوى A 5.mp4', 'bytes': 12564766}, {'name': '2027-01-01 4.06 AM - النور A x رضوى A.mp4', 'bytes': 3902175}], 'on': True, 'rec': False, 'left': 2605, 'err': ''}
+04:06:50.997 + 382.0s OK the switches stay on
+04:06:51.778 + 382.8s Pretend GoPro off, its clock was at 3:50.1
+04:06:54.001 + 385.0s Finished with 1 problems
