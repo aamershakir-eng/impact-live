@@ -1,0 +1,150 @@
+04:05:10.583 +   0.0s Machine arm64, stream height app, part both
+04:05:10.589 +   0.0s === 1 Start the iPad simulator
+04:05:10.680 +   0.1s    Mac: load 44, memory free 78%, swap total = 0.00M  used = 0.00M: 63.2 119216 mds_stores | 49.5 62784 Python | 17.7 103776 Runner.Worker | 5.3 34608 mdworker_shared | 4.2 50272 mds | 2.8 20032 hosted-compute-agent | 2.3 21456 homeenergyd
+04:05:11.765 +   1.2s iPad simulator: iPad Air 11-inch (M4), iPadOS 26.5
+04:05:11.767 +   1.2s 172 services of the simulated iPad are switched off
+04:05:36.459 +  25.9s    Mac: load 64, memory free 73%, swap total = 0.00M  used = 0.00M: 64.9 56272 iOS lsd | 37.0 41248 iOS diagnosticd | 27.4 104688 iOS geod | 22.1 7216 diagnosticd | 20.9 50032 iOS containermanagerd | 13.3 14544 (diskutil) | 6.6 42144 diskimagesiod
+04:06:00.949 +  50.4s    Mac: load 48, memory free 72%, swap total = 0.00M  used = 0.00M: 84.1 23824 iOS nanotimekitcompaniond | 20.7 95072 iOS dmd | 12.8 33216 iOS diagnosticd | 8.2 45440 diskimagesiod | 7.5 20144 trustd | 7.1 120048 iOS backboardd | 6.7 6896 diagnosticd
+04:06:21.149 +  70.6s The iPad simulator is on
+04:06:27.871 +  77.3s    Mac: load 71, memory free 69%, swap total = 0.00M  used = 0.00M: 37.2 7904 diagnosticd | 31.7 140896 iOS iconservicesagent | 28.0 76288 iOS diagnosticd | 26.0 39776 SimMetalHost | 23.7 159072 iOS biomed | 15.4 17536 launchd | 13.6 51888 iOS MTLCompilerService
+04:06:31.731 +  81.2s The simulator says 172 services are off, 64 of its programs are running
+04:06:48.788 +  98.2s    Mac: load 52, memory free 68%, swap total = 0.00M  used = 0.00M: 40.4 189600 iOS IntelligencePlatformComputeService | 33.2 98992 mds_stores | 31.3 115552 iOS trustd | 13.7 37600 mds | 13.0 32608 mdworker_shared | 11.2 33456 mdworker_shared | 11.1 33136 mdworker_shared
+04:07:09.345 + 118.8s    Mac: load 41, memory free 68%, swap total = 0.00M  used = 0.00M: 8.3 31680 mdworker_shared | 7.9 30016 mdworker_shared | 7.0 29792 mdworker_shared | 6.3 32320 mdworker_shared | 6.1 33344 mdworker_shared | 6.1 33392 mdworker_shared | 6.1 33792 mdworker_shared
+04:07:20.119 + 129.5s The Mac is calm after the start of the simulator, after 48 s
+04:07:20.121 + 129.5s === 2 Install the app
+04:07:30.229 + 139.6s    Mac: load 31, memory free 68%, swap total = 0.00M  used = 0.00M: 62.2 48416 diskimagesiod | 22.5 46320 iOS installd | 11.2 113008 SafariBookmarksSyncAgent | 10.4 26368 mdworker_shared | 6.5 42096 provjobd1722264079 | 5.1 35664 suggestd | 4.6 21888 Python
+04:07:38.705 + 148.1s The app is installed
+04:07:38.729 + 148.1s === 3 Open the app, no camera yet
+04:07:40.215 + 149.6s App opened (time 1), process 6807 
+04:07:45.653 + 155.1s OK the app answers, after 5.4 s
+04:07:49.569 + 159.0s OK the buttons page and the scoreboard are ready, after 3.1 s
+04:07:51.818 + 161.2s Picture 01-home-no-camera   [GoPro clock -]
+04:07:52.010 + 161.4s    Mac: load 30, memory free 60%, swap total = 0.00M  used = 0.00M: 26.9 78160 mds_stores | 20.0 169600 iOS com.apple.WebKit.GPU | 18.8 30128 iOS diagnosticd | 17.5 46896 SimRenderServer | 16.8 121968 iOS backboardd | 13.7 34224 SimMetalHost | 12.7 6544 diagnosticd
+04:07:52.053 + 161.5s    app:  {"recorderRunning": true, "replayTag": "", "recordingAge": "none", "phonePictures": 0, "again": -1, "clipSave": {"saved": 0, "name": "", "seconds": 0, "bytes": 0, "err": "", "on": false, "waiting": 0}, "days": -1, "stageMic": false, "hole": "(14.0, 155.0, 610.5, 343.5)", "videoBitrate": 1200000, "reel": "idle", "droppedVideo": 0, "freeSpace": 102011211776, "phone": false, "notice": "", "stageAuto": false, "testMicBuffers": 0, "gotMbps": 0, "portTaken": false, "connected": false, "mic": "MicrophoneBuiltIn", "cameraFramesArriving": false, "sentBytes": 0, "stageSound": "off", "stage": "court", "fps": 0, "reelSet": 0, "duck": 0, "sounds": [], "repeatedPictures": 0, "destination": "twitch", "orientation": 3, "resolution": "854x480", "viewers": -1, "net": "ok", "second": "", "replayThree": false, "reelAll": 0, "reelOnStream": false, "live": false, "events": 0, "replay": "idle", "recordingSegments": 0, "stageShown": "court", "skippedPictures": 0, "cameraFramesSteady": false, "window": "(0.0, 0.0, 1180.0, 820.0)", "cameraActive": false, "failedEncodings": 0, "withoutAnswer": -1, "camRes": "720", "hint": "", "recordingInitSegment": false, "muted": true, "title": "", "copy": {"on": false, "files": [], "rec": false, "left": 2613, "err": ""}, "practice": false, "recordingBytes": 0, "camStopped": false, "overlayPage": true}
+04:07:52.263 + 161.7s    page: {"gopro": "off", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+04:07:53.475 + 162.9s === 4 Pretend GoPro on
+04:07:53.491 + 162.9s Pretend GoPro on, its clock shows 0:00
+04:07:56.246 + 165.7s OK camera pictures arrive, after 2.7 s
+04:07:56.432 + 165.9s OK the page says the camera is on, after 0.2 s
+04:08:05.323 + 174.7s OK the recorder keeps the last seconds, after 8.9 s
+04:08:05.328 + 174.7s Picture 02-home-camera-on   [GoPro clock 0:11.8]
+04:08:05.509 + 174.9s    app:  {"recorderRunning": true, "replayTag": "", "recordingAge": "0.756", "phonePictures": 0, "again": -1, "clipSave": {"name": "", "seconds": 0, "waiting": 0, "err": "", "on": false, "saved": 0, "bytes": 0}, "days": -1, "stageMic": false, "hole": "(14.0, 155.0, 610.5, 343.5)", "videoBitrate": 1200000, "reel": "idle", "droppedVideo": 0, "freeSpace": 101949227008, "phone": false, "notice": "", "stageAuto": false, "testMicBuffers": 609, "gotMbps": 0, "portTaken": false, "connected": false, "mic": "MicrophoneBuiltIn", "sentBytes": 0, "cameraFramesArriving": true, "stageSound": "off", "stage": "court", "fps": 29, "sounds": [], "duck": 0, "reelSet": 0, "repeatedPictures": 0, "destination": "twitch", "orientation": 3, "resolution": "854x480", "net": "ok", "viewers": -1, "second": "", "replayThree": false, "reelAll": 0, "reelOnStream": false, "live": false, "events": 0, "replay": "idle", "recordingSegments": 3, "stageShown": "court", "skippedPictures": 6, "cameraFramesSteady": true, "window": "(0.0, 0.0, 1180.0, 820.0)", "cameraActive": true, "failedEncodings": 0, "withoutAnswer": -1, "hint": "", "camRes": "720", "recordingInitSegment": true, "muted": true, "title": "", "copy": {"err": "", "on": false, "files": [], "rec": false, "left": 2611}, "practice": false, "recordingBytes": 586024, "camStopped": false, "overlayPage": true}
+04:08:05.676 + 175.1s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 0, "all": 0, "was": false}, "clips": 0, "live": false, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[0, 0], [0, 0], [0, 0]], "shown": {"pts": [0, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 24}
+04:08:05.678 + 175.1s === Y1 YouTube alone: its own key, live, and the Twitch key stays
+04:08:06.048 + 175.5s OK YouTube starts without a key
+04:08:06.479 + 175.9s OK the page asks for the YouTube key, after 0.4 s
+04:08:06.488 + 175.9s Picture 30-youtube-no-key left out, the Mac is still busy with the one before
+04:08:10.969 + 180.4s Picture 31-youtube-setup   [GoPro clock 0:17.5]
+04:08:13.804 + 183.2s OK an address is not taken as a key
+04:08:13.998 + 183.4s OK the YouTube key is saved
+04:08:14.222 + 183.6s OK the page knows the key, after 0.2 s
+04:08:14.415 + 183.8s OK no practice button on YouTube
+04:08:14.448 + 183.9s    Mac: load 31, memory free 59%, swap total = 0.00M  used = 0.00M: 124.5 594576 Moblin | 13.7 125536 iOS backboardd | 10.6 67024 SimRenderServer | 8.3 29616 iOS diagnosticd | 7.5 478464 iOS SpringBoard | 7.4 38912 SimMetalHost | 5.3 6320 diagnosticd
+04:08:16.973 + 186.4s OK a practice never goes to YouTube
+04:08:17.167 + 186.6s Tap golive: ok   [GoPro clock 0:23.7]
+04:08:18.196 + 187.6s OK one tap far from a match does not start YouTube
+04:08:18.625 + 188.0s Tap golive: ok   [GoPro clock 0:25.1]
+04:08:20.046 + 189.5s OK live on YouTube, after 1.3 s
+04:08:20.413 + 189.8s OK no change while live
+04:08:22.125 + 191.5s Pretend youtube gets pictures: youtube-1.flv
+04:08:28.552 + 198.0s Picture 33-youtube-live   [GoPro clock 0:35.1]
+04:08:28.571 + 198.0s OK YouTube gets pictures
+04:08:28.576 + 198.0s OK Twitch gets nothing
+04:08:30.565 + 200.0s OK YouTube is ended, after 1.8 s
+04:08:30.685 + 200.1s OK the Twitch key is still there
+04:08:30.688 + 200.1s === Y2 Both at once: each one drops and comes back alone, and End ends both for good
+04:08:30.873 + 200.3s OK both can be chosen
+04:08:30.880 + 200.3s Picture 34-both-home left out, the Mac is still busy with the one before
+04:08:34.202 + 203.6s Tap practice: ok   [GoPro clock 0:40.7]
+04:08:34.543 + 204.0s OK practice is live, after 0.3 s
+04:08:36.351 + 205.8s Pretend twitch gets pictures: twitch-1.flv
+04:08:36.684 + 206.1s    Mac: load 31, memory free 59%, swap total = 0.00M  used = 0.00M: 112.5 703408 Moblin | 27.3 63088 iconservicesagent | 12.2 66592 SimRenderServer | 11.1 32832 mds | 10.6 120832 iOS backboardd | 7.9 28896 iOS diagnosticd | 6.7 40080 SimMetalHost
+04:08:42.820 + 212.2s OK a practice sends nothing to YouTube
+04:08:44.379 + 213.8s OK practice is ended, after 1.3 s
+04:08:46.696 + 216.1s Tap golive: ok   [GoPro clock 0:53.2]
+04:08:47.857 + 217.3s OK one tap far from a match does not start YouTube
+04:08:48.097 + 217.5s Tap golive: ok   [GoPro clock 0:54.6]
+04:08:48.362 + 217.8s OK live on both, after 0.3 s
+04:08:48.641 + 218.1s Tap scr:court: ok   [GoPro clock 0:55.2]
+04:08:50.498 + 219.9s Pretend youtube gets pictures: youtube-2.flv
+04:08:50.499 + 219.9s Pretend twitch gets pictures: twitch-2.flv
+04:08:56.802 + 226.2s Picture 35-both-live   [GoPro clock 1:03.3]
+04:08:58.785 + 228.2s    Mac: load 54, memory free 57%, swap total = 0.00M  used = 0.00M: 86.4 701632 Moblin | 31.3 13504 iOS managedappdistributiond | 26.4 81840 SimRenderServer | 25.7 21600 simctl | 9.4 116352 iOS backboardd | 8.9 38352 SimMetalHost | 6.9 29792 iOS diagnosticd
+04:09:03.243 + 232.7s OK both get pictures
+04:09:03.573 + 233.0s OK the app says that YouTube dropped, after 0.0 s
+04:09:04.752 + 234.2s Picture 36-youtube-dropped   [GoPro clock 1:11.3]
+04:09:11.088 + 240.5s OK Twitch goes on without YouTube
+04:09:13.989 + 243.4s OK YouTube is back, after 2.7 s
+04:09:15.688 + 245.1s Pretend youtube gets pictures: youtube-3.flv
+04:09:20.978 + 250.4s    Mac: load 44, memory free 57%, swap total = 0.00M  used = 0.00M: 101.1 692144 Moblin | 11.2 66720 SimRenderServer | 8.8 116480 iOS backboardd | 7.1 14928 mdworker_shared | 7.0 25072 mdworker_shared | 6.2 19648 mdworker_shared | 5.8 29872 iOS diagnosticd
+04:09:23.293 + 252.7s OK both get pictures again
+04:09:23.676 + 253.1s OK the app says that Twitch dropped, after 0.2 s
+04:09:24.756 + 254.2s Picture 37-twitch-dropped   [GoPro clock 1:31.3]
+04:09:31.103 + 260.5s OK YouTube goes on without Twitch
+04:09:34.019 + 263.4s OK Twitch is back, after 2.7 s
+04:09:34.297 + 263.7s Tap pt:0:3: ok   [GoPro clock 1:40.8]
+04:09:34.299 + 263.7s Picture 38-BOOM-both-1-just-tapped   [GoPro clock 1:40.8]
+04:09:35.563 + 265.0s Pretend twitch gets pictures: twitch-3.flv
+04:09:38.400 + 267.8s OK 38-BOOM-both pop-up starts (replay waits), after 4.0 s
+04:09:39.562 + 269.0s Look 38-BOOM-both-pop-up   [GoPro clock 1:46.1]
+04:09:39.629 + 269.0s Picture 38-BOOM-both-2-pop-up left out, the Mac is still busy with the one before
+04:09:43.751 + 273.2s OK 38-BOOM-both replay on stream, after 3.3 s
+04:09:45.929 + 275.3s Look 38-BOOM-both-replay   [GoPro clock 1:52.4]
+04:09:45.933 + 275.4s Picture 38-BOOM-both-3-replay left out, the Mac is still busy with the one before
+04:09:46.625 + 276.0s    Mac: load 44, memory free 41%, swap total = 0.00M  used = 0.00M: 123.2 706672 Moblin | 41.8 64160 SimRenderServer | 22.8 29792 deleted | 13.5 34752 SimMetalHost | 10.8 111904 iOS backboardd | 10.6 27408 iOS diagnosticd | 6.9 6048 diagnosticd
+04:09:48.480 + 277.9s OK 38-BOOM-both replay over, after 2.5 s
+04:09:48.628 + 278.0s    app:  {"events": 3, "overlayPage": true, "net": "ok", "second": "ok", "recorderRunning": true, "recordingSegments": 76, "cameraFramesSteady": true, "notice": "", "days": -1, "stageShown": "court", "connected": true, "cameraActive": true, "reel": "idle", "again": 3, "phonePictures": 0, "fps": 15, "replay": "idle", "sounds": [], "gotMbps": 0.5268, "portTaken": false, "camRes": "720", "recordingAge": "0.958", "copy": {"rec": false, "err": "", "files": [], "left": 2610, "on": false}, "withoutAnswer": -1, "reelSet": 1, "testMicBuffers": 5446, "stageSound": "off", "stage": "court", "clipSave": {"on": false, "name": "", "bytes": 0, "seconds": 0, "err": "", "saved": 0, "waiting": 0}, "reelOnStream": false, "resolution": "854x480", "title": "", "phone": false, "reelAll": 1, "videoBitrate": 425000, "skippedPictures": 287, "repeatedPictures": 47, "hole": "(350.0, 100.0, 480.0, 270.0)", "camStopped": false, "failedEncodings": 0, "destination": "both", "duck": 0, "cameraFramesArriving": true, "recordingBytes": 13133367, "sentBytes": 10804504, "stageAuto": false, "replayThree": false, "viewers": -1, "window": "(0.0, 0.0, 1180.0, 820.0)", "live": true, "practice": false, "mic": "MicrophoneBuiltIn", "stageMic": false, "replayTag": "", "freeSpace": 101905833984, "hint": "", "orientation": 3, "recordingInitSegment": true, "muted": true, "droppedVideo": 0}
+04:09:48.847 + 278.3s    page: {"gopro": "on", "help": "", "net": "ok", "mbps": 0.58, "muted": true, "replay": {"s": "idle"}, "reel": {"on": true, "s": "idle", "i": 0, "n": 0, "left": 0, "set": 1, "all": 1, "was": false}, "clips": 1, "live": true, "twitch": "key", "mic": true, "sounds": ["", "", "", ""], "screen": "court", "score": [[1, 0], [0, 0], [0, 0]], "shown": {"pts": [1, 0], "cur": 0}, "wait": [], "match": 0, "sheet": "", "intro": false, "dots": [false, false], "note": "", "viewers": -1, "link": {"on": false, "url": "", "phones": 0, "err": ""}, "buttons": 38}
+04:09:52.254 + 281.7s OK both are ended, after 1.7 s
+04:10:08.089 + 297.5s    Mac: load 40, memory free 56%, swap total = 0.00M  used = 0.00M: 61.4 616720 Moblin | 38.2 131296 mds_stores | 10.5 36240 mobileassetd | 10.2 62112 SimRenderServer | 10.0 47104 mds | 8.3 111952 iOS backboardd | 5.9 28016 iOS diagnosticd
+04:10:09.567 + 299.0s OK nothing goes live again after End
+04:10:09.584 + 299.0s === Y3 Twitch alone drops for 12 s and comes back
+04:10:09.891 + 299.3s Tap golive: ok   [GoPro clock 2:16.4]
+04:10:11.080 + 300.5s OK live on Twitch, after 0.2 s
+04:10:11.567 + 301.0s Pretend twitch gets pictures: twitch-4.flv
+04:10:18.078 + 307.5s OK the app says that the internet dropped, after 3.7 s
+04:10:29.364 + 318.8s    Mac: load 33, memory free 55%, swap total = 0.00M  used = 0.00M: 73.3 715920 Moblin | 22.2 34352 mdworker_shared | 21.9 76192 mds | 19.4 188784 mds_stores | 13.3 31712 mdworker_shared | 13.2 32864 mdworker_shared | 8.3 33552 mdworker_shared
+04:10:34.922 + 324.3s OK it comes back by itself, after 4.5 s
+04:10:36.011 + 325.4s Pretend twitch gets pictures: twitch-5.flv
+04:10:36.816 + 326.2s OK the stream is ended, after 1.7 s
+04:10:36.819 + 326.2s === Y4 YouTube alone, as on the match day: picked with one tap, a wrong key is refused, it drops for 12 s and comes back by itself
+04:10:38.076 + 327.5s OK the page is on Twitch, before a stream, after 1.1 s
+04:10:38.437 + 327.9s Tap dest:youtube: ok   [GoPro clock 2:45.0]
+04:10:38.841 + 328.3s OK one tap picks YouTube, after 0.4 s
+04:10:38.894 + 328.3s Tap dest:twitch: ok   [GoPro clock 2:45.4]
+04:10:39.239 + 328.7s OK one tap goes back to Twitch, after 0.3 s
+04:10:39.440 + 328.9s Tap dest:youtube: ok   [GoPro clock 2:46.0]
+04:10:39.831 + 329.3s OK and to YouTube again, after 0.4 s
+04:10:40.042 + 329.5s OK this is not taken as a YouTube key: live_12345_abcdefghijklmnop
+04:10:40.241 + 329.7s OK this is not taken as a YouTube key: ImpactSport
+04:10:40.429 + 329.8s OK this is not taken as a YouTube key: https://www.youtube.com/@someone
+04:10:40.628 + 330.0s Tap golive: ok   [GoPro clock 2:47.1]
+04:10:41.746 + 331.2s OK one tap far from a match does not start YouTube
+04:10:41.945 + 331.4s Tap golive: ok   [GoPro clock 2:48.5]
+04:10:42.137 + 331.6s OK live on YouTube, after 0.2 s
+04:10:42.247 + 331.7s Tap scr:court: ok   [GoPro clock 2:48.8]
+04:10:44.104 + 333.5s Pretend youtube gets pictures: youtube-4.flv
+04:10:48.808 + 338.2s OK no Twitch words on the page
+04:10:50.220 + 339.6s OK the app says that the internet dropped, after 1.2 s
+04:10:50.221 + 339.6s Picture 39-youtube-lost   [GoPro clock 2:56.7]
+04:10:50.610 + 340.0s    Mac: load 25, memory free 55%, swap total = 0.00M  used = 0.00M: 61.2 727808 Moblin | 15.1 15216 simctl | 8.2 62096 SimRenderServer | 7.6 110896 iOS backboardd | 5.9 25440 opendirectoryd | 5.6 27680 iOS diagnosticd | 5.4 31760 provjobd1722264079
+04:11:04.324 + 353.7s OK YouTube comes back by itself, after 1.9 s
+04:11:05.619 + 355.0s Pretend youtube gets pictures: youtube-5.flv
+04:11:10.433 + 359.9s OK YouTube gets pictures again
+04:11:10.436 + 359.9s OK still nothing on Twitch
+04:11:10.619 + 360.0s Tap scr:thanks: ok   [GoPro clock 3:17.1]
+04:11:11.789 + 361.2s    Mac: load 24, memory free 55%, swap total = 0.00M  used = 0.00M: 140.4 729216 Moblin | 27.3 237920 mds_stores | 15.1 65280 SimRenderServer | 11.9 110560 iOS backboardd | 10.0 33312 SimMetalHost | 8.3 27888 iOS diagnosticd | 7.9 70672 mds
+04:11:12.978 + 362.4s Thank you: Saudi Beach Volleyball Tour
+شكرًا لمتابعتكم
+المرحلة الثانية
+الرجال
+Bay Front، الخبر
+تابعونا وشاهدوا الإعادة على YouTube
+ImpactSport-h9y
+حسابنا على Instagram
+impactsport.sa
+
+04:11:12.979 + 362.4s Look thanks-youtube   [GoPro clock 3:19.5]
+04:11:16.554 + 366.0s OK the stream is ended, after 1.3 s
+04:11:17.426 + 366.8s Pretend GoPro off, its clock was at 3:23.9
+04:11:20.634 + 370.1s Finished with 0 problems

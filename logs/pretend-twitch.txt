@@ -1,0 +1,94 @@
+--- waiting for stream 1
+[rtmp @ 0xa67030000] Unexpected stream testkey?bandwidthtest=true, expecting testkey
+    Last message repeated 1 times
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.002000
+  Stream #0:1: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:2: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:2 -> #0:0 (copy)
+  Stream #0:1 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-1.flv':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0xa67020000] Error during demuxing: Input/output error
+[out#0/flv @ 0xa670389c0] video:749KiB audio:3KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.812412%
+frame=  276 fps= 31 q=-1.0 Lsize=     766KiB time=00:00:10.04 bitrate= 624.4kbits/s speed=1.11x elapsed=0:00:09.01    
+--- waiting for stream 2
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Subtitle: text, start 0.001000
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:2: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:2 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-2.flv':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0xa45020000] Error during demuxing: Input/output error
+[out#0/flv @ 0xa450386c0] video:3150KiB audio:10KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.496324%
+frame=  999 fps= 29 q=-1.0 Lsize=    3207KiB time=00:00:35.13 bitrate= 747.7kbits/s speed=1.03x elapsed=0:00:34.26    
+--- waiting for stream 3
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 1294 kb/s
+  Stream #0:0: Subtitle: text, start 0.015000
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 1228 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:2: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:2 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-3.flv':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 1228 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0xa6701c000] Error during demuxing: Input/output error
+[out#0/flv @ 0xa6700cc00] video:1244KiB audio:3KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.201171%
+frame=  301 fps= 20 q=-1.0 Lsize=    1262KiB time=00:00:15.63 bitrate= 661.4kbits/s speed=1.05x elapsed=0:00:14.89    
+--- waiting for stream 4
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 546 kb/s
+  Stream #0:0: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 481 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:0 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-4.flv':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 481 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0xa92c10000] Error during demuxing: Input/output error
+[out#0/flv @ 0xa930283c0] video:338KiB audio:1KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.792535%
+frame=  121 fps= 31 q=-1.0 Lsize=     345KiB time=00:00:04.33 bitrate= 652.4kbits/s speed=1.12x elapsed=0:00:03.85    
+--- waiting for stream 5
+Input #0, flv, from 'rtmp://127.0.0.1:1936/app/testkey':
+  Duration: N/A, start: 0.000000, bitrate: 577 kb/s
+  Stream #0:0: Audio: aac (LC), 48000 Hz, stereo, fltp, 65 kb/s
+  Stream #0:1: Video: h264 (Main), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], 512 kb/s, 30 fps, 30 tbr, 1k tbn
+Stream mapping:
+  Stream #0:1 -> #0:0 (copy)
+  Stream #0:0 -> #0:1 (copy)
+Output #0, flv, to '/Users/runner/work/_temp/work/twitch-5.flv':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0: Video: h264 (Main) ([7][0][0][0] / 0x0007), yuv420p(tv, bt709, progressive), 854x480 [SAR 1:1 DAR 427:240], q=2-31, 512 kb/s, 30 fps, 30 tbr, 1k tbn
+  Stream #0:1: Audio: aac (LC) ([10][0][0][0] / 0x000A), 48000 Hz, stereo, fltp, 65 kb/s
+Press [q] to stop, [?] for help
+[in#0/flv @ 0x873020000] Error during demuxing: Input/output error
+[out#0/flv @ 0x8730383c0] video:118KiB audio:1KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.371101%
+frame=   48 fps= 38 q=-1.0 Lsize=     121KiB time=00:00:01.85 bitrate= 534.6kbits/s speed=1.47x elapsed=0:00:01.26    
+--- waiting for stream 6
+[rtmp @ 0x7c1028000] Cannot open connection tcp://127.0.0.1:1936?listen&listen_timeout=-1&tcp_nodelay=0
+Error opening input file rtmp://127.0.0.1:1936/app/testkey.
+Exiting normally, received signal 15.
