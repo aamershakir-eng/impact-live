@@ -1,0 +1,122 @@
+{
+ "GoPro": {
+  "wifiSsid": "Dummy test wifi",
+  "wifiPassword": "dummy-test-password",
+  "bluetoothPeripheralName": "GoPro 0000",
+  "bluetoothPeripheralId": "00000000-0000-4000-8000-000000000010",
+  "id": "D568A1A1-2399-4ECD-BB1A-2FAF4A5A9F02",
+  "name": "GoPro",
+  "resolution": "1080p",
+  "bitrate": 6000000
+ },
+ "stream": {
+  "id": "5B1D7C10-0005-4A00-8A00-494D50414354",
+  "name": "Twitch",
+  "url": "rtmp://127.0.0.1:1936/app/testkey",
+  "resolution": "1920x1080",
+  "bitrate": 6000000,
+  "twitchChannelName": "dummy_test_channel"
+ },
+ "sound files": {
+  "1.wav": "f2ed233aa15b",
+  "2.wav": "a654a46e2cc8",
+  "3.wav": "219e4bae0b48",
+  "4.wav": "5f5e6a819e2b"
+ },
+ "replay files": [
+  "70137D46-3E58-4AC6-BD3E-C3F677CE74A5.mp4",
+  "B5913722-4C67-46C0-A001-7924456DF825.mp4"
+ ],
+ "replay list": [
+  {
+   "id": "B5913722-4C67-46C0-A001-7924456DF825",
+   "k": 3,
+   "match": 2,
+   "set": 1,
+   "start": 0.36522708366669576,
+   "duration": 7,
+   "bytes": 703244
+  },
+  {
+   "id": "70137D46-3E58-4AC6-BD3E-C3F677CE74A5",
+   "k": 1,
+   "match": 2,
+   "set": 1,
+   "start": 0.9687303746666771,
+   "duration": 9,
+   "bytes": 840910
+  }
+ ],
+ "impactPicture": "1080",
+ "impactZoom": 1.1,
+ "impactReelEnabled": null,
+ "impactClips": [
+  {
+   "k": 3,
+   "team": "الصواري A",
+   "seconds": 32,
+   "date": 820469057.537283,
+   "session": 820469025.412067
+  },
+  {
+   "k": 1,
+   "team": "الروضة B",
+   "seconds": 48,
+   "date": 820469074.141112,
+   "session": 820469025.412067
+  }
+ ],
+ "impactStore": {
+  "gold": true,
+  "auto": false,
+  "reel": {
+   "auto": true,
+   "to": 45,
+   "on": true
+  },
+  "marks": {
+   "3": {
+    "replay": true,
+    "vol": 95,
+    "len": 7,
+    "sound": "boom-sound"
+   },
+   "1": {
+    "replay": true,
+    "vol": 35,
+    "len": 9,
+    "sound": "ace-sound"
+   },
+   "4": {
+    "replay": true,
+    "vol": 65,
+    "len": 15,
+    "sound": "wow-sound"
+   },
+   "2": {
+    "replay": false,
+    "vol": 55,
+    "len": 8,
+    "sound": "block-sound"
+   }
+  },
+  "ending": true,
+  "back": 8,
+  "duck": true,
+  "sun": false,
+  "event": "DUMMY EVENT",
+  "flip": true,
+  "calm": true,
+  "title": "Dummy title",
+  "winner": true,
+  "intro": true,
+  "names": true,
+  "tag": true,
+  "first": "next",
+  "snames": true,
+  "msg": "",
+  "introM": "117",
+  "colors": true,
+  "dot": true
+ }
+}

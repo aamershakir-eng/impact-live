@@ -1,0 +1,42 @@
+04:05:24.352 twitch: auth: Failed to query item to keychain
+04:05:24.354 kick: auth: Failed to query item to keychain
+04:05:24.354 doink: auth: Failed to query item to keychain
+04:05:24.354 youtube: auth: Failed to query item to keychain
+04:05:24.375 replays-storage: Failed to load with error DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}. Using default.
+04:05:25.001 impact: Took along the Twitch key that was saved before
+04:05:25.024 keychain: Failed to query items of server www.twitch.tv with status -34018
+04:05:25.024 keychain: Failed to query items of server kick.com with status -34018
+04:05:25.025 keychain: Failed to query items of server doink.tv with status -34018
+04:05:25.025 keychain: Failed to query items of server www.youtube.com with status -34018
+04:05:25.067 rtmp-server: State change to ready
+04:05:25.067 rtmp-server: Listening on port 1935
+04:05:25.104 audio: Preferred sample rate: 48000.0
+04:05:25.144 rtmp-server: State change to failed(POSIXErrorCode(rawValue: 48): Address already in use)
+04:05:25.206 Thermal state: nominal
+04:05:25.210 rtmp-server: State change to ready
+04:05:25.210 rtmp-server: Listening on port 1935
+04:05:25.233 watch: Not supported
+04:05:25.264 impact: 101637 MB free
+04:05:25.264 impact-test: Started
+04:05:25.785 store: Failed to get products from App Store: systemError(Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.storekitd was invalidated: Connection init failed at lookup with error 3 - No such process.})
+04:05:25.790 store: Icon product AppIconKing not found
+04:05:25.790 store: Icon product AppIconQueen not found
+04:05:25.790 store: Icon product AppIconLooking not found
+04:05:25.790 store: Icon product AppIconPixels not found
+04:05:25.790 store: Icon product AppIconHeart not found
+04:05:25.790 store: Icon product AppIconPink not found
+04:05:25.790 store: Icon product AppIconHappy not found
+04:05:25.790 store: Icon product AppIconMillionaire not found
+04:05:25.790 store: Icon product AppIconBillionaire not found
+04:05:25.790 store: Icon product AppIconTrillionaire not found
+04:05:25.790 store: Icon product AppIconTetris not found
+04:05:25.790 store: Icon product AppIconTub not found
+04:05:25.790 store: Icon product AppIconGoblin not found
+04:05:25.790 store: Icon product AppIconGoblina not found
+04:05:25.791 store: Icon product AppIconIreland not found
+04:05:25.791 store: Icon product AppIconPeru not found
+04:05:27.357 impact-test: live=false connected=false net=ok second= cameraActive=false cameraFramesArriving=false recorderRunning=true recordingSegments=0 replay=idle reel=idle reelOnStream=false reelSet=2 muted=true fps=0 failedEncodings=0 practice=false camRes=1080 again=-1 title= events=7 viewers=-1 replayTag= stage=court stageShown=court stageMic=false stageSound=off stageAuto=false phone=false replayThree=false recordingAge=none
+04:05:27.416 remote-control-relay: Control connected.
+04:05:33.208 impact-replay: No recording for 8 seconds. Restarting the recorder.
+04:05:33.209 recorder: Failed to finish writing 
+04:05:34.202 video-unit: Adjust PTS forward in time. Calculated is 387.682481625 and clock is 387.729755333
