@@ -1,0 +1,52 @@
+Impact Live, test in the iPad simulator
+machine:       arm64, macOS 26.7.3, run 88, commit f91b894
+finished:      2027-01-01 04:34 UTC
+job:           failure
+test reached:  19 of 19 steps were tried
+
+Steps of the job (success, failure, skipped):
+  success    ready
+  success    app
+  success    inside
+  success    tools
+  failure    play
+  success    look
+
+Exit codes:
+look 0
+
+Part phone
+Files in ImpactWeb.bundle inside the built app:
+    212878  control.html
+     25230  overlay.html
+    857389  scoreboard.html
+   2829651  screens.html
+    104081  friend.html
+   1463589  Replay-short-in.mp4
+   1212404  Replay-short-out.mp4
+
+arm64
+
+Tested with these web pages:
+total 13376
+-rw-r--r--  1 runner  staff   212878 Jan  1 04:08 control.html
+-rw-r--r--  1 runner  staff    14377 Jan  1 04:08 fan-frame.png
+-rw-r--r--  1 runner  staff    15653 Jan  1 04:08 fan-sign.png
+-rw-r--r--  1 runner  staff   104081 Jan  1 04:08 friend.html
+-rw-r--r--  1 runner  staff    12179 Jan  1 04:08 label-fans-big.png
+-rw-r--r--  1 runner  staff     5212 Jan  1 04:08 label-fans.png
+-rw-r--r--  1 runner  staff    13307 Jan  1 04:08 label-interview.png
+-rw-r--r--  1 runner  staff     3136 Jan  1 04:08 label-live.png
+-rw-r--r--  1 runner  staff    25230 Jan  1 04:08 overlay.html
+-rw-r--r--  1 runner  staff  1463589 Jan  1 04:08 Replay-short-in.mp4
+-rw-r--r--  1 runner  staff  1212404 Jan  1 04:08 Replay-short-out.mp4
+-rw-r--r--  1 runner  staff   857389 Jan  1 04:08 scoreboard.html
+-rw-r--r--  1 runner  staff  2829651 Jan  1 04:08 screens.html
+-rw-r--r--  1 runner  staff     7022 Jan  1 04:08 tag-fans.png
+-rw-r--r--  1 runner  staff     8299 Jan  1 04:08 tag-interview.png
+-rw-r--r--  1 runner  staff     4706 Jan  1 04:08 tag-live.png
+-rw-r--r--  1 runner  staff    26174 Jan  1 04:08 two-bg.jpg
+
+Problems the test saw:
+From the iPad and the phone to the match and back in the middle: jumps at [(440.63, 'm', 0.89, 0.79)] (time, camera, from, to), 19 pictures a second
+The phone drops in a replay: the phone's picture could not be read before it stopped

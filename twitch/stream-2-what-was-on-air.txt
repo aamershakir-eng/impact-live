@@ -1,0 +1,13 @@
+What viewers got, second by second, and what was tapped (>>). Times are stream times (about 0.5 s exact).
+The big clock in the test picture is the camera clock, so a replay shows an older clock than live.
+
+-0:00.3              >> Tap golive: ok   [GoPro clock 17:49.9]
+-0:00.0              >> Tap scr:court: ok   [GoPro clock 17:50.2]
+0:00.0 to 0:01.9   STANDING STILL, camera clock 1:48.6 to 1:48.6
+0:02.0 to 0:03.7   LIVE, camera clock 1:48.8 to 1:50.5
+0:03.2              >> Tap .cams [data-a="stage:phone"]: ok   [GoPro clock 17:53.4]
+0:03.8 to 0:06.4   no camera picture that can be read (screen, clip over it, away or zoom)
+0:05.8              >> Tap .cams [data-a="stage:court"]: ok   [GoPro clock 17:56.0]
+0:06.5 to 0:09.7   LIVE, camera clock 1:53.3 to 1:56.5
+0:08.5              >> === 19 End the stream by holding the button
+0:13.6              >> Pretend GoPro off, its clock was at 18:03.8
