@@ -4901,9 +4901,9 @@ def n_lost():
     now = wait_stage("the phone stays away: the sound goes to off", lambda s: s.get("sound") == "off", 26)
     took = time.time() - started
     check(f"that took about 20 s ({took:.0f} s)", now.get("sound") == "off" and 17 < took < 40, took)
-    app.wait("a message on the iPad", lambda s: s.get("notice"), 4, needed=False)
-    notice = str((app.status() or {}).get("notice") or "")
-    check("the iPad says so", bool(notice), notice)
+    app.wait("a line on the iPad", lambda s: "sound stopped" in str(s.get("hint")), 4, needed=False)
+    notice = str((app.status() or {}).get("hint") or "")
+    check("the iPad says so, in a line that covers no button", "sound stopped" in notice and not (app.latest or {}).get("notice"), (notice, (app.latest or {}).get("notice")))
     say(f"It says: {notice}")
     since = air.now()
     phone_on()
